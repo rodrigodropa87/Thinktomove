@@ -1,0 +1,1092 @@
+<title>ThinktoMove</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Vídeos com quiz, análise grátis de torneios, fórum, coaches, Academy, Shark Nest Invista e afiliados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Single dark look by choice: black and white UI over a purple + orange blended ground, faint neural network on a canvas behind.
+   Layout: sticky nav with tabs (hash routes), one view at a time, max 1200px column. */
+:root{color-scheme:dark;
+  --ink:#ffffff; --mute:rgba(255,255,255,.72); --faint:rgba(255,255,255,.5); --line:rgba(255,255,255,.16);
+  --black:#0a0710; --panel:rgba(8,6,12,.62); --panel-2:rgba(255,255,255,.06);
+  --violet:#a855f7; --orange:#f97316; --amber:#fb923c; --ok:#4ade80; --bad:#f87171;
+  --grad:linear-gradient(90deg,var(--violet),var(--orange));
+}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:76px}
+body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;
+  background:
+    radial-gradient(60% 50% at 12% 8%,rgba(124,58,237,.55),transparent 70%),
+    radial-gradient(55% 45% at 92% 22%,rgba(249,115,22,.42),transparent 70%),
+    radial-gradient(70% 55% at 30% 75%,rgba(168,85,247,.30),transparent 70%),
+    radial-gradient(60% 50% at 85% 95%,rgba(251,146,60,.28),transparent 70%),
+    var(--black);
+  background-attachment:fixed}
+#neural{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;width:100%}
+.band{padding-block:clamp(28px,5vw,56px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.stack{display:grid;gap:28px}
+.lead{color:var(--mute);max-width:64ch;font-size:17px}
+.eyebrow{font:700 13px Barlow,sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.head{display:grid;gap:10px}
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--black)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(10,7,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1232px;margin:0 auto}
+.logo{font:800 26px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(249,115,22,.5)}
+.nav nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.nav nav a{text-decoration:none;padding:9px 10px;border-radius:8px;font-weight:600;color:var(--mute);white-space:nowrap;font-size:15px}
+.nav nav a:hover{color:var(--ink);background:var(--panel-2)}
+.nav nav a[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.12)}
+.nav .acc{display:flex;gap:6px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:10px;border:0;font:700 16px Barlow,sans-serif;cursor:pointer;text-decoration:none;background:var(--ink);color:#0a0710;white-space:nowrap}
+.btn:hover{background:#e9e9e9}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:var(--ink)}
+.btn.ghost:hover{background:var(--panel-2)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn.grad{background:var(--grad);color:#fff}
+.btn.danger{background:transparent;border:1.5px solid var(--bad);color:var(--bad)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,26px);backdrop-filter:blur(6px);min-width:0;display:grid;gap:12px;align-content:start}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.muted{color:var(--mute)} .small{font-size:14px} .tiny{font-size:13px;color:var(--faint)}
+.badge{justify-self:start;display:inline-block;font:700 12px Barlow;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.badge.g{background:var(--grad);color:#fff;border:0}
+.price{font:800 26px "Barlow Condensed";}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--mute);display:grid;gap:10px;justify-items:center;grid-column:1/-1}
+.note{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.note b{color:var(--ink)}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.sub{color:var(--mute);font-size:18px;max-width:50ch}
+.flow{list-style:none;margin:0;padding:0;display:grid}
+.flow li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.flow li:last-child{border-bottom:0}
+.n{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:grid;place-items:center;font:800 22px "Barlow Condensed"}
+.flow li:last-child .n{background:var(--grad);border:0}
+.flow b{display:block;font-size:18px} .flow span{color:var(--mute);font-size:15px}
+a.tile{text-decoration:none}
+a.tile:hover{border-color:rgba(255,255,255,.45)}
+/* chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px Barlow;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#0a0710}
+/* videos */
+.thumb{aspect-ratio:16/9;max-width:100%;border-radius:10px;position:relative;background:linear-gradient(135deg,rgba(124,58,237,.6),rgba(249,115,22,.5)),#120c18;display:grid;place-items:center;text-decoration:none}
+.play{width:54px;height:54px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.play::after{content:"";border-left:17px solid #0a0710;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.thumb .tl{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.65);padding:2px 8px;border-radius:5px;font-size:13px;font-weight:600}
+/* tables */
+.tblw{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;background:var(--panel)}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pos{font:800 20px "Barlow Condensed"}
+tr.me td{background:rgba(249,115,22,.12)}
+/* quiz */
+.q{display:grid;gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:rgba(0,0,0,.35);cursor:pointer;font-weight:600}
+.opt input{accent-color:#f97316}
+.orow{display:grid;grid-template-columns:24px minmax(0,1fr) 96px auto;gap:8px;align-items:center}
+.orow b{font-family:"Barlow Condensed";font-size:20px}
+.opt .w{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.opt.sel{border-color:#fff;background:rgba(255,255,255,.1)}
+.opt.ok{border-color:var(--ok);background:rgba(74,222,128,.12)} .opt.bad{border-color:var(--bad);background:rgba(248,113,113,.12)}
+.countdown{font:800 clamp(40px,8vw,72px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* forms */
+form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fld{display:grid;gap:6px;min-width:0}
+label{font-weight:600;font-size:15px}
+input,textarea,select{width:100%;min-height:44px;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line);background:rgba(0,0,0,.45);color:var(--ink);font:16px Barlow}
+input[type=checkbox],input[type=radio]{width:auto;min-height:0}
+textarea{resize:vertical;min-height:90px}
+textarea.hh{min-height:200px;font:13px/1.45 ui-monospace,Menlo,monospace}
+.status{font-weight:600;min-height:1.4em;color:var(--amber)}
+details>summary{cursor:pointer;font-weight:700;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+ ";color:var(--amber)}
+details[open]>summary::before{content:"– "}
+/* forum */
+.qa{display:grid;gap:12px}
+.ans{display:grid;gap:8px;border-left:3px solid var(--orange);padding:6px 0 6px 14px}
+/* banners */
+.ad{display:flex;align-items:center;justify-content:center;gap:12px;min-height:90px;border-radius:14px;border:1px dashed var(--line);color:var(--faint);text-decoration:none;font-size:14px;overflow:hidden;text-align:center;padding:8px}
+.ad img{max-height:120px;width:auto;max-width:100%;border-radius:8px}
+.ad.real{border-style:solid;background:var(--panel)}
+.ad.real span{color:var(--ink);font-weight:600}
+/* qr */
+.qr{background:#fff;border-radius:10px;padding:8px;width:132px;height:132px;display:grid;place-items:center;flex:none}
+.qr img,.qr svg{width:116px;height:116px;image-rendering:pixelated}
+.promo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:start}
+/* admin */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.li{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(0,0,0,.35);display:grid;gap:6px;min-width:0}
+.li pre{margin:0;max-height:180px;overflow:auto;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);white-space:pre-wrap;word-break:break-word}
+.qb{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.drop{border:2px dashed rgba(255,255,255,.4);border-radius:16px;padding:32px 16px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer;background:rgba(0,0,0,.3)}
+#drop-txt{padding:22px 16px}#drop-txt b{font-size:20px}
+.drop.over{border-color:var(--orange);background:rgba(249,115,22,.12)}
+.drop b{font:800 24px "Barlow Condensed"}
+video.player{width:100%;max-width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#fff;color:#0a0710;padding:10px 16px;border-radius:10px;font-weight:700;z-index:20}
+footer{margin-top:auto;border-top:1px solid var(--line);padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));color:var(--mute);font-size:14px;background:rgba(10,7,16,.6)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.two,.three,.opts{grid-template-columns:1fr}.nav{flex-wrap:wrap}.nav nav{order:3;flex-basis:100%}.nav .acc{margin-left:auto}.promo{grid-template-columns:1fr}}
+</style>
+
+<canvas id="neural" aria-hidden="true"></canvas>
+<div class="page">
+<header><div class="nav">
+  <a class="logo" href="#inicio"><span class="dot" aria-hidden="true"></span><span>Thinkto<b>Move</b></span></a>
+  <nav aria-label="Principal" id="mainnav">
+    <a href="#sobre">Sobre</a>
+    <a href="#videos">Vídeos Quiz</a>
+    <a href="#ranking">Ranking</a>
+    <a href="#review">Vídeos</a>
+    <a href="#enviar">Enviar vídeo/TXT</a>
+    <a href="#team-quiz">Team Quiz</a>
+    <a href="#analise">Análise grátis</a>
+    <a href="#forum">Fórum</a>
+    <a href="#coaches">Coaches</a>
+    <a href="#academy">Academy</a>
+    <a href="#investir">Shark Nest Invista</a>
+    <a href="#afiliados">Afiliados</a>
+  </nav>
+  <div class="acc"><a class="btn sm ghost" href="#aprovar" id="nav-aprovar" hidden>Vídeos para aprovar<span id="nav-aprovar-n"></span></a><a class="btn sm ghost" href="#painel" id="nav-painel" hidden>Painel</a><a class="btn sm" href="#conta" id="nav-conta">Entrar</a></div>
+</div></header>
+
+<main id="app"></main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> ThinktoMove · Think together. Grow together. · Conteúdo para maiores de 18 anos. Jogue com responsabilidade.</span>
+  <nav aria-label="Redes"><a href="#academy">Discord</a><a href="https://www.youtube.com/" rel="noopener">YouTube</a><a href="https://www.instagram.com/thinktomove" rel="noopener">Instagram</a></nav>
+</div></footer>
+</div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>{try{const x=new URL(String(u||""));return x.protocol==="https:"?x.href:"";}catch{return "";}};
+const blobUrl=u=>/^\/_blob\/[A-Za-z0-9_-]+/.test(String(u||""))?String(u):"";
+const brl=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fmtDate=s=>{try{return new Date(s).toLocaleDateString("pt-BR");}catch{return "";}};
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+let toastT;const toast=m=>{const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800);};
+$("#yr").textContent=new Date().getFullYear();
+
+/* ---------- neural background ---------- */
+(function(){
+  const cv=$("#neural"),ctx=cv.getContext("2d");const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W,H,nodes=[],pulses=[];const LINK=150;
+  function size(){const dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.round(Math.min(90,Math.max(30,W*H/16000)));nodes=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:1+Math.random()*1.6}));}
+  function frame(){ctx.clearRect(0,0,W,H);
+    for(const p of nodes){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}}
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<LINK){ctx.strokeStyle=`rgba(255,255,255,${(1-d/LINK)*.13})`;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
+    for(const p of nodes){ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
+    if(!still){if(Math.random()<.04&&pulses.length<6){const a=nodes[Math.random()*nodes.length|0];const near=nodes.filter(b=>b!==a&&Math.hypot(a.x-b.x,a.y-b.y)<LINK);if(near.length)pulses.push({a,b:near[Math.random()*near.length|0],t:0,c:Math.random()<.5?"249,115,22":"168,85,247"});}
+      pulses=pulses.filter(q=>q.t<=1);for(const q of pulses){q.t+=.02;const x=q.a.x+(q.b.x-q.a.x)*q.t,y=q.a.y+(q.b.y-q.a.y)*q.t;const g=ctx.createRadialGradient(x,y,0,x,y,8);g.addColorStop(0,`rgba(${q.c},.7)`);g.addColorStop(1,`rgba(${q.c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();}
+      requestAnimationFrame(frame);}}
+  size();addEventListener("resize",()=>{size();if(still)frame();});frame();
+})();
+
+/* ---------- state ---------- */
+const S={db:null,user:null,assets:null,uid:null,editor:false,owner:false,ready:false,
+  videos:[],respostas:[],coaches:[],promos:[],banners:[],perguntas:[],pontos:[],grade:[],config:{},
+  membro:null,inbox:[],flt:{forumTipo:"Todos",ranking:"Geral",bib:"Todos",bibQ:"",videos:"Todos",forum:"Todas",grade:"Todas",inbox:"Todos"},painelTab:"recebidos",qdraft:[]};
+const PLANO_GRATIS_ATE="2027-02-03";
+const PLANOS={
+ gratuito:{nome:"Gratuito",preco:0,itens:["Vídeos Quiz e ranking","Biblioteca de vídeos","Perguntar e corrigir spots no fórum","Análise grátis de torneio (fila normal)","Respostas gratuitas do fórum"]},
+ basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Academy no Discord","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
+ total:{nome:"Total",preco:60,itens:["Tudo do Básico","Todas as respostas pagas do fórum liberadas","Prioridade na análise dos seus torneios","Reviews completos (PT4) e aulas exclusivas","Desconto nas análises com coaches"]}};
+const planoDe=c=>PLANOS[c?.plano]?c.plano:"gratuito";
+function proxDia1(){const d=new Date();return new Date(d.getFullYear(),d.getMonth()+1,1);}
+const saldoDe=c=>(c?.lancamentos||[]).filter(l=>l.status!=="pago").reduce((s,l)=>s+(+l.valor||0),0);
+
+/* ---------- data ---------- */
+const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos","grade"];
+async function boot(){
+  if(!window.claude?.use){S.ready=true;render();return;}
+  const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+  S.db=d;S.user=u;
+  if(u){try{S.uid=await u.id();}catch{} try{S.editor=!!(await u.canEdit());}catch{} try{S.owner=!!(await u.isOwner());}catch{}}
+  if(S.editor){$("#nav-painel").hidden=false;$("#nav-aprovar").hidden=false;}
+  S.assets=await claude.use("assets");
+  if(!d){S.ready=true;render();return;}
+  const timer=setTimeout(()=>{S.ready=true;render();},10000);
+  let pending=PUB.length+1;
+  const done=()=>{if(--pending<=0&&!S.ready){S.ready=true;clearTimeout(timer);}};
+  PUB.forEach(c=>{let first=true;d.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>({id:x.id,...x.data()}));if(first&&!s.metadata.fromCache){first=false;done();}render();},()=>{if(first){first=false;done();}render();});});
+  let f2=true;d.doc("config/site").onSnapshot(s=>{S.config=s.exists?s.data():{};if(f2&&!s.metadata.fromCache){f2=false;done();}render();},()=>{if(f2){f2=false;done();}});
+  if(S.uid){try{const m=await d.doc("membros/"+S.uid).get();S.membro=m.exists?m.data():null;}catch{} updateAcc();render();
+    try{d.doc("contas/"+S.uid).onSnapshot(x=>{S.conta=x.exists?x.data():null;render();},()=>{});}catch{}}
+}
+function updateAcc(){const a=$("#nav-conta");a.textContent=S.membro?("Olá, "+(S.membro.nick||S.membro.nome||"membro").split(" ")[0]):"Entrar";}
+const me=()=>S.pontos.find(p=>p.id===S.uid);
+const canSend=()=>!!(S.db&&S.uid);
+const needLogin=`Para enviar, entre na sua conta. <a href="#conta">Entrar</a>`;
+
+async function sendInbox(tipo,dados){
+  if(!canSend()) throw new Error("login");
+  const id=newId();
+  await S.db.doc("inbox/"+S.uid).set({ultimo:new Date().toISOString(),nome:dados.nome||S.membro?.nome||""});
+  await S.db.doc("inbox/"+S.uid+"/itens/"+id).set({tipo,...dados,status:"novo",enviadoEm:new Date().toISOString()});
+}
+
+/* ---------- banners ---------- */
+function banner(pos){
+  const b=S.banners.filter(x=>x.posicao===pos||x.posicao==="todas");
+  if(!b.length) return `<a class="ad" href="#afiliados" aria-label="Espaço para patrocinador">Espaço para patrocinador · Anuncie na ThinktoMove</a>`;
+  const x=b[Math.floor(Date.now()/60000)%b.length];const link=safeUrl(x.link);const img=blobUrl(x.imagem);
+  return `<a class="ad real" ${link?`href="${esc(link)}" target="_blank" rel="noopener sponsored"`:""}>${img?`<img src="${esc(img)}" alt="${esc(x.texto||"Patrocinador")}">`:""}${x.texto?`<span>${esc(x.texto)}</span>`:""}</a>`;
+}
+
+/* ---------- QR ---------- */
+function qr(text){
+  if(!text) return "";
+  try{if(typeof qrcode!=="function") throw 0;const q=qrcode(0,"M");q.addData(text);q.make();return `<div class="qr" title="${esc(text)}">${q.createSvgTag({cellSize:4,margin:0,scalable:true})}</div>`;}
+  catch{return "";}
+}
+
+/* ---------- views ---------- */
+const V={};
+V.inicio=()=>`
+<section class="band"><div class="wrap stack">
+  <div class="hero">
+    <div class="head" style="gap:18px">
+      <span class="eyebrow">Move do Mestre</span>
+      <h1>Assista à mão. Pense no move. Suba no ranking.</h1>
+      <p class="sub">Reviews de torneios e mesas finais com quiz, análise grátis do seu torneio, fórum de dúvidas, coaches e uma comunidade para quem quer evoluir e ser investido.</p>
+      <div class="acts"><a class="btn" href="#analise">Enviar meu torneio</a><a class="btn ghost" href="#videos">Ver Vídeos Quiz</a></div>
+    </div>
+    <div class="panel">
+      <span class="eyebrow">Do seu torneio ao ranking</span>
+      <ol class="flow">
+        <li><span class="n">1</span><div><b>Você manda o torneio</b><span>Cola o texto do torneio aqui no site.</span></div></li>
+        <li><span class="n">2</span><div><b>A gente analisa</b><span>Separamos os spots mais interessantes que você jogou.</span></div></li>
+        <li><span class="n">3</span><div><b>Vira vídeo e quiz</b><span>Cada spot vira uma pergunta comentada no vídeo.</span></div></li>
+        <li><span class="n">4</span><div><b>Quiz e ranking</b><span>As perguntas aparecem durante o vídeo. Mais pontos, mais alto no ranking.</span></div></li>
+      </ol>
+    </div>
+  </div>
+  ${banner("topo")}
+  <div class="head"><span class="eyebrow">Tudo em um lugar</span><h2>O que você encontra aqui</h2></div>
+  <div class="grid">
+    ${[["videos","Vídeos Quiz","Mesas finais comentadas com quiz, competições Move do Mestre e ranking."],
+       ["team-quiz","Team Quiz","Uma avaliação interna do seu time: descubra o nível de cada jogador e os leaks que custam caro."],
+       ["analise","Análise grátis","Mande o seu torneio. Ele pode virar o próximo vídeo."],
+       ["forum","Fórum","Pergunte sobre pré-flop, flop, turn, river, mindset e grade. Respostas em vídeo."],
+       ["coaches","Coaches","Escolha um coach, veja a biografia e o preço da análise."],
+       ["academy","Academy","Nossa comunidade no Discord. O caminho para jogar com investimento."],
+       ["investir","Shark Nest Invista","Grade de jogadores buscando investimento e investidores buscando jogadores."],
+       ["afiliados","Afiliados","Promoções das plataformas parceiras, com o seu depósito de volta."],
+       ["conta","Área de membros","Crie sua conta. Grátis agora, depois R$ 20 por mês."]]
+      .map(([h,t,d])=>`<a class="panel tile" href="#${h}"><h3>${t}</h3><p class="muted small">${d}</p></a>`).join("")}
+  </div>
+  ${banner("meio")}
+</div></section>`;
+
+V.sobre=()=>`
+<section class="band"><div class="wrap stack">
+  <div class="cols">
+    <div class="head" style="gap:14px">
+      <span class="eyebrow">Quem somos</span>
+      <h2>Sobre o ThinktoMove</h2>
+      <p class="muted">O ThinktoMove transforma reviews de poker em algo que você joga junto. Em cada spot você decide, compara a sua linha com a análise, testa o que sabe e sobe no ranking.</p>
+      <p class="muted">Rodrigo Moreira Dropa e sua equipe revisam torneios de graça, comentam o torneio inteiro ou a mesa final e montam um quiz para cada episódio. Vários outros coaches também fazem reviews, gratuitos ou pagos, e você fala direto com eles na aba <a href="#coaches">Coaches</a>.</p>
+      <p class="muted">Mostrou capacidade e seriedade? Você pode ser investido pelo <a href="#investir">Shark Nest</a>, o aplicativo que conecta jogadores e investidores, ou pela THINKtoMOVE Academy. Investimos em cash game, MTT, Sit &amp; Go e Omaha, em qualquer plataforma.</p>
+      <p class="muted">Em <a href="#afiliados">Afiliados</a> ficam as promoções das plataformas parceiras: clubes com rakeback acessível, taxas menores e o custo zero de derrota. Se você depositar numa parceira e perder, a gente devolve o valor, desde que cumpra as regras da promoção.</p>
+      <p class="muted">Quer fazer parte da Academy? Preencha o Fale comigo ao lado.</p>
+      <div class="acts">${safeUrl(S.config.discord)?`<a class="btn grad" href="${esc(safeUrl(S.config.discord))}" target="_blank" rel="noopener">Entrar na Academy no Discord</a>`:`<span class="btn grad" aria-disabled="true" style="opacity:.5">Entrar na Academy no Discord (link em breve)</span>`}</div>
+    </div>
+    <form class="panel" data-form="contato">
+      <span class="eyebrow">Quero fazer parte da Academy</span>
+      <h3>Fale comigo</h3>
+      <div class="fld"><label for="cn">Nome</label><input id="cn" name="nome" required maxlength="80" autocomplete="name"></div>
+      <div class="two"><div class="fld"><label for="ce">E-mail</label><input id="ce" name="email" type="email" required maxlength="120" autocomplete="email"></div>
+      <div class="fld"><label for="cw">WhatsApp</label><input id="cw" name="whatsapp" type="tel" required maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></div></div>
+      <div class="fld"><label for="ci">Instagram</label><input id="ci" name="instagram" required maxlength="60" placeholder="@seuperfil"></div>
+      <div class="fld"><label for="cm">O que você achou da ThinktoMove e o que espera da gente?</label><textarea id="cm" name="mensagem" rows="5" required maxlength="2000"></textarea></div>
+      <button class="btn" type="submit" style="justify-self:start">Enviar</button>
+      <p class="status"></p>
+    </form>
+  </div>
+  ${banner("rodape")}
+</div></section>`;
+
+/* --- Vídeos Quiz --- */
+const TIPOS_QUIZ=["Mesa final","Review completo (PT4)","Aula","Move do Mestre","Torneio da comunidade","Team Quiz"];
+const BIB=["Torneio completo","Bastidores","Estudo","Entretenimento","Outros"];
+const TIPOS=[...TIPOS_QUIZ,...BIB.map(t=>"Biblioteca: "+t)];
+const isBib=v=>String(v.tipo||"").startsWith("Biblioteca: ");
+const bibCat=v=>String(v.tipo||"").replace("Biblioteca: ","");
+const DURS=["10 minutos","20 minutos","60 minutos"];
+const DURS_ALL=[...DURS,"Mais de 1 hora"];
+const L7="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+function normQ(q){const o=(q.o||[]).map((x,k)=>x&&typeof x==="object"?{t:String(x.t||""),p:+x.p||0}:{t:String(x),p:k===+q.a?(+q.pts||0):0});return {min:q.min||"",q:q.q||"",o,exp:q.exp||""};}
+const qsOf=v=>(v.perguntas||[]).map(normQ);
+const maxPts=q=>Math.max(0,...q.o.map(x=>x.p));
+function minToSec(m){const p=String(m||"").trim().split(":").map(Number);if(!p.length||p.some(isNaN))return 0;return p.reduce((s,x)=>s*60+x,0);}
+function linkAt(url,min){const u=safeUrl(url);if(!u)return "";try{const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,"");const sec=minToSec(min);if(sec&&(h==="youtube.com"||h==="youtu.be"))x.searchParams.set("t",sec+"s");return x.href;}catch{return u;}}
+function videoScore(v,pv){const qs=qsOf(v);const resp=pv?.resp||{};let pts=0,n=0;qs.forEach((q,i)=>{const k=resp[i];if(k!==undefined&&k!==null&&q.o[k]){pts+=q.o[k].p;n++;}});return {pts,n,total:qs.length,done:qs.length>0&&n===qs.length,max:qs.reduce((s,q)=>s+maxPts(q),0)};}
+const PESO={"10 minutos":1,"20 minutos":2,"60 minutos":3};
+const durOf=v=>DURS.includes(v.duracao)?v.duracao:"10 minutos";
+function rankOf(p,dur){const done=Object.keys(p.porVideo||{}).map(id=>S.videos.find(v=>v.id===id)).filter(v=>v&&v.tipo!=="Team Quiz"&&!isBib(v)&&(!dur||durOf(v)===dur)).map(v=>videoScore(v,p.porVideo[v.id])).filter(x=>x.done);
+  const pts=done.reduce((s,x)=>s+x.pts,0),max=done.reduce((s,x)=>s+x.max,0);
+  return {media:done.length?pts/done.length:0,videos:done.length,pct:max?pts/max*100:0};}
+function rankGeral(p){let nota=0,videos=0;const por={};DURS.forEach(d=>{const r=rankOf(p,d);por[d]=r;nota+=r.media*PESO[d];videos+=r.videos;});return {nota,videos,por};}
+const pctOf=sc=>sc.max?Math.round(sc.pts/sc.max*100):0;
+function rankingRows(dur){dur=dur||"Geral";
+  if(dur==="Geral") return S.pontos.map(p=>({...p,...rankGeral(p)})).filter(r=>r.videos>0).sort((a,b)=>b.nota-a.nota||b.videos-a.videos);
+  return S.pontos.map(p=>({...p,...rankOf(p,dur)})).filter(r=>r.videos>0).sort((a,b)=>b.media-a.media||b.videos-a.videos);}
+const fmt1=n=>n.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
+function rankBadge(uid){const i=rankingRows("Geral").findIndex(r=>r.id===uid);return i>=0?`<span class="badge g">${i+1}º no ranking</span>`:"";}
+function videoCard(v){
+  const qs=qsOf(v),n=qs.length,max=qs.reduce((s,q)=>s+maxPts(q),0);
+  const sc=videoScore(v,me()?.porVideo?.[v.id]);
+  return `<a class="panel tile" href="#video-${esc(v.id)}"><div class="thumb"><span class="play" aria-hidden="true"></span><span class="tl">${esc([v.duracao,v.tipo].filter(Boolean).join(" · "))}</span></div>
+    <h3>${esc(v.titulo)}</h3><p class="muted small">${v.time?esc(v.time)+" · ":""}${n?`${n} pergunta${n===1?"":"s"}`:"Vídeo de estudo"}</p>
+    ${sc.done?`<span class="badge g">Você fez ${sc.pts} pts · ${pctOf(sc)}%</span>`:sc.n?`<span class="badge">Em andamento: ${sc.n} de ${sc.total}</span>`:""}</a>`;
+}
+function rankingTable(){
+  const dur=S.flt.ranking||"Geral";const rows=rankingRows(dur);
+  const vazio=dur==="Geral"?"Ninguém pontuou ainda. Assim que alguém completar um vídeo quiz, o ranking começa a aparecer aqui.":`Ninguém completou um vídeo de ${dur} ainda.`;
+  const tabs=`<div class="chips">${["Geral",...DURS].map(t=>`<button class="chip" aria-pressed="${t===dur}" data-flt="ranking" data-v="${t}">${t==="Geral"?"Ranking geral":t+" · peso "+PESO[t]}</button>`).join("")}</div>`;
+  if(!rows.length) return `<div class="stack" style="gap:12px">${tabs}<div class="empty">${vazio}</div></div>`;
+  const tbl=dur==="Geral"
+    ?`<table><thead><tr><th>#</th><th>Jogador</th>${DURS.map(d=>`<th class="num">${d.replace(" minutos"," min")} <span class="tiny">×${PESO[d]}</span></th>`).join("")}<th class="num">Nota geral</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===S.uid?"me":""}"><td class="pos">${i+1}</td><td>${esc(r.nome||"Jogador")}</td>${DURS.map(d=>`<td class="num">${r.por[d].videos?fmt1(r.por[d].media):"–"}</td>`).join("")}<td class="num"><b>${fmt1(r.nota)}</b></td></tr>`).join("")}</tbody></table>`
+    :`<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Vídeos</th><th class="num">Média</th><th class="num">% do perfeito</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===S.uid?"me":""}"><td class="pos">${i+1}</td><td>${esc(r.nome||"Jogador")}</td><td class="num">${r.videos}</td><td class="num">${fmt1(r.media)}</td><td class="num">${Math.round(r.pct)}%</td></tr>`).join("")}</tbody></table>`;
+  return `<div class="stack" style="gap:12px">${tabs}<div class="tblw">${tbl}</div></div>`;
+}
+V.videos=()=>{
+  const ex=[["Fold",0],["Limp",0],["Raise para 2,2x",10],["Raise para 3x",7],["All-in",6]];
+  const list=S.videos.filter(v=>v.tipo!=="Team Quiz"&&v.tipo!=="Aula"&&!isBib(v)&&(S.flt.videos==="Todos"||v.duracao===S.flt.videos)).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
+  return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Vídeos Quiz</span><h2>Não é só assistir. É jogar junto.</h2>
+    <p class="lead">Cada vídeo traz a análise de uma mesa final ou o review completo de um torneio no PokerTracker 4, com perguntas ao longo dele. Em minutos marcados, a gente para e mostra as alternativas, como numa prova. Cada alternativa tem um peso diferente, porque no poker existem jogadas ótimas, boas e ruins. Os seus pontos e o seu percentual aparecem no fim do vídeo.</p>
+    <p class="note"><b>Responda enquanto assiste.</b> Só a primeira vez que você assiste conta para o ranking. Se assistir de novo, não pontua mais.</p></div>
+  <div class="chips">${["Todos",...DURS].map(t=>`<button class="chip" aria-pressed="${t===S.flt.videos}" data-flt="videos" data-v="${t}">${t==="Todos"?"Todos os vídeos":"Vídeos de "+t}</button>`).join("")}</div>
+  <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">${S.ready?"Nenhum vídeo publicado ainda. Os vídeos cadastrados no Painel aparecem aqui.":"Carregando vídeos…"}</div>`}</div>
+  <details class="panel"><summary><b>Como um review de torneio vira quiz</b></summary>
+  <div class="cols" style="margin-top:14px">
+    <div><ol class="flow">
+      <li><span class="n">1</span><div><b>Abrimos o torneio no PT4</b><span>Do primeiro nível até a última mão, com as stacks e as posições de cada spot.</span></div></li>
+      <li><span class="n">2</span><div><b>Recortamos os spots que importam</b><span>As decisões que mais mudaram o resultado: shoves, calls de all-in, bolha, mesa final.</span></div></li>
+      <li><span class="n">3</span><div><b>Criamos as alternativas</b><span>Para cada spot, listamos as jogadas possíveis: A, B, C, D...</span></div></li>
+      <li><span class="n">4</span><div><b>Damos um peso para cada uma</b><span>A melhor jogada vale mais. Jogadas boas valem parte dos pontos. As ruins valem zero.</span></div></li>
+      <li><span class="n">5</span><div><b>Gravamos o review com o quiz</b><span>No vídeo, paramos em cada spot, você responde e no fim vê os seus pontos e o seu percentual.</span></div></li></ol></div>
+    <div><span class="badge">Exemplo de como fica uma pergunta</span>
+      <p class="small muted">MTT de US$ 11 · restam 40 jogadores · 22 bb efetivos</p>
+      <h3>Foldaram até você no CO com A♥ J♣. O que você faz?</h3>
+      <div class="opts">${ex.map(([t,pt],k)=>`<div class="opt ${pt===10?"ok":""}">${L7[k]}. ${t}<span class="w">${pt} pts</span></div>`).join("")}</div>
+      <p class="muted small"><b style="color:#fff">Por que esses pesos:</b> com 22 bb, AJ no CO é um raise padrão. O raise pequeno mantém a mão jogável e perde menos quando alguém dá 3-bet, por isso vale mais. O all-in também dá lucro, mas arrisca muito para ganhar pouco. Fold e limp deixam dinheiro na mesa.</p></div>
+  </div></details>
+  <div class="acts"><a class="btn ghost" href="#ranking">Ver o ranking</a></div>
+  ${banner("meio")}
+</div></section>`;};
+
+V.ranking=()=>`<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Temporada</span><h2>Ranking</h2>
+    <p class="lead">Todo mundo que completa um vídeo quiz já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
+  <div class="cols">
+    ${rankingTable()}
+    <div class="panel"><h3>Como funciona a pontuação</h3><ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:8px">
+      <li>Você participa automaticamente. Basta completar um vídeo quiz.</li>
+      <li>Em minutos marcados do vídeo, aparece uma pergunta com alternativas. Cada alternativa vale um peso de pontos diferente, porque no poker existem jogadas ótimas, boas e ruins.</li>
+      <li>Os pontos não aparecem na hora. No fim do vídeo você vê quanto fez e o seu percentual em relação ao perfeito (100%).</li>
+      <li>Só a primeira vez que você assiste conta. Assistir de novo não pontua mais, então fique atento.</li>
+      <li>Há um ranking para os vídeos de 10, 20 e 60 minutos. Em cada um, a sua nota é a média dos vídeos daquela duração que você completou.</li>
+      <li>No ranking geral, cada média é multiplicada pelo peso: <b style="color:#fff">60 minutos vale peso 3</b>, 20 minutos peso 2 e 10 minutos peso 1, pelo tempo e pelo esforço de assistir. A nota geral é a soma das três.</li>
+      <li>Os mais bem colocados têm prioridade na análise dos seus torneios.</li>
+      <li>O ranking zera a cada temporada.</li></ul></div>
+  </div>
+</div></section>`;
+
+V.video=id=>{
+  const v=S.videos.find(x=>x.id===id);
+  if(!v) return `<section class="band"><div class="wrap stack"><div class="empty">${S.ready?"Vídeo não encontrado.":"Carregando…"} <a href="#videos">Voltar aos vídeos</a></div></div></section>`;
+  const link=safeUrl(v.url);const qs=qsOf(v);const pv=me()?.porVideo?.[v.id];const resp=pv?.resp||{};const sc=videoScore(v,pv);
+  let prova="";
+  if(!qs.length) prova=`<p class="muted">Este vídeo ainda não tem perguntas.</p>`;
+  else {
+    const dv=durOf(v),pos=rankingRows(dv).findIndex(r=>r.id===S.uid),posG=rankingRows("Geral").findIndex(r=>r.id===S.uid);
+    const top=sc.done?`<div class="head"><span class="eyebrow">Seu resultado</span><div class="countdown">${sc.pts} pts</div><p><b>${pctOf(sc)}%</b> do perfeito (${sc.max} pts).${pos>=0?` Você está em <b>${pos+1}º</b> no ranking de ${dv}${posG>=0?` e em <b>${posG+1}º</b> no <a href="#ranking">ranking geral</a>`:""}.`:""}</p></div>`
+      :`<div class="head"><span class="eyebrow">Suas respostas</span><p class="muted small">${sc.n} de ${sc.total} perguntas respondidas. Os seus pontos aparecem quando você terminar o vídeo.</p></div>`;
+    prova=top+qs.map((q,i)=>{const k=resp[i];const answered=k!==undefined&&k!==null&&q.o[k];const at=blobUrl(v.assetUrl)?"":linkAt(v.url,q.min);
+      const head=`<div class="acts" style="justify-content:space-between"><b>Pergunta ${i+1}${q.min?` · ${esc(q.min)}`:""}</b>${q.min&&blobUrl(v.assetUrl)?`<button type="button" class="btn sm ghost" data-act="seek" data-t="${minToSec(q.min)}">Ir para ${esc(q.min)}</button>`:at&&q.min?`<a class="small" href="${esc(at)}" target="_blank" rel="noopener">Ir para ${esc(q.min)} no vídeo</a>`:""}</div><p>${esc(q.q)}</p>`;
+      if(answered&&sc.done){const best=maxPts(q);return `<div class="q">${head}<div class="opts">${q.o.map((o,j)=>`<div class="opt ${j===+k?(o.p===best?"ok":"bad"):(o.p===best?"ok":"")}">${L7[j]}. ${esc(o.t)}<span class="w">${o.p} pts</span></div>`).join("")}</div><p class="small">Você escolheu ${L7[k]} e fez <b>${q.o[k].p} pts</b>.</p>${q.exp?`<p class="muted small">${esc(q.exp)}</p>`:""}</div>`;}
+      if(answered) return `<div class="q">${head}<div class="opts">${q.o.map((o,j)=>`<div class="opt ${j===+k?"sel":""}">${L7[j]}. ${esc(o.t)}</div>`).join("")}</div><p class="small muted">Resposta registrada: ${L7[k]}.</p></div>`;
+      if(!canSend()) return `<div class="q">${head}<div class="opts">${q.o.map((o,j)=>`<div class="opt">${L7[j]}. ${esc(o.t)}</div>`).join("")}</div><p class="small muted">${needLogin}</p></div>`;
+      return `<form class="q" data-form="resp" data-id="${esc(v.id)}" data-i="${i}">${head}<div class="opts">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r" value="${j}" required> ${L7[j]}. ${esc(o.t)}</label>`).join("")}</div><button class="btn sm grad" type="submit" style="justify-self:start">Confirmar resposta</button><p class="status"></p></form>`;}).join("");
+  }
+  return `<section class="band"><div class="wrap stack">
+  <a href="#${v.coach&&v.tipo==="Aula"?"coach-"+esc(v.coach):v.tipo==="Team Quiz"?"team-quiz":isBib(v)?"review":"videos"}" class="small muted">← Voltar</a>
+  <div class="cols">
+    <div class="stack" style="gap:14px">
+      ${blobUrl(v.assetUrl)?`<video class="player" id="player" controls preload="metadata" src="${esc(blobUrl(v.assetUrl))}"></video>`:link?`<a class="thumb" href="${esc(link)}" target="_blank" rel="noopener"><span class="play"></span><span class="tl">Assistir no vídeo</span></a>`:`<div class="thumb"><span class="tl">Link do vídeo em breve</span></div>`}
+      <span class="badge">${esc([v.duracao,isBib(v)?"Biblioteca · "+bibCat(v):v.tipo,v.time].filter(Boolean).join(" · "))}</span>
+      <h2>${esc(v.titulo)}</h2>
+      ${v.descricao?`<p class="muted">${esc(v.descricao)}</p>`:""}
+      ${isBib(v)?"":`<p class="note">Assista com esta página aberta. Quando o vídeo parar numa pergunta, escolha a sua alternativa aqui. Só a primeira vez que você assiste conta para o ranking.</p>`}
+      <p class="tiny">Publicado em ${fmtDate(v.publicadoEm)}</p>
+      <p class="small">Viu um erro em algum spot? <a href="#forum" data-act="corrigir" data-id="${esc(v.id)}">Mande a sua correção no fórum</a>.</p>
+    </div>
+    ${isBib(v)&&!qs.length?"":`<div class="panel">${prova}</div>`}
+  </div>
+</div></section>`;};
+
+/* --- Team Quiz --- */
+V["team-quiz"]=()=>{
+  const list=S.videos.filter(v=>v.tipo==="Team Quiz");
+  const ex=[["Jogador A",88,"Sólido em todos os spots"],["Jogador B",74,"Defende pouco o big blind"],["Jogador C",61,"Shove largo demais com 15 bb"],["Jogador D",52,"Paga 3-bet fora de posição"]];
+  return `<section class="band"><div class="wrap stack">
+  <div class="hero">
+    <div class="head"><span class="eyebrow">Para times de poker · Team Quiz</span><h2>Você sabe qual é o nível técnico real do seu time?</h2>
+    <p class="lead">Resultado no curto prazo engana. Um jogador pode estar ganhando com leaks graves e outro perdendo jogando bem. O Team Quiz é uma <b style="color:#fff">prova, uma avaliação interna</b> que mostra como cada jogador do seu time decide de verdade, spot por spot.</p>
+    <div class="acts"><a class="btn grad" href="#team-quiz" data-act="tq-go">Quero avaliar o meu time</a><span class="tiny">Orçamento sob medida, sem compromisso.</span></div></div>
+    <div class="panel"><span class="badge">Exemplo de relatório do time</span>
+      <div class="tblw"><table><thead><tr><th>#</th><th>Jogador</th><th class="num">% do perfeito</th><th>Leak principal</th></tr></thead><tbody>${ex.map((r,i)=>`<tr><td class="pos">${i+1}</td><td style="white-space:nowrap">${r[0]}</td><td class="num">${r[1]}%</td><td class="small">${r[2]}</td></tr>`).join("")}</tbody></table></div>
+      <p class="tiny">Dados ilustrativos. O seu relatório mostra os jogadores reais do time.</p></div>
+  </div>
+  <div class="grid">
+    <div class="panel"><h3>Descubra quem está jogando bem</h3><p class="muted small">Veja a eficácia de cada jogador nas mesmas situações, com a mesma régua. Sem achismo.</p></div>
+    <div class="panel"><h3>Ache os leaks antes que custem caro</h3><p class="muted small">Cada resposta errada aponta um padrão: defesa de blinds, shoves, calls de all-in, jogo na bolha. Você sabe exatamente o que treinar.</p></div>
+    <div class="panel"><h3>Estudo em grupo que ninguém quer perder</h3><p class="muted small">Ranking interno, competição saudável e um review gravado com as mãos do próprio time. O time inteiro se envolve.</p></div>
+  </div>
+  <div class="cols">
+    <div class="panel"><span class="eyebrow">Como funciona</span><ol class="flow">
+      <li><span class="n">1</span><div><b>Vocês mandam as mãos</b><span>Os jogadores enviam os torneios ou sessões em TXT, do jeito que a sala ou o PokerTracker salvam.</span></div></li>
+      <li><span class="n">2</span><div><b>Revisamos e montamos o quiz</b><span>Separamos os spots que mais importam para o time e damos um peso para cada alternativa.</span></div></li>
+      <li><span class="n">3</span><div><b>Gravamos o review</b><span>Um vídeo comentando os spots, com as perguntas nos minutos certos.</span></div></li>
+      <li><span class="n">4</span><div><b>O time inteiro faz a prova</b><span>Cada jogador responde sozinho. Só a primeira resposta conta.</span></div></li>
+      <li><span class="n">5</span><div><b>Você recebe o raio-X do time</b><span>Ranking interno, percentual de acerto de cada jogador e os leaks que mais aparecem.</span></div></li></ol></div>
+    <div class="panel"><span class="eyebrow">O que o seu time recebe</span><ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:8px">
+      <li>Quiz exclusivo com os spots do próprio time.</li>
+      <li>Vídeo de review gravado pela equipe ThinktoMove.</li>
+      <li>Ranking interno, visível só para o time.</li>
+      <li>Nota e percentual do perfeito de cada jogador.</li>
+      <li>Lista dos leaks principais, por jogador e do time.</li>
+      <li>Uma base clara para decidir quem treinar, quem subir de limite e, para quem faz staking, em quem confiar.</li></ul></div>
+  </div>
+  <div class="grid">
+    <div class="panel"><span class="badge g">Mais pedido</span><h3>Avaliação do time</h3><p class="muted small">Um quiz com os spots do time, o review gravado e o relatório de cada jogador.</p><p class="price">Sob consulta</p></div>
+    <div class="panel"><span class="badge">Competição</span><h3>Desafio entre times</h3><p class="muted small">Dois ou mais times fazem a mesma prova. O ranking mostra quem estuda melhor.</p><p class="price">Sob consulta</p></div>
+    <div class="panel"><span class="badge">Recorrente</span><h3>Plano mensal</h3><p class="muted small">Quatro quizzes por mês para acompanhar a evolução de cada jogador.</p><p class="price">Sob consulta</p></div>
+  </div>
+  <div class="head"><h3>Quizzes dos times</h3></div>
+  <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">Os quizzes feitos para os times aparecem aqui.</div>`}</div>
+  <form class="panel" data-form="team" id="tq-form">
+    <h3>Quero avaliar o meu time</h3>
+    <div class="two"><div class="fld"><label for="tq-time">Nome do time</label><input id="tq-time" name="time" required maxlength="80"></div>
+    <div class="fld"><label for="tq-nome">Seu nome</label><input id="tq-nome" name="nome" required maxlength="80"></div></div>
+    <div class="two"><div class="fld"><label for="tq-contato">WhatsApp, Telegram ou e-mail</label><input id="tq-contato" name="contato" required maxlength="120"></div>
+    <div class="fld"><label for="tq-n">Quantos jogadores</label><input id="tq-n" name="jogadores" type="number" min="1" max="500"></div></div>
+    <div class="fld"><label for="tq-msg">O que vocês querem</label><textarea id="tq-msg" name="mensagem" maxlength="2000" placeholder="Limites, formato (MTT ou cash), frequência..."></textarea></div>
+    <button class="btn" type="submit" style="justify-self:start">Pedir orçamento</button><p class="status"></p>
+  </form>
+</div></section>`;};
+
+/* --- Análise grátis --- */
+const TXT_MAX=10*1048576;
+function txtLabel(){const f=S.txtFiles||[];if(!f.length)return "Arquivos .txt de até 10 MB cada.";const t=f.reduce((s,x)=>s+x.size,0);return `${f.length} arquivo${f.length>1?"s":""} · ${(t/1048576).toFixed(2)} MB: ${esc(f.map(x=>x.name).join(", "))}`;}
+function torneioForm(){return `
+    <form class="panel" data-form="torneio">
+      <h3>Enviar meu torneio</h3>
+      <label class="drop" id="drop-txt" for="t-files"><b>Arraste os arquivos TXT para cá</b><span class="muted small">ou clique para escolher. Pode mandar vários de uma vez: histórico de mãos e resumo do torneio, do jeito que a sala ou o PokerTracker salvam.</span><span class="tiny" id="t-fname">${txtLabel()}</span></label>
+      <input id="t-files" type="file" accept=".txt,text/plain" multiple hidden>
+      <div class="two"><div class="fld"><label for="t-nome">Nome ou nick</label><input id="t-nome" name="nome" required maxlength="80"></div>
+      <div class="fld"><label for="t-contato">WhatsApp, Telegram ou e-mail</label><input id="t-contato" name="contato" required maxlength="120"></div></div>
+      <div class="fld"><label for="t-ig">Seu Instagram</label><input id="t-ig" name="instagram" required maxlength="60" placeholder="@seuperfil" pattern="@?[A-Za-z0-9._]{1,30}" title="Use o @ do seu perfil, só letras, números, ponto e _"><span class="tiny">Quando o seu torneio for escolhido, a gente posta um story da ThinktoMove marcando você.</span></div>
+      <div class="two"><div class="fld"><label for="t-torneio">Torneio</label><input id="t-torneio" name="torneio" maxlength="120" placeholder="Ex.: Domingo $11 Bounty"></div>
+      <div class="fld"><label for="t-res">Como foi</label><select id="t-res" name="resultado"><option>Caí antes do ITM</option><option>Fiz ITM</option><option>Mesa final</option><option>Campeão</option></select></div></div>
+      <div class="fld"><label for="t-texto">Ou cole o texto do torneio</label><textarea id="t-texto" name="texto" class="hh" maxlength="200000" placeholder="Cole aqui o histórico de mãos do torneio..."></textarea><span class="tiny">Você pode usar os arquivos, o texto colado ou os dois.</span></div>
+      <div class="fld"><label for="t-duv">Alguma mão te deixou na dúvida? (opcional)</label><textarea id="t-duv" name="duvida" rows="3" maxlength="1500"></textarea></div>
+      <label class="small" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="autorizaStory" value="sim" required style="margin-top:4px"> <span>Autorizo a ThinktoMove a mostrar o meu nick, as minhas mãos e o meu Instagram nos stories e no vídeo de review.</span></label>
+      <button class="btn" type="submit" style="justify-self:start">Enviar para análise</button><p class="status"></p>
+    </form>`;}
+V.analise=()=>`
+<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Grátis</span><h2>Analisamos o seu torneio de graça</h2>
+  <p class="lead">Arraste os arquivos TXT do seu torneio (o histórico de mãos que a sala ou o PokerTracker salvam) ou cole o texto abaixo. A gente escolhe os spots mais legais, monta um quiz e grava um vídeo comentando.</p></div>
+  <div class="cols">
+    <div class="panel">
+      <h3>O que acontece depois</h3>
+      <ol class="flow">
+        <li><span class="n">1</span><div><b>Análise</b><span>A equipe revisa o seu torneio e separa os spots com as decisões mais interessantes.</span></div></li>
+        <li><span class="n">2</span><div><b>Quiz</b><span>Cada spot vira uma pergunta, com a situação, as stacks e as opções.</span></div></li>
+        <li><span class="n">3</span><div><b>Vídeo</b><span>Gravamos o vídeo comentando pergunta por pergunta.</span></div></li>
+        <li><span class="n">4</span><div><b>Quiz durante o vídeo</b><span>Em cada spot você escolhe entre 5 a 7 opções. Os melhores do ranking têm prioridade na análise dos seus torneios.</span></div></li>
+      </ol>
+      <p class="note" style="font-style:italic">“Pessoal, essa é a pergunta 2. Pausa o vídeo e pensa: o que você faria aqui?”</p>
+    </div>
+    ${torneioForm()}
+  </div>
+</div></section>`;
+
+/* --- Fórum --- */
+const CAT_GROUPS=[
+ ["Modalidades",["MTT","Cash game","Sit & Go","Spin & Go","Omaha 4 (PLO4)","Omaha 5 (PLO5)","Omaha 6 (PLO6)","Bounty e PKO","Satélites","Short Deck","Poker ao vivo","Heads-up"]],
+ ["Spots e ruas",["Pré-flop","Flop","Turn","River","3-bet e 4-bet","Roubo e defesa de blinds","Stack curto (push/fold)","Bolha e ICM","Mesa final","Multiway","Bluff e semi-bluff","Value bet","Sizing"]],
+ ["Estudo e ferramentas",["Ranges","Matemática (pot odds, equidade, EV)","GTO e solvers","Exploit e leitura de oponentes","HUD e estatísticas","PokerTracker 4","Rotina de estudo"]],
+ ["Fora da mesa",["Mindset e tilt","Bankroll","Staking e cotas","Rakeback e promoções","Regras e etiqueta","Outros"]]];
+const CATS=CAT_GROUPS.flatMap(g=>g[1]);
+const FTIPOS={pergunta:"Pergunta",correcao:"Correção de spot",observacao:"Observação"};
+const catSelect=(id,name,sel,all)=>`<select id="${id}" ${name?`name="${name}"`:""}>${all?`<option value="Todas" ${sel==="Todas"?"selected":""}>Todos os temas</option>`:""}${CAT_GROUPS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(c=>`<option ${c===sel?"selected":""}>${esc(c)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+V.forum=()=>{
+  const qs=S.perguntas.filter(q=>(S.flt.forum==="Todas"||q.categoria===S.flt.forum)&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
+  const membro=!!S.membro;
+  return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Fórum</span><h2>Pergunte, corrija, comente</h2>
+  <p class="lead">Pergunte qualquer coisa de poker, de MTT a Omaha 6. Viu um erro num spot que a gente postou? Mande a sua correção: a gente também erra, e corrigir junto deixa todo mundo melhor. Qualquer jogador pode responder em vídeo e definir um valor para assistir. A equipe aprova tudo antes de aparecer aqui.</p></div>
+  <div class="cols">
+    <form class="panel" data-form="pergunta">
+      <h3>Escrever no fórum</h3>
+      <div class="chips" role="radiogroup" aria-label="O que você quer fazer">${Object.entries(FTIPOS).map(([k,t])=>`<label class="chip"><input type="radio" name="tipoPost" value="${k}" ${k===(S.fprefill?"correcao":"pergunta")?"checked":""} style="margin-right:6px">${t}</label>`).join("")}</div>
+      <div class="two"><div class="fld"><label for="fq-v">Sobre qual vídeo (para correções)</label><select id="fq-v" name="videoId"><option value="">Nenhum vídeo</option>${S.videos.slice().sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm))).map(v=>`<option value="${esc(v.id)}" ${S.fprefill?.videoId===v.id?"selected":""}>${esc(v.titulo)}</option>`).join("")}</select></div>
+      <div class="fld"><label for="fq-m">Minuto ou pergunta do spot</label><input id="fq-m" name="minuto" maxlength="40" placeholder="Ex.: 12:30 ou pergunta 3" value="${esc(S.fprefill?.min||"")}"></div></div>
+      <div class="fld"><label for="fq-t">Título</label><input id="fq-t" name="titulo" required maxlength="160" placeholder="Ex.: Quando dar shove com 12 bb no SB?"></div>
+      <div class="fld"><label for="fq-c">Tema</label>${catSelect("fq-c","categoria","")}</div>
+      <div class="fld"><label for="fq-x">Detalhes</label><textarea id="fq-x" name="texto" maxlength="3000" placeholder="Stacks, posições, a mão. Numa correção, diga qual seria a melhor jogada e por quê."></textarea></div>
+      <button class="btn" type="submit" style="justify-self:start">Enviar</button><p class="status"></p>
+    </form>
+    <div class="panel"><h3>Como funcionam as respostas</h3><ol class="flow">
+      <li><span class="n">1</span><div><b>Alguém responde em vídeo</b><span>Coloca o link do vídeo e o valor para assistir.</span></div></li>
+      <li><span class="n">2</span><div><b>A equipe aprova</b><span>Só respostas aprovadas aparecem junto da pergunta.</span></div></li>
+      <li><span class="n">3</span><div><b>Você assiste</b><span>${membro?"Como membro, no período grátis você assiste sem pagar.":"Na fase grátis, membros assistem sem pagar."}</span></div></li></ol></div>
+  </div>
+  <div class="chips">${["Todos",...Object.keys(FTIPOS)].map(k=>`<button class="chip" aria-pressed="${k===S.flt.forumTipo}" data-flt="forumTipo" data-v="${k}">${k==="Todos"?"Tudo":FTIPOS[k]+"s"}</button>`).join("")}</div>
+  <div class="fld" style="max-width:360px"><label for="flt-forum">Filtrar por tema</label>${catSelect("flt-forum","",S.flt.forum,true)}</div>
+  <div class="stack" style="gap:14px">${qs.length?qs.map(q=>{
+    const ans=S.respostas.filter(r=>r.perguntaId===q.id);
+    return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
+      <h3>${esc(q.titulo)}</h3>${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
+      ${ans.map(r=>{const link=safeUrl(r.url);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}</b><span class="price">${+r.preco?brl(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
+        ${link&&(membro||!+r.preco||S.editor)?`<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">Assistir resposta</a>`:`<a class="btn sm ghost" href="#conta">${+r.preco?"Entre como membro para assistir":"Entre para assistir"}</a>`}</div>`;}).join("")}
+      ${S.editor&&(S.owner||q.autor===S.uid)?`<div class="acts"><button class="btn sm danger" data-act="del-pergunta" data-id="${esc(q.id)}">Remover pergunta</button></div>`:""}
+      <details><summary>Responder em vídeo</summary>
+        <form data-form="resposta" data-id="${esc(q.id)}" style="margin-top:12px">
+          <div class="two"><div class="fld"><label for="r-u-${esc(q.id)}">Link do vídeo da resposta</label><input id="r-u-${esc(q.id)}" name="url" type="url" required placeholder="https://youtube.com/..."></div>
+          <div class="fld"><label for="r-p-${esc(q.id)}">Valor para assistir (R$)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"></div></div>
+          <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
+          <button class="btn sm" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
+        </form></details>
+    </article>`;}).join(""):`<div class="empty">${S.ready?"Nenhuma pergunta ainda. Faça a primeira.":"Carregando…"}</div>`}</div>
+</div></section>`;};
+
+/* --- Coaches --- */
+const coachPreco=c=>c.gratuito?"Gratuito":(+c.preco?brl(c.preco)+'<span class="tiny"> por análise</span>':"Sob consulta");
+function coachAvatar(c,size){const f=blobUrl(c.foto);return f?`<img src="${esc(f)}" alt="${esc(c.nome)}" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:50%">`:`<div class="n" style="width:${size}px;height:${size}px;font-size:${Math.round(size/2.4)}px">${esc((c.nome||"?")[0])}</div>`;}
+function pedidoForm(c){return `<details><summary>Pedir análise</summary><form data-form="coach-pedido" data-coach="${esc(c.nome)}" style="margin-top:12px">
+      <div class="fld"><label for="cp-n-${esc(c.id)}">Seu nome</label><input id="cp-n-${esc(c.id)}" name="nome" required maxlength="80"></div>
+      <div class="fld"><label for="cp-c-${esc(c.id)}">WhatsApp, Telegram ou e-mail</label><input id="cp-c-${esc(c.id)}" name="contato" required maxlength="120"></div>
+      <div class="fld"><label for="cp-m-${esc(c.id)}">O que você quer analisar</label><textarea id="cp-m-${esc(c.id)}" name="mensagem" maxlength="1500"></textarea></div>
+      <button class="btn sm" type="submit" style="justify-self:start">Enviar pedido</button><p class="status"></p></form></details>`;}
+V.coaches=()=>`
+<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Coaches e professores</span><h2>Estude com quem você escolher</h2>
+  <p class="lead">Aqui ficam os coaches e professores da ThinktoMove, com aulas gratuitas e pagas. As aulas do Rodrigo Dropa são gratuitas. Novos professores, com aulas pagas, entram em breve. Todo conteúdo é publicado pela equipe.</p></div>
+  <div class="chips">${S.coaches.map(c=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#coach-${esc(c.id)}">${esc(c.nome)}</a>`).join("")}</div>
+  <div class="grid">${S.coaches.length?S.coaches.map(c=>{const n=S.videos.filter(v=>v.coach===c.id).length;return `<article class="panel">
+    ${coachAvatar(c,80)}
+    <h3>${esc(c.nome)}</h3>${c.especialidade?`<span class="badge">${esc(c.especialidade)}</span>`:""}
+    <p class="muted small">${esc(c.bio||"")}</p>
+    <p class="price">${coachPreco(c)}</p>
+    <div class="acts"><a class="btn sm" href="#coach-${esc(c.id)}">Ver aulas (${n})</a></div>
+  </article>`;}).join(""):`<div class="empty">${S.ready?"As biografias dos coaches entram aqui em breve.":"Carregando…"}</div>`}</div>
+  ${banner("meio")}
+  <form class="panel" data-form="coach-candidato">
+    <h3>Quero ser coach na ThinktoMove</h3>
+    <div class="two"><div class="fld"><label for="cc-n">Nome</label><input id="cc-n" name="nome" required maxlength="80"></div>
+    <div class="fld"><label for="cc-c">WhatsApp, Telegram ou e-mail</label><input id="cc-c" name="contato" required maxlength="120"></div></div>
+    <div class="two"><div class="fld"><label for="cc-e">Especialidade</label><input id="cc-e" name="especialidade" maxlength="80" placeholder="MTT, ICM, cash NL50..."></div>
+    <div class="fld"><label for="cc-p">Valor por análise (R$)</label><input id="cc-p" name="preco" type="number" min="0" step="1"></div></div>
+    <div class="fld"><label for="cc-b">Sua biografia</label><textarea id="cc-b" name="bio" maxlength="2000"></textarea></div>
+    <button class="btn" type="submit" style="justify-self:start">Enviar</button><p class="status"></p>
+  </form>
+</div></section>`;
+
+V.coach=id=>{
+  const c=S.coaches.find(x=>x.id===id);
+  if(!c) return `<section class="band"><div class="wrap stack"><div class="empty">${S.ready?"Coach não encontrado.":"Carregando…"} <a href="#coaches">Voltar aos coaches</a></div></div></section>`;
+  const list=S.videos.filter(v=>v.coach===c.id).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
+  return `<section class="band"><div class="wrap stack">
+  <a href="#coaches" class="small muted">← Todos os coaches</a>
+  <div class="panel" style="grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px">${coachAvatar(c,96)}
+    <div class="head"><h2>${esc(c.nome)}</h2>${c.especialidade?`<span class="badge">${esc(c.especialidade)}</span>`:""}<p class="muted">${esc(c.bio||"")}</p><p class="price">${coachPreco(c)}</p></div></div>
+  <div class="head"><h3>Aulas e vídeos</h3></div>
+  <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">As aulas de ${esc(c.nome)} aparecem aqui assim que forem publicadas.</div>`}</div>
+  ${c.gratuito?"":`<div class="panel">${pedidoForm(c)}</div>`}
+</div></section>`;};
+
+const bibText=v=>[v.titulo,v.tipo,v.duracao,v.time,v.descricao,(S.coaches.find(c=>c.id===v.coach)||{}).nome].filter(Boolean).join(" ").toLowerCase();
+function bibMatch(v){const q=(S.flt.bibQ||"").trim().toLowerCase();return !q||q.split(/\s+/).every(w=>bibText(v).includes(w));}
+V.review=()=>{
+  const all=S.videos.filter(isBib);
+  const list=all.filter(v=>S.flt.bib==="Todos"||bibCat(v)===S.flt.bib).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
+  const cnt=t=>t==="Todos"?all.length:all.filter(v=>bibCat(v)===t).length;
+  const card=v=>`<a class="panel tile" href="#video-${esc(v.id)}"><div class="thumb"><span class="play" aria-hidden="true"></span><span class="tl">${esc([bibCat(v),v.duracao].filter(Boolean).join(" · "))}</span></div><h3>${esc(v.titulo)}</h3>${v.descricao?`<p class="muted small">${esc(String(v.descricao).slice(0,140))}</p>`:""}</a>`;
+  return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Vídeos · Biblioteca</span><h2>O arsenal de vídeos do ThinktoMove</h2>
+  <p class="lead">Uma biblioteca grande com todo tipo de vídeo de poker, sem quiz e sem pontuação: torneios completos, bastidores das gravações, gente estudando e conversando sobre mãos, os vídeos mais longos e também entretenimento. É só procurar e assistir quando quiser.</p></div>
+  <div class="panel stack" style="gap:12px">
+    <div class="fld"><label for="bib-q">Buscar na biblioteca</label><input id="bib-q" type="search" placeholder="Ex.: bolha, Omaha, final table, bastidores" value="${esc(S.flt.bibQ)}" autocomplete="off"></div>
+    <div class="chips">${["Todos",...BIB].map(t=>`<button class="chip" aria-pressed="${t===S.flt.bib}" data-flt="bib" data-v="${esc(t)}">${esc(t)} <span class="tiny">${cnt(t)}</span></button>`).join("")}</div>
+  </div>
+  <div class="grid" id="bib-grid">${list.length?list.map(v=>`<div class="bib-it" data-s="${esc(bibText(v))}" ${bibMatch(v)?"":"hidden"}>${card(v)}</div>`).join("")+`<div class="empty" id="bib-none" hidden>Nenhum vídeo encontrado para essa busca.</div>`:`<div class="empty">${S.ready?(all.length?"Nenhum vídeo nessa categoria ainda.":"A biblioteca está sendo montada. Os vídeos publicados no Painel com um tipo “Biblioteca” aparecem aqui."):"Carregando…"}</div>`}</div>
+  <div class="panel" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="head"><h3>Tem um vídeo de poker para a biblioteca?</h3><p class="muted small">Qualquer vídeo de poker, de estudo ou de entretenimento. A equipe aprova antes de publicar.</p></div><a class="btn grad" href="#enviar">Enviar vídeo</a></div>
+</div></section>`;};
+
+V.enviar=()=>{
+  const canFile=!!S.assets;
+  return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Enviar vídeo</span><h2>Adicione o seu vídeo ou TXT aqui</h2>
+  <p class="lead">Mande o seu vídeo de review, mesa final, aula ou qualquer vídeo de poker, arrastando o arquivo ou colando o link do YouTube, Drive ou Vimeo. Logo abaixo, você também pode mandar o TXT do seu torneio. A equipe assiste, aprova e publica no site. Nada aparece para o público antes da aprovação.</p></div>
+  ${!canSend()?`<div class="note">${needLogin}</div>`:`<form class="panel" data-form="enviar-video">
+    ${canFile?`<label class="drop" id="drop" for="ev-file"><b>Arraste o vídeo para cá</b><span class="muted small">ou clique para escolher o arquivo</span><span class="tiny" id="ev-fname">${S.pendingFile?esc(S.pendingFile.name)+" · "+(S.pendingFile.size/1048576).toFixed(1)+" MB":"Arquivos até 20 MB. Vídeos maiores: use o link abaixo."}</span></label>
+    <input id="ev-file" name="arquivo" type="file" accept="video/*" hidden>`:""}
+    <div class="fld"><label for="ev-url">${canFile?"Ou cole o link do vídeo":"Link do vídeo"} (YouTube, Google Drive, Vimeo)</label><input id="ev-url" name="url" type="url" placeholder="https://..."></div>
+    <div class="fld"><label for="ev-t">Título</label><input id="ev-t" name="titulo" required maxlength="140"></div>
+    <div class="two"><div class="fld"><label for="ev-c">Conteúdo</label><select id="ev-c" name="tipoConteudo">${TIPOS.filter(t=>t!=="Team Quiz").map(t=>`<option>${t}</option>`).join("")}</select></div>
+    <div class="fld"><label for="ev-du">Duração</label><select id="ev-du" name="duracao">${DURS_ALL.map(t=>`<option>${t}</option>`).join("")}</select></div></div>
+    <div class="fld"><label for="ev-d">Descrição</label><textarea id="ev-d" name="descricao" maxlength="2000" placeholder="Torneio, buy-in, o que acontece no vídeo..."></textarea></div>
+    <div class="fld"><label for="ev-n">Seu nome</label><input id="ev-n" name="nome" required maxlength="80" value="${esc(S.membro?.nome||"")}"></div>
+    <button class="btn grad" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
+  </form>`}
+  <div class="head" style="margin-top:12px"><span class="eyebrow">Enviar TXT</span><h3>Mande o histórico de mãos do seu torneio</h3><p class="muted">As salas e o PokerTracker salvam os torneios em arquivos TXT. Arraste aqui e a equipe analisa.</p></div>
+  ${torneioForm()}
+  <p class="note">Vídeos grandes (de 20 minutos ou 1 hora) costumam passar de 20 MB. Para esses, suba no YouTube como <b>não listado</b> ou no Google Drive com acesso por link, e cole o link aqui.</p>
+</div></section>`;};
+
+V.aprovar=()=>{
+  if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para administradores.</div></div></section>`;
+  const items=S.inbox.filter(i=>i.tipo==="video").sort((a,b)=>(a.status==="novo"?0:1)-(b.status==="novo"?0:1)||String(b.enviadoEm).localeCompare(String(a.enviadoEm)));
+  return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Só administradores veem</span><h2>Vídeos para aprovar</h2>
+  <p class="lead">Os vídeos que as pessoas mandam para o arsenal chegam aqui. Escolha a categoria e publique direto na aba Vídeos, ou transforme o vídeo num quiz com perguntas.</p></div>
+  <div class="acts"><button class="btn sm ghost" data-act="reload-inbox">Atualizar</button></div>
+  <div class="grid">${items.length?items.map(i=>{const vb=blobUrl(i.assetUrl),l=safeUrl(i.url);return `<article class="panel">
+    ${vb?`<video class="player" controls preload="metadata" src="${esc(vb)}"></video>`:l?`<a class="thumb" href="${esc(l)}" target="_blank" rel="noopener"><span class="play"></span><span class="tl">Abrir link</span></a>`:""}
+    <div class="acts" style="justify-content:space-between"><h3>${esc(i.titulo||"Sem título")}</h3><span class="badge ${i.status==="novo"?"g":""}">${esc(i.status)}</span></div>
+    <p class="tiny">${esc(i.nome||"")} · ${esc([i.tipoConteudo,i.duracao].filter(Boolean).join(" · "))} · ${new Date(i.enviadoEm).toLocaleString("pt-BR")}</p>
+    ${i.descricao?`<p class="muted small">${esc(i.descricao)}</p>`:""}
+    ${i.status==="novo"?`<div class="fld"><label for="ab-${esc(i.id)}">Classificar na biblioteca</label><select id="ab-${esc(i.id)}">${BIB.map(t=>`<option ${bibCat({tipo:i.tipoConteudo})===t?"selected":""}>${t}</option>`).join("")}</select></div>
+    <div class="acts"><button class="btn sm grad" data-act="aprovar-bib" data-id="${esc(i.id)}">Publicar na biblioteca</button><button class="btn sm ghost" data-act="aprovar-video" data-id="${esc(i.id)}">Transformar em quiz</button><button class="btn sm danger" data-act="status" data-st="recusado" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Recusar</button></div>`:""}
+  </article>`;}).join(""):`<div class="empty">Nenhum vídeo enviado ainda.</div>`}</div>
+</div></section>`;};
+
+/* --- Academy --- */
+V.academy=()=>{const dc=safeUrl(S.config.discord);return `
+<section class="band"><div class="wrap stack">
+  <div class="hero">
+    <div class="head" style="gap:16px"><span class="eyebrow">THINKtoMOVE Academy</span><h2>A comunidade de quem joga sério</h2>
+    <p class="lead">A Academy é o nosso time e a nossa comunidade no Discord. Ali tem chat entre amigos e membros, revisão de mãos e acompanhamento. Quem ainda não tem banca começa aqui: a gente acompanha o seu jogo e, se você mostrar capacidade e honestidade, pode entrar nos investimentos do futuro.</p>
+    <div class="acts">${dc?`<a class="btn grad" href="${esc(dc)}" target="_blank" rel="noopener">Conhecer a Academy no Discord</a>`:`<span class="btn" aria-disabled="true" style="opacity:.5">Conhecer a Academy no Discord (link em breve)</span>`}<a class="btn ghost" href="#investir">Ver Shark Nest Invista</a></div></div>
+    <div class="panel"><span class="eyebrow">O caminho</span><ol class="flow">
+      <li><span class="n">1</span><div><b>Entre no Discord</b><span>Participe do chat, das revisões e dos Vídeos Quiz.</span></div></li>
+      <li><span class="n">2</span><div><b>Mostre o seu jogo</b><span>Mande torneios, faça as provas, suba no ranking.</span></div></li>
+      <li><span class="n">3</span><div><b>Avaliação</b><span>A equipe avalia capacidade técnica e honestidade.</span></div></li>
+      <li><span class="n">4</span><div><b>Investimento</b><span>Aprovados podem ser investidos pelo Shark Nest.</span></div></li></ol></div>
+  </div>
+  <form class="panel" data-form="academy">
+    <h3>Quero fazer parte da Academy</h3>
+    <div class="two"><div class="fld"><label for="ac-n">Nome</label><input id="ac-n" name="nome" required maxlength="80"></div>
+    <div class="fld"><label for="ac-d">Usuário no Discord</label><input id="ac-d" name="discord" maxlength="60"></div></div>
+    <div class="two"><div class="fld"><label for="ac-c">WhatsApp, Telegram ou e-mail</label><input id="ac-c" name="contato" required maxlength="120"></div>
+    <div class="fld"><label for="ac-l">O que você joga hoje</label><input id="ac-l" name="jogo" maxlength="120" placeholder="Ex.: MTT até $11, 3 dias por semana"></div></div>
+    <div class="fld"><label for="ac-m">Conte sobre você</label><textarea id="ac-m" name="mensagem" maxlength="2000"></textarea></div>
+    <button class="btn" type="submit" style="justify-self:start">Enviar candidatura</button><p class="status"></p>
+  </form>
+</div></section>`;};
+
+/* --- Shark Nest Invista --- */
+V.investir=()=>{
+  const sn=safeUrl(S.config.sharknest);
+  const plats=[...new Set(S.grade.map(g=>g.plataforma).filter(Boolean))];
+  const list=S.grade.filter(g=>S.flt.grade==="Todas"||g.plataforma===S.flt.grade).sort((a,b)=>String(b.atualizadoEm).localeCompare(String(a.atualizadoEm)));
+  const mine=S.grade.find(g=>g.id===S.uid);
+  return `<section class="band"><div class="wrap stack">
+  <div class="hero">
+    <div class="head" style="gap:16px"><span class="eyebrow">Shark Nest Invista</span><h2>Invista em jogadores. Seja investido.</h2>
+    <p class="lead">Jogadores anunciam a grade que querem jogar, em qual plataforma e quanto buscam. Investidores escolhem em quem apostar. O acompanhamento acontece no aplicativo Shark Nest.</p>
+    <div class="acts">${sn?`<a class="btn grad" href="${esc(sn)}" target="_blank" rel="noopener">Abrir o Shark Nest</a>`:`<span class="btn" aria-disabled="true" style="opacity:.5">Link do Shark Nest em breve</span>`}<a class="btn ghost" href="#anunciar">Anunciar minha grade</a></div></div>
+    <div class="panel"><span class="eyebrow">Como funciona</span><ol class="flow">
+      <li><span class="n">1</span><div><b>O jogador anuncia</b><span>Plataforma, torneios, buy-ins, valor, markup e quanto da ação está à venda.</span></div></li>
+      <li><span class="n">2</span><div><b>O investidor escolhe</b><span>Filtra por plataforma e diz em quem quer investir.</span></div></li>
+      <li><span class="n">3</span><div><b>Acordo no Shark Nest</b><span>Valores, resultados e pagamentos ficam registrados no aplicativo.</span></div></li></ol></div>
+  </div>
+  <div class="head"><h3>Grade de jogadores</h3></div>
+  <div class="chips">${["Todas",...plats].map(p=>`<button class="chip" aria-pressed="${p===S.flt.grade}" data-flt="grade" data-v="${esc(p)}">${esc(p)}</button>`).join("")}</div>
+  ${list.length?`<div class="tblw"><table><thead><tr><th>Jogador</th><th>Plataforma</th><th>Grade</th><th class="num">Busca</th><th class="num">Markup</th><th class="num">À venda</th><th></th></tr></thead><tbody>${list.map(g=>`<tr class="${g.id===S.uid?"me":""}"><td><b>${esc(g.nome)}</b>${g.obs?`<div class="tiny">${esc(g.obs)}</div>`:""}</td><td>${esc(g.plataforma)}</td><td>${esc(g.grade)}</td><td class="num">${esc(g.moeda||"US$")} ${Number(g.valor||0).toLocaleString("pt-BR")}</td><td class="num">${Number(g.markup||1).toFixed(2)}</td><td class="num">${+g.percentual||0}%</td><td>${g.id===S.uid?`<span class="tiny">Seu anúncio</span>`:`<button class="btn sm" data-act="investir" data-id="${esc(g.id)}" data-nome="${esc(g.nome)}">Quero investir</button>`}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${S.ready?"Nenhum jogador anunciou a grade ainda.":"Carregando…"}</div>`}
+  <form class="panel" data-form="grade" id="anunciar">
+    <h3>${mine?"Editar minha grade":"Anunciar minha grade"}</h3>
+    <div class="three"><div class="fld"><label for="g-n">Nome ou nick</label><input id="g-n" name="nome" required maxlength="60" value="${esc(mine?.nome||S.membro?.nick||"")}"></div>
+    <div class="fld"><label for="g-p">Plataforma</label><input id="g-p" name="plataforma" required maxlength="40" value="${esc(mine?.plataforma||"")}"></div>
+    <div class="fld"><label for="g-c">Contato</label><input id="g-c" name="contato" required maxlength="120" value="${esc(mine?.contato||"")}" placeholder="Só a equipe vê"></div></div>
+    <div class="fld"><label for="g-g">Grade (torneios, buy-ins, período)</label><input id="g-g" name="grade" required maxlength="160" value="${esc(mine?.grade||"")}" placeholder="Ex.: 40 MTTs de $5,50 a $22 em dezembro"></div>
+    <div class="three"><div class="fld"><label for="g-v">Valor que busca (US$)</label><input id="g-v" name="valor" type="number" min="0" required value="${esc(mine?.valor||"")}"></div>
+    <div class="fld"><label for="g-m">Markup</label><input id="g-m" name="markup" type="number" min="1" max="2" step="0.01" value="${esc(mine?.markup||"1.00")}"></div>
+    <div class="fld"><label for="g-pc">% da ação à venda</label><input id="g-pc" name="percentual" type="number" min="1" max="100" value="${esc(mine?.percentual||"50")}"></div></div>
+    <div class="fld"><label for="g-o">Observações</label><input id="g-o" name="obs" maxlength="200" value="${esc(mine?.obs||"")}" placeholder="Resultados, ROI, ranking na ThinktoMove..."></div>
+    <div class="acts"><button class="btn" type="submit">${mine?"Enviar alteração":"Enviar anúncio"}</button>${mine?`<button class="btn danger" type="button" data-act="del-grade">Pedir para remover</button>`:""}<span class="tiny">Todo anúncio passa pela aprovação da equipe.</span></div><p class="status"></p>
+  </form>
+  <p class="note">Investir em jogadores de poker envolve risco de perder todo o valor. Os acordos são feitos entre jogador e investidor no Shark Nest; a ThinktoMove apresenta os anúncios e não garante resultados.</p>
+</div></section>`;};
+
+/* --- Afiliados --- */
+V.afiliados=()=>`
+<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Afiliados</span><h2>Jogue pelas nossas plataformas e receba o seu depósito de volta</h2>
+  <p class="lead">Crie a sua conta pelo link da ThinktoMove em uma plataforma parceira, faça o depósito mínimo e cumpra o rollover da plataforma. Quando cumprir, a ThinktoMove devolve o valor do seu depósito.</p></div>
+  <div class="grid">
+    <div class="panel"><div class="n">1</div><h3>Crie a conta pelo nosso link</h3><p class="muted small">Use o link ou o QR Code da promoção. Sem o nosso link, a promoção não vale.</p></div>
+    <div class="panel"><div class="n">2</div><h3>Deposite</h3><p class="muted small">Exemplo: deposite US$ 50 na plataforma parceira.</p></div>
+    <div class="panel"><div class="n">3</div><h3>Cumpra o rollover</h3><p class="muted small">Jogue o volume que a plataforma exige para a conta ser validada.</p></div>
+    <div class="panel"><div class="n" style="background:var(--grad);border:0">4</div><h3>Receba de volta</h3><p class="muted small">A ThinktoMove devolve os seus US$ 50. Você jogou de graça.</p></div>
+  </div>
+  <div class="stack" style="gap:14px">${S.promos.length?S.promos.map(p=>{const l=safeUrl(p.link);return `<article class="panel promo"><div class="head" style="gap:8px"><span class="badge g">${esc(p.plataforma)}</span><h3>${esc(p.titulo)}</h3><p class="muted small">${esc(p.condicoes||"")}</p>${l?`<div class="acts"><a class="btn" href="${esc(l)}" target="_blank" rel="noopener sponsored">Criar conta com o nosso link</a></div>`:""}</div>${qr(l)}</article>`;}).join(""):`<div class="empty">${S.ready?"As promoções das plataformas parceiras entram aqui em breve.":"Carregando…"}</div>`}</div>
+  <p class="note">Condições sujeitas às regras de cada plataforma e a verificação da conta. Valores de exemplo.</p>
+  ${banner("meio")}
+  <div class="cols">
+    <form class="panel" data-form="plataforma">
+      <span class="eyebrow">Para plataformas de poker</span>
+      <h3>Fale comigo: quero a ThinktoMove na minha plataforma</h3>
+      <p class="muted small">Trazemos jogadores com conteúdo, quiz, ranking e comunidade. Cada parceiro recebe o seu link e QR Code exclusivos, e mostramos os resultados de cada campanha.</p>
+      <div class="two"><div class="fld"><label for="pf-p">Plataforma</label><input id="pf-p" name="plataforma" required maxlength="80"></div>
+      <div class="fld"><label for="pf-n">Seu nome</label><input id="pf-n" name="nome" required maxlength="80"></div></div>
+      <div class="two"><div class="fld"><label for="pf-c">E-mail, Telegram ou Skype</label><input id="pf-c" name="contato" required maxlength="120"></div>
+      <div class="fld"><label for="pf-t">Tipo de parceria</label><select id="pf-t" name="tipoParceria"><option>CPA</option><option>Revenue share</option><option>Híbrido</option><option>Patrocínio</option><option>Banner</option></select></div></div>
+      <div class="fld"><label for="pf-m">Mensagem</label><textarea id="pf-m" name="mensagem" maxlength="2000"></textarea></div>
+      <button class="btn" type="submit" style="justify-self:start">Enviar proposta</button><p class="status"></p>
+    </form>
+    <div class="panel"><h3>Anuncie na ThinktoMove</h3><p class="muted small">Banners em todas as páginas do site, com link direto para a sua plataforma, além de menção nos Vídeos Quiz e no Discord da Academy.</p>${banner("rodape")}</div>
+  </div>
+</div></section>`;
+
+/* --- Conta --- */
+V.conta=()=>{
+  const m=S.membro;const ate=new Date(PLANO_GRATIS_ATE+"T12:00:00").toLocaleDateString("pt-BR");
+  if(!S.uid) return `<section class="band"><div class="wrap stack"><div class="panel" style="max-width:560px"><span class="eyebrow">Área de membros</span><h2>Entrar</h2><p class="muted">Entre com a sua conta para criar o seu perfil de membro, fazer as provas e aparecer no ranking.</p><p class="note">Nesta prévia, a entrada usa a conta com que você abriu esta página. No site publicado, o login será com e-mail e senha.</p></div></div></section>`;
+  return `<section class="band"><div class="wrap stack">
+  <div class="cols">
+    <form class="panel" data-form="membro">
+      <span class="eyebrow">Área de membros</span><h2>${m?"Seu perfil":"Criar minha conta"}</h2>
+      <div class="two"><div class="fld"><label for="m-n">Nome</label><input id="m-n" name="nome" required maxlength="80" value="${esc(m?.nome||"")}" autocomplete="name"></div>
+      <div class="fld"><label for="m-k">Nick (aparece no ranking)</label><input id="m-k" name="nick" required maxlength="40" value="${esc(m?.nick||"")}"></div></div>
+      <div class="two"><div class="fld"><label for="m-e">E-mail</label><input id="m-e" name="email" type="email" required maxlength="120" value="${esc(m?.email||"")}" autocomplete="email"></div>
+      <div class="fld"><label for="m-p">Onde você joga</label><input id="m-p" name="plataforma" maxlength="80" value="${esc(m?.plataforma||"")}"></div></div>
+      <div class="fld"><label for="m-pix">Chave PIX (para receber o seu saldo)</label><input id="m-pix" name="pix" maxlength="120" value="${esc(m?.pix||"")}" placeholder="CPF, e-mail, telefone ou chave aleatória"></div>
+      <button class="btn" type="submit" style="justify-self:start">${m?"Salvar":"Criar conta"}</button><p class="status"></p>
+    </form>
+    ${meuPainel()}
+  </div>
+  <div class="head"><span class="eyebrow">Planos</span><h3>Escolha o seu nível</h3><p class="muted small">Todos os planos estão liberados de graça até ${ate}. Depois, você escolhe o seu.</p></div>
+  <div class="grid">${Object.entries(PLANOS).map(([k,p])=>`<div class="panel">${k===planoDe(S.conta)?`<span class="badge g">Seu plano</span>`:k==="total"?`<span class="badge">Acesso total</span>`:""}<h3>${p.nome}</h3><p class="price">${p.preco?brl(p.preco)+" por mês":"Grátis"}</p><ul class="muted small" style="margin:0;padding-left:18px;display:grid;gap:6px">${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>
+</div></section>`;};
+function meuPainel(){const c=S.conta;const pl=PLANOS[planoDe(c)];const saldo=saldoDe(c);const ls=(c?.lancamentos||[]).slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));
+  return `<div class="panel"><span class="eyebrow">Meu painel</span>
+    <div class="acts" style="justify-content:space-between"><span class="badge g">Plano ${pl.nome}</span><span class="tiny">${pl.preco?brl(pl.preco)+"/mês":"grátis"}</span></div>
+    <div><span class="muted small">Saldo a receber</span><div class="countdown">${brl(saldo)}</div><p class="small">Próximo pagamento: <b>${proxDia1().toLocaleDateString("pt-BR")}</b>. Pagamos todo dia 1º, via PIX${S.membro?.pix?"":` <span class="badge">cadastre a sua chave PIX</span>`}.</p></div>
+    <h3>Extrato</h3>
+    ${ls.length?`<div class="tblw"><table><thead><tr><th>Data</th><th>Descrição</th><th class="num">Valor</th><th>Status</th></tr></thead><tbody>${ls.map(l=>`<tr><td>${fmtDate(l.data)}</td><td>${esc(l.desc)}</td><td class="num">${brl(l.valor)}</td><td>${l.status==="pago"?`<span class="badge">Pago ${l.pagoEm?fmtDate(l.pagoEm):""}</span>`:`<span class="badge g">A receber</span>`}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted small">Nada por enquanto. Você ganha saldo com respostas pagas no fórum, análises como coach e indicações de afiliado.</p>`}
+  </div>`;}
+
+/* --- Painel --- */
+const APROVA={resposta:"Aprovar resposta",pergunta:"Aprovar pergunta",grade:"Aprovar anúncio","grade-remover":"Remover anúncio"};
+const TIPO_INBOX={video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"Anúncio no Shark Nest","grade-remover":"Remover anúncio do Shark Nest",torneio:"Torneio para análise",resposta:"Resposta do fórum",team:"Team Quiz",contato:"Fale comigo (Academy)","coach-pedido":"Pedido de análise com coach","coach-candidato":"Quero ser coach",academy:"Candidatura Academy",investimento:"Quero investir",plataforma:"Proposta de plataforma"};
+const LABELS={nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
+V.painel=()=>{
+  if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
+  const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
+  let body="";
+  if(S.painelTab==="recebidos"){
+    const tipos=["Todos",...Object.keys(TIPO_INBOX)];
+    const items=S.inbox.filter(i=>S.flt.inbox==="Todos"||i.tipo===S.flt.inbox).sort((a,b)=>String(b.enviadoEm).localeCompare(String(a.enviadoEm)));
+    body=`<div class="acts"><select id="flt-inbox" style="max-width:320px" aria-label="Filtrar por tipo">${tipos.map(t=>`<option value="${t}" ${t===S.flt.inbox?"selected":""}>${t==="Todos"?"Todos os tipos":TIPO_INBOX[t]}</option>`).join("")}</select><button class="btn sm ghost" data-act="reload-inbox">Atualizar</button><span class="tiny">${S.inbox.filter(i=>i.status==="novo").length} novo(s)</span></div>
+    <div class="stack" style="gap:10px">${items.length?items.map(i=>`<div class="li"><div class="acts" style="justify-content:space-between"><b>${esc(TIPO_INBOX[i.tipo]||i.tipo)}</b><span class="acts">${i.tipo==="torneio"?rankBadge(i._uid):""}<span class="badge ${i.status==="novo"?"g":""}">${esc(i.status)}</span></span></div>
+      ${Object.entries(i).filter(([k])=>LABELS[k]&&k!=="texto").map(([k,v])=>`<span class="small"><span class="muted">${LABELS[k]}:</span> ${k==="url"&&safeUrl(v)?`<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener">${esc(v)}</a>`:k==="preco"?brl(v):k==="tipoPost"?esc(FTIPOS[v]||v):esc(v)}</span>`).join("")}
+      ${Array.isArray(i.arquivos)&&i.arquivos.length?`<span class="small"><span class="muted">Arquivos TXT:</span> ${i.arquivos.map(a=>blobUrl(a.url)?`<a href="${esc(blobUrl(a.url))}" target="_blank" rel="noopener">${esc(a.nome)}</a>`:esc(a.nome)).join(", ")}</span>`:""}
+      ${i.texto?`<pre>${esc(String(i.texto).slice(0,6000))}</pre>${String(i.texto).length>6000||i.cortado?`<button class="btn sm ghost" data-act="baixar-txt" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Baixar texto completo (.txt)</button>`:""}`:""}<span class="tiny">${new Date(i.enviadoEm).toLocaleString("pt-BR")}</span>
+      <div class="acts">${APROVA[i.tipo]&&i.status==="novo"?`<button class="btn sm grad" data-act="aprovar" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">${APROVA[i.tipo]}</button><button class="btn sm danger" data-act="status" data-st="recusado" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Recusar</button>`:i.status==="novo"?`<button class="btn sm ghost" data-act="status" data-st="visto" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Marcar como visto</button>`:""}<button class="btn sm danger" data-act="del-inbox" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Apagar</button></div></div>`).join(""):`<div class="empty">Nada recebido ainda. Torneios, respostas do fórum, propostas e candidaturas chegam aqui.</div>`}</div>`;
+  } else if(S.painelTab==="videos"){
+    const pf=S.prefill||{};
+    body=`<form class="panel" data-form="adm-video">
+      <h3>Publicar vídeo com quiz</h3>${S.prefill?`<p class="note">Publicando o vídeo enviado: <b>${esc(pf.titulo)}</b>. Revise os dados, adicione as perguntas e publique.</p>${blobUrl(pf.assetUrl)?`<video class="player" controls preload="metadata" src="${esc(blobUrl(pf.assetUrl))}"></video>`:""}<button type="button" class="btn sm ghost" data-act="cancel-prefill" style="justify-self:start">Cancelar</button>`:""}
+      <div class="fld"><label for="av-t">Título</label><input id="av-t" name="titulo" required maxlength="140" value="${esc(pf.titulo||"")}"></div>
+      <div class="three"><div class="fld"><label for="av-du">Duração</label><select id="av-du" name="duracao">${DURS_ALL.map(t=>`<option ${pf.duracao===t?"selected":""}>${t}</option>`).join("")}</select></div><div class="fld"><label for="av-tp">Tipo</label><select id="av-tp" name="tipo">${TIPOS.map(t=>`<option ${pf.tipo===t?"selected":""}>${t}</option>`).join("")}</select></div>
+      <div class="fld"><label for="av-co">Coach (opcional)</label><select id="av-co" name="coach"><option value="">Nenhum</option>${S.coaches.map(c=>`<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join("")}</select></div><div class="fld"><label for="av-tm">Nome do time (só Team Quiz)</label><input id="av-tm" name="time" maxlength="80"></div>
+      <div class="fld"><label for="av-u">Link do vídeo</label><input id="av-u" name="url" type="url" placeholder="https://youtube.com/..." value="${esc(pf.url||"")}"></div></div>
+      <div class="fld"><label for="av-d">Descrição</label><textarea id="av-d" name="descricao" maxlength="2000">${esc(pf.descricao||"")}</textarea></div>
+      <h3 style="font-size:18px">Perguntas do quiz</h3>
+      <div class="stack" style="gap:10px" id="qb">${S.qdraft.map((q,i)=>`<div class="qb" data-i="${i}">
+        <div class="acts" style="justify-content:space-between"><b>Pergunta ${i+1}</b><button type="button" class="btn sm danger" data-act="qb-del" data-i="${i}">Remover pergunta</button></div>
+        <div class="fld" style="grid-template-columns:1fr"><div class="two"><div class="fld"><label for="qb-m${i}">Minuto do vídeo (mm:ss)</label><input id="qb-m${i}" data-k="min" value="${esc(q.min)}" placeholder="04:32" required pattern="[0-9]{1,3}(:[0-5][0-9]){1,2}"></div>
+        <div class="fld"><label for="qb-q${i}">Pergunta</label><input id="qb-q${i}" data-k="q" value="${esc(q.q)}" required></div></div></div>
+        <div class="orow tiny"><span></span><span>Opção</span><span>Peso (pts)</span><span></span></div>
+        ${q.o.map((o,k)=>`<div class="orow"><b>${L7[k]}</b><input aria-label="Opção ${L7[k]}" data-k="t${k}" value="${esc(o.t)}" ${k<2?"required":""}><input aria-label="Peso da opção ${L7[k]}" type="number" step="1" data-k="p${k}" value="${esc(o.p)}"><button type="button" class="btn sm ghost" data-act="qb-opt-del" data-i="${i}" data-k="${k}" aria-label="Remover opção ${L7[k]}" ${q.o.length<=2?"disabled":""}>×</button></div>`).join("")}
+        ${q.o.length<26?`<button type="button" class="btn sm ghost" data-act="qb-opt-add" data-i="${i}" style="justify-self:start">+ Opção ${L7[q.o.length]}</button>`:""}
+        <div class="fld"><label for="qb-e${i}">Explicação (aparece depois que a pessoa responde)</label><input id="qb-e${i}" data-k="exp" value="${esc(q.exp)}"></div></div>`).join("")}</div>
+      <button type="button" class="btn sm ghost" data-act="qb-add" style="justify-self:start">+ Adicionar pergunta</button>
+      <p class="tiny">Coloque o minuto em que você para o vídeo e o peso de cada opção. A melhor jogada leva mais pontos; jogadas razoáveis podem valer menos, e ruins podem valer zero.</p>
+      <button class="btn grad" type="submit" style="justify-self:start">Publicar vídeo</button><p class="status"></p></form>
+      <div class="stack" style="gap:10px">${S.videos.map(v=>`<div class="li"><b>${esc(v.titulo)}</b><span class="tiny">${esc(v.tipo)} · ${(v.perguntas||[]).length} perguntas · ${fmtDate(v.publicadoEm)}</span><div class="acts"><a class="btn sm ghost" href="#video-${esc(v.id)}">Ver</a><button class="btn sm danger" data-act="adm-del" data-col="videos" data-id="${esc(v.id)}">Apagar</button></div></div>`).join("")}</div>`;
+  } else if(S.painelTab==="coaches"){
+    body=`<form class="panel" data-form="adm-coach"><h3>Adicionar coach</h3>
+      <div class="three"><div class="fld"><label for="ak-n">Nome</label><input id="ak-n" name="nome" required maxlength="80"></div>
+      <div class="fld"><label for="ak-e">Especialidade</label><input id="ak-e" name="especialidade" maxlength="80"></div>
+      <div class="fld"><label for="ak-p">Valor por análise (R$)</label><input id="ak-p" name="preco" type="number" min="0"></div></div>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="gratuito" value="1"> Aulas gratuitas</label>
+      <div class="fld"><label for="ak-b">Biografia</label><textarea id="ak-b" name="bio" maxlength="2000"></textarea></div>
+      ${S.assets?`<div class="fld"><label for="ak-f">Foto (opcional)</label><input id="ak-f" name="foto" type="file" accept="image/*"></div>`:""}
+      <button class="btn" type="submit" style="justify-self:start">Adicionar</button><p class="status"></p></form>
+      <div class="stack" style="gap:10px">${S.coaches.map(c=>`<div class="li"><b>${esc(c.nome)}</b><span class="tiny">${esc(c.especialidade||"")} · ${c.gratuito?"gratuito":+c.preco?brl(c.preco):"sob consulta"}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="coaches" data-id="${esc(c.id)}">Apagar</button></div></div>`).join("")}</div>`;
+  } else if(S.painelTab==="promos"){
+    body=`<form class="panel" data-form="adm-promo"><h3>Adicionar promoção de afiliado</h3>
+      <div class="two"><div class="fld"><label for="ap-p">Plataforma</label><input id="ap-p" name="plataforma" required maxlength="60"></div>
+      <div class="fld"><label for="ap-t">Título</label><input id="ap-t" name="titulo" required maxlength="120" placeholder="Deposite US$ 50 e receba de volta"></div></div>
+      <div class="fld"><label for="ap-l">Seu link de afiliado</label><input id="ap-l" name="link" type="url" required placeholder="https://..."></div>
+      <div class="fld"><label for="ap-c">Condições</label><textarea id="ap-c" name="condicoes" maxlength="1500" placeholder="Depósito mínimo, rollover, prazo..."></textarea></div>
+      <p class="tiny">O QR Code é gerado sozinho a partir do link.</p>
+      <button class="btn" type="submit" style="justify-self:start">Adicionar</button><p class="status"></p></form>
+      <div class="stack" style="gap:10px">${S.promos.map(p=>`<div class="li"><b>${esc(p.plataforma)} · ${esc(p.titulo)}</b><span class="tiny">${esc(p.link)}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="promos" data-id="${esc(p.id)}">Apagar</button></div></div>`).join("")}</div>`;
+  } else if(S.painelTab==="banners"){
+    body=`<form class="panel" data-form="adm-banner"><h3>Adicionar banner</h3>
+      <div class="two"><div class="fld"><label for="ab-t">Texto</label><input id="ab-t" name="texto" maxlength="120"></div>
+      <div class="fld"><label for="ab-l">Link</label><input id="ab-l" name="link" type="url" required placeholder="https://..."></div></div>
+      <div class="two"><div class="fld"><label for="ab-p">Onde aparece</label><select id="ab-p" name="posicao"><option value="todas">Em todos os espaços</option><option value="topo">Topo</option><option value="meio">Meio das páginas</option><option value="rodape">Final das páginas</option></select></div>
+      ${S.assets?`<div class="fld"><label for="ab-i">Imagem</label><input id="ab-i" name="imagem" type="file" accept="image/*"></div>`:""}</div>
+      <button class="btn" type="submit" style="justify-self:start">Adicionar</button><p class="status"></p></form>
+      <div class="stack" style="gap:10px">${S.banners.map(b=>`<div class="li"><b>${esc(b.texto||"Banner")}</b><span class="tiny">${esc(b.posicao)} · ${esc(b.link)}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="banners" data-id="${esc(b.id)}">Apagar</button></div></div>`).join("")}</div>`;
+  } else if(S.painelTab==="saldos"){
+    const contas=S.admContas||{};const ms=(S.admMembros||[]).slice().sort((a,b)=>saldoDe(contas[b.id])-saldoDe(contas[a.id])||String(a.nome).localeCompare(String(b.nome)));
+    const total=ms.reduce((s,m)=>s+saldoDe(contas[m.id]),0);
+    body=`<div class="panel" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="head"><h3>A pagar no dia ${proxDia1().toLocaleDateString("pt-BR")}</h3><p class="muted small">Soma dos saldos de todos os membros.</p></div><div class="countdown">${brl(total)}</div></div>
+    <div class="acts"><button class="btn sm ghost" data-act="load-saldos">Atualizar</button></div>
+    <div class="stack" style="gap:12px">${S.admMembros?ms.length?ms.map(m=>{const c=contas[m.id]||{};const pend=(c.lancamentos||[]).filter(l=>l.status!=="pago");return `<div class="li">
+      <div class="acts" style="justify-content:space-between"><b>${esc(m.nome||"Membro")}${m.nick?` <span class="tiny">(${esc(m.nick)})</span>`:""}</b><span class="price">${brl(saldoDe(c))}</span></div>
+      <span class="tiny">${esc(m.email||"")} · PIX: ${m.pix?esc(m.pix):"não cadastrado"}</span>
+      <div class="acts"><label class="small" for="pl-${esc(m.id)}">Plano</label><select id="pl-${esc(m.id)}" data-plano-uid="${esc(m.id)}" style="max-width:200px">${Object.entries(PLANOS).map(([k,p])=>`<option value="${k}" ${k===planoDe(c)?"selected":""}>${p.nome}${p.preco?" · "+brl(p.preco):""}</option>`).join("")}</select></div>
+      ${pend.length?`<ul class="small muted" style="margin:0;padding-left:18px">${pend.map(l=>`<li>${fmtDate(l.data)} · ${esc(l.desc)} · ${brl(l.valor)}</li>`).join("")}</ul>`:""}
+      <form class="acts" data-form="adm-lanc" data-id="${esc(m.id)}"><input name="desc" required maxlength="120" placeholder="Ex.: Resposta paga no fórum" aria-label="Descrição" style="flex:1 1 220px"><input name="valor" type="number" step="0.01" required placeholder="Valor R$" aria-label="Valor" style="max-width:130px"><button class="btn sm" type="submit">Adicionar ao saldo</button><p class="status"></p></form>
+      ${pend.length?`<div class="acts"><button class="btn sm grad" data-act="pagar" data-uid="${esc(m.id)}">Marcar ${brl(saldoDe(c))} como pago</button></div>`:""}
+    </div>`;}).join(""):`<div class="empty">Nenhum membro cadastrado ainda.</div>`:`<div class="empty">Carregando membros…</div>`}</div>
+    <p class="note">Nesta prévia, os valores são lançados à mão pela equipe. No site publicado, as vendas de respostas, análises e comissões de afiliado entram no saldo sozinhas, e os pagamentos podem sair por PIX automático.</p>`;
+  } else if(S.painelTab==="equipe"){
+    body=`<div class="cols"><div class="panel"><h3>Quem pode fazer o quê</h3>
+      <div class="li"><b>Dono</b><span class="small muted">Você, Rodrigo Dropa. Faz tudo e decide quem é administrador.</span></div>
+      <div class="li"><b>Administradores</b><span class="small muted">Pessoas que você autorizar. Publicam vídeos, aulas, coaches, promoções e banners, e aprovam o que os membros enviam.</span></div>
+      <div class="li"><b>Membros</b><span class="small muted">Todo mundo que cria conta. Fazem os quizzes e entram no ranking. Perguntas, respostas do fórum e anúncios no Shark Nest só aparecem depois da aprovação de um administrador.</span></div>
+      <p class="small">Você está entrando como <b>${S.owner?"Dono":"Administrador"}</b>.</p></div>
+      <div class="panel"><h3>Como autorizar um administrador</h3><ol class="muted small" style="margin:0;padding-left:18px;display:grid;gap:8px">
+      <li>Abra o menu <b style="color:#fff">Compartilhar</b> desta página.</li>
+      <li>Adicione o e-mail da pessoa com o acesso <b style="color:#fff">Editor</b>.</li>
+      <li>Pronto: quando ela entrar, o botão Painel aparece para ela.</li>
+      <li>Para tirar o acesso, remova a pessoa no mesmo menu.</li></ol>
+      <p class="note">Nesta prévia, os acessos usam o compartilhamento do Claude. No site publicado, você vai ter esta mesma tela com a lista de administradores e um botão para autorizar ou remover.</p></div></div>`;
+  } else {
+    body=`<form class="panel" data-form="adm-links"><h3>Links do site</h3>
+      <div class="fld"><label for="al-d">Convite do Discord da Academy</label><input id="al-d" name="discord" type="url" value="${esc(S.config.discord||"")}" placeholder="https://discord.gg/..."></div>
+      <div class="fld"><label for="al-s">Link do Shark Nest</label><input id="al-s" name="sharknest" type="url" value="${esc(S.config.sharknest||"")}" placeholder="https://..."></div>
+      <button class="btn" type="submit" style="justify-self:start">Salvar</button><p class="status"></p></form>`;
+  }
+  return `<section class="band"><div class="wrap stack"><div class="head"><span class="eyebrow">Só a equipe vê</span><h2>Painel</h2></div>
+    <div class="tabs">${tabs.map(([k,t])=>`<button class="chip" aria-pressed="${k===S.painelTab}" data-act="ptab" data-v="${k}">${t}</button>`).join("")}</div>${body}</div></section>`;
+};
+
+/* ---------- inbox loading (admin) ---------- */
+async function loadSaldos(){if(!S.editor||!S.db)return;
+  try{const [m,c]=await Promise.all([S.db.collection("membros").get(),S.db.collection("contas").get()]);S.admMembros=m.docs.map(x=>({id:x.id,...x.data()}));S.admContas=Object.fromEntries(c.docs.map(x=>[x.id,x.data()]));}catch{S.admMembros=S.admMembros||[];}
+  render();}
+async function loadInbox(){
+  if(!S.db||!S.editor) return;
+  try{
+    const users=await S.db.collection("inbox").get();const all=[];
+    for(const u of users.docs){const it=await S.db.collection("inbox/"+u.id+"/itens").get();it.docs.forEach(x=>all.push({id:x.id,_uid:u.id,...x.data()}));}
+    S.inbox=all;const n=all.filter(x=>x.tipo==="video"&&x.status==="novo").length;$("#nav-aprovar-n").textContent=n?` (${n})`:"";render();
+  }catch{toast("Não foi possível carregar os recebidos");}
+}
+
+/* ---------- router ---------- */
+let cur="inicio",cdTimer=null;
+function render(){
+  const h=(location.hash||"#inicio").slice(1);
+  let html;
+  if(h.startsWith("video-")) html=V.video(h.slice(6));
+  else if(h.startsWith("coach-")) html=V.coach(h.slice(6));
+  else html=(V[h]||V.inicio)();
+  // keep form values typed so far across live re-renders
+  const app=$("#app");const keep={};app.querySelectorAll("input[id],textarea[id],select[id]").forEach(el=>{if(el.type!=="file"&&el.type!=="radio"){if(el.tagName==="SELECT"||el.value!==el.defaultValue)keep[el.id]=el.value;}else if(el.type==="radio"&&el.checked)keep["r:"+el.name+":"+el.value]=1;});
+  const focusId=document.activeElement?.id;const sameView=app.dataset.view===h;
+  const openD=[...app.querySelectorAll("details")].map(d=>d.open);
+  const stats=[...app.querySelectorAll("form[data-form] .status")].map(x=>x.innerHTML);
+  app.innerHTML=html;app.dataset.view=h;
+  if(sameView){app.querySelectorAll("details").forEach((d,i)=>{if(openD[i])d.open=true;});app.querySelectorAll("form[data-form] .status").forEach((x,i)=>{if(stats[i])x.innerHTML=stats[i];});for(const[k,v]of Object.entries(keep)){if(k.startsWith("r:")){const[,n,val]=k.split(":");const r=app.querySelector(`input[type=radio][name="${n}"][value="${val}"]`);if(r)r.checked=true;}else{const el=document.getElementById(k);if(el&&el.type!=="file")el.value=v;}}
+    if(focusId){const f=document.getElementById(focusId);if(f)f.focus({preventScroll:true});}}
+  document.querySelectorAll("#mainnav a").forEach(a=>{if(a.getAttribute("href")==="#"+h||(h.startsWith("coach-")&&a.getAttribute("href")==="#coaches"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  bibFilter();
+  clearInterval(cdTimer);const cd=$("#cd");
+  if(cd){const tick=()=>{const ms=+cd.dataset.t-Date.now();if(ms<=0){clearInterval(cdTimer);render();return;}const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);cd.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");};tick();cdTimer=setInterval(tick,1000);}
+}
+addEventListener("hashchange",()=>{render();scrollTo(0,0);if(location.hash==="#painel"||location.hash==="#aprovar")loadInbox();if(location.hash==="#painel"&&S.painelTab==="saldos")loadSaldos();});
+
+/* ---------- actions ---------- */
+function formData(f){const o={};new FormData(f).forEach((v,k)=>{if(!(v instanceof File))o[k]=typeof v==="string"?v.trim():v;});return o;}
+function syncDraft(){document.querySelectorAll("#qb .qb").forEach(el=>{const i=+el.dataset.i,q=S.qdraft[i];if(!q)return;el.querySelectorAll("[data-k]").forEach(inp=>{const k=inp.dataset.k;const m=/^([tp])(\d)$/.exec(k);if(m){if(q.o[+m[2]])q.o[+m[2]][m[1]]=inp.value;}else q[k]=inp.value;});});}
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-act],[data-flt]");if(!b)return;
+  if(b.dataset.flt){S.flt[b.dataset.flt]=b.dataset.v;render();return;}
+  const a=b.dataset.act;
+  try{
+  if(a==="cancel-prefill"){S.prefill=null;render();}
+  else if(a==="seek"){const pl=$("#player");if(pl){pl.currentTime=+b.dataset.t;pl.play().catch(()=>{});pl.scrollIntoView({behavior:"smooth",block:"center"});}}
+  else if(a==="corrigir"){S.fprefill={videoId:b.dataset.id};}
+  else if(a==="aprovar-bib"){const i=S.inbox.find(x=>x.id===b.dataset.id);if(!i)return;const cat=document.getElementById("ab-"+i.id)?.value||"Outros";b.disabled=true;
+    try{await S.db.doc("videos/"+newId()).set({titulo:i.titulo||"Sem título",tipo:"Biblioteca: "+cat,duracao:i.duracao||"",url:i.url||"",descricao:i.descricao||"",time:i.nome?("Enviado por "+i.nome):"",assetUrl:i.assetUrl||"",assetId:i.assetId||"",perguntas:[],publicadoEm:new Date().toISOString()});
+      await S.db.doc(`inbox/${i._uid}/itens/${i.id}`).update({status:"aprovado"});i.status="aprovado";toast("Publicado na aba Vídeos");render();}catch{b.disabled=false;toast("Não foi possível publicar agora.");}}
+  else if(a==="aprovar-video"){const i=S.inbox.find(x=>x.id===b.dataset.id);if(!i)return;S.prefill={titulo:i.titulo||"",url:i.url||"",descricao:i.descricao||"",duracao:i.duracao||"",tipo:i.tipoConteudo||"",assetUrl:i.assetUrl||"",assetId:i.assetId||"",subUid:i._uid,subId:i.id};S.qdraft=[];S.painelTab="videos";location.hash="#painel";}
+  else if(a==="ptab"){syncDraft();S.painelTab=b.dataset.v;render();if(b.dataset.v==="recebidos")loadInbox();if(b.dataset.v==="saldos")loadSaldos();}
+  else if(a==="load-saldos"){loadSaldos();}
+  else if(a==="pagar"){const uid=b.dataset.uid;const c=(S.admContas||{})[uid]||{};const now=new Date().toISOString();b.disabled=true;
+    try{await S.db.doc("contas/"+uid).set({...c,lancamentos:(c.lancamentos||[]).map(l=>l.status==="pago"?l:{...l,status:"pago",pagoEm:now})});await loadSaldos();toast("Pagamento registrado");}catch{b.disabled=false;toast("Não foi possível salvar.");}}
+  else if(a==="reload-inbox") loadInbox();
+  else if(a==="qb-add"){syncDraft();S.qdraft.push({min:"",q:"",o:Array.from({length:5},()=>({t:"",p:0})),exp:""});render();}
+  else if(a==="qb-opt-add"){syncDraft();const q=S.qdraft[+b.dataset.i];if(q&&q.o.length<26)q.o.push({t:"",p:0});render();}
+  else if(a==="qb-opt-del"){syncDraft();const q=S.qdraft[+b.dataset.i];if(q&&q.o.length>2)q.o.splice(+b.dataset.k,1);render();}
+  else if(a==="qb-del"){syncDraft();S.qdraft.splice(+b.dataset.i,1);render();}
+  else if(a==="baixar-txt"){const i=S.inbox.find(x=>x.id===b.dataset.id&&x._uid===b.dataset.uid);if(!i)return;const dl=await claude.use("downloads").catch(()=>null);if(!dl){toast("Download indisponível aqui. Abra os arquivos TXT acima.");return;}
+    try{await dl.save({filename:(i.torneio||"torneio").replace(/[^\w.-]+/g,"_")+".txt",data:i.texto||""});}catch(err){if(err?.code!=="declined")toast("Não foi possível baixar agora.");}}
+  else if(a==="tq-go"){e.preventDefault();document.getElementById("tq-form")?.scrollIntoView({behavior:"smooth"});}
+  else if(a==="investir"){
+    if(!canSend()){location.hash="#conta";return;}
+    b.disabled=true;await sendInbox("investimento",{jogador:b.dataset.nome,investidor:S.membro?.nome||"",contato:S.membro?.email||"",nome:S.membro?.nome||""});b.textContent="Interesse enviado";toast("A equipe vai colocar vocês em contato");}
+  else if(a==="del-grade"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar pedido de remoção";return;}b.disabled=true;await sendInbox("grade-remover",{nome:S.grade.find(g=>g.id===S.uid)?.nome||""});b.textContent="Pedido enviado";toast("A equipe vai tirar o seu anúncio");}
+  else if(a==="del-pergunta"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar remoção";return;}await S.db.doc("perguntas/"+b.dataset.id).delete();toast("Pergunta removida");}
+  else if(a==="adm-del"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar";return;}await S.db.doc(b.dataset.col+"/"+b.dataset.id).delete();toast("Apagado");}
+  else if(a==="status"){await S.db.doc(`inbox/${b.dataset.uid}/itens/${b.dataset.id}`).update({status:b.dataset.st});const i=S.inbox.find(x=>x.id===b.dataset.id);if(i)i.status=b.dataset.st;render();}
+  else if(a==="aprovar"){const i=S.inbox.find(x=>x.id===b.dataset.id);if(!i)return;b.disabled=true;
+    const now=new Date().toISOString();
+    if(i.tipo==="resposta") await S.db.doc("respostas/"+i.id).set({perguntaId:i.perguntaId,autorNome:i.nome||"",url:i.url,preco:+i.preco||0,resumo:i.resumo||"",aprovadaEm:now});
+    else if(i.tipo==="pergunta") await S.db.doc("perguntas/"+i.id).set({titulo:i.titulo||"",categoria:i.categoria||"Outros",texto:i.texto||"",tipoPost:i.tipoPost||"pergunta",videoId:i.videoId||"",videoTitulo:i.videoTitulo||"",minuto:i.minuto||"",autor:i._uid,autorNome:i.nome||"Jogador",criadaEm:now});
+    else if(i.tipo==="grade") await S.db.doc("grade/"+i._uid).set({nome:i.nome||"",plataforma:i.plataforma||"",contato:i.contato||"",grade:i.grade||"",valor:+i.valor||0,markup:+i.markup||1,percentual:+i.percentual||0,obs:i.obs||"",atualizadoEm:now});
+    else if(i.tipo==="grade-remover") await S.db.doc("grade/"+i._uid).delete();
+    await S.db.doc(`inbox/${b.dataset.uid}/itens/${b.dataset.id}`).update({status:"aprovado"});i.status="aprovado";render();toast("Aprovado e publicado");}
+  else if(a==="del-inbox"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar";return;}await S.db.doc(`inbox/${b.dataset.uid}/itens/${b.dataset.id}`).delete();S.inbox=S.inbox.filter(x=>x.id!==b.dataset.id);render();}
+  }catch(err){toast("Não foi possível concluir. Tente de novo.");b.disabled=false;}
+});
+async function addTxt(list){const ok=[...list].filter(f=>/\.txt$/i.test(f.name)||f.type==="text/plain");const bad=list.length-ok.length;
+  const big=ok.filter(f=>f.size>TXT_MAX);S.txtFiles=[...(S.txtFiles||[]),...ok.filter(f=>f.size<=TXT_MAX)];
+  const fn=$("#t-fname");if(fn)fn.innerHTML=txtLabel()+(bad?` · ${bad} arquivo(s) ignorado(s): só .txt`:"")+(big?.length?` · ${big.length} arquivo(s) acima de 10 MB`:"");}
+document.addEventListener("dragover",e=>{const t=e.target.closest?.("#drop-txt");if(t){e.preventDefault();t.classList.add("over");}});
+document.addEventListener("dragleave",e=>{const t=e.target.closest?.("#drop-txt");if(t)t.classList.remove("over");});
+document.addEventListener("drop",e=>{const t=e.target.closest?.("#drop-txt");if(!t)return;e.preventDefault();t.classList.remove("over");addTxt(e.dataTransfer?.files||[]);});
+document.addEventListener("change",e=>{if(e.target.id==="t-files"){addTxt(e.target.files);e.target.value="";}});
+document.addEventListener("dragover",e=>{const d=e.target.closest?.("#drop");if(d){e.preventDefault();d.classList.add("over");}});
+document.addEventListener("dragleave",e=>{const d=e.target.closest?.("#drop");if(d)d.classList.remove("over");});
+document.addEventListener("drop",e=>{const d=e.target.closest?.("#drop");if(!d)return;e.preventDefault();d.classList.remove("over");const fi=$("#ev-file");const f=e.dataTransfer?.files?.[0];if(fi&&f){const dt=new DataTransfer();dt.items.add(f);fi.files=dt.files;fi.dispatchEvent(new Event("change",{bubbles:true}));}});
+document.addEventListener("change",e=>{if(e.target.id==="ev-file"){const f=e.target.files[0];S.pendingFile=f||null;const fn=$("#ev-fname");if(fn&&f)fn.textContent=`${f.name} · ${(f.size/1048576).toFixed(1)} MB${f.size>20*1048576?" · grande demais, use um link":""}`;}});
+document.addEventListener("change",async e=>{const uid=e.target.dataset?.planoUid;if(!uid)return;const c=(S.admContas||{})[uid]||{};
+  try{await S.db.doc("contas/"+uid).set({...c,plano:e.target.value});await loadSaldos();toast("Plano atualizado");}catch{toast("Não foi possível salvar.");}});
+document.addEventListener("change",e=>{if(e.target.id==="flt-forum"){S.flt.forum=e.target.value;render();}});
+document.addEventListener("change",e=>{if(e.target.id==="flt-inbox"){S.flt.inbox=e.target.value;render();}});
+function bibFilter(){const g=document.getElementById("bib-grid");if(!g)return;const q=(S.flt.bibQ||"").trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
+  g.querySelectorAll(".bib-it").forEach(el=>{const ok=q.every(w=>el.dataset.s.includes(w));el.hidden=!ok;if(ok)n++;});
+  const none=document.getElementById("bib-none");if(none)none.hidden=n>0;}
+document.addEventListener("input",e=>{if(e.target.id==="bib-q"){S.flt.bibQ=e.target.value;bibFilter();}});
+
+document.addEventListener("submit",async e=>{
+  const f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();
+  const kind=f.dataset.form;const st=f.querySelector(".status");const btn=f.querySelector("button[type=submit]");
+  const sel=`form[data-form="${kind}"]`+(f.dataset.id?`[data-id="${CSS.escape(f.dataset.id)}"]`:"")+(f.dataset.i?`[data-i="${f.dataset.i}"]`:"")+(f.dataset.coach?`[data-coach="${CSS.escape(f.dataset.coach)}"]`:"");
+  const live=()=>document.querySelector(sel)||f;
+  const say=m=>{const x=live().querySelector(".status")||st;if(x)x.innerHTML=m;};
+  if(!canSend()){say(needLogin);return;}
+  const d=formData(f);btn.disabled=true;say("Enviando…");
+  try{
+    switch(kind){
+      case "torneio": { const files=S.txtFiles||[];
+        if(!files.length&&!d.texto){say("Arraste pelo menos um arquivo TXT ou cole o texto do torneio.");break;}
+        let txt=d.texto||"";const arquivos=[];
+        for(const f of files){const c=await f.text();txt+=(txt?"\n\n":"")+`===== ${f.name} =====\n`+c;
+          let url="";if(S.assets){try{say(`Enviando ${esc(f.name)}…`);const r=await S.assets.upload(f);url=r.url;}catch{}}arquivos.push({nome:f.name,tamanho:f.size,url});}
+        const LIM=300000;const cortado=txt.length>LIM;
+        d.instagram="@"+String(d.instagram||"").replace(/^@+/,"");
+        await sendInbox("torneio",{...d,texto:txt.slice(0,LIM),cortado,arquivos});S.txtFiles=[];live().reset();const fn=$("#t-fname");if(fn)fn.textContent=txtLabel();
+        say("Recebemos o seu torneio. Quando o vídeo sair, a gente te avisa.");break;}
+      case "contato": case "team": case "academy": case "plataforma": case "coach-candidato":
+        await sendInbox(kind,d);live().reset();say({team:"Pedido recebido. A equipe vai falar com você.",plataforma:"Proposta recebida. Respondemos em breve.",academy:"Candidatura recebida. Nos vemos no Discord."}[kind]||"Mensagem enviada.");break;
+      case "coach-pedido": await sendInbox(kind,{...d,coach:f.dataset.coach});live().reset();say("Pedido enviado. A equipe faz a ponte com o coach.");break;
+      case "resposta": { const q=S.perguntas.find(x=>x.id===f.dataset.id);
+        if(!safeUrl(d.url)){say("O link precisa começar com https://");break;}
+        await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
+      case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
+        if(!file&&!safeUrl(d.url)){say("Escolha um arquivo ou cole um link que comece com https://");break;}
+        if(file&&file.size>20*1024*1024){say("Este arquivo tem mais de 20 MB. Suba no YouTube (não listado) ou no Google Drive e cole o link.");break;}
+        let assetUrl="",assetId="";
+        if(file){if(!S.assets){say("O envio de arquivo não está disponível para a sua conta. Cole um link.");break;}say("Enviando o vídeo… pode levar um pouco.");const r=await S.assets.upload(file);assetUrl=r.url;assetId=r.id;}
+        const info={titulo:d.titulo,descricao:d.descricao,tipoConteudo:d.tipoConteudo,duracao:d.duracao,url:file?"":d.url,assetUrl,assetId,nome:d.nome};
+        S.pendingFile=null;
+        if(S.editor){S.prefill={...info,tipo:info.tipoConteudo};S.qdraft=[];S.painelTab="videos";location.hash="#painel";break;}
+        await sendInbox("video",info);live().reset();const fn=$("#ev-fname");if(fn)fn.textContent="Arquivos até 20 MB. Vídeos maiores: use o link abaixo.";say("Vídeo enviado. Ele aparece no site depois que a equipe aprovar.");break;}
+      case "pergunta": { const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null; }
+        if(S.editor){await S.db.doc("perguntas/"+newId()).set({...d,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",criadaEm:new Date().toISOString()});live().reset();say("Pergunta publicada.");break;}
+        await sendInbox("pergunta",{...d,nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();say("Pergunta enviada. Ela aparece aqui depois que a equipe aprovar.");break;
+      case "grade": await sendInbox("grade",{...d,valor:+d.valor||0,markup:+d.markup||1,percentual:+d.percentual||0});say("Anúncio enviado. Ele entra na grade depois que a equipe aprovar.");break;
+      case "membro": await S.db.doc("membros/"+S.uid).set({...d,desde:S.membro?.desde||new Date().toISOString(),plano:"gratuito"});S.membro={...d};updateAcc();
+        { const p=me(); if(p&&p.nome!==d.nick) await S.db.doc("pontos/"+S.uid).update({nome:d.nick}); }
+        say("Perfil salvo.");toast("Bem-vindo à ThinktoMove");break;
+      case "resp": { const v=S.videos.find(x=>x.id===f.dataset.id);if(!v)break;const i=+f.dataset.i;const k=+(new FormData(f).get("r"));
+        const cur=me()||{};const pv=cur.porVideo||{};const old=pv[v.id]?.resp||{};
+        if(old[i]!==undefined&&old[i]!==null){say("Você já respondeu esta pergunta.");break;}
+        const resp={...old,[i]:k};const sc=videoScore(v,{resp});
+        await S.db.doc("pontos/"+S.uid).set({nome:S.membro?.nick||S.membro?.nome||cur.nome||"Jogador",inscrito:!!cur.inscrito,porVideo:{...pv,[v.id]:{resp,pts:sc.pts}}});
+        toast(`Resposta ${L7[k]} registrada`);break;}
+      case "prova": { const v=S.videos.find(x=>x.id===f.dataset.id);if(!v)break;const qs=v.perguntas||[];
+        const resp=qs.map((_,i)=>+(new FormData(f).get("q"+i)));let pts=0,ac=0;qs.forEach((q,i)=>{if(resp[i]===+q.a){pts+=+q.pts||0;ac++;}});
+        const cur=me()||{};const pv={...(cur.porVideo||{}),[v.id]:{pts,acertos:ac,resp}};
+        const tot=Object.values(pv).reduce((s,x)=>s+(x.pts||0),0),acs=Object.values(pv).reduce((s,x)=>s+(x.acertos||0),0);
+        await S.db.doc("pontos/"+S.uid).set({nome:S.membro?.nick||S.membro?.nome||cur.nome||"Jogador",inscrito:!!cur.inscrito,total:tot,acertos:acs,porVideo:pv});toast(`Você fez ${pts} pontos`);break;}
+      case "adm-video": { syncDraft();const qs=S.qdraft.map(q=>({min:String(q.min||"").trim(),q:String(q.q||"").trim(),o:q.o.map(x=>({t:String(x.t||"").trim(),p:+x.p||0})).filter(x=>x.t),exp:String(q.exp||"").trim()})).filter(q=>q.q&&q.o.length>=2).sort((a,b)=>minToSec(a.min)-minToSec(b.min));
+        const pf=S.prefill;const extra=pf&&blobUrl(pf.assetUrl)?{assetUrl:pf.assetUrl,assetId:pf.assetId}:{};
+        await S.db.doc("videos/"+newId()).set({...d,...extra,perguntas:qs,publicadoEm:new Date().toISOString()});
+        if(pf&&pf.subUid){try{await S.db.doc(`inbox/${pf.subUid}/itens/${pf.subId}`).update({status:"aprovado"});const it=S.inbox.find(x=>x.id===pf.subId);if(it)it.status="aprovado";}catch{}}
+        S.prefill=null;S.qdraft=[];live().reset();say("Vídeo publicado.");render();break;}
+      case "adm-coach": case "adm-banner": { const col=kind==="adm-coach"?"coaches":"banners";const fileEl=f.querySelector("input[type=file]");let url="";
+        if(fileEl&&fileEl.files[0]&&S.assets){const r=await S.assets.upload(fileEl.files[0]);url=r.url;}
+        const data={...d};if(kind==="adm-coach"){data.preco=+d.preco||0;data.foto=url;data.gratuito=!!d.gratuito;}else data.imagem=url;
+        await S.db.doc(col+"/"+newId()).set(data);live().reset();say("Adicionado.");break;}
+      case "adm-promo": await S.db.doc("promos/"+newId()).set(d);live().reset();say("Promoção publicada.");break;
+      case "adm-lanc": { const uid=f.dataset.id;const c=(S.admContas||{})[uid]||{};const v=Math.round((+d.valor||0)*100)/100;if(!v){say("Informe um valor.");break;}
+        await S.db.doc("contas/"+uid).set({...c,lancamentos:[...(c.lancamentos||[]),{id:newId(),desc:d.desc,valor:v,data:new Date().toISOString(),status:"pendente"}]});await loadSaldos();say("");toast("Lançado no saldo");break;}
+      case "adm-links": await S.db.doc("config/site").set({...S.config,...d});say("Links salvos.");break;
+    }
+  }catch(err){say(err&&err.message==="login"?needLogin:"Não foi possível enviar agora. Tente de novo em instantes.");}
+  btn.disabled=false;
+});
+
+render();boot().then(()=>{if(S.editor)loadInbox();});
+}
+</script>
