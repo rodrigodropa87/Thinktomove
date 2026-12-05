@@ -248,8 +248,8 @@ const PLANOS={
  gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Vídeos Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)"]},
  basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Academy no Discord","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
  total:{nome:"Total",preco:100,itens:["Tudo do Básico","Acesso total: assista e veja tudo, inclusive as respostas pagas do fórum","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
-const planoDe=c=>PLANOS[c?.plano]?c.plano:"gratuito";
-const podeQuiz=()=>S.editor||planoDe(S.conta)!=="gratuito"||Date.now()<new Date(PLANO_GRATIS_ATE+"T23:59:59-03:00").getTime();
+const planoDe=c=>PLANOS[c?.plano]&&!(c?.plano_ate&&new Date(c.plano_ate)<new Date())?c.plano:"gratuito";
+const podeQuiz=()=>S.editor||planoDe(S.conta)!=="gratuito";
 const semPlanoForum=`Para perguntar e comentar no fórum, assine o plano Básico ou Total. <a href="#conta">Ver planos</a>`;
 const semPlanoQuiz=`Para participar dos quizzes, assine o plano Básico ou Total. <a href="#conta">Ver planos</a>`;
 function proxDia1(){const d=new Date();return d.getDate()<25?new Date(d.getFullYear(),d.getMonth(),25):new Date(d.getFullYear(),d.getMonth()+1,25);}
@@ -380,7 +380,7 @@ V.inicio=()=>`
        ["academy","Academy","Nossa comunidade no Discord. O caminho para jogar com investimento."],
        ["investir","Shark Nest Invista","Grade de jogadores buscando investimento e investidores buscando jogadores."],
        ["afiliados","Afiliados","Promoções das plataformas parceiras, com o seu depósito de volta."],
-       ["conta","Área de membros","Crie sua conta. Grátis agora, depois R$ 20 por mês."]]
+       ["conta","Área de membros","Crie sua conta grátis. Quizzes e fórum a partir de R$ 20 por mês."]]
       .map(([h,t,d])=>`<a class="panel tile" href="#${h}"><h3>${t}</h3><p class="muted small">${d}</p></a>`).join("")}
   </div>
   ${banner("meio")}
@@ -914,8 +914,8 @@ V.conta=()=>{
     ${tmPainel()}${meuPainel()}
     <div class="acts">${S.email?`<span class="tiny">Conectado como ${esc(S.email)}</span>`:""}${sb&&!window.claude?.use?`<button class="btn sm ghost" type="button" id="sair">Sair</button>`:""}</div>
   </div>
-  <div class="head"><span class="eyebrow">Planos</span><h3>Escolha o seu nível</h3><p class="muted small">Todos os planos estão liberados de graça até ${ate}. Depois, você escolhe o seu.</p></div>
-  <div class="grid">${Object.entries(PLANOS).map(([k,p])=>`<div class="panel">${k===planoDe(S.conta)?`<span class="badge g">Seu plano</span>`:k==="total"?`<span class="badge">Acesso total</span>`:""}<h3>${p.nome}</h3><p class="price">${p.preco?brl(p.preco)+" por mês":"Grátis"}</p><ul class="muted small" style="margin:0;padding-left:18px;display:grid;gap:6px">${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>
+  <div class="head"><span class="eyebrow">Planos</span><h3>Escolha o seu nível</h3><p class="muted small">Pague com o seu saldo de TM Money. Cada assinatura vale 30 dias.${S.conta?.plano_ate&&planoDe(S.conta)!=="gratuito"?` Seu plano vale até <b>${fmtDate(S.conta.plano_ate)}</b>.`:""}</p></div>
+  <div class="grid">${Object.entries(PLANOS).map(([k,p])=>`<div class="panel">${k===planoDe(S.conta)?`<span class="badge g">Seu plano</span>`:k==="total"?`<span class="badge">Acesso total</span>`:""}<h3>${p.nome}</h3><p class="price">${p.preco?brl(p.preco)+" por mês":"Grátis"}</p><ul class="muted small" style="margin:0;padding-left:18px;display:grid;gap:6px">${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul>${p.preco&&sb&&!window.claude?.use?`<button class="btn sm ${k===planoDe(S.conta)?"ghost":"grad"}" type="button" data-act="assinar" data-plano="${k}" data-preco="${p.preco}" style="justify-self:start">${k===planoDe(S.conta)?"Renovar":"Assinar"} por ${tmf(p.preco)}</button>`:""}</div>`).join("")}</div>
 </div></section>`;};
 let pixT=null;
 async function pixVerificar(){const p=S.pix;if(!p?.id||p.ok)return;
@@ -936,8 +936,13 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
   if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar";return;}b.disabled=true;
   try{await rpc("tm_decidir_saque",{p_id:b.dataset.id,p_pago:b.dataset.act==="saque-ok"});toast(b.dataset.act==="saque-ok"?"Saque marcado como pago":"Saque recusado e valor devolvido");await loadTM();}
   catch{b.disabled=false;toast("Não foi possível salvar.");}});
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act=assinar]");if(!b)return;const pr=+b.dataset.preco;
+  if((S.tm?.saldo||0)<pr){toast("Saldo insuficiente. Compre TM Money na sua Carteira.");return;}
+  if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent=`Confirmar: pagar ${tmf(pr)}`;return;}b.disabled=true;
+  try{const ate=await rpc("tm_assinar_plano",{p_plano:b.dataset.plano});S.conta={...(S.conta||{}),plano:b.dataset.plano,plano_ate:ate};toast(`Plano ${PLANOS[b.dataset.plano].nome} ativo até ${fmtDate(ate)}`);await loadTM();}
+  catch(err){b.disabled=false;b.dataset.armed="";toast(/saldo/.test(String(err?.message))?"Saldo insuficiente.":"Não foi possível assinar agora.");render();}});
 function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,lanc:[]};
-  const TIPO={compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste"};
+  const TIPO={compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste",assinatura:"Assinatura"};
   return `<div class="panel"><span class="eyebrow">Carteira</span>
     <div><span class="muted small">Seu saldo</span><div class="countdown">${tmf(t.saldo)}</div><p class="tiny">1 TM Money = R$ 1,00. Use para comprar respostas no fórum. O saldo das suas vendas pode ser sacado em reais todo dia 25, via PIX.</p></div>
     <h3>Comprar TM Money</h3>
