@@ -912,13 +912,32 @@ V.conta=()=>{
   <div class="head"><span class="eyebrow">Planos</span><h3>Escolha o seu nível</h3><p class="muted small">Todos os planos estão liberados de graça até ${ate}. Depois, você escolhe o seu.</p></div>
   <div class="grid">${Object.entries(PLANOS).map(([k,p])=>`<div class="panel">${k===planoDe(S.conta)?`<span class="badge g">Seu plano</span>`:k==="total"?`<span class="badge">Acesso total</span>`:""}<h3>${p.nome}</h3><p class="price">${p.preco?brl(p.preco)+" por mês":"Grátis"}</p><ul class="muted small" style="margin:0;padding-left:18px;display:grid;gap:6px">${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>
 </div></section>`;};
+let pixT=null;
+async function pixVerificar(){const p=S.pix;if(!p?.id||p.ok)return;
+  if(Date.now()-p.t0>31*60000){clearInterval(pixT);S.pix=null;toast("O PIX expirou. Gere um novo se quiser comprar.");render();return;}
+  try{const{data}=await sb.functions.invoke("tm-pix",{body:{acao:"verificar",id:p.id}});if(data?.status==="aprovado"){clearInterval(pixT);p.ok=true;toast(`Pronto! ${tmf(p.tm)} na sua carteira.`);await loadTM();setTimeout(()=>{if(S.pix===p){S.pix=null;render();}},8000);}}catch{}}
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act=tm-pix],[data-act=pix-copiar],[data-act=pix-fechar]");if(!b)return;
+  const a=b.dataset.act;
+  if(a==="pix-copiar"){try{await navigator.clipboard.writeText(S.pix?.qr||"");toast("Código PIX copiado");}catch{const t=$("#pix-cc");if(t){t.select();document.execCommand("copy");toast("Código PIX copiado");}}return;}
+  if(a==="pix-fechar"){clearInterval(pixT);S.pix=null;render();return;}
+  const tm=+b.dataset.tm;clearInterval(pixT);S.pix={carregando:true};render();
+  try{const{data,error}=await sb.functions.invoke("tm-pix",{body:{tm}});if(error||!data?.qr)throw error||new Error("sem qr");
+    S.pix={...data,t0:Date.now()};render();pixT=setInterval(pixVerificar,5000);}
+  catch{S.pix=null;render();toast("Não foi possível gerar o PIX agora. Tente de novo em instantes.");}});
 function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,lanc:[]};
   const TIPO={compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste"};
   return `<div class="panel"><span class="eyebrow">Carteira</span>
     <div><span class="muted small">Seu saldo</span><div class="countdown">${tmf(t.saldo)}</div><p class="tiny">1 TM Money = R$ 1,00. Use para comprar respostas no fórum. O saldo das suas vendas pode ser sacado em reais todo dia 25, via PIX.</p></div>
     <h3>Comprar TM Money</h3>
-    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px">${[20,50,100,200].map(n=>`<button class="btn ghost" type="button" disabled style="flex-direction:column;min-height:64px;gap:0"><b>${n} TM</b><span class="tiny">${brl(tmPreco(n))}</span></button>`).join("")}</div>
-    <p class="tiny">Valores já com a taxa de serviço. O pagamento por PIX automático está sendo ligado e chega em breve.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px">${[20,50,100,200].map(n=>`<button class="btn ghost" type="button" data-act="tm-pix" data-tm="${n}" ${S.pix?.carregando?"disabled":""} style="flex-direction:column;min-height:64px;gap:0"><b>${n} TM</b><span class="tiny">${brl(tmPreco(n))}</span></button>`).join("")}</div>
+    <p class="tiny">Valores já com a taxa de serviço. Pagamento por PIX: o saldo entra sozinho assim que o pagamento é confirmado.</p>
+    ${S.pix?.carregando?`<p class="small">${LOAD}Gerando o seu PIX…</p>`:""}
+    ${S.pix?.qr?`<div class="note" style="display:grid;gap:10px;justify-items:start"><b>PIX de ${brl(S.pix.valor)} para ${tmf(S.pix.tm)}</b>
+      ${S.pix.qr64?`<img src="data:image/png;base64,${esc(S.pix.qr64)}" alt="QR Code do PIX" style="width:200px;height:200px;background:#fff;border-radius:10px;padding:6px">`:""}
+      <span class="tiny">Abra o app do seu banco, escolha PIX › Ler QR Code, ou use o copia e cola:</span>
+      <textarea readonly rows="3" style="font:12px ui-monospace,Menlo,monospace" id="pix-cc">${esc(S.pix.qr)}</textarea>
+      <div class="acts"><button class="btn sm" type="button" data-act="pix-copiar">Copiar código PIX</button><button class="btn sm ghost" type="button" data-act="pix-fechar">Cancelar</button></div>
+      <span class="small">${S.pix.ok?"✓ Pagamento confirmado! O saldo já entrou.":`${LOAD}Aguardando o pagamento… Vale por 30 minutos.`}</span></div>`:""}
     <h3>Extrato</h3>
     ${t.lanc.length?`<div class="tblw"><table><thead><tr><th>Data</th><th>O quê</th><th class="num">TM Money</th></tr></thead><tbody>${t.lanc.map(l=>`<tr><td>${fmtDate(l.criado_em)}</td><td>${esc(TIPO[l.tipo]||l.tipo)}${l.descricao&&l.descricao!==TIPO[l.tipo]?` <span class="tiny">${esc(l.descricao)}</span>`:""}</td><td class="num">${+l.valor>0?"+":""}${Number(l.valor).toLocaleString("pt-BR",{minimumFractionDigits:2})}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted small">Nenhuma movimentação ainda.</p>`}
   </div>`;}
