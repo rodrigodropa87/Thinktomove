@@ -155,6 +155,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.two,.three,.opts{grid-template-columns:1fr}.nav{flex-wrap:wrap}.nav nav{order:3;flex-basis:100%}.nav .acc{margin-left:auto}.promo{grid-template-columns:1fr}}
+/* tutorial TXT */
+.tut{display:grid;gap:14px}
+.tut>input{position:absolute;opacity:0;pointer-events:none}
+.tut .chips label{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);font:600 15px Barlow,system-ui,sans-serif;cursor:pointer}
+.tut .tp{display:none;gap:10px}
+.tut .tp ol{margin:0;padding-left:22px;display:grid;gap:10px}
+.tut .tp li::marker{color:var(--orange);font-weight:800}
+.tut code{font:13px ui-monospace,Menlo,monospace;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;word-break:break-all}
+#tut-ps:checked~.tp-ps,#tut-gg:checked~.tp-gg,#tut-pt:checked~.tp-pt,#tut-ot:checked~.tp-ot{display:grid}
+#tut-ps:checked~.chips label[for=tut-ps],#tut-gg:checked~.chips label[for=tut-gg],#tut-pt:checked~.chips label[for=tut-pt],#tut-ot:checked~.chips label[for=tut-ot]{background:var(--ink);color:#0a0710;border-color:var(--ink)}
+.tut input:focus-visible~.chips label{outline:0}
 </style>
 
 <canvas id="neural" aria-hidden="true"></canvas>
@@ -282,6 +293,7 @@ V.inicio=()=>`
     <div class="head" style="gap:18px">
       <span class="eyebrow">ThinktoMove · Think together. Grow together.</span>
       <h1>Veja a mão, pense no que deve ser feito, acerte e suba no ranking.</h1>
+      <p class="sub" style="color:var(--ink);font-weight:600">Assista ao vídeo, pense na melhor jogada quando o quiz aparecer, acerte o maior número de respostas e fique no topo do ranking.</p>
       <p class="sub"><b style="color:var(--ink)">Reviews de torneios e mesas finais com quiz.</b> Analisamos o seu torneio de graça e montamos um quiz com as principais dúvidas que encontramos nele. Tem fórum de dúvidas, coaches e uma comunidade para quem quer evoluir no poker. Não tem banca para jogar? Vamos buscar investidores para te estaquear e montar um time. E você ainda pode participar das promoções dos nossos parceiros afiliados.</p>
       <div class="acts"><a class="btn" href="#analise">Enviar meu torneio</a><a class="btn ghost" href="#videos">Ver Vídeos Quiz</a></div>
     </div>
@@ -530,10 +542,43 @@ function torneioForm(){return `
       <label class="small" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="autorizaStory" value="sim" required style="margin-top:4px"> <span>Autorizo a ThinktoMove a mostrar o meu nick, as minhas mãos e o meu Instagram nos stories e no vídeo de review.</span></label>
       <button class="btn" type="submit" style="justify-self:start">Enviar para análise</button><p class="status"></p>
     </form>`;}
+function tutorialTxt(){const t=S.tutTab||"ps";const r=(id,n)=>`<input type="radio" name="tut" id="tut-${id}" value="${id}"${t===id?" checked":""}>`;return `
+    <div class="panel tut" id="tutorial">
+      <span class="eyebrow">Tutorial</span>
+      <h3>Como pegar o TXT do seu torneio</h3>
+      <p class="muted small">Escolha a sua sala. São poucos passos, e você só precisa fazer a configuração uma vez.</p>
+      ${r("ps")}${r("gg")}${r("pt")}${r("ot")}
+      <div class="chips" role="group" aria-label="Escolha a sala"><label for="tut-ps">PokerStars</label><label for="tut-gg">GGPoker</label><label for="tut-pt">PokerTracker 4</label><label for="tut-ot">Outras salas</label></div>
+      <div class="tp tp-ps"><ol>
+        <li><b>Ative o salvamento (só uma vez).</b> No PokerStars, vá em <b>Configurações › Histórico de jogo › Histórico de mãos</b> (em inglês: Settings › Playing History › Hand History).</li>
+        <li>Marque <b>Salvar meu histórico de mãos</b> e, se aparecer, <b>Salvar em inglês</b>. Clique em aplicar. Atenção: só ficam salvas as mãos jogadas depois disso.</li>
+        <li><b>Depois do torneio, abra a pasta.</b> No Windows: <code>C:\\Users\\SeuNome\\AppData\\Local\\PokerStars\\HandHistory\\SeuNick</code>. No Mac, no Finder use <b>Ir › Ir para a pasta</b> e cole <code>~/Library/Application Support/PokerStars/HandHistory/SeuNick</code>.</li>
+        <li>Ache o arquivo <b>.txt</b> com o número ou o nome do torneio e arraste aqui embaixo.</li>
+      </ol></div>
+      <div class="tp tp-gg"><ol>
+        <li>O GGPoker não salva as mãos no computador. No app, abra o <b>PokerCraft</b>. Ele abre no navegador.</li>
+        <li>Escolha <b>Torneios</b>, coloque a data e clique em <b>Mostrar</b>.</li>
+        <li>Marque o torneio e clique em <b>Baixar histórico</b> (Download History).</li>
+        <li>Vem um arquivo <b>.zip</b>. Clique com o botão direito, <b>Extrair tudo</b>, e arraste os <b>.txt</b> aqui embaixo. Baixe logo depois do torneio, porque o PokerCraft só guarda alguns meses.</li>
+      </ol></div>
+      <div class="tp tp-pt"><ol>
+        <li>Abra o <b>PokerTracker 4</b> e clique em <b>Database › Export Hands</b>.</li>
+        <li>No topo da janela, clique em <b>Tournaments</b>.</li>
+        <li>Selecione o torneio e clique em <b>Export Hands</b>.</li>
+        <li>Escolha uma pasta e clique em <b>OK</b>. Arraste aqui embaixo os <b>.txt</b> que ele criou. O que tem "Summary" no nome é o resumo do torneio: pode mandar junto.</li>
+      </ol></div>
+      <div class="tp tp-ot"><ol>
+        <li><b>Usa PokerTracker ou Holdem Manager?</b> Exporte o torneio por lá. Veja a aba PokerTracker 4.</li>
+        <li><b>partypoker:</b> na área <b>My Game</b>, use <b>Export Hands</b> e escolha a data do torneio.</li>
+        <li><b>Outras salas</b> (888poker, WPT Global e outras): procure nas configurações a opção de <b>histórico de mãos</b> e ative o salvamento antes de jogar.</li>
+        <li><b>Não achou?</b> Abra o replayer da sala, copie as mãos e cole no campo de texto aqui embaixo.</li>
+      </ol></div>
+    </div>`;}
 V.analise=()=>`
 <section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Grátis</span><h2>Analisamos o seu torneio de graça</h2>
-  <p class="lead">Arraste os arquivos TXT do seu torneio (o histórico de mãos que a sala ou o PokerTracker salvam) ou cole o texto abaixo. A gente escolhe os spots mais legais, monta um quiz e grava um vídeo comentando.</p></div>
+  <p class="lead">Arraste os arquivos TXT do seu torneio (o histórico de mãos que a sala ou o PokerTracker salvam) ou cole o texto abaixo. Não sabe pegar o TXT? Veja o <a href="#tutorial">tutorial</a> logo abaixo. A gente escolhe os spots mais legais, monta um quiz e grava um vídeo comentando.</p></div>
+  ${tutorialTxt()}
   <div class="cols">
     <div class="panel">
       <h3>O que acontece depois</h3>
@@ -1005,6 +1050,7 @@ async function addTxt(list){const ok=[...list].filter(f=>/\.txt$/i.test(f.name)|
 document.addEventListener("dragover",e=>{const t=e.target.closest?.("#drop-txt");if(t){e.preventDefault();t.classList.add("over");}});
 document.addEventListener("dragleave",e=>{const t=e.target.closest?.("#drop-txt");if(t)t.classList.remove("over");});
 document.addEventListener("drop",e=>{const t=e.target.closest?.("#drop-txt");if(!t)return;e.preventDefault();t.classList.remove("over");addTxt(e.dataTransfer?.files||[]);});
+document.addEventListener("change",e=>{if(e.target.name==="tut")S.tutTab=e.target.value;});
 document.addEventListener("change",e=>{if(e.target.id==="t-files"){addTxt(e.target.files);e.target.value="";}});
 document.addEventListener("dragover",e=>{const d=e.target.closest?.("#drop");if(d){e.preventDefault();d.classList.add("over");}});
 document.addEventListener("dragleave",e=>{const d=e.target.closest?.("#drop");if(d)d.classList.remove("over");});
