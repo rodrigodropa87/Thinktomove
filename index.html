@@ -245,10 +245,12 @@ const S={db:null,user:null,assets:null,uid:null,editor:false,owner:false,ready:f
   membro:null,inbox:[],flt:{forumTipo:"Todos",ranking:"Geral",bib:"Todos",bibQ:"",videos:"Todos",forum:"Todas",grade:"Todas",inbox:"Todos"},painelTab:"recebidos",qdraft:[]};
 const PLANO_GRATIS_ATE="2027-02-03";
 const PLANOS={
- gratuito:{nome:"Gratuito",preco:0,itens:["Vídeos Quiz e ranking","Biblioteca de vídeos","Perguntar e corrigir spots no fórum","Análise grátis de torneio (fila normal)","Respostas gratuitas do fórum"]},
- basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Academy no Discord","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
+ gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Vídeos Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Perguntar e corrigir spots no fórum","Análise grátis de torneio (fila normal)","Respostas gratuitas do fórum"]},
+ basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Academy no Discord","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
  total:{nome:"Total",preco:60,itens:["Tudo do Básico","Todas as respostas pagas do fórum liberadas","Prioridade na análise dos seus torneios","Reviews completos (PT4) e aulas exclusivas","Desconto nas análises com coaches"]}};
 const planoDe=c=>PLANOS[c?.plano]?c.plano:"gratuito";
+const podeQuiz=()=>S.editor||planoDe(S.conta)!=="gratuito"||Date.now()<new Date(PLANO_GRATIS_ATE+"T23:59:59-03:00").getTime();
+const semPlanoQuiz=`Para participar dos quizzes, assine o plano Básico ou Total. <a href="#conta">Ver planos</a>`;
 function proxDia1(){const d=new Date();return d.getDate()<25?new Date(d.getFullYear(),d.getMonth(),25):new Date(d.getFullYear(),d.getMonth()+1,25);}
 const saldoDe=c=>(c?.lancamentos||[]).filter(l=>l.status!=="pago").reduce((s,l)=>s+(+l.valor||0),0);
 
@@ -513,7 +515,7 @@ V.video=id=>{
       const head=`<div class="acts" style="justify-content:space-between"><b>Pergunta ${i+1}${q.min?` · ${esc(q.min)}`:""}</b>${q.min&&blobUrl(v.assetUrl)?`<button type="button" class="btn sm ghost" data-act="seek" data-t="${minToSec(q.min)}">Ir para ${esc(q.min)}</button>`:at&&q.min?`<a class="small" href="${esc(at)}" target="_blank" rel="noopener">Ir para ${esc(q.min)} no vídeo</a>`:""}</div><p>${esc(q.q)}</p>`;
       if(answered&&sc.done){const best=maxPts(q);return `<div class="q">${head}<div class="opts">${q.o.map((o,j)=>`<div class="opt ${j===+k?(o.p===best?"ok":"bad"):(o.p===best?"ok":"")}">${L7[j]}. ${esc(o.t)}<span class="w">${o.p} pts</span></div>`).join("")}</div><p class="small">Você escolheu ${L7[k]} e fez <b>${q.o[k].p} pts</b>.</p>${q.exp?`<p class="muted small">${esc(q.exp)}</p>`:""}</div>`;}
       if(answered) return `<div class="q">${head}<div class="opts">${q.o.map((o,j)=>`<div class="opt ${j===+k?"sel":""}">${L7[j]}. ${esc(o.t)}</div>`).join("")}</div><p class="small muted">Resposta registrada: ${L7[k]}.</p></div>`;
-      if(!canSend()) return `<div class="q">${head}<div class="opts">${q.o.map((o,j)=>`<div class="opt">${L7[j]}. ${esc(o.t)}</div>`).join("")}</div><p class="small muted">${needLogin}</p></div>`;
+      if(!canSend()||!podeQuiz()) return `<div class="q">${head}<div class="opts">${q.o.map((o,j)=>`<div class="opt">${L7[j]}. ${esc(o.t)}</div>`).join("")}</div><p class="small muted">${canSend()?semPlanoQuiz:needLogin}</p></div>`;
       return `<form class="q" data-form="resp" data-id="${esc(v.id)}" data-i="${i}">${head}<div class="opts">${q.o.map((o,j)=>`<label class="opt"><input type="radio" name="r" value="${j}" required> ${L7[j]}. ${esc(o.t)}</label>`).join("")}</div><button class="btn sm grad" type="submit" style="justify-self:start">Confirmar resposta</button><p class="status"></p></form>`;}).join("");
   }
   return `<section class="band"><div class="wrap stack">
@@ -1222,13 +1224,13 @@ document.addEventListener("submit",async e=>{
       case "membro": if(d.instagram)d.instagram="@"+String(d.instagram).replace(/^@+/,"");await S.db.doc("membros/"+S.uid).set({...d,desde:S.membro?.desde||new Date().toISOString(),plano:"gratuito"});S.membro={...d};updateAcc();
         { const p=me(); if(p&&p.nome!==d.nick) await S.db.doc("pontos/"+S.uid).update({nome:d.nick}); }
         say("Perfil salvo.");toast("Bem-vindo à ThinktoMove");break;
-      case "resp": { const v=S.videos.find(x=>x.id===f.dataset.id);if(!v)break;const i=+f.dataset.i;const k=+(new FormData(f).get("r"));
+      case "resp": { if(!podeQuiz()){say(semPlanoQuiz);break;} const v=S.videos.find(x=>x.id===f.dataset.id);if(!v)break;const i=+f.dataset.i;const k=+(new FormData(f).get("r"));
         const cur=me()||{};const pv=cur.porVideo||{};const old=pv[v.id]?.resp||{};
         if(old[i]!==undefined&&old[i]!==null){say("Você já respondeu esta pergunta.");break;}
         const resp={...old,[i]:k};const sc=videoScore(v,{resp});
         await S.db.doc("pontos/"+S.uid).set({nome:S.membro?.nick||S.membro?.nome||cur.nome||"Jogador",inscrito:!!cur.inscrito,porVideo:{...pv,[v.id]:{resp,pts:sc.pts}}});
         toast(`Resposta ${L7[k]} registrada`);break;}
-      case "prova": { const v=S.videos.find(x=>x.id===f.dataset.id);if(!v)break;const qs=v.perguntas||[];
+      case "prova": { if(!podeQuiz()){say(semPlanoQuiz);break;} const v=S.videos.find(x=>x.id===f.dataset.id);if(!v)break;const qs=v.perguntas||[];
         const resp=qs.map((_,i)=>+(new FormData(f).get("q"+i)));let pts=0,ac=0;qs.forEach((q,i)=>{if(resp[i]===+q.a){pts+=+q.pts||0;ac++;}});
         const cur=me()||{};const pv={...(cur.porVideo||{}),[v.id]:{pts,acertos:ac,resp}};
         const tot=Object.values(pv).reduce((s,x)=>s+(x.pts||0),0),acs=Object.values(pv).reduce((s,x)=>s+(x.acertos||0),0);
