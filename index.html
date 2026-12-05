@@ -918,7 +918,7 @@ function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,
     <div><span class="muted small">Seu saldo</span><div class="countdown">${tmf(t.saldo)}</div><p class="tiny">1 TM Money = R$ 1,00. Use para comprar respostas no fórum. O saldo das suas vendas pode ser sacado em reais todo dia 25, via PIX.</p></div>
     <h3>Comprar TM Money</h3>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px">${[20,50,100,200].map(n=>`<button class="btn ghost" type="button" disabled style="flex-direction:column;min-height:64px;gap:0"><b>${n} TM</b><span class="tiny">${brl(tmPreco(n))}</span></button>`).join("")}</div>
-    <p class="tiny">Preço com taxa de serviço de 5% (ex.: 50 TM Money + R$ 2,50 = R$ 52,50). O pagamento por PIX automático está sendo ligado e chega em breve.</p>
+    <p class="tiny">Valores já com a taxa de serviço. O pagamento por PIX automático está sendo ligado e chega em breve.</p>
     <h3>Extrato</h3>
     ${t.lanc.length?`<div class="tblw"><table><thead><tr><th>Data</th><th>O quê</th><th class="num">TM Money</th></tr></thead><tbody>${t.lanc.map(l=>`<tr><td>${fmtDate(l.criado_em)}</td><td>${esc(TIPO[l.tipo]||l.tipo)}${l.descricao&&l.descricao!==TIPO[l.tipo]?` <span class="tiny">${esc(l.descricao)}</span>`:""}</td><td class="num">${+l.valor>0?"+":""}${Number(l.valor).toLocaleString("pt-BR",{minimumFractionDigits:2})}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted small">Nenhuma movimentação ainda.</p>`}
   </div>`;}
