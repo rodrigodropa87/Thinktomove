@@ -245,11 +245,12 @@ const S={db:null,user:null,assets:null,uid:null,editor:false,owner:false,ready:f
   membro:null,inbox:[],flt:{forumTipo:"Todos",ranking:"Geral",bib:"Todos",bibQ:"",videos:"Todos",forum:"Todas",grade:"Todas",inbox:"Todos"},painelTab:"recebidos",qdraft:[]};
 const PLANO_GRATIS_ATE="2027-02-03";
 const PLANOS={
- gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Vídeos Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Perguntar e corrigir spots no fórum","Análise grátis de torneio (fila normal)","Respostas gratuitas do fórum"]},
- basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Academy no Discord","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
- total:{nome:"Total",preco:60,itens:["Tudo do Básico","Todas as respostas pagas do fórum liberadas","Prioridade na análise dos seus torneios","Reviews completos (PT4) e aulas exclusivas","Desconto nas análises com coaches"]}};
+ gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Vídeos Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)"]},
+ basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Academy no Discord","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
+ total:{nome:"Total",preco:100,itens:["Tudo do Básico","Acesso total: assista e veja tudo, inclusive as respostas pagas do fórum","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
 const planoDe=c=>PLANOS[c?.plano]?c.plano:"gratuito";
 const podeQuiz=()=>S.editor||planoDe(S.conta)!=="gratuito"||Date.now()<new Date(PLANO_GRATIS_ATE+"T23:59:59-03:00").getTime();
+const semPlanoForum=`Para perguntar e comentar no fórum, assine o plano Básico ou Total. <a href="#conta">Ver planos</a>`;
 const semPlanoQuiz=`Para participar dos quizzes, assine o plano Básico ou Total. <a href="#conta">Ver planos</a>`;
 function proxDia1(){const d=new Date();return d.getDate()<25?new Date(d.getFullYear(),d.getMonth(),25):new Date(d.getFullYear(),d.getMonth()+1,25);}
 const saldoDe=c=>(c?.lancamentos||[]).filter(l=>l.status!=="pago").reduce((s,l)=>s+(+l.valor||0),0);
@@ -1205,7 +1206,7 @@ document.addEventListener("submit",async e=>{
       case "contato": case "team": case "academy": case "plataforma": case "coach-candidato":
         await sendInbox(kind,d);live().reset();say({team:"Pedido recebido. A equipe vai falar com você.",plataforma:"Proposta recebida. Respondemos em breve.",academy:"Candidatura recebida. Nos vemos no Discord."}[kind]||"Mensagem enviada.");break;
       case "coach-pedido": await sendInbox(kind,{...d,coach:f.dataset.coach});live().reset();say("Pedido enviado. A equipe faz a ponte com o coach.");break;
-      case "resposta": { const q=S.perguntas.find(x=>x.id===f.dataset.id);
+      case "resposta": { if(!podeQuiz()){say(semPlanoForum);break;} const q=S.perguntas.find(x=>x.id===f.dataset.id);
         if(!safeUrl(d.url)){say("O link precisa começar com https://");break;}
         await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
       case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
@@ -1217,7 +1218,7 @@ document.addEventListener("submit",async e=>{
         S.pendingFile=null;
         if(S.editor){S.prefill={...info,tipo:info.tipoConteudo};S.qdraft=[];S.painelTab="videos";location.hash="#painel";break;}
         await sendInbox("video",info);live().reset();const fn=$("#ev-fname");if(fn)fn.textContent="Arquivos até 20 MB. Vídeos maiores: use o link abaixo.";say("Vídeo enviado. Ele aparece no site depois que a equipe aprovar.");break;}
-      case "pergunta": { const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null; }
+      case "pergunta": { if(!podeQuiz()){say(semPlanoForum);break;} const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null; }
         if(S.editor){await S.db.doc("perguntas/"+newId()).set({...d,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",criadaEm:new Date().toISOString()});live().reset();say("Pergunta publicada.");break;}
         await sendInbox("pergunta",{...d,nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();say("Pergunta enviada. Ela aparece aqui depois que a equipe aprovar.");break;
       case "grade": await sendInbox("grade",{...d,valor:+d.valor||0,markup:+d.markup||1,percentual:+d.percentual||0});say("Anúncio enviado. Ele entra na grade depois que a equipe aprovar.");break;
