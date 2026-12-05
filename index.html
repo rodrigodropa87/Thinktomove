@@ -248,7 +248,7 @@ const PLANOS={
  gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Vídeos Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
  basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
  total:{nome:"Total",preco:100,itens:["Tudo do Básico","Membro VIP no Discord","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
-const planoDe=c=>PLANOS[c?.plano]&&!(c?.plano_ate&&new Date(c.plano_ate)<new Date())?c.plano:"gratuito";
+const planoDe=c=>{if(PLANOS[c?.plano]&&!(c?.plano_ate&&new Date(c.plano_ate)<new Date()))return c.plano;return PLANOS[c?.vitalicio]?c.vitalicio:"gratuito";};
 const podeQuiz=()=>S.editor||planoDe(S.conta)!=="gratuito";
 const semPlanoForum=`Para perguntar e comentar no fórum, assine o plano Básico ou Total. <a href="#conta">Ver planos</a>`;
 const semPlanoQuiz=`Para participar dos quizzes, assine o plano Básico ou Total. <a href="#conta">Ver planos</a>`;
@@ -1047,7 +1047,7 @@ V.painel=()=>{
     <div class="stack" style="gap:12px">${S.admMembros?ms.length?ms.map(m=>{const c=contas[m.id]||{};const pend=(c.lancamentos||[]).filter(l=>l.status!=="pago");return `<div class="li">
       <div class="acts" style="justify-content:space-between"><b>${esc(m.nome||"Membro")}${m.nick?` <span class="tiny">(${esc(m.nick)})</span>`:""}${m.instagram?` <span class="tiny">${esc(m.instagram)}</span>`:""}${m.whatsapp?` <span class="tiny">WhatsApp ${esc(m.whatsapp)}</span>`:""}</b><span class="price">${brl(saldoDe(c))}</span></div>
       <span class="tiny">${esc(m.email||"")} · PIX: ${m.pix?(m.pixTipo?esc(m.pixTipo)+" ":"")+esc(m.pix):"não cadastrado"}</span>
-      <div class="acts"><label class="small" for="pl-${esc(m.id)}">Plano</label><select id="pl-${esc(m.id)}" data-plano-uid="${esc(m.id)}" style="max-width:200px">${Object.entries(PLANOS).map(([k,p])=>`<option value="${k}" ${k===planoDe(c)?"selected":""}>${p.nome}${p.preco?" · "+brl(p.preco):""}</option>`).join("")}</select></div>
+      <div class="acts"><label class="small" for="pl-${esc(m.id)}">Plano</label><select id="pl-${esc(m.id)}" data-plano-uid="${esc(m.id)}" style="max-width:200px">${Object.entries(PLANOS).map(([k,p])=>`<option value="${k}" ${k===planoDe(c)?"selected":""}>${p.nome}${p.preco?" · vitalício":""}</option>`).join("")}</select>${c.vitalicio?`<span class="badge g">Vitalício</span>`:""}</div>
       ${pend.length?`<ul class="small muted" style="margin:0;padding-left:18px">${pend.map(l=>`<li>${fmtDate(l.data)} · ${esc(l.desc)} · ${brl(l.valor)}</li>`).join("")}</ul>`:""}
       <form class="acts" data-form="adm-lanc" data-id="${esc(m.id)}"><input name="desc" required maxlength="120" placeholder="Ex.: Resposta paga no fórum" aria-label="Descrição" style="flex:1 1 220px"><input name="valor" type="number" step="0.01" required placeholder="Valor R$" aria-label="Valor" style="max-width:130px"><button class="btn sm" type="submit">Adicionar ao saldo</button><p class="status"></p></form>
       ${pend.length?`<div class="acts"><button class="btn sm grad" data-act="pagar" data-uid="${esc(m.id)}">Marcar ${brl(saldoDe(c))} como pago</button></div>`:""}
@@ -1169,7 +1169,7 @@ document.addEventListener("dragleave",e=>{const d=e.target.closest?.("#drop");if
 document.addEventListener("drop",e=>{const d=e.target.closest?.("#drop");if(!d)return;e.preventDefault();d.classList.remove("over");const fi=$("#ev-file");const f=e.dataTransfer?.files?.[0];if(fi&&f){const dt=new DataTransfer();dt.items.add(f);fi.files=dt.files;fi.dispatchEvent(new Event("change",{bubbles:true}));}});
 document.addEventListener("change",e=>{if(e.target.id==="ev-file"){const f=e.target.files[0];S.pendingFile=f||null;const fn=$("#ev-fname");if(fn&&f)fn.textContent=`${f.name} · ${(f.size/1048576).toFixed(1)} MB${f.size>20*1048576?" · grande demais, use um link":""}`;}});
 document.addEventListener("change",async e=>{const uid=e.target.dataset?.planoUid;if(!uid)return;const c=(S.admContas||{})[uid]||{};
-  try{await S.db.doc("contas/"+uid).set({...c,plano:e.target.value});await loadSaldos();toast("Plano atualizado");}catch{toast("Não foi possível salvar.");}});
+  try{const{plano_ate,...rest}=c;const v=e.target.value;await S.db.doc("contas/"+uid).set({...rest,plano:v,vitalicio:v==="gratuito"?null:v});await loadSaldos();toast(v==="gratuito"?"Plano removido":"Plano "+PLANOS[v].nome+" vitalício ativado");}catch{toast("Não foi possível salvar.");}});
 document.addEventListener("change",e=>{if(e.target.id==="flt-forum"){S.flt.forum=e.target.value;render();}});
 document.addEventListener("change",e=>{if(e.target.id==="flt-inbox"){S.flt.inbox=e.target.value;render();}});
 function bibFilter(){const g=document.getElementById("bib-grid");if(!g)return;const q=(S.flt.bibQ||"").trim().toLowerCase().split(/\s+/).filter(Boolean);let n=0;
