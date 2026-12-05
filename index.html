@@ -285,6 +285,13 @@ const TTM=(()=>{if(!sb)return null;
       return{id:async()=>u.id,email:u.email,canEdit:isAdm,isOwner:isAdm};}
     return null;}};})();
 if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")location.reload();});
+const tmf=v=>Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})+" TM Money";
+const TM_TAXA=0.05;const tmPreco=n=>Math.round(n*(1+TM_TAXA)*100)/100;
+async function rpc(fn,args){if(!sb)throw new Error("offline");const{data,error}=await sb.rpc(fn,args||{});if(error)throw error;return data;}
+async function loadTM(){if(!sb||!S.uid||window.claude?.use)return;
+  try{const[c,l,d]=await Promise.all([sb.from("tm_carteiras").select("saldo").eq("user_id",S.uid).maybeSingle(),sb.from("tm_lancamentos").select("valor,tipo,descricao,criado_em").eq("user_id",S.uid).order("criado_em",{ascending:false}).limit(50),sb.from("tm_desbloqueios").select("resposta_id").eq("user_id",S.uid)]);
+    S.tm={saldo:+(c.data?.saldo||0),lanc:l.data||[]};S.desbl=new Set((d.data||[]).map(x=>x.resposta_id));}catch{S.tm=S.tm||{saldo:0,lanc:[]};}
+  render();}
 async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+"/?entrar=1"}});if(error)throw error;}
 
 /* ---------- data ---------- */
@@ -305,6 +312,7 @@ async function boot(){
   PUB.forEach(c=>{let first=true;d.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>({id:x.id,...x.data()}));if(first&&!s.metadata.fromCache){first=false;done();}render();},()=>{if(first){first=false;done();}render();});});
   let f2=true;d.doc("config/site").onSnapshot(s=>{S.config=s.exists?s.data():{};if(f2&&!s.metadata.fromCache){f2=false;done();}render();},()=>{if(f2){f2=false;done();}});
   if(S.uid){try{const m=await d.doc("membros/"+S.uid).get();S.membro=m.exists?m.data():null;}catch{} updateAcc();render();
+    loadTM();
     try{d.doc("contas/"+S.uid).onSnapshot(x=>{S.conta=x.exists?x.data():null;render();},()=>{});}catch{}}
 }
 function updateAcc(){const a=$("#nav-conta");a.textContent=S.membro?("Olá, "+(S.membro.nick||S.membro.nome||"membro").split(" ")[0]):S.uid?"Minha conta":"Entrar";}
@@ -680,13 +688,13 @@ V.forum=()=>{
     const ans=S.respostas.filter(r=>r.perguntaId===q.id);
     return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
       <h3>${esc(q.titulo)}</h3>${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
-      ${ans.map(r=>{const link=safeUrl(r.url);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}</b><span class="price">${+r.preco?brl(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
-        ${link&&(membro||!+r.preco||S.editor)?`<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">Assistir resposta</a>`:`<a class="btn sm ghost" href="#conta">${+r.preco?"Entre como membro para assistir":"Entre para assistir"}</a>`}</div>`;}).join("")}
+      ${ans.map(r=>{const link=safeUrl(r.url);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}</b><span class="price">${+r.preco?tmf(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
+        ${!+r.preco&&link?`<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">Assistir resposta</a>`:!+r.preco?"":!S.uid?`<a class="btn sm ghost" href="#conta">Entre para comprar com TM Money</a>`:(S.editor||r.autor===S.uid||S.desbl?.has(r.id)||planoDe(S.conta)==="total")?`<button class="btn sm" type="button" data-act="tm-ver" data-id="${esc(r.id)}">Assistir resposta</button>`:`<button class="btn sm grad" type="button" data-act="tm-comprar" data-id="${esc(r.id)}" data-preco="${+r.preco}">Comprar por ${tmf(r.preco)}</button>`}</div>`;}).join("")}
       ${S.editor&&(S.owner||q.autor===S.uid)?`<div class="acts"><button class="btn sm danger" data-act="del-pergunta" data-id="${esc(q.id)}">Remover pergunta</button></div>`:""}
       <details><summary>Responder em vídeo</summary>
         <form data-form="resposta" data-id="${esc(q.id)}" style="margin-top:12px">
           <div class="two"><div class="fld"><label for="r-u-${esc(q.id)}">Link do vídeo da resposta</label><input id="r-u-${esc(q.id)}" name="url" type="url" required placeholder="https://youtube.com/..."></div>
-          <div class="fld"><label for="r-p-${esc(q.id)}">Valor para assistir (R$)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"></div></div>
+          <div class="fld"><label for="r-p-${esc(q.id)}">Valor para assistir (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"></div></div>
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
           <button class="btn sm" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
         </form></details>
@@ -898,12 +906,22 @@ V.conta=()=>{
       <div class="two"><div class="fld"><label for="m-pixt">Tipo da chave PIX</label><select id="m-pixt" name="pixTipo">${["CPF", "CNPJ", "E-mail", "Celular", "Chave aleatória"].map(t=>`<option${(m?.pixTipo||"CPF")===t?" selected":""}>${t}</option>`).join("")}</select></div><div class="fld"><label for="m-pix">Chave PIX (para receber o seu saldo)</label><input id="m-pix" name="pix" maxlength="120" value="${esc(m?.pix||"")}" placeholder="Digite a sua chave"></div></div>
       <button class="btn" type="submit" style="justify-self:start">${m?"Salvar":"Criar conta"}</button><p class="status"></p>
     </form>
-    ${meuPainel()}
+    ${tmPainel()}${meuPainel()}
     <div class="acts">${S.email?`<span class="tiny">Conectado como ${esc(S.email)}</span>`:""}${sb&&!window.claude?.use?`<button class="btn sm ghost" type="button" id="sair">Sair</button>`:""}</div>
   </div>
   <div class="head"><span class="eyebrow">Planos</span><h3>Escolha o seu nível</h3><p class="muted small">Todos os planos estão liberados de graça até ${ate}. Depois, você escolhe o seu.</p></div>
   <div class="grid">${Object.entries(PLANOS).map(([k,p])=>`<div class="panel">${k===planoDe(S.conta)?`<span class="badge g">Seu plano</span>`:k==="total"?`<span class="badge">Acesso total</span>`:""}<h3>${p.nome}</h3><p class="price">${p.preco?brl(p.preco)+" por mês":"Grátis"}</p><ul class="muted small" style="margin:0;padding-left:18px;display:grid;gap:6px">${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>
 </div></section>`;};
+function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,lanc:[]};
+  const TIPO={compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste"};
+  return `<div class="panel"><span class="eyebrow">Carteira</span>
+    <div><span class="muted small">Seu saldo</span><div class="countdown">${tmf(t.saldo)}</div><p class="tiny">1 TM Money = R$ 1,00. Use para comprar respostas no fórum. Quem vende recebe 80% de cada venda e pode sacar em reais todo dia 1º, via PIX.</p></div>
+    <h3>Comprar TM Money</h3>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px">${[20,50,100,200].map(n=>`<button class="btn ghost" type="button" disabled style="flex-direction:column;min-height:64px;gap:0"><b>${n} TM</b><span class="tiny">${brl(tmPreco(n))}</span></button>`).join("")}</div>
+    <p class="tiny">Preço com taxa de serviço de 5% (ex.: 50 TM Money + R$ 2,50 = R$ 52,50). O pagamento por PIX automático está sendo ligado e chega em breve.</p>
+    <h3>Extrato</h3>
+    ${t.lanc.length?`<div class="tblw"><table><thead><tr><th>Data</th><th>O quê</th><th class="num">TM Money</th></tr></thead><tbody>${t.lanc.map(l=>`<tr><td>${fmtDate(l.criado_em)}</td><td>${esc(TIPO[l.tipo]||l.tipo)}${l.descricao&&l.descricao!==TIPO[l.tipo]?` <span class="tiny">${esc(l.descricao)}</span>`:""}</td><td class="num">${+l.valor>0?"+":""}${Number(l.valor).toLocaleString("pt-BR",{minimumFractionDigits:2})}</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted small">Nenhuma movimentação ainda.</p>`}
+  </div>`;}
 function meuPainel(){const c=S.conta;const pl=PLANOS[planoDe(c)];const saldo=saldoDe(c);const ls=(c?.lancamentos||[]).slice().sort((a,b)=>String(b.data).localeCompare(String(a.data)));
   return `<div class="panel"><span class="eyebrow">Meu painel</span>
     <div class="acts" style="justify-content:space-between"><span class="badge g">Plano ${pl.nome}</span><span class="tiny">${pl.preco?brl(pl.preco)+"/mês":"grátis"}</span></div>
@@ -1087,7 +1105,7 @@ document.addEventListener("click",async e=>{
   else if(a==="status"){await S.db.doc(`inbox/${b.dataset.uid}/itens/${b.dataset.id}`).update({status:b.dataset.st});const i=S.inbox.find(x=>x.id===b.dataset.id);if(i)i.status=b.dataset.st;render();}
   else if(a==="aprovar"){const i=S.inbox.find(x=>x.id===b.dataset.id);if(!i)return;b.disabled=true;
     const now=new Date().toISOString();
-    if(i.tipo==="resposta") await S.db.doc("respostas/"+i.id).set({perguntaId:i.perguntaId,autorNome:i.nome||"",url:i.url,preco:+i.preco||0,resumo:i.resumo||"",aprovadaEm:now});
+    if(i.tipo==="resposta"){const pr=+i.preco||0;if(sb&&!window.claude?.use)await rpc("tm_publicar_resposta",{p_id:i.id,p_autor:i._uid,p_preco:pr,p_url:i.url});await S.db.doc("respostas/"+i.id).set({perguntaId:i.perguntaId,autorNome:i.nome||"",autor:i._uid,url:pr?"":i.url,preco:pr,resumo:i.resumo||"",aprovadaEm:now});}
     else if(i.tipo==="pergunta") await S.db.doc("perguntas/"+i.id).set({titulo:i.titulo||"",categoria:i.categoria||"Outros",texto:i.texto||"",tipoPost:i.tipoPost||"pergunta",videoId:i.videoId||"",videoTitulo:i.videoTitulo||"",minuto:i.minuto||"",autor:i._uid,autorNome:i.nome||"Jogador",criadaEm:now});
     else if(i.tipo==="grade") await S.db.doc("grade/"+i._uid).set({nome:i.nome||"",plataforma:i.plataforma||"",contato:i.contato||"",grade:i.grade||"",valor:+i.valor||0,markup:+i.markup||1,percentual:+i.percentual||0,obs:i.obs||"",atualizadoEm:now});
     else if(i.tipo==="grade-remover") await S.db.doc("grade/"+i._uid).delete();
@@ -1121,6 +1139,15 @@ document.addEventListener("submit",async e=>{const f=e.target.closest?.("#login-
   try{await entrarEmail(em);st.textContent="Pronto! Abra o seu e-mail e clique no link para entrar.";}
   catch(err){btn.disabled=false;st.textContent=/rate|limit|seconds/i.test(String(err?.message))?"Muitos pedidos seguidos. Espere um minuto e tente de novo.":"Não foi possível enviar agora. Confira o e-mail e tente de novo.";}});
 document.addEventListener("click",async e=>{if(e.target.closest?.("#sair")){await sb.auth.signOut();}});
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act=tm-ver],[data-act=tm-comprar]");if(!b)return;e.preventDefault();
+  const id=b.dataset.id,compra=b.dataset.act==="tm-comprar";
+  if(compra&&b.dataset.armed!=="1"){const p=+b.dataset.preco;if((S.tm?.saldo||0)<p){toast("Saldo insuficiente. Compre TM Money em Minha conta.");return;}b.dataset.armed="1";b.textContent=`Confirmar: pagar ${tmf(p)}`;return;}
+  b.disabled=true;const w=window.open("","_blank");
+  try{const url=await rpc(compra?"tm_comprar_resposta":"tm_link_resposta",{p_id:id});const u=safeUrl(url);
+    if(!u){w&&w.close();toast("Não foi possível abrir esta resposta.");b.disabled=false;return;}
+    if(w)w.location.href=u;else location.href=u;
+    if(compra){toast("Compra feita. Bom estudo!");await loadTM();}else b.disabled=false;}
+  catch(err){w&&w.close();b.disabled=false;b.dataset.armed="";toast(/saldo/i.test(String(err?.message))?"Saldo insuficiente. Compre TM Money em Minha conta.":"Não foi possível agora. Tente de novo.");if(compra)render();}});
 document.addEventListener("submit",async e=>{
   const f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();
   const kind=f.dataset.form;const st=f.querySelector(".status");const btn=f.querySelector("button[type=submit]");
