@@ -5,13 +5,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Single dark look by choice: black and white UI over a purple + orange blended ground, faint neural network on a canvas behind.
+/* Single dark look by choice: black and white UI with neon purple accents over a black ground, faint neural network on a canvas behind.
    Layout: sticky nav with tabs (hash routes), one view at a time, max 1200px column. */
 :root{color-scheme:dark;
   --ink:#ffffff; --mute:rgba(255,255,255,.72); --faint:rgba(255,255,255,.5); --line:rgba(255,255,255,.16);
   --black:#0a0710; --panel:rgba(8,6,12,.62); --panel-2:rgba(255,255,255,.06);
-  --violet:#a855f7; --orange:#f97316; --amber:#fb923c; --ok:#4ade80; --bad:#f87171;
-  --grad:linear-gradient(90deg,var(--violet),var(--orange));
+  --violet:#b026ff; --orange:#c77dff; --amber:#d8a6ff; --ok:#4ade80; --bad:#f87171;
+  --grad:linear-gradient(90deg,#9d00ff,#c77dff 60%,#f3e8ff);
 }
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
@@ -19,10 +19,10 @@
 html{scroll-padding-top:76px}
 body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;
   background:
-    radial-gradient(60% 50% at 12% 8%,rgba(124,58,237,.55),transparent 70%),
-    radial-gradient(55% 45% at 92% 22%,rgba(249,115,22,.42),transparent 70%),
-    radial-gradient(70% 55% at 30% 75%,rgba(168,85,247,.30),transparent 70%),
-    radial-gradient(60% 50% at 85% 95%,rgba(251,146,60,.28),transparent 70%),
+    radial-gradient(60% 50% at 12% 8%,rgba(157,0,255,.30),transparent 70%),
+    radial-gradient(55% 45% at 92% 22%,rgba(176,38,255,.18),transparent 70%),
+    radial-gradient(70% 55% at 30% 75%,rgba(120,0,200,.16),transparent 70%),
+    radial-gradient(60% 50% at 85% 95%,rgba(176,38,255,.14),transparent 70%),
     var(--black);
   background-attachment:fixed}
 #neural{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
@@ -45,7 +45,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgb
 .nav{display:flex;align-items:center;gap:16px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1232px;margin:0 auto}
 .logo{font:800 26px "Barlow Condensed",sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
 .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.dot{width:20px;height:20px;border-radius:50%;background:var(--grad);box-shadow:0 0 14px rgba(249,115,22,.5)}
+.dot{width:20px;height:20px;border-radius:50%;background:var(--grad);box-shadow:0 0 16px rgba(176,38,255,.85)}
 .nav nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
 .nav nav a{text-decoration:none;padding:9px 10px;border-radius:8px;font-weight:600;color:var(--mute);white-space:nowrap;font-size:15px}
 .nav nav a:hover{color:var(--ink);background:var(--panel-2)}
@@ -87,7 +87,7 @@ a.tile:hover{border-color:rgba(255,255,255,.45)}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px Barlow;cursor:pointer}
 .chip[aria-pressed=true]{background:var(--ink);color:#0a0710}
 /* videos */
-.thumb{aspect-ratio:16/9;max-width:100%;border-radius:10px;position:relative;background:linear-gradient(135deg,rgba(124,58,237,.6),rgba(249,115,22,.5)),#120c18;display:grid;place-items:center;text-decoration:none}
+.thumb{aspect-ratio:16/9;max-width:100%;border-radius:10px;position:relative;background:linear-gradient(135deg,rgba(157,0,255,.55),rgba(20,10,30,.9)),#0a0710;display:grid;place-items:center;text-decoration:none}
 .play{width:54px;height:54px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 .play::after{content:"";border-left:17px solid #0a0710;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
 .thumb .tl{position:absolute;left:10px;bottom:8px;background:rgba(0,0,0,.65);padding:2px 8px;border-radius:5px;font-size:13px;font-weight:600}
@@ -98,12 +98,12 @@ th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vert
 th{font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pos{font:800 20px "Barlow Condensed"}
-tr.me td{background:rgba(249,115,22,.12)}
+tr.me td{background:rgba(176,38,255,.14)}
 /* quiz */
 .q{display:grid;gap:10px;padding:16px 0;border-bottom:1px solid var(--line)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .opt{display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:rgba(0,0,0,.35);cursor:pointer;font-weight:600}
-.opt input{accent-color:#f97316}
+.opt input{accent-color:#b026ff}
 .orow{display:grid;grid-template-columns:24px minmax(0,1fr) 96px auto;gap:8px;align-items:center}
 .orow b{font-family:"Barlow Condensed";font-size:20px}
 .opt .w{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
@@ -144,7 +144,7 @@ details[open]>summary::before{content:"– "}
 .qb{border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
 .drop{border:2px dashed rgba(255,255,255,.4);border-radius:16px;padding:32px 16px;text-align:center;display:grid;gap:10px;justify-items:center;cursor:pointer;background:rgba(0,0,0,.3)}
 #drop-txt{padding:22px 16px}#drop-txt b{font-size:20px}
-.drop.over{border-color:var(--orange);background:rgba(249,115,22,.12)}
+.drop.over{border-color:var(--orange);background:rgba(176,38,255,.12)}
 .drop b{font:800 24px "Barlow Condensed"}
 video.player{width:100%;max-width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#fff;color:#0a0710;padding:10px 16px;border-radius:10px;font-weight:700;z-index:20}
@@ -208,7 +208,7 @@ $("#yr").textContent=new Date().getFullYear();
     for(const p of nodes){if(!still){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;}}
     for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<LINK){ctx.strokeStyle=`rgba(255,255,255,${(1-d/LINK)*.13})`;ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}}
     for(const p of nodes){ctx.fillStyle="rgba(255,255,255,.35)";ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();}
-    if(!still){if(Math.random()<.04&&pulses.length<6){const a=nodes[Math.random()*nodes.length|0];const near=nodes.filter(b=>b!==a&&Math.hypot(a.x-b.x,a.y-b.y)<LINK);if(near.length)pulses.push({a,b:near[Math.random()*near.length|0],t:0,c:Math.random()<.5?"249,115,22":"168,85,247"});}
+    if(!still){if(Math.random()<.04&&pulses.length<6){const a=nodes[Math.random()*nodes.length|0];const near=nodes.filter(b=>b!==a&&Math.hypot(a.x-b.x,a.y-b.y)<LINK);if(near.length)pulses.push({a,b:near[Math.random()*near.length|0],t:0,c:Math.random()<.5?"176,38,255":"216,166,255"});}
       pulses=pulses.filter(q=>q.t<=1);for(const q of pulses){q.t+=.02;const x=q.a.x+(q.b.x-q.a.x)*q.t,y=q.a.y+(q.b.y-q.a.y)*q.t;const g=ctx.createRadialGradient(x,y,0,x,y,8);g.addColorStop(0,`rgba(${q.c},.7)`);g.addColorStop(1,`rgba(${q.c},0)`);ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,8,0,7);ctx.fill();}
       requestAnimationFrame(frame);}}
   size();addEventListener("resize",()=>{size();if(still)frame();});frame();
@@ -279,8 +279,9 @@ V.inicio=()=>`
   <div class="hero">
     <div class="head" style="gap:18px">
       <span class="eyebrow">Move do Mestre</span>
-      <h1>Assista à mão. Pense no move. Suba no ranking.</h1>
-      <p class="sub">Reviews de torneios e mesas finais com quiz, análise grátis do seu torneio, fórum de dúvidas, coaches e uma comunidade para quem quer evoluir e ser investido.</p>
+      <h1>Assista à mão. Pense no move. Suba no rank.</h1>
+      <p class="sub" style="color:var(--ink);font-weight:600">Veja a mão, pense no que deve ser feito, acerte e suba no rank.</p>
+      <p class="sub"><b style="color:var(--ink)">Reviews de torneios e mesas finais com quiz.</b> Analisamos o seu torneio de graça e montamos um quiz com as principais dúvidas que encontramos nele. Tem fórum de dúvidas, coaches e uma comunidade para quem quer evoluir no poker. Não tem banca para jogar? Vamos buscar investidores para te estaquear e montar um time. E você ainda pode participar das promoções dos nossos parceiros afiliados.</p>
       <div class="acts"><a class="btn" href="#analise">Enviar meu torneio</a><a class="btn ghost" href="#videos">Ver Vídeos Quiz</a></div>
     </div>
     <div class="panel">
