@@ -295,7 +295,7 @@ async function loadTM(){if(!sb||!S.uid||window.claude?.use)return;
   try{const[c,l,d]=await Promise.all([sb.from("tm_carteiras").select("saldo").eq("user_id",S.uid).maybeSingle(),sb.from("tm_lancamentos").select("valor,tipo,descricao,criado_em").eq("user_id",S.uid).order("criado_em",{ascending:false}).limit(50),sb.from("tm_desbloqueios").select("resposta_id").eq("user_id",S.uid)]);
     S.tm={saldo:+(c.data?.saldo||0),lanc:l.data||[]};S.desbl=new Set((d.data||[]).map(x=>x.resposta_id));
     const sq=await sb.from("tm_saques").select("id,valor,status,criado_em,user_id,nome,pix_tipo,pix").order("criado_em",{ascending:false}).limit(100);
-    const all=sq.data||[];S.tm.saques=all.filter(x=>x.user_id===S.uid);S.tm.aprovar=S.editor?all.filter(x=>x.status==="pendente"):[];}catch{S.tm=S.tm||{saldo:0,lanc:[]};}
+    const all=sq.data||[];try{S.tm.reviews=planoDe(S.conta)==="total"?await rpc("tm_reviews_restantes"):0;}catch{S.tm.reviews=0;}S.tm.saques=all.filter(x=>x.user_id===S.uid);S.tm.aprovar=S.editor?all.filter(x=>x.status==="pendente"):[];}catch{S.tm=S.tm||{saldo:0,lanc:[]};}
   render();}
 async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+"/?entrar=1"}});if(error)throw error;}
 
@@ -600,6 +600,7 @@ function torneioForm(){return `
       <div class="two"><div class="fld"><label for="t-torneio">Torneio</label><input id="t-torneio" name="torneio" maxlength="120" placeholder="Ex.: Domingo $11 Bounty"></div>
       <div class="fld"><label for="t-res">Como foi</label><select id="t-res" name="resultado"><option>Caí antes do ITM</option><option>Fiz ITM</option><option>Mesa final</option><option>Campeão</option></select></div></div>
       <div class="fld"><label for="t-texto">Ou cole o texto do torneio</label><textarea id="t-texto" name="texto" class="hh" maxlength="200000" placeholder="Cole aqui o histórico de mãos do torneio..."></textarea><span class="tiny">Você pode usar os arquivos, o texto colado ou os dois.</span></div>
+      ${planoDe(S.conta)==="total"&&!S.editor?`<label class="small" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="usarReview" value="sim" ${(S.tm?.reviews||0)<1?"disabled":""} style="margin-top:4px"> <span><b>Usar 1 dos meus reviews do plano Total</b> (com prioridade). Restam <b>${S.tm?.reviews??"…"}</b> de 5 neste período.</span></label>`:""}
       <div class="fld"><label for="t-duv">Alguma mão te deixou na dúvida? (opcional)</label><textarea id="t-duv" name="duvida" rows="3" maxlength="1500"></textarea></div>
       <label class="small" style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" name="autorizaStory" value="sim" required style="margin-top:4px"> <span>Autorizo a ThinktoMove a mostrar o meu nick, as minhas mãos e o meu Instagram nos stories e no vídeo de review.</span></label>
       <button class="btn" type="submit" style="justify-self:start">Enviar para análise</button><p class="status"></p>
@@ -955,6 +956,7 @@ function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,
       <textarea readonly rows="3" style="font:12px ui-monospace,Menlo,monospace" id="pix-cc">${esc(S.pix.qr)}</textarea>
       <div class="acts"><button class="btn sm" type="button" data-act="pix-copiar">Copiar código PIX</button><button class="btn sm ghost" type="button" data-act="pix-fechar">Cancelar</button></div>
       <span class="small">${S.pix.ok?"✓ Pagamento confirmado! O saldo já entrou.":`${LOAD}Aguardando o pagamento… Vale por 30 minutos.`}</span></div>`:""}
+    ${planoDe(S.conta)==="total"&&!S.editor?`<p class="note small">Reviews do plano Total: restam <b>${t.reviews??0} de 5</b> neste período${S.conta?.plano_ate?` (até ${fmtDate(S.conta.plano_ate)})`:""}. Use na página <a href="#analise">Análise grátis</a>.</p>`:""}
     <h3>Sacar em reais</h3>
     ${S.membro?.pix?`<form class="acts" id="saque-form" style="align-items:end"><div class="fld" style="max-width:180px"><label for="sq-v">Quanto (TM Money)</label><input id="sq-v" name="valor" type="number" min="1" step="0.01" max="${t.saldo}" required></div><button class="btn" type="submit" ${t.saldo<1?"disabled":""}>Pedir saque</button></form>
     <p class="tiny">O valor sai do seu saldo e fica reservado. A equipe aprova e paga todo dia 25, via PIX, na sua chave cadastrada (${esc(S.membro.pixTipo||"PIX")}).</p>`:`<p class="small muted">Cadastre a sua chave PIX no perfil para pedir saque.</p>`}
@@ -974,7 +976,7 @@ function meuPainel(){const c=S.conta;const pl=PLANOS[planoDe(c)];const saldo=sal
 /* --- Painel --- */
 const APROVA={resposta:"Aprovar resposta",pergunta:"Aprovar pergunta",grade:"Aprovar anúncio","grade-remover":"Remover anúncio"};
 const TIPO_INBOX={video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"Anúncio no Shark Nest","grade-remover":"Remover anúncio do Shark Nest",torneio:"Torneio para análise",resposta:"Resposta do fórum",team:"Team Quiz",contato:"Fale comigo (Academy)","coach-pedido":"Pedido de análise com coach","coach-candidato":"Quero ser coach",academy:"Candidatura Academy",investimento:"Quero investir",plataforma:"Proposta de plataforma"};
-const LABELS={nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
+const LABELS={reviewTotal:"Review do plano Total",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
 V.painel=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
   const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
@@ -1201,6 +1203,7 @@ document.addEventListener("submit",async e=>{
     switch(kind){
       case "torneio": { const files=S.txtFiles||[];
         if(!files.length&&!d.texto){say("Arraste pelo menos um arquivo TXT ou cole o texto do torneio.");break;}
+        if(d.usarReview){delete d.usarReview;try{const n=await rpc("tm_usar_review");d.reviewTotal=`${n} de 5 (prioridade)`;}catch(err){say(/limite/.test(String(err?.message))?"Você já usou os 5 reviews deste período. Desmarque a opção para enviar na fila normal.":"Não foi possível usar o review do plano agora.");break;}}
         let txt=d.texto||"";const arquivos=[];
         for(const f of files){const c=await f.text();txt+=(txt?"\n\n":"")+`===== ${f.name} =====\n`+c;
           let url="";if(S.assets){try{say(`Enviando ${esc(f.name)}…`);const r=await S.assets.upload(f);url=r.url;}catch{}}arquivos.push({nome:f.name,tamanho:f.size,url});}
