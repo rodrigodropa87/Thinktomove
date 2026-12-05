@@ -166,8 +166,17 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 #tut-ps:checked~.tp-ps,#tut-gg:checked~.tp-gg,#tut-pt:checked~.tp-pt,#tut-ot:checked~.tp-ot{display:grid}
 #tut-ps:checked~.chips label[for=tut-ps],#tut-gg:checked~.chips label[for=tut-gg],#tut-pt:checked~.chips label[for=tut-pt],#tut-ot:checked~.chips label[for=tut-ot]{background:var(--ink);color:#0a0710;border-color:var(--ink)}
 .tut input:focus-visible~.chips label{outline:0}
+/* loading: ficha girando */
+@keyframes giro{to{transform:rotate(360deg)}}
+.spin{display:inline-block;width:22px;height:22px;vertical-align:-5px;margin-right:8px;animation:giro 1s linear infinite;filter:drop-shadow(0 0 6px rgba(176,38,255,.8))}
+#loader{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:18px;background:#050308;transition:opacity .35s}
+#loader .chip{width:96px;height:96px;animation:giro 1.1s linear infinite;filter:drop-shadow(0 0 18px rgba(176,38,255,.85))}
+#loader p{margin:0;font:700 13px Barlow,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c77dff}
+#loader.out{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){.spin,#loader .chip{animation-duration:3s}}
 </style>
 
+<div id="loader" role="status" aria-label="Carregando"><div class="chip"><svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg></div><p>Carregando</p></div>
 <canvas id="neural" aria-hidden="true"></canvas>
 <div class="page">
 <header><div class="nav">
@@ -202,6 +211,8 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 <script>
 {
 const $=s=>document.querySelector(s);
+const LOAD=`<span class="spin"><svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg></span>`;
+{const t0=Date.now(),hide=()=>{const l=document.getElementById("loader");if(!l)return;setTimeout(()=>{l.classList.add("out");setTimeout(()=>l.remove(),400);},Math.max(0,700-(Date.now()-t0)));};if(document.readyState==="complete")hide();else addEventListener("load",hide);setTimeout(hide,6000);}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>{try{const x=new URL(String(u||""));return x.protocol==="https:"?x.href:"";}catch{return "";}};
 const blobUrl=u=>/^\/_blob\/[A-Za-z0-9_-]+/.test(String(u||""))?String(u):"";
@@ -404,7 +415,7 @@ V.videos=()=>{
     <p class="lead">Cada vídeo traz a análise de uma mesa final ou o review completo de um torneio no PokerTracker 4, com perguntas ao longo dele. Em minutos marcados, a gente para e mostra as alternativas, como numa prova. Cada alternativa tem um peso diferente, porque no poker existem jogadas ótimas, boas e ruins. Os seus pontos e o seu percentual aparecem no fim do vídeo.</p>
     <p class="note"><b>Responda enquanto assiste.</b> Só a primeira vez que você assiste conta para o ranking. Se assistir de novo, não pontua mais.</p></div>
   <div class="chips">${["Todos",...DURS].map(t=>`<button class="chip" aria-pressed="${t===S.flt.videos}" data-flt="videos" data-v="${t}">${t==="Todos"?"Todos os vídeos":"Vídeos de "+t}</button>`).join("")}</div>
-  <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">${S.ready?"Nenhum vídeo publicado ainda. Os vídeos cadastrados no Painel aparecem aqui.":"Carregando vídeos…"}</div>`}</div>
+  <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">${S.ready?"Nenhum vídeo publicado ainda. Os vídeos cadastrados no Painel aparecem aqui.":LOAD+"Carregando vídeos…"}</div>`}</div>
   <details class="panel"><summary><b>Como um review de torneio vira quiz</b></summary>
   <div class="cols" style="margin-top:14px">
     <div><ol class="flow">
@@ -442,7 +453,7 @@ V.ranking=()=>`<section class="band"><div class="wrap stack">
 
 V.video=id=>{
   const v=S.videos.find(x=>x.id===id);
-  if(!v) return `<section class="band"><div class="wrap stack"><div class="empty">${S.ready?"Vídeo não encontrado.":"Carregando…"} <a href="#videos">Voltar aos vídeos</a></div></div></section>`;
+  if(!v) return `<section class="band"><div class="wrap stack"><div class="empty">${S.ready?"Vídeo não encontrado.":LOAD+"Carregando…"} <a href="#videos">Voltar aos vídeos</a></div></div></section>`;
   const link=safeUrl(v.url);const qs=qsOf(v);const pv=me()?.porVideo?.[v.id];const resp=pv?.resp||{};const sc=videoScore(v,pv);
   let prova="";
   if(!qs.length) prova=`<p class="muted">Este vídeo ainda não tem perguntas.</p>`;
@@ -641,7 +652,7 @@ V.forum=()=>{
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
           <button class="btn sm" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
         </form></details>
-    </article>`;}).join(""):`<div class="empty">${S.ready?"Nenhuma pergunta ainda. Faça a primeira.":"Carregando…"}</div>`}</div>
+    </article>`;}).join(""):`<div class="empty">${S.ready?"Nenhuma pergunta ainda. Faça a primeira.":LOAD+"Carregando…"}</div>`}</div>
 </div></section>`;};
 
 /* --- Coaches --- */
@@ -663,7 +674,7 @@ V.coaches=()=>`
     <p class="muted small">${esc(c.bio||"")}</p>
     <p class="price">${coachPreco(c)}</p>
     <div class="acts"><a class="btn sm" href="#coach-${esc(c.id)}">Ver aulas (${n})</a></div>
-  </article>`;}).join(""):`<div class="empty">${S.ready?"As biografias dos coaches entram aqui em breve.":"Carregando…"}</div>`}</div>
+  </article>`;}).join(""):`<div class="empty">${S.ready?"As biografias dos coaches entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
   ${banner("meio")}
   <form class="panel" data-form="coach-candidato">
     <h3>Quero ser coach na ThinktoMove</h3>
@@ -678,7 +689,7 @@ V.coaches=()=>`
 
 V.coach=id=>{
   const c=S.coaches.find(x=>x.id===id);
-  if(!c) return `<section class="band"><div class="wrap stack"><div class="empty">${S.ready?"Coach não encontrado.":"Carregando…"} <a href="#coaches">Voltar aos coaches</a></div></div></section>`;
+  if(!c) return `<section class="band"><div class="wrap stack"><div class="empty">${S.ready?"Coach não encontrado.":LOAD+"Carregando…"} <a href="#coaches">Voltar aos coaches</a></div></div></section>`;
   const list=S.videos.filter(v=>v.coach===c.id).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
   return `<section class="band"><div class="wrap stack">
   <a href="#coaches" class="small muted">← Todos os coaches</a>
@@ -703,7 +714,7 @@ V.review=()=>{
     <div class="fld"><label for="bib-q">Buscar na biblioteca</label><input id="bib-q" type="search" placeholder="Ex.: bolha, Omaha, final table, bastidores" value="${esc(S.flt.bibQ)}" autocomplete="off"></div>
     <div class="chips">${["Todos",...BIB].map(t=>`<button class="chip" aria-pressed="${t===S.flt.bib}" data-flt="bib" data-v="${esc(t)}">${esc(t)} <span class="tiny">${cnt(t)}</span></button>`).join("")}</div>
   </div>
-  <div class="grid" id="bib-grid">${list.length?list.map(v=>`<div class="bib-it" data-s="${esc(bibText(v))}" ${bibMatch(v)?"":"hidden"}>${card(v)}</div>`).join("")+`<div class="empty" id="bib-none" hidden>Nenhum vídeo encontrado para essa busca.</div>`:`<div class="empty">${S.ready?(all.length?"Nenhum vídeo nessa categoria ainda.":"A biblioteca está sendo montada. Os vídeos publicados no Painel com um tipo “Biblioteca” aparecem aqui."):"Carregando…"}</div>`}</div>
+  <div class="grid" id="bib-grid">${list.length?list.map(v=>`<div class="bib-it" data-s="${esc(bibText(v))}" ${bibMatch(v)?"":"hidden"}>${card(v)}</div>`).join("")+`<div class="empty" id="bib-none" hidden>Nenhum vídeo encontrado para essa busca.</div>`:`<div class="empty">${S.ready?(all.length?"Nenhum vídeo nessa categoria ainda.":"A biblioteca está sendo montada. Os vídeos publicados no Painel com um tipo “Biblioteca” aparecem aqui."):LOAD+"Carregando…"}</div>`}</div>
   <div class="panel" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="head"><h3>Tem um vídeo de poker para a biblioteca?</h3><p class="muted small">Qualquer vídeo de poker, de estudo ou de entretenimento. A equipe aprova antes de publicar.</p></div><a class="btn grad" href="#enviar">Enviar vídeo</a></div>
 </div></section>`;};
 
@@ -787,7 +798,7 @@ V.investir=()=>{
   </div>
   <div class="head"><h3>Grade de jogadores</h3></div>
   <div class="chips">${["Todas",...plats].map(p=>`<button class="chip" aria-pressed="${p===S.flt.grade}" data-flt="grade" data-v="${esc(p)}">${esc(p)}</button>`).join("")}</div>
-  ${list.length?`<div class="tblw"><table><thead><tr><th>Jogador</th><th>Plataforma</th><th>Grade</th><th class="num">Busca</th><th class="num">Markup</th><th class="num">À venda</th><th></th></tr></thead><tbody>${list.map(g=>`<tr class="${g.id===S.uid?"me":""}"><td><b>${esc(g.nome)}</b>${g.obs?`<div class="tiny">${esc(g.obs)}</div>`:""}</td><td>${esc(g.plataforma)}</td><td>${esc(g.grade)}</td><td class="num">${esc(g.moeda||"US$")} ${Number(g.valor||0).toLocaleString("pt-BR")}</td><td class="num">${Number(g.markup||1).toFixed(2)}</td><td class="num">${+g.percentual||0}%</td><td>${g.id===S.uid?`<span class="tiny">Seu anúncio</span>`:`<button class="btn sm" data-act="investir" data-id="${esc(g.id)}" data-nome="${esc(g.nome)}">Quero investir</button>`}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${S.ready?"Nenhum jogador anunciou a grade ainda.":"Carregando…"}</div>`}
+  ${list.length?`<div class="tblw"><table><thead><tr><th>Jogador</th><th>Plataforma</th><th>Grade</th><th class="num">Busca</th><th class="num">Markup</th><th class="num">À venda</th><th></th></tr></thead><tbody>${list.map(g=>`<tr class="${g.id===S.uid?"me":""}"><td><b>${esc(g.nome)}</b>${g.obs?`<div class="tiny">${esc(g.obs)}</div>`:""}</td><td>${esc(g.plataforma)}</td><td>${esc(g.grade)}</td><td class="num">${esc(g.moeda||"US$")} ${Number(g.valor||0).toLocaleString("pt-BR")}</td><td class="num">${Number(g.markup||1).toFixed(2)}</td><td class="num">${+g.percentual||0}%</td><td>${g.id===S.uid?`<span class="tiny">Seu anúncio</span>`:`<button class="btn sm" data-act="investir" data-id="${esc(g.id)}" data-nome="${esc(g.nome)}">Quero investir</button>`}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${S.ready?"Nenhum jogador anunciou a grade ainda.":LOAD+"Carregando…"}</div>`}
   <form class="panel" data-form="grade" id="anunciar">
     <h3>${mine?"Editar minha grade":"Anunciar minha grade"}</h3>
     <div class="three"><div class="fld"><label for="g-n">Nome ou nick</label><input id="g-n" name="nome" required maxlength="60" value="${esc(mine?.nome||S.membro?.nick||"")}"></div>
@@ -814,7 +825,7 @@ V.afiliados=()=>`
     <div class="panel"><div class="n">3</div><h3>Cumpra o rollover</h3><p class="muted small">Jogue o volume que a plataforma exige para a conta ser validada.</p></div>
     <div class="panel"><div class="n" style="background:var(--grad);border:0">4</div><h3>Receba de volta</h3><p class="muted small">A ThinktoMove devolve os seus US$ 50. Você jogou de graça.</p></div>
   </div>
-  <div class="stack" style="gap:14px">${S.promos.length?S.promos.map(p=>{const l=safeUrl(p.link);return `<article class="panel promo"><div class="head" style="gap:8px"><span class="badge g">${esc(p.plataforma)}</span><h3>${esc(p.titulo)}</h3><p class="muted small">${esc(p.condicoes||"")}</p>${l?`<div class="acts"><a class="btn" href="${esc(l)}" target="_blank" rel="noopener sponsored">Criar conta com o nosso link</a></div>`:""}</div>${qr(l)}</article>`;}).join(""):`<div class="empty">${S.ready?"As promoções das plataformas parceiras entram aqui em breve.":"Carregando…"}</div>`}</div>
+  <div class="stack" style="gap:14px">${S.promos.length?S.promos.map(p=>{const l=safeUrl(p.link);return `<article class="panel promo"><div class="head" style="gap:8px"><span class="badge g">${esc(p.plataforma)}</span><h3>${esc(p.titulo)}</h3><p class="muted small">${esc(p.condicoes||"")}</p>${l?`<div class="acts"><a class="btn" href="${esc(l)}" target="_blank" rel="noopener sponsored">Criar conta com o nosso link</a></div>`:""}</div>${qr(l)}</article>`;}).join(""):`<div class="empty">${S.ready?"As promoções das plataformas parceiras entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
   <p class="note">Condições sujeitas às regras de cada plataforma e a verificação da conta. Valores de exemplo.</p>
   ${banner("meio")}
   <div class="cols">
@@ -939,7 +950,7 @@ V.painel=()=>{
       ${pend.length?`<ul class="small muted" style="margin:0;padding-left:18px">${pend.map(l=>`<li>${fmtDate(l.data)} · ${esc(l.desc)} · ${brl(l.valor)}</li>`).join("")}</ul>`:""}
       <form class="acts" data-form="adm-lanc" data-id="${esc(m.id)}"><input name="desc" required maxlength="120" placeholder="Ex.: Resposta paga no fórum" aria-label="Descrição" style="flex:1 1 220px"><input name="valor" type="number" step="0.01" required placeholder="Valor R$" aria-label="Valor" style="max-width:130px"><button class="btn sm" type="submit">Adicionar ao saldo</button><p class="status"></p></form>
       ${pend.length?`<div class="acts"><button class="btn sm grad" data-act="pagar" data-uid="${esc(m.id)}">Marcar ${brl(saldoDe(c))} como pago</button></div>`:""}
-    </div>`;}).join(""):`<div class="empty">Nenhum membro cadastrado ainda.</div>`:`<div class="empty">Carregando membros…</div>`}</div>
+    </div>`;}).join(""):`<div class="empty">Nenhum membro cadastrado ainda.</div>`:`<div class="empty">${LOAD}Carregando membros…</div>`}</div>
     <p class="note">Nesta prévia, os valores são lançados à mão pela equipe. No site publicado, as vendas de respostas, análises e comissões de afiliado entram no saldo sozinhas, e os pagamentos podem sair por PIX automático.</p>`;
   } else if(S.painelTab==="equipe"){
     body=`<div class="cols"><div class="panel"><h3>Quem pode fazer o quê</h3>
