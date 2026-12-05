@@ -208,6 +208,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -215,7 +216,7 @@ const LOAD=`<span class="spin"><svg viewBox="0 0 120 120" width="100%" height="1
 {const t0=Date.now(),hide=()=>{const l=document.getElementById("loader");if(!l)return;setTimeout(()=>{l.classList.add("out");setTimeout(()=>l.remove(),400);},Math.max(0,700-(Date.now()-t0)));};if(document.readyState==="complete")hide();else addEventListener("load",hide);setTimeout(hide,6000);}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>{try{const x=new URL(String(u||""));return x.protocol==="https:"?x.href:"";}catch{return "";}};
-const blobUrl=u=>/^\/_blob\/[A-Za-z0-9_-]+/.test(String(u||""))?String(u):"";
+const blobUrl=u=>{u=String(u||"");return /^\/_blob\/[A-Za-z0-9_-]+/.test(u)||u.startsWith("https://yvffwarzvxiniwtbqkiv.supabase.co/storage/v1/object/public/uploads/")?u:"";};
 const brl=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtDate=s=>{try{return new Date(s).toLocaleDateString("pt-BR");}catch{return "";}};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -251,15 +252,52 @@ const planoDe=c=>PLANOS[c?.plano]?c.plano:"gratuito";
 function proxDia1(){const d=new Date();return new Date(d.getFullYear(),d.getMonth()+1,1);}
 const saldoDe=c=>(c?.lancamentos||[]).filter(l=>l.status!=="pago").reduce((s,l)=>s+(+l.valor||0),0);
 
+
+/* ---------- Supabase: banco, login e arquivos ---------- */
+const SB_URL="https://yvffwarzvxiniwtbqkiv.supabase.co",SB_KEY="sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx";
+const sb=window.supabase?.createClient?window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,detectSessionInUrl:true}}):null;
+const STORE=SB_URL+"/storage/v1/object/public/uploads/";
+const TTM=(()=>{if(!sb)return null;
+  const snapDocs=rows=>({docs:rows.map(r=>({id:r.id,data:()=>r.data||{}})),metadata:{fromCache:false}});
+  const snapDoc=r=>({exists:!!r,id:r?.id,data:()=>r?r.data||{}:undefined,metadata:{fromCache:false}});
+  let ch=0;
+  function watch(filter,load){let t;const go=()=>{clearTimeout(t);t=setTimeout(load,250);};
+    try{sb.channel("ttm"+(ch++)).on("postgres_changes",{event:"*",schema:"public",table:"docs",filter},go).subscribe();}catch{}
+    setInterval(load,60000);}
+  const db={
+    collection(c){return{
+      async get(){const{data,error}=await sb.from("docs").select("id,data").eq("col",c);if(error)throw error;return snapDocs(data);},
+      onSnapshot(cb,err){const load=async()=>{try{cb(await this.get());}catch(e){err&&err(e);}};load();watch("col=eq."+c,load);return()=>{};}};},
+    doc(path){const self={
+      async get(){const{data,error}=await sb.from("docs").select("id,data").eq("path",path).maybeSingle();if(error)throw error;return snapDoc(data);},
+      async set(obj){const{error}=await sb.from("docs").upsert({path,data:obj,atualizado_em:new Date().toISOString()});if(error)throw error;},
+      async update(obj){const cur=await self.get();if(!cur.exists)throw new Error("not-found");await self.set({...cur.data(),...obj});},
+      async delete(){const{error}=await sb.from("docs").delete().eq("path",path);if(error)throw error;},
+      onSnapshot(cb,err){const load=async()=>{try{cb(await self.get());}catch(e){err&&err(e);}};load();watch("path=eq."+path,load);return()=>{};}};return self;}};
+  const assets={async upload(file){const{data:{user}}=await sb.auth.getUser();if(!user)throw new Error("login");
+    const nome=String(file.name||"arquivo").normalize("NFD").replace(/[^\w.-]+/g,"_").slice(-80);const key=user.id+"/"+Date.now().toString(36)+"-"+nome;
+    const{error}=await sb.storage.from("uploads").upload(key,file,{contentType:file.type||"application/octet-stream",upsert:false});if(error)throw error;
+    return{url:STORE+key.split("/").map(encodeURIComponent).join("/"),id:key};}};
+  return{async use(n){
+    if(n==="db")return db;if(n==="assets")return assets;
+    if(n==="user"){const{data:{session}}=await sb.auth.getSession();const u=session?.user;if(!u)return null;
+      let adm=null;const isAdm=async()=>{if(adm===null){const{data}=await sb.rpc("is_admin");adm=!!data;}return adm;};
+      return{id:async()=>u.id,email:u.email,canEdit:isAdm,isOwner:isAdm};}
+    return null;}};})();
+if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")location.reload();});
+async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+"/?entrar=1"}});if(error)throw error;}
+
 /* ---------- data ---------- */
 const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos","grade"];
 async function boot(){
-  if(!window.claude?.use){S.ready=true;render();return;}
-  const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+  const API=window.claude?.use?window.claude:TTM;
+  if(!window.claude?.use&&new URLSearchParams(location.search).has("entrar")){try{await sb.auth.getSession();}catch{} history.replaceState(null,"",location.pathname+"#conta");}
+  if(!API){S.ready=true;render();return;}
+  const [d,u]=await Promise.all([API.use("db"),API.use("user")]);
   S.db=d;S.user=u;
   if(u){try{S.uid=await u.id();}catch{} try{S.editor=!!(await u.canEdit());}catch{} try{S.owner=!!(await u.isOwner());}catch{}}
   if(S.editor){$("#nav-painel").hidden=false;$("#nav-aprovar").hidden=false;}
-  S.assets=await claude.use("assets");
+  S.assets=await API.use("assets");S.email=u?.email||"";
   if(!d){S.ready=true;render();return;}
   const timer=setTimeout(()=>{S.ready=true;render();},10000);
   let pending=PUB.length+1;
@@ -269,7 +307,7 @@ async function boot(){
   if(S.uid){try{const m=await d.doc("membros/"+S.uid).get();S.membro=m.exists?m.data():null;}catch{} updateAcc();render();
     try{d.doc("contas/"+S.uid).onSnapshot(x=>{S.conta=x.exists?x.data():null;render();},()=>{});}catch{}}
 }
-function updateAcc(){const a=$("#nav-conta");a.textContent=S.membro?("Olá, "+(S.membro.nick||S.membro.nome||"membro").split(" ")[0]):"Entrar";}
+function updateAcc(){const a=$("#nav-conta");a.textContent=S.membro?("Olá, "+(S.membro.nick||S.membro.nome||"membro").split(" ")[0]):S.uid?"Minha conta":"Entrar";}
 const me=()=>S.pontos.find(p=>p.id===S.uid);
 const canSend=()=>!!(S.db&&S.uid);
 const needLogin=`Para enviar, entre na sua conta. <a href="#conta">Entrar</a>`;
@@ -847,7 +885,7 @@ V.afiliados=()=>`
 /* --- Conta --- */
 V.conta=()=>{
   const m=S.membro;const ate=new Date(PLANO_GRATIS_ATE+"T12:00:00").toLocaleDateString("pt-BR");
-  if(!S.uid) return `<section class="band"><div class="wrap stack"><div class="panel" style="max-width:560px"><span class="eyebrow">Área de membros</span><h2>Entrar</h2><p class="muted">Entre com a sua conta para criar o seu perfil de membro, fazer as provas e aparecer no ranking.</p><p class="note">Nesta prévia, a entrada usa a conta com que você abriu esta página. No site publicado, o login será com e-mail e senha.</p></div></div></section>`;
+  if(!S.uid) return `<section class="band"><div class="wrap stack"><div class="panel" style="max-width:560px"><span class="eyebrow">Área de membros</span><h2>Entrar</h2><p class="muted">Entre com a sua conta para criar o seu perfil de membro, fazer as provas e aparecer no ranking.</p>${sb?`<form class="panel" id="login-form" style="padding:0;border:0;background:none;backdrop-filter:none"><div class="fld"><label for="l-email">Seu e-mail</label><input id="l-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="voce@email.com"></div><button class="btn grad" type="submit" style="justify-self:start">Receber link de acesso</button><p class="status"></p><p class="tiny">Mandamos um link para o seu e-mail. É só clicar nele para entrar, sem senha. Se não chegar em alguns minutos, olhe o spam.</p></form>`:`<p class="note">O login está indisponível agora. Tente de novo em instantes.</p>`}</div></div></section>`;
   return `<section class="band"><div class="wrap stack">
   <div class="cols">
     <form class="panel" data-form="membro">
@@ -860,6 +898,7 @@ V.conta=()=>{
       <button class="btn" type="submit" style="justify-self:start">${m?"Salvar":"Criar conta"}</button><p class="status"></p>
     </form>
     ${meuPainel()}
+    <div class="acts">${S.email?`<span class="tiny">Conectado como ${esc(S.email)}</span>`:""}${sb&&!window.claude?.use?`<button class="btn sm ghost" type="button" id="sair">Sair</button>`:""}</div>
   </div>
   <div class="head"><span class="eyebrow">Planos</span><h3>Escolha o seu nível</h3><p class="muted small">Todos os planos estão liberados de graça até ${ate}. Depois, você escolhe o seu.</p></div>
   <div class="grid">${Object.entries(PLANOS).map(([k,p])=>`<div class="panel">${k===planoDe(S.conta)?`<span class="badge g">Seu plano</span>`:k==="total"?`<span class="badge">Acesso total</span>`:""}<h3>${p.nome}</h3><p class="price">${p.preco?brl(p.preco)+" por mês":"Grátis"}</p><ul class="muted small" style="margin:0;padding-left:18px;display:grid;gap:6px">${p.itens.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("")}</div>
@@ -1076,6 +1115,11 @@ function bibFilter(){const g=document.getElementById("bib-grid");if(!g)return;co
   const none=document.getElementById("bib-none");if(none)none.hidden=n>0;}
 document.addEventListener("input",e=>{if(e.target.id==="bib-q"){S.flt.bibQ=e.target.value;bibFilter();}});
 
+document.addEventListener("submit",async e=>{const f=e.target.closest?.("#login-form");if(!f)return;e.preventDefault();
+  const st=f.querySelector(".status"),btn=f.querySelector("button"),em=f.email.value.trim();btn.disabled=true;st.textContent="Enviando…";
+  try{await entrarEmail(em);st.textContent="Pronto! Abra o seu e-mail e clique no link para entrar.";}
+  catch(err){btn.disabled=false;st.textContent=/rate|limit|seconds/i.test(String(err?.message))?"Muitos pedidos seguidos. Espere um minuto e tente de novo.":"Não foi possível enviar agora. Confira o e-mail e tente de novo.";}});
+document.addEventListener("click",async e=>{if(e.target.closest?.("#sair")){await sb.auth.signOut();}});
 document.addEventListener("submit",async e=>{
   const f=e.target.closest("form[data-form]");if(!f)return;e.preventDefault();
   const kind=f.dataset.form;const st=f.querySelector(".status");const btn=f.querySelector("button[type=submit]");
