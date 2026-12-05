@@ -245,8 +245,8 @@ const S={db:null,user:null,assets:null,uid:null,editor:false,owner:false,ready:f
   membro:null,inbox:[],flt:{forumTipo:"Todos",ranking:"Geral",bib:"Todos",bibQ:"",videos:"Todos",forum:"Todas",grade:"Todas",inbox:"Todos"},painelTab:"recebidos",qdraft:[]};
 const PLANO_GRATIS_ATE="2027-02-03";
 const PLANOS={
- gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Vídeos Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)"]},
- basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Academy no Discord","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
+ gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Vídeos Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
+ basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
  total:{nome:"Total",preco:100,itens:["Tudo do Básico","Acesso total: assista e veja tudo, inclusive as respostas pagas do fórum","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
 const planoDe=c=>PLANOS[c?.plano]&&!(c?.plano_ate&&new Date(c.plano_ate)<new Date())?c.plano:"gratuito";
 const podeQuiz=()=>S.editor||planoDe(S.conta)!=="gratuito";
