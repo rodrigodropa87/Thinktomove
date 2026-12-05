@@ -311,6 +311,7 @@ async function boot(){
   if(S.editor){$("#nav-painel").hidden=false;$("#nav-aprovar").hidden=false;}
   S.assets=await API.use("assets");S.email=u?.email||"";
   if(!d){S.ready=true;render();return;}
+  if(sb&&!window.claude?.use){const la=async()=>{try{const{data}=await sb.rpc("tm_ranking_ativos");S.ativos=new Set((data||[]).map(String));render();}catch{}};la();setInterval(la,60000);}
   const timer=setTimeout(()=>{S.ready=true;render();},10000);
   let pending=PUB.length+1;
   const done=()=>{if(--pending<=0&&!S.ready){S.ready=true;clearTimeout(timer);}};
@@ -436,9 +437,9 @@ function rankOf(p,dur){const done=Object.keys(p.porVideo||{}).map(id=>S.videos.f
   return {media:done.length?pts/done.length:0,videos:done.length,pct:max?pts/max*100:0};}
 function rankGeral(p){let nota=0,videos=0;const por={};DURS.forEach(d=>{const r=rankOf(p,d);por[d]=r;nota+=r.media*PESO[d];videos+=r.videos;});return {nota,videos,por};}
 const pctOf=sc=>sc.max?Math.round(sc.pts/sc.max*100):0;
-function rankingRows(dur){dur=dur||"Geral";
-  if(dur==="Geral") return S.pontos.map(p=>({...p,...rankGeral(p)})).filter(r=>r.videos>0).sort((a,b)=>b.nota-a.nota||b.videos-a.videos);
-  return S.pontos.map(p=>({...p,...rankOf(p,dur)})).filter(r=>r.videos>0).sort((a,b)=>b.media-a.media||b.videos-a.videos);}
+function rankingRows(dur){dur=dur||"Geral";const P=S.ativos?S.pontos.filter(p=>S.ativos.has(p.id)):S.pontos;
+  if(dur==="Geral") return P.map(p=>({...p,...rankGeral(p)})).filter(r=>r.videos>0).sort((a,b)=>b.nota-a.nota||b.videos-a.videos);
+  return P.map(p=>({...p,...rankOf(p,dur)})).filter(r=>r.videos>0).sort((a,b)=>b.media-a.media||b.videos-a.videos);}
 const fmt1=n=>n.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1});
 function rankBadge(uid){const i=rankingRows("Geral").findIndex(r=>r.id===uid);return i>=0?`<span class="badge g">${i+1}º no ranking</span>`:"";}
 function videoCard(v){
@@ -487,11 +488,11 @@ V.videos=()=>{
 
 V.ranking=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Temporada</span><h2>Ranking</h2>
-    <p class="lead">Todo mundo que completa um vídeo quiz já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
+    <p class="lead">Quem tem o plano Básico ou Total e completa um vídeo quiz já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
   <div class="cols">
     ${rankingTable()}
     <div class="panel"><h3>Como funciona a pontuação</h3><ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:8px">
-      <li>Você participa automaticamente. Basta completar um vídeo quiz.</li>
+      <li>Você participa automaticamente com o plano Básico ou Total. Basta completar um vídeo quiz.</li>
       <li>Em minutos marcados do vídeo, aparece uma pergunta com alternativas. Cada alternativa vale um peso de pontos diferente, porque no poker existem jogadas ótimas, boas e ruins.</li>
       <li>Os pontos não aparecem na hora. No fim do vídeo você vê quanto fez e o seu percentual em relação ao perfeito (100%).</li>
       <li>Só a primeira vez que você assiste conta. Assistir de novo não pontua mais, então fique atento.</li>
@@ -700,7 +701,7 @@ V.forum=()=>{
       <details><summary>Responder em vídeo</summary>
         <form data-form="resposta" data-id="${esc(q.id)}" style="margin-top:12px">
           <div class="two"><div class="fld"><label for="r-u-${esc(q.id)}">Link do vídeo da resposta</label><input id="r-u-${esc(q.id)}" name="url" type="url" required placeholder="https://youtube.com/..."></div>
-          <div class="fld"><label for="r-p-${esc(q.id)}">Valor para assistir (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"></div></div>
+          ${S.conta?.vitalicio&&!S.editor?`<input type="hidden" name="preco" value="0"><p class="tiny">Como moderador, as suas respostas são gratuitas.</p>`:`<div class="fld"><label for="r-p-${esc(q.id)}">Valor para assistir (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"></div>`}</div>
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
           <button class="btn sm" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
         </form></details>
@@ -1148,7 +1149,7 @@ document.addEventListener("click",async e=>{
   else if(a==="status"){await S.db.doc(`inbox/${b.dataset.uid}/itens/${b.dataset.id}`).update({status:b.dataset.st});const i=S.inbox.find(x=>x.id===b.dataset.id);if(i)i.status=b.dataset.st;render();}
   else if(a==="aprovar"){const i=S.inbox.find(x=>x.id===b.dataset.id);if(!i)return;b.disabled=true;
     const now=new Date().toISOString();
-    if(i.tipo==="resposta"){const pr=+i.preco||0;if(sb&&!window.claude?.use)await rpc("tm_publicar_resposta",{p_id:i.id,p_autor:i._uid,p_preco:pr,p_url:i.url});await S.db.doc("respostas/"+i.id).set({perguntaId:i.perguntaId,autorNome:i.nome||"",autor:i._uid,url:pr?"":i.url,preco:pr,resumo:i.resumo||"",aprovadaEm:now});}
+    if(i.tipo==="resposta"){let pr=+i.preco||0;if(sb&&!window.claude?.use)pr=+(await rpc("tm_publicar_resposta",{p_id:i.id,p_autor:i._uid,p_preco:pr,p_url:i.url}))||0;await S.db.doc("respostas/"+i.id).set({perguntaId:i.perguntaId,autorNome:i.nome||"",autor:i._uid,url:pr?"":i.url,preco:pr,resumo:i.resumo||"",aprovadaEm:now});}
     else if(i.tipo==="pergunta") await S.db.doc("perguntas/"+i.id).set({titulo:i.titulo||"",categoria:i.categoria||"Outros",texto:i.texto||"",tipoPost:i.tipoPost||"pergunta",videoId:i.videoId||"",videoTitulo:i.videoTitulo||"",minuto:i.minuto||"",autor:i._uid,autorNome:i.nome||"Jogador",criadaEm:now});
     else if(i.tipo==="grade") await S.db.doc("grade/"+i._uid).set({nome:i.nome||"",plataforma:i.plataforma||"",contato:i.contato||"",grade:i.grade||"",valor:+i.valor||0,markup:+i.markup||1,percentual:+i.percentual||0,obs:i.obs||"",atualizadoEm:now});
     else if(i.tipo==="grade-remover") await S.db.doc("grade/"+i._uid).delete();
@@ -1216,7 +1217,7 @@ document.addEventListener("submit",async e=>{
       case "coach-pedido": await sendInbox(kind,{...d,coach:f.dataset.coach});live().reset();say("Pedido enviado. A equipe faz a ponte com o coach.");break;
       case "resposta": { if(!podeQuiz()){say(semPlanoForum);break;} const q=S.perguntas.find(x=>x.id===f.dataset.id);
         if(!safeUrl(d.url)){say("O link precisa começar com https://");break;}
-        await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
+        await sendInbox("resposta",{...d,preco:S.conta?.vitalicio&&!S.editor?0:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
       case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
         if(!file&&!safeUrl(d.url)){say("Escolha um arquivo ou cole um link que comece com https://");break;}
         if(file&&file.size>20*1024*1024){say("Este arquivo tem mais de 20 MB. Suba no YouTube (não listado) ou no Google Drive e cole o link.");break;}
@@ -1231,7 +1232,7 @@ document.addEventListener("submit",async e=>{
         await sendInbox("pergunta",{...d,nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();say("Pergunta enviada. Ela aparece aqui depois que a equipe aprovar.");break;
       case "grade": await sendInbox("grade",{...d,valor:+d.valor||0,markup:+d.markup||1,percentual:+d.percentual||0});say("Anúncio enviado. Ele entra na grade depois que a equipe aprovar.");break;
       case "membro": if(d.instagram)d.instagram="@"+String(d.instagram).replace(/^@+/,"");await S.db.doc("membros/"+S.uid).set({...d,desde:S.membro?.desde||new Date().toISOString(),plano:"gratuito"});S.membro={...d};updateAcc();
-        { const p=me(); if(p&&p.nome!==d.nick) await S.db.doc("pontos/"+S.uid).update({nome:d.nick}); }
+        { const p=me(); if(p&&p.nome!==d.nick) try{await S.db.doc("pontos/"+S.uid).update({nome:d.nick});}catch{} }
         say("Perfil salvo.");toast("Bem-vindo à ThinktoMove");break;
       case "resp": { if(!podeQuiz()){say(semPlanoQuiz);break;} const v=S.videos.find(x=>x.id===f.dataset.id);if(!v)break;const i=+f.dataset.i;const k=+(new FormData(f).get("r"));
         const cur=me()||{};const pv=cur.porVideo||{};const old=pv[v.id]?.resp||{};
