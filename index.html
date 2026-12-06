@@ -907,11 +907,35 @@ V.creditos=()=>{const L=S.creditos||[];return `<section class="band"><div class=
   <div class="grid">${L.length?L.map(p=>`<article class="panel"><h3>${esc(p.nome)}</h3>${p.salas?`<span class="badge">${esc(p.salas)}</span>`:""}${p.cotacao?`<p class="price" style="font-size:18px">${esc(p.cotacao)}</p>`:""}${p.descricao?`<p class="muted small" style="white-space:pre-line">${esc(p.descricao)}</p>`:""}${safeUrl(p.link)?`<div class="acts"><a class="btn grad" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Falar com o parceiro</a></div>`:""}</article>`).join(""):`<div class="empty">${S.ready?"Os parceiros de créditos online entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
   <p class="note small" style="margin:0">A negociação é feita diretamente com o parceiro. Confira sempre as regras da sua sala sobre transferência de saldo antes de comprar ou vender.</p>
 </div></section>`;};
-V.leilao=()=>`<section class="band"><div class="wrap stack">
-  <div class="head"><span class="eyebrow">Leilão</span><h2>Leilão ThinktoMove</h2>
-  <p class="lead">Em breve: leilões com lances em TM Money.</p></div>
-  <div class="note">Estamos preparando esta área. Volte em breve.</div>
-</div></section>`;
+const fmtR=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+async function loadLeilao(){if(!sb||window.claude?.use)return;try{const{data}=await sb.from("leilao_lotes").select("*").neq("status","cancelado").order("criado_em",{ascending:false}).limit(60);S.lotes=data||[];}catch{S.lotes=S.lotes||[];}if((location.hash||"").startsWith("#leilao")||S.painelTab==="leilao")render();}
+let leilaoSub=false;function leilaoWatch(){if(leilaoSub||!sb||window.claude?.use)return;leilaoSub=true;loadLeilao();try{sb.channel("leilao").on("postgres_changes",{event:"*",schema:"public",table:"leilao_lotes"},()=>loadLeilao()).subscribe();}catch{}setInterval(loadLeilao,15000);}
+setInterval(()=>{document.querySelectorAll("[data-fim]").forEach(el=>{const ms=new Date(el.dataset.fim)-Date.now();if(ms<=0){if(!el.dataset.done){el.dataset.done="1";el.textContent="Encerrando…";rpc("leilao_fechar",{p_lote:el.dataset.lote}).then(loadLeilao).catch(()=>{});}}else el.textContent="0:"+String(Math.ceil(ms/1000)).padStart(2,"0");});},250);
+V.leilao=()=>{leilaoWatch();const L=S.lotes||[];const abertos=L.filter(l=>l.status==="aberto");const meus=L.filter(l=>l.lider===S.uid&&["aguardando_pagamento","pago","entregue"].includes(l.status));const fechados=L.filter(l=>l.status!=="aberto"&&!meus.includes(l)).slice(0,10);
+  const card=l=>`<article class="panel" style="gap:10px">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap"><h3 style="margin:0">US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)}</h3><span class="badge g">Lote</span></div>
+    <div><span class="muted small">Lance atual (por US$ 1)</span><div class="countdown">${fmtR(l.preco_atual)}</div><span class="tiny">Total do lote: ${fmtR(l.preco_atual*l.valor_usd)}${l.lances?` · ${l.lances} lance${l.lances>1?"s":""}`:""}</span></div>
+    <p class="small" style="margin:0">${l.lances?`Ganhando agora: <b>${esc(l.lider_nick||"Jogador")}</b>${l.lider===S.uid?" (você)":""}`:"Ainda sem lances. O primeiro lance é no preço inicial."}</p>
+    <p class="small" style="margin:0">${l.fim_em?`Termina em <b data-fim="${esc(l.fim_em)}" data-lote="${esc(l.id)}">0:${String(Math.max(0,Math.ceil((new Date(l.fim_em)-Date.now())/1000))).padStart(2,"0")}</b> se ninguém der outro lance`:"O relógio de 30 segundos começa no primeiro lance."}</p>
+    ${!S.uid?`<a class="btn" href="#conta">Entre para dar lance</a>`:l.lider===S.uid?`<button class="btn ghost" type="button" disabled>Você está ganhando</button>`:`<button class="btn grad" type="button" data-act="lance" data-id="${esc(l.id)}">Dar lance: ${fmtR(l.lances?+l.preco_atual+0.01:l.preco_inicial)} por US$ 1</button>`}
+  </article>`;
+  const meuCard=l=>`<article class="panel" style="gap:10px;border-color:rgba(176,38,255,.6)"><h3 style="margin:0">Você ganhou: US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)}</h3>
+    <p class="small" style="margin:0">Preço: ${fmtR(l.preco_atual)} por US$ 1 · <b>Total: ${fmtR(l.total_brl)}</b> (${tmf(l.total_brl)})</p>
+    ${l.status==="aguardando_pagamento"?(new Date(l.pagar_ate)<new Date()?`<p class="small muted">O prazo de pagamento acabou.</p>`:`<form class="acts" data-leilao-pagar="${esc(l.id)}" style="align-items:end"><div class="fld"><label for="ln-${esc(l.id)}">Seu nick na ${esc(l.sala)}</label><input id="ln-${esc(l.id)}" name="nick" required maxlength="60"></div><button class="btn grad" type="submit">Pagar com TM Money</button></form>
+      <p class="tiny">Pague até ${new Date(l.pagar_ate).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}. Seu saldo: ${tmf(S.tm?.saldo||0)}. ${(S.tm?.saldo||0)<l.total_brl?`Falta saldo: <a href="#conta">compre TM Money pelo PIX</a> e volte aqui.`:""}</p>`):l.status==="pago"?`<p class="small"><b>Pago.</b> A equipe vai depositar os créditos no nick <b>${esc(l.nick_sala||"")}</b>.</p>`:`<p class="small"><b>Entregue.</b> Os créditos foram depositados no nick ${esc(l.nick_sala||"")}.</p>`}
+  </article>`;
+  return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Leilão</span><h2>Leilão de créditos online</h2>
+  <p class="lead">A ThinktoMove compra créditos das salas de poker e leiloa em lotes pequenos. Dê o seu lance e leve os créditos pelo melhor preço.</p></div>
+  <ol class="flow"><li><span class="n">1</span><div><b>Dê um lance</b><span>O lote começa na cotação do dólar do momento. Cada lance sobe 1 centavo por dólar. Não precisa ter saldo para dar lance.</span></div></li>
+  <li><span class="n">2</span><div><b>30 segundos</b><span>Cada lance reinicia um relógio de 30 segundos. Se ninguém der outro lance, ganha quem deu o último.</span></div></li>
+  <li><span class="n">3</span><div><b>Pague em até 30 minutos</b><span>Quem ganha paga com TM Money (compre pelo PIX se precisar) e informa o nick na sala.</span></div></li>
+  <li><span class="n">4</span><div><b>Receba os créditos</b><span>A equipe deposita os créditos na sua conta da sala.</span></div></li></ol>
+  ${meus.length?`<div class="grid">${meus.map(meuCard).join("")}</div>`:""}
+  <div class="head"><h3>Lotes abertos</h3></div>
+  <div class="grid">${abertos.length?abertos.map(card).join(""):`<div class="empty">${S.lotes?"Nenhum lote aberto agora. Volte em breve.":LOAD+"Carregando…"}</div>`}</div>
+  ${fechados.length?`<div class="head"><h3>Últimos lotes</h3></div><div class="stack" style="gap:8px">${fechados.map(l=>`<div class="li"><b>US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)}</b><span class="tiny">${fmtR(l.preco_atual)} por US$ 1 · ${l.lider_nick?"ganhou "+esc(l.lider_nick):"sem lances"}</span></div>`).join("")}</div>`:""}
+</div></section>`;};
 V.afiliados=()=>`
 <section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Afiliados</span><h2>Jogue pelas nossas plataformas e receba o seu depósito de volta</h2>
@@ -1008,8 +1032,17 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
   b.disabled=true;try{const r=await rpc("tm_votar",{p_tipo:b.dataset.tipo,p_id:b.dataset.id,p_valor:+b.dataset.v});S.votos=S.votos||{};S.votos[b.dataset.tipo+":"+b.dataset.id]=r?.meu||0;render();}
   catch(err){b.disabled=false;const m=String(err?.message||"");toast(/propria/.test(m)?"Você não pode votar no que você mesmo escreveu.":/plano/.test(m)?"Para votar, assine o plano Básico ou Total.":"Não foi possível votar agora.");}});
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=adm-coach-edit],[data-act=adm-coach-cancel]");if(!b)return;S.coachEdit=b.dataset.act==="adm-coach-edit"?b.dataset.id:null;render();if(S.coachEdit)setTimeout(()=>$("[data-form=adm-coach]")?.scrollIntoView({behavior:"smooth",block:"start"}),50);});
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act=lance]");if(!b)return;b.disabled=true;
+  try{await rpc("leilao_lance",{p_lote:b.dataset.id});await loadLeilao();}catch(err){b.disabled=false;const m=String(err?.message||"");toast(/encerrado/.test(m)?"Este lote já encerrou.":/lider/.test(m)?"Você já está ganhando.":/login/.test(m)?"Entre na sua conta para dar lance.":"Não foi possível dar o lance agora.");}});
+document.addEventListener("submit",async e=>{const f=e.target.closest?.("[data-leilao-pagar]");if(!f)return;e.preventDefault();const b=f.querySelector("button");b.disabled=true;
+  try{await rpc("leilao_pagar",{p_lote:f.dataset.leilaoPagar,p_nick:f.nick.value});toast("Pago! A equipe vai depositar os créditos.");await loadTM();await loadLeilao();}
+  catch(err){b.disabled=false;const m=String(err?.message||"");toast(/saldo/.test(m)?"Saldo de TM Money insuficiente. Compre pelo PIX em Minha conta.":/prazo/.test(m)?"O prazo de pagamento acabou.":"Não foi possível pagar agora.");}});
+document.addEventListener("submit",async e=>{const f=e.target.closest?.("#leilao-criar");if(!f)return;e.preventDefault();
+  try{await rpc("leilao_criar",{p_sala:f.sala.value,p_valor_usd:+f.valor.value,p_preco_inicial:+f.preco.value});f.reset();toast("Lote aberto no leilão.");await loadLeilao();}catch{toast("Não foi possível abrir o lote.");}});
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-leilao-adm]");if(!b)return;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar";return;}b.disabled=true;
+  try{await rpc("leilao_admin",{p_lote:b.dataset.id,p_acao:b.dataset.leilaoAdm});toast("Feito.");await loadLeilao();}catch{b.disabled=false;toast("Não foi possível.");}});
 function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,lanc:[]};
-  const TIPO={compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste",assinatura:"Assinatura"};
+  const TIPO={leilao:"Leilão",compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste",assinatura:"Assinatura"};
   return `<div class="panel"><span class="eyebrow">Carteira</span>
     <div><span class="muted small">Seu saldo</span><div class="countdown">${tmf(t.saldo)}</div><p class="tiny">1 TM Money = R$ 1,00. Use para comprar respostas no fórum. O saldo das suas vendas pode ser sacado em reais todo dia 25, via PIX.</p></div>
     <h3>Comprar TM Money</h3>
@@ -1045,7 +1078,7 @@ const TIPO_INBOX={video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"An
 const LABELS={reviewTotal:"Review do plano Total",resultados:"Resultados",qualidades:"Como agrega e ensina",foto:"Foto",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
 V.painel=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
-  const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["creditos","Créditos online"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
+  const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["creditos","Créditos online"],["leilao","Leilão"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
   let body="";
   if(S.painelTab==="recebidos"){
     const tipos=["Todos",...Object.keys(TIPO_INBOX)];
@@ -1100,6 +1133,16 @@ V.painel=()=>{
       <p class="tiny">O QR Code é gerado sozinho a partir do link.</p>
       <button class="btn" type="submit" style="justify-self:start">Adicionar</button><p class="status"></p></form>
       <div class="stack" style="gap:10px">${S.promos.map(p=>`<div class="li"><b>${esc(p.plataforma)} · ${esc(p.titulo)}</b><span class="tiny">${esc(p.link)}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="promos" data-id="${esc(p.id)}">Apagar</button></div></div>`).join("")}</div>`;
+  } else if(S.painelTab==="leilao"){
+    leilaoWatch();const st={aberto:"Aberto",aguardando_pagamento:"Aguardando pagamento",pago:"Pago: depositar créditos",entregue:"Entregue",cancelado:"Cancelado"};
+    body=`<form class="panel" id="leilao-criar"><h3>Abrir lote no leilão</h3>
+      <div class="three"><div class="fld"><label for="lc-s">Sala</label><input id="lc-s" name="sala" required maxlength="40" placeholder="GGPoker"></div>
+      <div class="fld"><label for="lc-v">Valor do lote (US$)</label><input id="lc-v" name="valor" type="number" min="1" step="1" required placeholder="50"></div>
+      <div class="fld"><label for="lc-p">Preço inicial (R$ por US$ 1)</label><input id="lc-p" name="preco" type="number" min="0.01" step="0.01" required placeholder="Cotação do momento"></div></div>
+      <button class="btn" type="submit" style="justify-self:start">Abrir lote</button></form>
+      <div class="stack" style="gap:10px">${(S.lotes||[]).map(l=>`<div class="li"><b>US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)} · ${st[l.status]}</b>
+        <span class="tiny">${fmtR(l.preco_atual)} por US$ 1 · ${l.lances} lances${l.lider_nick?` · ${l.status==="aberto"?"líder":"ganhador"}: ${esc(l.lider_nick)}`:""}${l.total_brl?` · total ${fmtR(l.total_brl)}`:""}${l.nick_sala?` · <b>depositar no nick ${esc(l.nick_sala)}</b>`:""}</span>
+        <div class="acts">${l.status==="pago"?`<button class="btn sm" type="button" data-leilao-adm="entregue" data-id="${esc(l.id)}">Já depositei</button>`:""}${l.status==="aguardando_pagamento"&&new Date(l.pagar_ate)<new Date()?`<button class="btn sm ghost" type="button" data-leilao-adm="reabrir" data-id="${esc(l.id)}">Prazo acabou: reabrir lote</button>`:""}${["aberto","aguardando_pagamento","pago"].includes(l.status)?`<button class="btn sm danger" type="button" data-leilao-adm="cancelar" data-id="${esc(l.id)}">Cancelar${l.status==="pago"?" e devolver":""}</button>`:""}</div></div>`).join("")}</div>`;
   } else if(S.painelTab==="creditos"){
     body=`<form class="panel" data-form="adm-credito"><h3>Adicionar parceiro de créditos online</h3>
       <div class="two"><div class="fld"><label for="acr-n">Nome do parceiro</label><input id="acr-n" name="nome" required maxlength="80"></div>
