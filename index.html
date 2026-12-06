@@ -294,8 +294,8 @@ const tmf=v=>Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximu
 const TM_TAXA=0.05;const tmPreco=n=>Math.round(n*(1+TM_TAXA)*100)/100;
 async function rpc(fn,args){if(!sb)throw new Error("offline");const{data,error}=await sb.rpc(fn,args||{});if(error)throw error;return data;}
 async function loadTM(){if(!sb||!S.uid||window.claude?.use)return;
-  try{const[c,l,d]=await Promise.all([sb.from("tm_carteiras").select("saldo").eq("user_id",S.uid).maybeSingle(),sb.from("tm_lancamentos").select("valor,tipo,descricao,criado_em").eq("user_id",S.uid).order("criado_em",{ascending:false}).limit(50),sb.from("tm_desbloqueios").select("resposta_id").eq("user_id",S.uid)]);
-    S.tm={saldo:+(c.data?.saldo||0),lanc:l.data||[]};S.desbl=new Set((d.data||[]).map(x=>x.resposta_id));
+  try{const[c,l,d]=await Promise.all([sb.from("tm_carteiras").select("saldo,travado").eq("user_id",S.uid).maybeSingle(),sb.from("tm_lancamentos").select("valor,tipo,descricao,criado_em").eq("user_id",S.uid).order("criado_em",{ascending:false}).limit(50),sb.from("tm_desbloqueios").select("resposta_id").eq("user_id",S.uid)]);
+    S.tm={saldo:+(c.data?.saldo||0),travado:+(c.data?.travado||0),lanc:l.data||[]};S.desbl=new Set((d.data||[]).map(x=>x.resposta_id));
     const sq=await sb.from("tm_saques").select("id,valor,status,criado_em,user_id,nome,pix_tipo,pix").order("criado_em",{ascending:false}).limit(100);
     const all=sq.data||[];try{const vv=await sb.from("tm_votos").select("alvo_tipo,alvo_id,valor").eq("user_id",S.uid);S.votos=Object.fromEntries((vv.data||[]).map(x=>[x.alvo_tipo+":"+x.alvo_id,x.valor]));}catch{}try{S.tm.reviews=planoDe(S.conta)==="total"?await rpc("tm_reviews_restantes"):0;}catch{S.tm.reviews=0;}S.tm.saques=all.filter(x=>x.user_id===S.uid);S.tm.aprovar=S.editor?all.filter(x=>x.status==="pendente"):[];}catch{S.tm=S.tm||{saldo:0,lanc:[]};}
   render();}
@@ -906,7 +906,25 @@ V.creditos=()=>{const L=S.creditos||[];return `<section class="band"><div class=
   <p class="lead">Precisa de saldo numa sala de poker ou quer vender o que tem? Fale com os nossos parceiros de confiança, que fazem a compra e a venda de créditos online com segurança.</p></div>
   <div class="grid">${L.length?L.map(p=>`<article class="panel"><h3>${esc(p.nome)}</h3>${p.salas?`<span class="badge">${esc(p.salas)}</span>`:""}${p.cotacao?`<p class="price" style="font-size:18px">${esc(p.cotacao)}</p>`:""}${p.descricao?`<p class="muted small" style="white-space:pre-line">${esc(p.descricao)}</p>`:""}${safeUrl(p.link)?`<div class="acts"><a class="btn grad" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Falar com o parceiro</a></div>`:""}</article>`).join(""):`<div class="empty">${S.ready?"Os parceiros de créditos online entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
   <p class="note small" style="margin:0">A negociação é feita diretamente com o parceiro. Confira sempre as regras da sua sala sobre transferência de saldo antes de comprar ou vender.</p>
+  ${vendaSecao()}
 </div></section>`;};
+async function loadVendas(){if(!sb||!S.uid||window.claude?.use)return;try{let q=sb.from("creditos_vendas").select("*").order("criado_em",{ascending:false}).limit(100);if(!S.editor)q=q.eq("user_id",S.uid);const{data}=await q;S.vendas=data||[];}catch{S.vendas=S.vendas||[];}render();}
+const VST={aguardando:"Aguardando a transferência",recebido:"Créditos recebidos: valor travado, em leilão",vendido:"Vendido: valor liberado",cancelado:"Cancelado"};
+function vendaSecao(){if(!sb||window.claude?.use)return "";if(S.uid&&S.vendas===undefined){S.vendas=null;loadVendas();}
+  const minhas=(S.vendas||[]).filter(v=>v.user_id===S.uid);
+  return `<div class="cols"><form class="panel" id="venda-form"><h3>Quero vender créditos online</h3>
+    <p class="small muted" style="margin:0">Venda os seus créditos para a ThinktoMove. Eles vão para o nosso leilão e você ganha <b>40% do lucro</b> da venda, além do valor de compra.</p>
+    ${S.uid?`<div class="two"><div class="fld"><label for="vd-s">Sala</label><input id="vd-s" name="sala" required maxlength="40" placeholder="GGPoker"></div>
+    <div class="fld"><label for="vd-v">Quanto quer vender (US$)</label><input id="vd-v" name="valor" type="number" min="1" step="1" required placeholder="100"></div></div>
+    <div class="fld"><label for="vd-n">Seu nick na sala</label><input id="vd-n" name="nick" required maxlength="60"></div>
+    <button class="btn grad" type="submit" style="justify-self:start">Anunciar venda</button>`:`<a class="btn" href="#conta" style="justify-self:start">Entre para vender</a>`}
+  </form>
+  <div class="panel"><h3>Como funciona</h3><ol class="flow">
+    <li><span class="n">1</span><div><b>Anuncie e transfira</b><span>Diga quanto quer vender e transfira os créditos para o nick da ThinktoMove na sala.${S.config.nicksTTM?`<br><span style="white-space:pre-line"><b>${esc(S.config.nicksTTM)}</b></span>`:" A equipe informa o nick."}</span></div></li>
+    <li><span class="n">2</span><div><b>Valor travado</b><span>Quando a equipe confirma o recebimento, o valor de compra aparece travado na sua carteira de TM Money.</span></div></li>
+    <li><span class="n">3</span><div><b>Leilão</b><span>Os créditos vão para o leilão em lotes.</span></div></li>
+    <li><span class="n">4</span><div><b>Liberado</b><span>Quando o lote é vendido, você recebe o valor de compra mais 40% do lucro, liberados para usar ou sacar via PIX.</span></div></li></ol></div></div>
+  ${minhas.length?`<div class="panel"><h3>Minhas vendas</h3><div class="stack" style="gap:8px">${minhas.map(v=>`<div class="li"><b>US$ ${Number(v.valor_usd).toLocaleString("pt-BR")} na ${esc(v.sala)} · ${VST[v.status]}</b><span class="tiny">${v.preco_compra?`Compra a ${fmtR(v.preco_compra)} por US$ 1 · `:""}${+v.usd_vendido?`US$ ${v.usd_vendido} vendidos · `:""}${+v.liberado?`Liberado: ${tmf(v.liberado)}`:""}</span></div>`).join("")}</div></div>`:""}`;}
 const fmtR=v=>Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 async function loadLeilao(){if(!sb||window.claude?.use)return;try{const{data}=await sb.from("leilao_lotes").select("*").neq("status","cancelado").order("criado_em",{ascending:false}).limit(60);S.lotes=data||[];}catch{S.lotes=S.lotes||[];}if((location.hash||"").startsWith("#leilao")||S.painelTab==="leilao")render();}
 let leilaoSub=false;function leilaoWatch(){if(leilaoSub||!sb||window.claude?.use)return;leilaoSub=true;loadLeilao();try{sb.channel("leilao").on("postgres_changes",{event:"*",schema:"public",table:"leilao_lotes"},()=>loadLeilao()).subscribe();}catch{}setInterval(loadLeilao,15000);}
@@ -1041,10 +1059,18 @@ document.addEventListener("submit",async e=>{const f=e.target.closest?.("#leilao
   try{await rpc("leilao_criar",{p_sala:f.sala.value,p_valor_usd:+f.valor.value,p_preco_inicial:+f.preco.value});f.reset();toast("Lote aberto no leilão.");await loadLeilao();}catch{toast("Não foi possível abrir o lote.");}});
 document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-leilao-adm]");if(!b)return;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar";return;}b.disabled=true;
   try{await rpc("leilao_admin",{p_lote:b.dataset.id,p_acao:b.dataset.leilaoAdm});toast("Feito.");await loadLeilao();}catch{b.disabled=false;toast("Não foi possível.");}});
+document.addEventListener("submit",async e=>{const f=e.target.closest?.("#venda-form");if(!f)return;e.preventDefault();const b=f.querySelector("button");if(b)b.disabled=true;
+  try{await rpc("creditos_anunciar",{p_sala:f.sala.value,p_valor_usd:+f.valor.value,p_nick:f.nick.value});f.reset();toast("Venda anunciada. Agora transfira os créditos para o nick da ThinktoMove.");await loadVendas();}catch{toast("Não foi possível anunciar agora.");}if(b)b.disabled=false;});
+document.addEventListener("submit",async e=>{const f=e.target.closest?.("[data-venda-ok]");if(!f)return;e.preventDefault();
+  try{const base=await rpc("creditos_confirmar",{p_id:f.dataset.vendaOk,p_preco_compra:+f.preco.value});toast(`Confirmado. ${tmf(base)} travados na carteira do jogador.`);await loadVendas();}catch{toast("Não foi possível confirmar.");}});
+document.addEventListener("submit",async e=>{const f=e.target.closest?.("[data-venda-lote]");if(!f)return;e.preventDefault();
+  try{await rpc("creditos_leiloar",{p_id:f.dataset.vendaLote,p_valor_usd:+f.valor.value,p_preco_inicial:+f.preco.value});toast("Lote aberto no leilão.");await loadVendas();await loadLeilao();}catch{toast("Não foi possível abrir o lote. Confira o valor restante.");}});
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-venda-cancelar]");if(!b)return;if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar";return;}
+  try{await rpc("creditos_cancelar",{p_id:b.dataset.vendaCancelar});toast("Venda cancelada.");await loadVendas();}catch{toast("Não dá para cancelar uma venda que já tem lote no leilão.");}});
 function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,lanc:[]};
   const TIPO={leilao:"Leilão",compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste",assinatura:"Assinatura"};
   return `<div class="panel"><span class="eyebrow">Carteira</span>
-    <div><span class="muted small">Seu saldo</span><div class="countdown">${tmf(t.saldo)}</div><p class="tiny">1 TM Money = R$ 1,00. Use para comprar respostas no fórum. O saldo das suas vendas pode ser sacado em reais todo dia 25, via PIX.</p></div>
+    <div><span class="muted small">Seu saldo</span><div class="countdown">${tmf(t.saldo)}</div>${t.travado?`<p class="small" style="margin:4px 0"><b>Travado: ${tmf(t.travado)}</b> <span class="tiny">da sua venda de créditos. Libera quando o lote for vendido no leilão.</span></p>`:""}<p class="tiny">1 TM Money = R$ 1,00. Use para comprar respostas no fórum. O saldo das suas vendas pode ser sacado em reais todo dia 25, via PIX.</p></div>
     <h3>Comprar TM Money</h3>
     <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px">${[20,50,100,200].map(n=>`<button class="btn ghost" type="button" data-act="tm-pix" data-tm="${n}" ${S.pix?.carregando?"disabled":""} style="flex-direction:column;min-height:64px;gap:0"><b>${n} TM</b><span class="tiny">${brl(tmPreco(n))}</span></button>`).join("")}</div>
     <p class="tiny">Valores já com a taxa de serviço. Pagamento por PIX: o saldo entra sozinho assim que o pagamento é confirmado.</p>
@@ -1140,6 +1166,14 @@ V.painel=()=>{
       <div class="fld"><label for="lc-v">Valor do lote (US$)</label><input id="lc-v" name="valor" type="number" min="1" step="1" required placeholder="50"></div>
       <div class="fld"><label for="lc-p">Preço inicial (R$ por US$ 1)</label><input id="lc-p" name="preco" type="number" min="0.01" step="0.01" required placeholder="Cotação do momento"></div></div>
       <button class="btn" type="submit" style="justify-self:start">Abrir lote</button></form>
+      ${(()=>{if(S.vendas===undefined){S.vendas=null;loadVendas();}const V=(S.vendas||[]).filter(v=>v.status!=="cancelado");const sum=k=>V.reduce((a,v)=>a+(+v[k]||0),0);
+        return `<div class="panel"><h3>Vendas de créditos dos jogadores</h3>
+        <p class="tiny">Totais: lucro ${fmtR(sum("lucro"))} · jogadores (40%) ${fmtR(sum("parte_jogador"))} · imposto (30%) ${fmtR(sum("imposto"))} · ThinktoMove (30%) ${fmtR(sum("lucro_ttm"))}</p>
+        <div class="stack" style="gap:10px">${V.length?V.map(v=>`<div class="li"><b>${esc(v.nick_vendedor||"Jogador")} · US$ ${Number(v.valor_usd).toLocaleString("pt-BR")} na ${esc(v.sala)} · ${VST[v.status]}</b>
+          <span class="tiny">Nick dele: ${esc(v.nick_sala)}${v.preco_compra?` · compra ${fmtR(v.preco_compra)}/US$ · leiloado US$ ${v.usd_leiloado} · vendido US$ ${v.usd_vendido}`:""}</span>
+          ${v.status==="aguardando"?`<form class="acts" data-venda-ok="${esc(v.id)}" style="align-items:end"><div class="fld"><label for="vp-${esc(v.id)}">Preço de compra (R$ por US$ 1)</label><input id="vp-${esc(v.id)}" name="preco" type="number" min="0.01" step="0.01" required></div><button class="btn sm" type="submit">Recebi os créditos</button><button class="btn sm danger" type="button" data-venda-cancelar="${esc(v.id)}">Cancelar</button></form>`:""}
+          ${v.status==="recebido"&&+v.usd_leiloado<+v.valor_usd?`<form class="acts" data-venda-lote="${esc(v.id)}" style="align-items:end"><div class="fld"><label for="vl-${esc(v.id)}">Lote (US$, restam ${(+v.valor_usd-+v.usd_leiloado)})</label><input id="vl-${esc(v.id)}" name="valor" type="number" min="1" max="${+v.valor_usd-+v.usd_leiloado}" step="1" required></div><div class="fld"><label for="vi-${esc(v.id)}">Preço inicial (R$/US$)</label><input id="vi-${esc(v.id)}" name="preco" type="number" min="0.01" step="0.01" value="${esc(v.preco_compra)}" required></div><button class="btn sm" type="submit">Abrir lote no leilão</button>${+v.usd_leiloado===0?`<button class="btn sm danger" type="button" data-venda-cancelar="${esc(v.id)}">Cancelar</button>`:""}</form>`:""}
+        </div>`).join(""):`<p class="muted small">Nenhuma venda anunciada ainda.</p>`}</div></div>`;})()}
       <div class="stack" style="gap:10px">${(S.lotes||[]).map(l=>`<div class="li"><b>US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)} · ${st[l.status]}</b>
         <span class="tiny">${fmtR(l.preco_atual)} por US$ 1 · ${l.lances} lances${l.lider_nick?` · ${l.status==="aberto"?"líder":"ganhador"}: ${esc(l.lider_nick)}`:""}${l.total_brl?` · total ${fmtR(l.total_brl)}`:""}${l.nick_sala?` · <b>depositar no nick ${esc(l.nick_sala)}</b>`:""}</span>
         <div class="acts">${l.status==="pago"?`<button class="btn sm" type="button" data-leilao-adm="entregue" data-id="${esc(l.id)}">Já depositei</button>`:""}${l.status==="aguardando_pagamento"&&new Date(l.pagar_ate)<new Date()?`<button class="btn sm ghost" type="button" data-leilao-adm="reabrir" data-id="${esc(l.id)}">Prazo acabou: reabrir lote</button>`:""}${["aberto","aguardando_pagamento","pago"].includes(l.status)?`<button class="btn sm danger" type="button" data-leilao-adm="cancelar" data-id="${esc(l.id)}">Cancelar${l.status==="pago"?" e devolver":""}</button>`:""}</div></div>`).join("")}</div>`;
@@ -1189,6 +1223,7 @@ V.painel=()=>{
   } else {
     body=`<form class="panel" data-form="adm-links"><h3>Links do site</h3>
       <div class="fld"><label for="al-d">Convite do Discord da Academy</label><input id="al-d" name="discord" type="url" value="${esc(S.config.discord||"")}" placeholder="https://discord.gg/..."></div>
+      <div class="fld"><label for="al-n">Nicks da ThinktoMove nas salas (para receber créditos)</label><textarea id="al-n" name="nicksTTM" maxlength="600" placeholder="GGPoker: ThinktoMoveGG&#10;PokerStars: ThinktoMovePS">${esc(S.config.nicksTTM||"")}</textarea></div>
       <div class="fld"><label for="al-s">Link do Shark Nest</label><input id="al-s" name="sharknest" type="url" value="${esc(S.config.sharknest||"")}" placeholder="https://..."></div>
       <button class="btn" type="submit" style="justify-self:start">Salvar</button><p class="status"></p></form>`;
   }
