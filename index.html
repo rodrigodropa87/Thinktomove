@@ -174,10 +174,23 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 #loader p{margin:0;font:700 13px Barlow,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#c77dff}
 #loader.out{opacity:0;pointer-events:none}
 @media (prefers-reduced-motion: reduce){.spin,#loader .chip{animation-duration:3s}}
+/* ajuda por aba */
+#ajuda-btn{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(176,38,255,.7);background:#0a0710;color:#fff;font:700 14px Barlow,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(176,38,255,.45)}
+#ajuda-btn .q{flex:none;line-height:1;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#b026ff;font-size:15px}
+#ajuda-btn:hover{background:#160b22}
+#ajuda{max-width:min(620px,calc(100vw - 32px));width:100%;border:1px solid rgba(176,38,255,.6);border-radius:18px;background:#0a0710;color:#fff;padding:0}
+#ajuda::backdrop{background:rgba(0,0,0,.7)}
+#ajuda .in{padding:24px;display:grid;gap:12px}
+#ajuda h2{margin:0;font-size:24px}
+#ajuda ol{margin:0;padding-left:22px;display:grid;gap:8px}
+#ajuda li::marker{color:#c77dff;font-weight:800}
+@media (max-width:640px){#ajuda-btn .t{display:none}#ajuda-btn{padding:0 10px}}
 </style>
 
 <div id="loader" role="status" aria-label="Carregando"><div class="chip"><svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg></div><p>Carregando</p></div>
 <canvas id="neural" aria-hidden="true"></canvas>
+<button type="button" id="ajuda-btn" aria-haspopup="dialog"><span class="q" aria-hidden="true">?</span><span class="t">Clique aqui para entender esta aba</span></button>
+<dialog id="ajuda" aria-labelledby="ajuda-t"><div class="in"><span class="eyebrow">Como funciona</span><h2 id="ajuda-t"></h2><p class="muted" id="ajuda-l" style="margin:0"></p><ol id="ajuda-p"></ol><div class="note small" id="ajuda-v" style="margin:0"></div><div class="acts"><button type="button" class="btn" id="ajuda-x">Entendi</button></div></div></dialog>
 <div class="page">
 <header><div class="nav">
   <a class="logo" href="#inicio"><svg class="mark" width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg><span>Thinkto<b>Move</b></span></a>
@@ -300,6 +313,35 @@ async function loadTM(){if(!sb||!S.uid||window.claude?.use)return;
     const all=sq.data||[];try{const vv=await sb.from("tm_votos").select("alvo_tipo,alvo_id,valor").eq("user_id",S.uid);S.votos=Object.fromEntries((vv.data||[]).map(x=>[x.alvo_tipo+":"+x.alvo_id,x.valor]));}catch{}try{S.tm.reviews=planoDe(S.conta)==="total"?await rpc("tm_reviews_restantes"):0;}catch{S.tm.reviews=0;}S.tm.saques=all.filter(x=>x.user_id===S.uid);S.tm.aprovar=S.editor?all.filter(x=>x.status==="pendente"):[];}catch{S.tm=S.tm||{saldo:0,lanc:[]};}
   render();}
 async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+"/?entrar=1"}});if(error)throw error;}
+
+
+/* ---------- ajuda: "Clique aqui para entender esta aba" ---------- */
+const AJUDA={
+ inicio:["Página inicial","O resumo de tudo o que a ThinktoMove oferece.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Use o menu lá em cima para ir a cada parte do site.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
+ sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça o Rodrigo Dropa e a proposta da ThinktoMove.","Entenda como funcionam as reviews, os coaches, a Academy e os investimentos.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
+ videos:["Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.","Para participar dos quizzes, você precisa do plano Básico ou Total."]],
+ video:["Vídeo com quiz","Assista e responda às perguntas de cada spot.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
+ ranking:["Ranking","A classificação de quem mais acerta nos quizzes.",["Os pontos vêm dos quizzes do Move do Mestre Quiz.","Dá para ver o ranking geral e por tipo de vídeo.","Só entra no ranking quem tem o plano Básico ou Total."]],
+ review:["Vídeos","A biblioteca de vídeos de poker, sem quiz e sem pontuação.",["Filtre por tipo de vídeo: torneios, bastidores, aulas e mais.","Clique em um vídeo para assistir.","Quer mandar o seu? Use a aba Enviar vídeo/TXT."]],
+ enviar:["Enviar vídeo/TXT","Mande o seu vídeo ou o TXT do seu torneio.",["Arraste o arquivo do vídeo ou cole o link do YouTube, Drive ou Vimeo.","Ou mande o TXT do seu torneio, o histórico de mãos.","A equipe assiste, aprova e publica. Nada aparece antes da aprovação."]],
+ "team-quiz":["Team Quiz","Uma prova para descobrir o nível técnico real de cada jogador do seu time.",["O time inteiro responde ao mesmo quiz.","Você recebe a nota de cada jogador e os principais erros de cada um.","Peça o seu Team Quiz pelo formulário da página."]],
+ analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o TXT do torneio na sua sala. O tutorial ensina, sala por sala.","Arraste o arquivo ou cole o texto e envie.","A equipe escolhe os melhores spots, monta um quiz e grava um vídeo comentando.","Quem tem o plano Total pode usar um dos 5 reviews do mês, com prioridade."]],
+ forum:["Fórum RPG","Pergunte, corrija, comente e suba de nível.",["Conte a sua mão e pergunte se foi standard.","Responda em vídeo, com link ou arquivo, e cobre em TM Money se quiser.","Vote com Gostei ou Não gostei. Cada voto sobe ou desce o nível de quem escreveu.","Cada jogador tem um nível de pensamento de 0,0 a 6,9. As respostas com mais força ficam no topo."]],
+ coaches:["Coaches","Fale com coaches e peça review do seu torneio.",["Veja a foto, os resultados e o valor por review de cada coach.","Clique em um coach para ver as aulas e pedir um review.","É coach? Mostre a sua qualidade pelo formulário da página."]],
+ coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça um review de torneio.","Preencha o pedido e o coach entra em contato."]],
+ academy:["Academy","A nossa comunidade no Discord.",["Entre no Discord da THINKtoMOVE Academy, aberto também para o plano Gratuito.","Participe do chat, das revisões de mãos e dos quizzes.","Mostrou capacidade e seriedade? Você pode ser investido."]],
+ investir:["Shark Nest Invista","Invista em jogadores ou seja investido.",["Jogadores anunciam a grade que querem jogar e quanto buscam.","Investidores escolhem em quem apostar.","O acompanhamento acontece no aplicativo Shark Nest."]],
+ creditos:["Créditos online","Compre ou venda créditos das salas de poker.",["Para comprar, fale com um dos nossos parceiros pela página.","Para vender, anuncie em Quero vender créditos online e transfira para o nick da ThinktoMove.","O valor fica travado na sua carteira até o lote ser vendido no leilão.","Quando vende, você recebe o valor de compra mais 40% do lucro."]],
+ leilao:["Leilão","Lotes de créditos online pelo melhor preço.",["As sessões são todos os dias, das 15h às 16h e das 20h às 21h.","Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos.","Se ninguém der outro lance, ganha quem deu o último.","Para dar lance, você precisa ter TM Money para pagar o lote. Quem ganha paga em até 2 minutos."]],
+ afiliados:["Afiliados","Jogue pelas plataformas parceiras e receba o seu depósito de volta.",["Crie a conta pelo nosso link ou QR Code.","Faça o depósito mínimo e cumpra o rollover da plataforma.","Cumpriu? A ThinktoMove devolve o valor do seu depósito."]],
+ conta:["Minha conta","O seu perfil, o seu plano e a sua carteira de TM Money.",["Preencha nome, nick, Instagram, WhatsApp e a sua chave PIX.","Informe torneios e lucro para ganhar o seu nível de pensamento.","Compre TM Money pelo PIX, assine o Básico ou o Total e peça saques, pagos todo dia 25."]],
+ painel:["Painel","A área da equipe.",["Aprove vídeos, perguntas, respostas e pedidos.","Cuide dos membros, planos, níveis, saques, coaches, parceiros e do leilão.","Só a equipe vê esta página."]],
+ aprovar:["Vídeos para aprovar","Os envios que esperam a sua aprovação.",["Assista e confira cada envio.","Aprove para publicar ou recuse.","Nada aparece para o público antes da aprovação."]]};
+function ajudaKey(){const h=(location.hash||"#inicio").slice(1);if(h.startsWith("video-"))return "video";if(h.startsWith("coach-"))return "coach";return AJUDA[h]?h:"inicio";}
+document.addEventListener("click",e=>{
+  if(e.target.closest?.("#ajuda-btn")){const[t,l,ps]=AJUDA[ajudaKey()];$("#ajuda-t").textContent=t;$("#ajuda-l").textContent=l;$("#ajuda-p").innerHTML=ps.map(x=>`<li>${esc(x)}</li>`).join("");const vu=safeUrl(S.config?.["aj_"+ajudaKey()]);$("#ajuda-v").innerHTML=vu?`<b>Quer entender por vídeo?</b> <a class="btn sm grad" href="${esc(vu)}" target="_blank" rel="noopener">Clique aqui para ver o vídeo</a>`:`<b>Quer entender por vídeo?</b> O vídeo explicativo desta aba chega em breve.`;const d=$("#ajuda");if(d.showModal)d.showModal();else d.setAttribute("open","");return;}
+  if(e.target.closest?.("#ajuda-x")||e.target.id==="ajuda"){const d=$("#ajuda");d.close?d.close():d.removeAttribute("open");}
+});
 
 /* ---------- data ---------- */
 const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos","grade","notas","creditos"];
@@ -1225,6 +1267,8 @@ V.painel=()=>{
     body=`<form class="panel" data-form="adm-links"><h3>Links do site</h3>
       <div class="fld"><label for="al-d">Convite do Discord da Academy</label><input id="al-d" name="discord" type="url" value="${esc(S.config.discord||"")}" placeholder="https://discord.gg/..."></div>
       <div class="fld"><label for="al-n">Nicks da ThinktoMove nas salas (para receber créditos)</label><textarea id="al-n" name="nicksTTM" maxlength="600" placeholder="GGPoker: ThinktoMoveGG&#10;PokerStars: ThinktoMovePS">${esc(S.config.nicksTTM||"")}</textarea></div>
+      <details><summary><b>Vídeos explicativos de cada aba</b> (aparecem no botão "Clique aqui para entender esta aba")</summary>
+        <div class="stack" style="gap:8px;margin-top:10px">${Object.entries(AJUDA).map(([k,[t]])=>`<div class="fld"><label for="aj-${k}">${esc(t)}</label><input id="aj-${k}" name="aj_${k}" type="url" value="${esc(S.config["aj_"+k]||"")}" placeholder="https://youtube.com/..."></div>`).join("")}</div></details>
       <div class="fld"><label for="al-s">Link do Shark Nest</label><input id="al-s" name="sharknest" type="url" value="${esc(S.config.sharknest||"")}" placeholder="https://..."></div>
       <button class="btn" type="submit" style="justify-self:start">Salvar</button><p class="status"></p></form>`;
   }
