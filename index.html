@@ -302,7 +302,7 @@ async function loadTM(){if(!sb||!S.uid||window.claude?.use)return;
 async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({email,options:{emailRedirectTo:location.origin+"/?entrar=1"}});if(error)throw error;}
 
 /* ---------- data ---------- */
-const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos","grade","notas"];
+const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos","grade","notas","creditos"];
 const notaDe=uid=>{const n=(S.notas||[]).find(x=>x.id===uid);return n&&n.nota!==undefined&&n.nota!==null?+n.nota:null;};
 const NIVEIS=["Iniciante","Iniciante pouco perdedor","Empatado","Algo ganhador","Ganhador","Profissional"];
 const nivelDe=n=>n===null||n===undefined?0:Math.min(6,Math.max(1,Math.floor(n)));
@@ -901,11 +901,12 @@ V.investir=()=>{
 </div></section>`;};
 
 /* --- Afiliados --- */
-V.creditos=()=>`<section class="band"><div class="wrap stack">
+V.creditos=()=>{const L=S.creditos||[];return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Créditos online</span><h2>Compra e venda de créditos online</h2>
-  <p class="lead">Em breve: um espaço seguro para comprar e vender créditos online entre jogadores da comunidade, com a ThinktoMove no meio da negociação.</p></div>
-  <div class="note">Estamos preparando esta área. Volte em breve.</div>
-</div></section>`;
+  <p class="lead">Precisa de saldo numa sala de poker ou quer vender o que tem? Fale com os nossos parceiros de confiança, que fazem a compra e a venda de créditos online com segurança.</p></div>
+  <div class="grid">${L.length?L.map(p=>`<article class="panel"><h3>${esc(p.nome)}</h3>${p.salas?`<span class="badge">${esc(p.salas)}</span>`:""}${p.cotacao?`<p class="price" style="font-size:18px">${esc(p.cotacao)}</p>`:""}${p.descricao?`<p class="muted small" style="white-space:pre-line">${esc(p.descricao)}</p>`:""}${safeUrl(p.link)?`<div class="acts"><a class="btn grad" href="${esc(safeUrl(p.link))}" target="_blank" rel="noopener">Falar com o parceiro</a></div>`:""}</article>`).join(""):`<div class="empty">${S.ready?"Os parceiros de créditos online entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
+  <p class="note small" style="margin:0">A negociação é feita diretamente com o parceiro. Confira sempre as regras da sua sala sobre transferência de saldo antes de comprar ou vender.</p>
+</div></section>`;};
 V.leilao=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Leilão</span><h2>Leilão ThinktoMove</h2>
   <p class="lead">Em breve: leilões com lances em TM Money.</p></div>
@@ -1044,7 +1045,7 @@ const TIPO_INBOX={video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"An
 const LABELS={reviewTotal:"Review do plano Total",resultados:"Resultados",qualidades:"Como agrega e ensina",foto:"Foto",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
 V.painel=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
-  const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
+  const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["creditos","Créditos online"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
   let body="";
   if(S.painelTab==="recebidos"){
     const tipos=["Todos",...Object.keys(TIPO_INBOX)];
@@ -1099,6 +1100,15 @@ V.painel=()=>{
       <p class="tiny">O QR Code é gerado sozinho a partir do link.</p>
       <button class="btn" type="submit" style="justify-self:start">Adicionar</button><p class="status"></p></form>
       <div class="stack" style="gap:10px">${S.promos.map(p=>`<div class="li"><b>${esc(p.plataforma)} · ${esc(p.titulo)}</b><span class="tiny">${esc(p.link)}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="promos" data-id="${esc(p.id)}">Apagar</button></div></div>`).join("")}</div>`;
+  } else if(S.painelTab==="creditos"){
+    body=`<form class="panel" data-form="adm-credito"><h3>Adicionar parceiro de créditos online</h3>
+      <div class="two"><div class="fld"><label for="acr-n">Nome do parceiro</label><input id="acr-n" name="nome" required maxlength="80"></div>
+      <div class="fld"><label for="acr-s">Salas atendidas</label><input id="acr-s" name="salas" maxlength="200" placeholder="GGPoker, PokerStars, WPT Global..."></div></div>
+      <div class="two"><div class="fld"><label for="acr-l">Link para falar com o parceiro</label><input id="acr-l" name="link" type="url" required placeholder="https://wa.me/55... ou site"></div>
+      <div class="fld"><label for="acr-c">Cotação ou taxa (opcional)</label><input id="acr-c" name="cotacao" maxlength="120" placeholder="Ex.: compra R$ 5,40 · venda R$ 5,20 por US$ 1"></div></div>
+      <div class="fld"><label for="acr-d">Como funciona</label><textarea id="acr-d" name="descricao" maxlength="1500" placeholder="Prazo de entrega, valores mínimos, formas de pagamento..."></textarea></div>
+      <button class="btn" type="submit" style="justify-self:start">Adicionar</button><p class="status"></p></form>
+      <div class="stack" style="gap:10px">${(S.creditos||[]).map(p=>`<div class="li"><b>${esc(p.nome)}</b><span class="tiny">${esc(p.salas||"")} · ${esc(p.link)}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="creditos" data-id="${esc(p.id)}">Apagar</button></div></div>`).join("")}</div>`;
   } else if(S.painelTab==="banners"){
     body=`<form class="panel" data-form="adm-banner"><h3>Adicionar banner</h3>
       <div class="two"><div class="fld"><label for="ab-t">Texto</label><input id="ab-t" name="texto" maxlength="120"></div>
@@ -1327,6 +1337,7 @@ document.addEventListener("submit",async e=>{
           if(ed){const{id,...old}=ed;await S.db.doc("coaches/"+ed.id).set({...old,...data});S.coachEdit=null;say("Coach atualizado.");render();break;}}else data.imagem=url;
         await S.db.doc(col+"/"+newId()).set(data);live().reset();say("Adicionado.");break;}
       case "adm-promo": await S.db.doc("promos/"+newId()).set(d);live().reset();say("Promoção publicada.");break;
+      case "adm-credito": if(!safeUrl(d.link)){say("O link precisa começar com https://");break;} await S.db.doc("creditos/"+newId()).set(d);live().reset();say("Parceiro publicado.");break;
       case "adm-lanc": { const uid=f.dataset.id;const c=(S.admContas||{})[uid]||{};const v=Math.round((+d.valor||0)*100)/100;if(!v){say("Informe um valor.");break;}
         await S.db.doc("contas/"+uid).set({...c,lancamentos:[...(c.lancamentos||[]),{id:newId(),desc:d.desc,valor:v,data:new Date().toISOString(),status:"pendente"}]});await loadSaldos();say("");toast("Lançado no saldo");break;}
       case "adm-links": await S.db.doc("config/site").set({...S.config,...d});say("Links salvos.");break;
