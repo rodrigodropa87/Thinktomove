@@ -725,7 +725,7 @@ V.forum=()=>{
           <p class="small muted" style="margin:0">Responda em vídeo: cole o link <b>ou</b> anexe o arquivo do vídeo. Depois, coloque o valor que você quer para assistir à sua resposta.</p>
           <div class="two"><div class="fld"><label for="r-u-${esc(q.id)}">Link do vídeo (YouTube, Drive...)</label><input id="r-u-${esc(q.id)}" name="url" type="url" placeholder="https://youtube.com/..."></div>
           ${S.assets&&S.uid?`<div class="fld"><label for="r-f-${esc(q.id)}">Ou anexe o vídeo (até 50 MB)</label><input id="r-f-${esc(q.id)}" name="arquivo" type="file" accept="video/*"></div>`:""}</div>
-          ${S.conta?.vitalicio&&!S.editor?`<input type="hidden" name="preco" value="0"><p class="tiny">Como moderador, as suas respostas são gratuitas.</p>`:`<div class="fld" style="max-width:280px"><label for="r-p-${esc(q.id)}">Valor para assistir à resposta (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"><span class="tiny">Deixe 0 para uma resposta grátis. Moderadores vitalícios assistem de graça.</span></div>`}
+          ${`<div class="fld" style="max-width:280px"><label for="r-p-${esc(q.id)}">Valor para assistir à resposta (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"><span class="tiny">Deixe 0 para uma resposta grátis. Moderadores vitalícios assistem de graça.</span></div>`}
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
           <button class="btn sm" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
         </form></details>
@@ -1276,7 +1276,7 @@ document.addEventListener("submit",async e=>{
           if(file){if(file.size>50*1024*1024){say("O vídeo tem mais de 50 MB. Envie pelo YouTube (pode ser não listado) e cole o link.");break;}
             say("Enviando o vídeo…");try{d.url=(await S.assets.upload(file)).url;}catch{say("Não foi possível enviar o vídeo. Tente de novo ou cole um link.");break;}}
           if(!safeUrl(d.url)){say("Cole o link do vídeo (começando com https://) ou anexe o arquivo.");break;} }
-        await sendInbox("resposta",{...d,preco:S.conta?.vitalicio&&!S.editor?0:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
+        await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
       case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
         if(!file&&!safeUrl(d.url)){say("Escolha um arquivo ou cole um link que comece com https://");break;}
         if(file&&file.size>20*1024*1024){say("Este arquivo tem mais de 20 MB. Suba no YouTube (não listado) ou no Google Drive e cole o link.");break;}
