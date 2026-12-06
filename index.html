@@ -731,7 +731,7 @@ V.forum=()=>{
 </div></section>`;};
 
 /* --- Coaches --- */
-const coachPreco=c=>c.gratuito?"Gratuito":(+c.preco?brl(c.preco)+'<span class="tiny"> por análise</span>':"Sob consulta");
+const coachPreco=c=>c.gratuito?"Gratuito":(+c.preco?brl(c.preco)+'<span class="tiny"> por review de torneio</span>':"Sob consulta");
 function coachAvatar(c,size){const f=blobUrl(c.foto);return f?`<img src="${esc(f)}" alt="${esc(c.nome)}" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:50%">`:`<div class="n" style="width:${size}px;height:${size}px;font-size:${Math.round(size/2.4)}px">${esc((c.nome||"?")[0])}</div>`;}
 function pedidoForm(c){return `<details><summary>Pedir análise</summary><form data-form="coach-pedido" data-coach="${esc(c.nome)}" style="margin-top:12px">
       <div class="fld"><label for="cp-n-${esc(c.id)}">Seu nome</label><input id="cp-n-${esc(c.id)}" name="nome" required maxlength="80"></div>
@@ -757,7 +757,7 @@ V.coaches=()=>`
     <div class="two"><div class="fld"><label for="cc-n">Nome</label><input id="cc-n" name="nome" required maxlength="80"></div>
     <div class="fld"><label for="cc-c">WhatsApp, Telegram ou e-mail</label><input id="cc-c" name="contato" required maxlength="120"></div></div>
     <div class="two"><div class="fld"><label for="cc-e">Especialidade</label><input id="cc-e" name="especialidade" maxlength="80" placeholder="MTT, ICM, cash NL50..."></div>
-    <div class="fld"><label for="cc-p">Valor por análise (R$)</label><input id="cc-p" name="preco" type="number" min="0" step="1"></div></div>
+    <div class="fld"><label for="cc-p">Valor por review de torneio (R$)</label><input id="cc-p" name="preco" type="number" min="0" step="1"></div></div>
     <div class="fld"><label for="cc-b">Sua biografia</label><textarea id="cc-b" name="bio" maxlength="2000"></textarea></div>
     <div class="fld"><label for="cc-r">Principais resultados</label><textarea id="cc-r" name="resultados" maxlength="1200" placeholder="Títulos, mesas finais, lucro, rankings, link do Sharkscope..."></textarea></div>
     <div class="fld"><label for="cc-q">Como você agrega e ensina</label><textarea id="cc-q" name="qualidades" maxlength="1200" placeholder="Seu método, alunos que evoluíram, didática, o que te diferencia..."></textarea></div>
@@ -990,6 +990,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
   if(!S.uid){location.hash="#conta";return;}if(!podeQuiz()){toast("Para votar no fórum, assine o plano Básico ou Total.");return;}
   b.disabled=true;try{const r=await rpc("tm_votar",{p_tipo:b.dataset.tipo,p_id:b.dataset.id,p_valor:+b.dataset.v});S.votos=S.votos||{};S.votos[b.dataset.tipo+":"+b.dataset.id]=r?.meu||0;render();}
   catch(err){b.disabled=false;const m=String(err?.message||"");toast(/propria/.test(m)?"Você não pode votar no que você mesmo escreveu.":/plano/.test(m)?"Para votar, assine o plano Básico ou Total.":"Não foi possível votar agora.");}});
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=adm-coach-edit],[data-act=adm-coach-cancel]");if(!b)return;S.coachEdit=b.dataset.act==="adm-coach-edit"?b.dataset.id:null;render();if(S.coachEdit)setTimeout(()=>$("[data-form=adm-coach]")?.scrollIntoView({behavior:"smooth",block:"start"}),50);});
 function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,lanc:[]};
   const TIPO={compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste",assinatura:"Assinatura"};
   return `<div class="panel"><span class="eyebrow">Carteira</span>
@@ -1061,17 +1062,18 @@ V.painel=()=>{
       <button class="btn grad" type="submit" style="justify-self:start">Publicar vídeo</button><p class="status"></p></form>
       <div class="stack" style="gap:10px">${S.videos.map(v=>`<div class="li"><b>${esc(v.titulo)}</b><span class="tiny">${esc(v.tipo)} · ${(v.perguntas||[]).length} perguntas · ${fmtDate(v.publicadoEm)}</span><div class="acts"><a class="btn sm ghost" href="#video-${esc(v.id)}">Ver</a><button class="btn sm danger" data-act="adm-del" data-col="videos" data-id="${esc(v.id)}">Apagar</button></div></div>`).join("")}</div>`;
   } else if(S.painelTab==="coaches"){
-    body=`<form class="panel" data-form="adm-coach"><h3>Adicionar coach</h3>
-      <div class="three"><div class="fld"><label for="ak-n">Nome</label><input id="ak-n" name="nome" required maxlength="80"></div>
-      <div class="fld"><label for="ak-e">Especialidade</label><input id="ak-e" name="especialidade" maxlength="80"></div>
-      <div class="fld"><label for="ak-p">Valor por análise (R$)</label><input id="ak-p" name="preco" type="number" min="0"></div></div>
-      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="gratuito" value="1"> Aulas gratuitas</label>
-      <div class="fld"><label for="ak-b">Biografia</label><textarea id="ak-b" name="bio" maxlength="2000"></textarea></div>
-      <div class="fld"><label for="ak-r">Principais resultados</label><textarea id="ak-r" name="resultados" maxlength="1200" placeholder="Títulos, mesas finais, lucro, rankings..."></textarea></div>
-      <div class="fld"><label for="ak-q">Como agrega e ensina</label><textarea id="ak-q" name="qualidades" maxlength="1200" placeholder="Método de ensino, alunos que evoluíram, didática, idiomas..."></textarea></div>
-      ${S.assets?`<div class="fld"><label for="ak-f">Foto (opcional)</label><input id="ak-f" name="foto" type="file" accept="image/*"></div>`:""}
-      <button class="btn" type="submit" style="justify-self:start">Adicionar</button><p class="status"></p></form>
-      <div class="stack" style="gap:10px">${S.coaches.map(c=>`<div class="li"><b>${esc(c.nome)}</b><span class="tiny">${esc(c.especialidade||"")} · ${c.gratuito?"gratuito":+c.preco?brl(c.preco):"sob consulta"}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="coaches" data-id="${esc(c.id)}">Apagar</button></div></div>`).join("")}</div>`;
+    {const E=S.coaches.find(x=>x.id===S.coachEdit)||null;const v=k=>esc(E?.[k]??"");
+    body=`<form class="panel" data-form="adm-coach" ${E?`data-edit="${esc(E.id)}"`:""}><h3>${E?`Editar coach: ${esc(E.nome)}`:"Adicionar coach"}</h3>
+      <div class="three"><div class="fld"><label for="ak-n">Nome</label><input id="ak-n" name="nome" required maxlength="80" value="${v("nome")}"></div>
+      <div class="fld"><label for="ak-e">Especialidade</label><input id="ak-e" name="especialidade" maxlength="80" value="${v("especialidade")}"></div>
+      <div class="fld"><label for="ak-p">Valor por review de torneio (R$)</label><input id="ak-p" name="preco" type="number" min="0" value="${E?+E.preco||"":""}"></div></div>
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="gratuito" value="1" ${E?.gratuito?"checked":""}> Aulas gratuitas</label>
+      <div class="fld"><label for="ak-b">Biografia</label><textarea id="ak-b" name="bio" maxlength="2000">${v("bio")}</textarea></div>
+      <div class="fld"><label for="ak-r">Principais resultados</label><textarea id="ak-r" name="resultados" maxlength="1200" placeholder="Títulos, mesas finais, lucro, rankings...">${v("resultados")}</textarea></div>
+      <div class="fld"><label for="ak-q">Como agrega e ensina</label><textarea id="ak-q" name="qualidades" maxlength="1200" placeholder="Método de ensino, alunos que evoluíram, didática, idiomas...">${v("qualidades")}</textarea></div>
+      ${S.assets?`<div class="fld"><label for="ak-f">${E?.foto?"Trocar a foto (deixe vazio para manter)":"Foto (opcional)"}</label><input id="ak-f" name="foto" type="file" accept="image/*"></div>`:""}
+      <div class="acts"><button class="btn" type="submit">${E?"Salvar alterações":"Adicionar"}</button>${E?`<button class="btn ghost" type="button" data-act="adm-coach-cancel">Cancelar</button>`:""}</div><p class="status"></p></form>
+      <div class="stack" style="gap:10px">${S.coaches.map(c=>`<div class="li"><b>${esc(c.nome)}</b><span class="tiny">${esc(c.especialidade||"")} · ${c.gratuito?"gratuito":+c.preco?brl(c.preco):"sob consulta"}</span><div class="acts"><button class="btn sm ghost" type="button" data-act="adm-coach-edit" data-id="${esc(c.id)}">Editar</button><button class="btn sm danger" data-act="adm-del" data-col="coaches" data-id="${esc(c.id)}">Apagar</button></div></div>`).join("")}</div>`;}
   } else if(S.painelTab==="promos"){
     body=`<form class="panel" data-form="adm-promo"><h3>Adicionar promoção de afiliado</h3>
       <div class="two"><div class="fld"><label for="ap-p">Plataforma</label><input id="ap-p" name="plataforma" required maxlength="60"></div>
@@ -1302,7 +1304,8 @@ document.addEventListener("submit",async e=>{
         S.prefill=null;S.qdraft=[];live().reset();say("Vídeo publicado.");render();break;}
       case "adm-coach": case "adm-banner": { const col=kind==="adm-coach"?"coaches":"banners";const fileEl=f.querySelector("input[type=file]");let url="";
         if(fileEl&&fileEl.files[0]&&S.assets){const r=await S.assets.upload(fileEl.files[0]);url=r.url;}
-        const data={...d};if(kind==="adm-coach"){data.preco=+d.preco||0;data.foto=url;data.gratuito=!!d.gratuito;}else data.imagem=url;
+        const data={...d};if(kind==="adm-coach"){data.preco=+d.preco||0;data.gratuito=!!d.gratuito;const ed=f.dataset.edit&&S.coaches.find(x=>x.id===f.dataset.edit);data.foto=url||(ed?.foto||"");
+          if(ed){const{id,...old}=ed;await S.db.doc("coaches/"+ed.id).set({...old,...data});S.coachEdit=null;say("Coach atualizado.");render();break;}}else data.imagem=url;
         await S.db.doc(col+"/"+newId()).set(data);live().reset();say("Adicionado.");break;}
       case "adm-promo": await S.db.doc("promos/"+newId()).set(d);live().reset();say("Promoção publicada.");break;
       case "adm-lanc": { const uid=f.dataset.id;const c=(S.admContas||{})[uid]||{};const v=Math.round((+d.valor||0)*100)/100;if(!v){say("Informe um valor.");break;}
