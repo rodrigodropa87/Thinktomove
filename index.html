@@ -917,7 +917,7 @@ V.leilao=()=>{leilaoWatch();const L=S.lotes||[];const abertos=L.filter(l=>l.stat
     <div><span class="muted small">Lance atual (por US$ 1)</span><div class="countdown">${fmtR(l.preco_atual)}</div><span class="tiny">Total do lote: ${fmtR(l.preco_atual*l.valor_usd)}${l.lances?` · ${l.lances} lance${l.lances>1?"s":""}`:""}</span></div>
     <p class="small" style="margin:0">${l.lances?`Ganhando agora: <b>${esc(l.lider_nick||"Jogador")}</b>${l.lider===S.uid?" (você)":""}`:"Ainda sem lances. O primeiro lance é no preço inicial."}</p>
     <p class="small" style="margin:0">${l.fim_em?`Termina em <b data-fim="${esc(l.fim_em)}" data-lote="${esc(l.id)}">0:${String(Math.max(0,Math.ceil((new Date(l.fim_em)-Date.now())/1000))).padStart(2,"0")}</b> se ninguém der outro lance`:"O relógio de 30 segundos começa no primeiro lance."}</p>
-    ${!S.uid?`<a class="btn" href="#conta">Entre para dar lance</a>`:l.lider===S.uid?`<button class="btn ghost" type="button" disabled>Você está ganhando</button>`:`<button class="btn grad" type="button" data-act="lance" data-id="${esc(l.id)}">Dar lance: ${fmtR(l.lances?+l.preco_atual+0.01:l.preco_inicial)} por US$ 1</button>`}
+    ${!S.uid?`<a class="btn" href="#conta">Entre para dar lance</a>`:l.lider===S.uid?`<button class="btn ghost" type="button" disabled>Você está ganhando</button>`:(()=>{const prox=l.lances?+l.preco_atual+0.01:+l.preco_inicial;const tot=Math.round(prox*l.valor_usd*100)/100;return (S.tm?.saldo||0)>=tot?`<button class="btn grad" type="button" data-act="lance" data-id="${esc(l.id)}">Dar lance: ${fmtR(prox)} por US$ 1</button>`:`<a class="btn ghost" href="#conta">Saldo insuficiente: você precisa de ${tmf(tot)}. Comprar TM Money</a>`;})()}
   </article>`;
   const meuCard=l=>`<article class="panel" style="gap:10px;border-color:rgba(176,38,255,.6)"><h3 style="margin:0">Você ganhou: US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)}</h3>
     <p class="small" style="margin:0">Preço: ${fmtR(l.preco_atual)} por US$ 1 · <b>Total: ${fmtR(l.total_brl)}</b> (${tmf(l.total_brl)})</p>
@@ -927,9 +927,9 @@ V.leilao=()=>{leilaoWatch();const L=S.lotes||[];const abertos=L.filter(l=>l.stat
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Leilão</span><h2>Leilão de créditos online</h2>
   <p class="lead">A ThinktoMove compra créditos das salas de poker e leiloa em lotes pequenos. Dê o seu lance e leve os créditos pelo melhor preço.</p></div>
-  <ol class="flow"><li><span class="n">1</span><div><b>Dê um lance</b><span>O lote começa na cotação do dólar do momento. Cada lance sobe 1 centavo por dólar. Não precisa ter saldo para dar lance.</span></div></li>
+  <ol class="flow"><li><span class="n">1</span><div><b>Dê um lance</b><span>O lote começa na cotação do dólar do momento. Cada lance sobe 1 centavo por dólar. Para dar lance, você precisa ter TM Money suficiente para pagar o lote.</span></div></li>
   <li><span class="n">2</span><div><b>30 segundos</b><span>Cada lance reinicia um relógio de 30 segundos. Se ninguém der outro lance, ganha quem deu o último.</span></div></li>
-  <li><span class="n">3</span><div><b>Pague em até 2 minutos</b><span>Quem ganha paga com TM Money e informa o nick na sala. Dica: tenha saldo de TM Money antes de dar lance.</span></div></li>
+  <li><span class="n">3</span><div><b>Pague em até 2 minutos</b><span>Quem ganha paga com o TM Money que já tem e informa o nick na sala.</span></div></li>
   <li><span class="n">4</span><div><b>Receba os créditos</b><span>A equipe deposita os créditos na sua conta da sala.</span></div></li></ol>
   ${meus.length?`<div class="grid">${meus.map(meuCard).join("")}</div>`:""}
   <div class="head"><h3>Lotes abertos</h3></div>
@@ -1033,7 +1033,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
   catch(err){b.disabled=false;const m=String(err?.message||"");toast(/propria/.test(m)?"Você não pode votar no que você mesmo escreveu.":/plano/.test(m)?"Para votar, assine o plano Básico ou Total.":"Não foi possível votar agora.");}});
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=adm-coach-edit],[data-act=adm-coach-cancel]");if(!b)return;S.coachEdit=b.dataset.act==="adm-coach-edit"?b.dataset.id:null;render();if(S.coachEdit)setTimeout(()=>$("[data-form=adm-coach]")?.scrollIntoView({behavior:"smooth",block:"start"}),50);});
 document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act=lance]");if(!b)return;b.disabled=true;
-  try{await rpc("leilao_lance",{p_lote:b.dataset.id});await loadLeilao();}catch(err){b.disabled=false;const m=String(err?.message||"");toast(/encerrado/.test(m)?"Este lote já encerrou.":/lider/.test(m)?"Você já está ganhando.":/login/.test(m)?"Entre na sua conta para dar lance.":"Não foi possível dar o lance agora.");}});
+  try{await rpc("leilao_lance",{p_lote:b.dataset.id});await loadLeilao();}catch(err){b.disabled=false;const m=String(err?.message||"");toast(/saldo/.test(m)?"Saldo de TM Money insuficiente para este lote.":/encerrado/.test(m)?"Este lote já encerrou.":/lider/.test(m)?"Você já está ganhando.":/login/.test(m)?"Entre na sua conta para dar lance.":"Não foi possível dar o lance agora.");}});
 document.addEventListener("submit",async e=>{const f=e.target.closest?.("[data-leilao-pagar]");if(!f)return;e.preventDefault();const b=f.querySelector("button");b.disabled=true;
   try{await rpc("leilao_pagar",{p_lote:f.dataset.leilaoPagar,p_nick:f.nick.value});toast("Pago! A equipe vai depositar os créditos.");await loadTM();await loadLeilao();}
   catch(err){b.disabled=false;const m=String(err?.message||"");toast(/saldo/.test(m)?"Saldo de TM Money insuficiente. Compre pelo PIX em Minha conta.":/prazo/.test(m)?"O prazo de pagamento acabou.":"Não foi possível pagar agora.");}});
