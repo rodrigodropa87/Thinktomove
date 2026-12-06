@@ -48,8 +48,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgb
 .logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dot{width:20px;height:20px;border-radius:50%;background:var(--grad);box-shadow:0 0 16px rgba(176,38,255,.85)}
 .logo .mark{flex:none;filter:drop-shadow(0 0 8px rgba(176,38,255,.7))}
-.nav nav{display:flex;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin}
-.nav nav a{text-decoration:none;padding:9px 10px;border-radius:8px;font-weight:600;color:var(--mute);white-space:nowrap;font-size:15px}
+.nav nav{display:flex;flex-wrap:wrap;gap:0 1px;flex:1;min-width:0}
+.nav nav a{text-decoration:none;padding:6px 8px;border-radius:8px;font-weight:600;color:var(--mute);white-space:nowrap;font-size:13px}
 .nav nav a:hover{color:var(--ink);background:var(--panel-2)}
 .nav nav a[aria-current=page]{color:var(--ink);background:rgba(255,255,255,.12)}
 .nav .acc{display:flex;gap:6px;flex:none}
@@ -154,7 +154,7 @@ footer{margin-top:auto;border-top:1px solid var(--line);padding-block:24px;paddi
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;gap:16px;flex-wrap:wrap}
 @media(max-width:860px){.hero,.cols{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.two,.three,.opts{grid-template-columns:1fr}.nav{flex-wrap:wrap}.nav nav{order:3;flex-basis:100%}.nav .acc{margin-left:auto}.promo{grid-template-columns:1fr}}
+@media(max-width:600px){.two,.three,.opts{grid-template-columns:1fr}.nav{flex-wrap:wrap}.nav nav{order:3;flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}.nav .acc{margin-left:auto}.promo{grid-template-columns:1fr}}
 /* tutorial TXT */
 .tut{display:grid;gap:14px}
 .tut>input{position:absolute;opacity:0;pointer-events:none}
