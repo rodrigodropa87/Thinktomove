@@ -208,6 +208,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#investir">Shark Nest Invista</a>
     <a href="#creditos">Créditos online</a>
     <a href="#leilao">Leilão</a>
+    <a href="#ferramentas">Ferramentas</a>
     <a href="#afiliados">Afiliados</a>
   </nav>
   <div class="acc"><a class="btn sm ghost" href="#aprovar" id="nav-aprovar" hidden>Vídeos para aprovar<span id="nav-aprovar-n"></span></a><a class="btn sm ghost" href="#painel" id="nav-painel" hidden>Painel</a><a class="btn sm" href="#conta" id="nav-conta">Entrar</a></div>
@@ -333,6 +334,7 @@ const AJUDA={
  investir:["Shark Nest Invista","Invista em jogadores ou seja investido.",["Jogadores anunciam a grade que querem jogar e quanto buscam.","Investidores escolhem em quem apostar.","O acompanhamento acontece no aplicativo Shark Nest."]],
  creditos:["Créditos online","Compre ou venda créditos das salas de poker.",["Para comprar, fale com um dos nossos parceiros pela página.","Para vender, anuncie em Quero vender créditos online e transfira para o nick da ThinktoMove.","O valor fica travado na sua carteira até o lote ser vendido no leilão.","Quando vende, você recebe o valor de compra mais 40% do lucro."]],
  leilao:["Leilão","Lotes de créditos online pelo melhor preço.",["As sessões são todos os dias, das 15h às 16h e das 20h às 21h.","Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos.","Se ninguém der outro lance, ganha quem deu o último.","Para dar lance, você precisa ter TM Money para pagar o lote. Quem ganha paga em até 2 minutos."]],
+ ferramentas:["Ferramentas","Ferramentas de poker indicadas pela ThinktoMove e espaço para quem cria ferramentas.",["Jogador: veja as ferramentas aprovadas pela equipe e clique em Conhecer a ferramenta para ir ao site.","Criador de ferramenta: entre na sua conta e preencha Adicione a sua ferramenta, com o produto, o link e onde ela aparece.","Conte qual proposta de afiliado você sugere, por exemplo uma comissão por venda ou um cupom para a comunidade.","A equipe analisa, entra em contato para negociar e, quando fecha o acordo, publica a ferramenta aqui."]],
  afiliados:["Afiliados","Jogue pelas plataformas parceiras e receba o seu depósito de volta.",["Crie a conta pelo nosso link ou QR Code.","Faça o depósito mínimo e cumpra o rollover da plataforma.","Cumpriu? A ThinktoMove devolve o valor do seu depósito."]],
  conta:["Minha conta","O seu perfil, o seu plano e a sua carteira de TM Money.",["Preencha nome, nick, Instagram, WhatsApp e a sua chave PIX.","Informe torneios e lucro para ganhar o seu nível de pensamento.","Compre TM Money pelo PIX, assine o Básico ou o Total e peça saques, pagos todo dia 25."]],
  painel:["Painel","A área da equipe.",["Aprove vídeos, perguntas, respostas e pedidos.","Cuide dos membros, planos, níveis, saques, coaches, parceiros e do leilão.","Só a equipe vê esta página."]],
@@ -344,7 +346,7 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- data ---------- */
-const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos","grade","notas","creditos"];
+const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos","grade","notas","creditos","ferramentas"];
 const notaDe=uid=>{const n=(S.notas||[]).find(x=>x.id===uid);return n&&n.nota!==undefined&&n.nota!==null?+n.nota:null;};
 const NIVEIS=["Iniciante","Iniciante pouco perdedor","Empatado","Algo ganhador","Ganhador","Profissional"];
 const nivelDe=n=>n===null||n===undefined?0:Math.min(6,Math.max(1,Math.floor(n)));
@@ -942,6 +944,35 @@ V.investir=()=>{
   <p class="note">Investir em jogadores de poker envolve risco de perder todo o valor. Os acordos são feitos entre jogador e investidor no Shark Nest; a ThinktoMove apresenta os anúncios e não garante resultados.</p>
 </div></section>`;};
 
+/* --- Ferramentas --- */
+async function loadPropostas(){if(!sb||!S.uid||window.claude?.use)return;try{let q=sb.from("ferramentas_propostas").select("*").order("criado_em",{ascending:false}).limit(200);if(!S.editor)q=q.eq("user_id",S.uid);const{data}=await q;S.propostas=data||[];}catch{S.propostas=S.propostas||[];}render();}
+const PST={pendente:"Em análise",aprovada:"Aprovada",recusada:"Não aprovada"};
+V.ferramentas=()=>{const L=S.ferramentas||[];if(sb&&S.uid&&S.propostas===undefined){S.propostas=null;loadPropostas();}const minhas=(S.propostas||[]).filter(x=>x.user_id===S.uid);
+  return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Ferramentas</span><h2>Ferramentas de poker</h2>
+  <p class="lead">Programas, calculadoras, trackers e solvers que a ThinktoMove indica para a sua evolução no jogo.</p></div>
+  <div class="grid">${L.length?L.map(t=>`<article class="panel">${safeUrl(t.imagem)?`<img src="${esc(safeUrl(t.imagem))}" alt="" style="width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover">`:""}<h3>${esc(t.nome)}</h3>${t.categoria?`<span class="badge">${esc(t.categoria)}</span>`:""}${t.descricao?`<p class="muted small" style="white-space:pre-line">${esc(t.descricao)}</p>`:""}${t.cupom?`<p class="small"><b>Cupom da comunidade:</b> ${esc(t.cupom)}</p>`:""}${safeUrl(t.link)?`<div class="acts"><a class="btn grad" href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Conhecer a ferramenta</a></div>`:""}</article>`).join(""):`<div class="empty">${S.ready?"As primeiras ferramentas entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
+  <div class="cols"><form class="panel" id="ferr-form"><h3>Adicione a sua ferramenta</h3>
+    <p class="small muted" style="margin:0">Você criou ou vende uma ferramenta de poker? Mostre o seu produto para a comunidade. Conte o que ele faz, onde encontrar e qual proposta de afiliado você sugere. A equipe analisa e entra em contato para negociar.</p>
+    ${!sb||window.claude?.use?"":S.uid?`<div class="two"><div class="fld"><label for="fr-n">Nome da ferramenta</label><input id="fr-n" name="nome" required maxlength="80" placeholder="Ex.: Meu Solver"></div>
+    <div class="fld"><label for="fr-l">Link do produto</label><input id="fr-l" name="link" type="url" required maxlength="400" placeholder="https://"></div></div>
+    <div class="fld"><label for="fr-p">O que é o produto</label><textarea id="fr-p" name="produto" required maxlength="1500" placeholder="O que a ferramenta faz, para quem é, preço para o jogador..."></textarea></div>
+    <div class="fld"><label for="fr-o">Onde está a ferramenta</label><input id="fr-o" name="onde" maxlength="400" placeholder="Site, loja de aplicativos, Discord, Instagram..."></div>
+    <div class="fld"><label for="fr-a">Qual proposta de afiliado você sugere?</label><textarea id="fr-a" name="proposta" required maxlength="1500" placeholder="Ex.: 30% de comissão por venda, cupom de 10% para a comunidade, teste grátis..."></textarea></div>
+    <div class="fld"><label for="fr-c">Contato para negociar</label><input id="fr-c" name="contato" maxlength="200" placeholder="WhatsApp, Instagram ou e-mail"></div>
+    <button class="btn grad" type="submit" style="justify-self:start">Enviar proposta</button>`:`<a class="btn" href="#conta" style="justify-self:start">Entre para enviar a sua ferramenta</a>`}
+  </form>
+  <div class="panel"><h3>Como funciona</h3><ol class="flow">
+    <li><span class="n">1</span><div><b>Envie</b><span>Preencha o formulário com o produto, o link e a sua proposta de afiliado.</span></div></li>
+    <li><span class="n">2</span><div><b>Negociação</b><span>A equipe da ThinktoMove analisa e fala com você para fechar o acordo.</span></div></li>
+    <li><span class="n">3</span><div><b>Publicação</b><span>Com o acordo fechado, a ferramenta aparece nesta página para toda a comunidade.</span></div></li></ol></div></div>
+  ${minhas.length?`<div class="panel"><h3>Minhas propostas</h3><div class="stack" style="gap:8px">${minhas.map(x=>`<div class="li"><b>${esc(x.nome)} · ${PST[x.status]}</b><span class="tiny">${esc(x.link)}</span></div>`).join("")}</div></div>`:""}
+</div></section>`;};
+document.addEventListener("submit",async e=>{const f=e.target.closest?.("#ferr-form");if(!f)return;e.preventDefault();const b=f.querySelector("button");if(b)b.disabled=true;
+  try{const d=Object.fromEntries(new FormData(f));if(!safeUrl(d.link))throw 0;const{error}=await sb.from("ferramentas_propostas").insert({nome:d.nome,link:d.link,produto:d.produto,onde:d.onde||null,proposta:d.proposta,contato:d.contato||null,email:S.user?.email||null});if(error)throw error;f.reset();toast("Proposta enviada. A equipe vai analisar e entrar em contato.");await loadPropostas();}catch{toast("Não foi possível enviar. Confira se o link começa com https://");}if(b)b.disabled=false;});
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ferr]");if(!b)return;const x=(S.propostas||[]).find(p=>p.id===b.dataset.id);if(!x)return;b.disabled=true;
+  try{const st=b.dataset.ferr;if(st==="aprovada"){S.prefillFerr=x;S.painelTab="ferramentas";}const{error}=await sb.from("ferramentas_propostas").update({status:st}).eq("id",x.id);if(error)throw error;await loadPropostas();if(st==="aprovada")toast("Aprovada. Confira os dados abaixo e publique.");}catch{b.disabled=false;toast("Não foi possível.");}});
+
 /* --- Afiliados --- */
 V.creditos=()=>{const L=S.creditos||[];return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Créditos online</span><h2>Compra e venda de créditos online</h2>
@@ -1147,7 +1178,7 @@ const TIPO_INBOX={video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"An
 const LABELS={reviewTotal:"Review do plano Total",resultados:"Resultados",qualidades:"Como agrega e ensina",foto:"Foto",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
 V.painel=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
-  const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["creditos","Créditos online"],["leilao","Leilão"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
+  const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["creditos","Créditos online"],["leilao","Leilão"],["ferramentas","Ferramentas"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
   let body="";
   if(S.painelTab==="recebidos"){
     const tipos=["Todos",...Object.keys(TIPO_INBOX)];
@@ -1220,6 +1251,17 @@ V.painel=()=>{
       <div class="stack" style="gap:10px">${(S.lotes||[]).map(l=>`<div class="li"><b>US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)} · ${st[l.status]}</b>
         <span class="tiny">${fmtR(l.preco_atual)} por US$ 1 · ${l.lances} lances${l.lider_nick?` · ${l.status==="aberto"?"líder":"ganhador"}: ${esc(l.lider_nick)}`:""}${l.total_brl?` · total ${fmtR(l.total_brl)}`:""}${l.nick_sala?` · <b>depositar no nick ${esc(l.nick_sala)}</b>`:""}</span>
         <div class="acts">${l.status==="pago"?`<button class="btn sm" type="button" data-leilao-adm="entregue" data-id="${esc(l.id)}">Já depositei</button>`:""}${l.status==="aguardando_pagamento"&&new Date(l.pagar_ate)<new Date()?`<button class="btn sm ghost" type="button" data-leilao-adm="reabrir" data-id="${esc(l.id)}">Prazo acabou: reabrir lote</button>`:""}${["aberto","aguardando_pagamento","pago"].includes(l.status)?`<button class="btn sm danger" type="button" data-leilao-adm="cancelar" data-id="${esc(l.id)}">Cancelar${l.status==="pago"?" e devolver":""}</button>`:""}</div></div>`).join("")}</div>`;
+  } else if(S.painelTab==="ferramentas"){if(S.propostas===undefined){S.propostas=null;loadPropostas();}const P=S.prefillFerr||{};const pend=(S.propostas||[]).filter(x=>x.status==="pendente");
+    body=`<div class="panel"><h3>Propostas recebidas</h3>${pend.length?`<div class="stack" style="gap:10px">${pend.map(x=>`<div class="li"><b>${esc(x.nome)}</b><span class="tiny"><a href="${esc(safeUrl(x.link)||"#")}" target="_blank" rel="noopener">${esc(x.link)}</a>${x.onde?" · "+esc(x.onde):""}</span><span class="small" style="white-space:pre-line">${esc(x.produto)}</span><span class="small"><b>Proposta de afiliado:</b> ${esc(x.proposta)}</span><span class="tiny">Contato: ${esc(x.contato||"")} ${esc(x.email||"")} · ${fmtDate(x.criado_em)}</span><div class="acts"><button class="btn sm" data-ferr="aprovada" data-id="${esc(x.id)}">Aprovar e publicar</button><button class="btn sm danger" data-ferr="recusada" data-id="${esc(x.id)}">Recusar</button></div></div>`).join("")}</div>`:`<p class="muted small" style="margin:0">Nenhuma proposta nova.</p>`}</div>
+    <form class="panel" data-form="adm-ferr"><h3>Publicar ferramenta</h3>
+      <div class="two"><div class="fld"><label for="af-n">Nome</label><input id="af-n" name="nome" required maxlength="80" value="${esc(P.nome||"")}"></div>
+      <div class="fld"><label for="af-c">Categoria</label><input id="af-c" name="categoria" maxlength="60" placeholder="Solver, tracker, calculadora, curso..."></div></div>
+      <div class="two"><div class="fld"><label for="af-l">Link (de preferência o seu link de afiliado)</label><input id="af-l" name="link" type="url" required value="${esc(P.link||"")}"></div>
+      <div class="fld"><label for="af-cp">Cupom da comunidade (opcional)</label><input id="af-cp" name="cupom" maxlength="60"></div></div>
+      <div class="fld"><label for="af-i">Link da imagem (opcional)</label><input id="af-i" name="imagem" type="url" placeholder="https://"></div>
+      <div class="fld"><label for="af-d">Descrição</label><textarea id="af-d" name="descricao" maxlength="1500">${esc(P.produto||"")}</textarea></div>
+      <button class="btn" type="submit" style="justify-self:start">Publicar</button><p class="status"></p></form>
+      <div class="stack" style="gap:10px">${(S.ferramentas||[]).map(t=>`<div class="li"><b>${esc(t.nome)}</b><span class="tiny">${esc(t.categoria||"")} · ${esc(t.link)}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="ferramentas" data-id="${esc(t.id)}">Apagar</button></div></div>`).join("")}</div>`;
   } else if(S.painelTab==="creditos"){
     body=`<form class="panel" data-form="adm-credito"><h3>Adicionar parceiro de créditos online</h3>
       <div class="two"><div class="fld"><label for="acr-n">Nome do parceiro</label><input id="acr-n" name="nome" required maxlength="80"></div>
@@ -1460,6 +1502,7 @@ document.addEventListener("submit",async e=>{
           if(ed){const{id,...old}=ed;await S.db.doc("coaches/"+ed.id).set({...old,...data});S.coachEdit=null;say("Coach atualizado.");render();break;}}else data.imagem=url;
         await S.db.doc(col+"/"+newId()).set(data);live().reset();say("Adicionado.");break;}
       case "adm-promo": await S.db.doc("promos/"+newId()).set(d);live().reset();say("Promoção publicada.");break;
+      case "adm-ferr": if(!safeUrl(d.link)){say("O link precisa começar com https://");break;} if(d.imagem&&!safeUrl(d.imagem))d.imagem=""; await S.db.doc("ferramentas/"+newId()).set(d);S.prefillFerr=null;live().reset();say("Ferramenta publicada.");break;
       case "adm-credito": if(!safeUrl(d.link)){say("O link precisa começar com https://");break;} await S.db.doc("creditos/"+newId()).set(d);live().reset();say("Parceiro publicado.");break;
       case "adm-lanc": { const uid=f.dataset.id;const c=(S.admContas||{})[uid]||{};const v=Math.round((+d.valor||0)*100)/100;if(!v){say("Informe um valor.");break;}
         await S.db.doc("contas/"+uid).set({...c,lancamentos:[...(c.lancamentos||[]),{id:newId(),desc:d.desc,valor:v,data:new Date().toISOString(),status:"pendente"}]});await loadSaldos();say("");toast("Lançado no saldo");break;}
