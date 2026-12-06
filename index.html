@@ -685,6 +685,13 @@ V.forum=()=>{
       <div style="display:grid;gap:4px;flex:1 1 320px"><b style="font-size:20px">Conte sua mão e vamos analisar se foi standard</b><span class="muted small">Ficou na dúvida se jogou certo? Descreva a mão e a comunidade e a equipe dizem se foi a jogada padrão, ou o que seria melhor.</span></div>
       <a class="btn grad" href="#forum-form" data-act="forum-mao">Contar minha mão</a>
     </div>
+    <div class="panel" style="grid-column:1/-1;display:grid;gap:12px">
+      <h3 style="margin:0">Os 6 níveis de pensamento</h3>
+      <p class="muted small" style="margin:0">No Fórum RPG, todo jogador tem um nível de <b>0,0 a 6,9</b>. Ele começa pelo seu resultado no poker (o profit que você informa no perfil, conferido pela equipe) e muda com a comunidade: cada "gostei" que você recebe sobe 0,1 e cada "não gostei" desce 0,1.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px">
+        ${[["1","0,0 a 1,9","Iniciante","Ainda está aprendendo o básico."],["2","2,0 a 2,9","Em evolução","Já começou a jogar sério, mas ainda comete alguns erros."],["3","3,0 a 3,9","Empatado","Um pouco agressivo, mas não lucra nem perde."],["4","4,0 a 4,9","Ganhador","Já tem lucro e joga bem."],["5","5,0 a 5,9","Muito ganhador","Lucra bastante e com consistência."],["6","6,0 a 6,9","Super profissional","Regular forte, entre os melhores."]].map(([n,f,t,d])=>`<div class="li" style="border:1px solid var(--line);border-radius:12px;padding:12px"><b>Nível ${n} · ${t}</b><span class="tiny">${f}</span><span class="small muted">${d}</span></div>`).join("")}
+      </div>
+    </div>
     <form class="panel" data-form="pergunta" id="forum-form">
       <h3>Escrever no fórum</h3>
       <div class="chips" role="radiogroup" aria-label="O que você quer fazer">${Object.entries(FTIPOS).map(([k,t])=>`<label class="chip"><input type="radio" name="tipoPost" value="${k}" ${k===(S.fprefill?"correcao":S.fmao?"mao":"pergunta")?"checked":""} style="margin-right:6px">${t}</label>`).join("")}</div>
