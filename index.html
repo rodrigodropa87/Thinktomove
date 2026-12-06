@@ -718,12 +718,14 @@ V.forum=()=>{
       ${votoBtns("pergunta",q)}
       ${ans.map(r=>{const link=safeUrl(r.url);const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}${nt!==null?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="price">${+r.preco?tmf(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
         ${votoBtns("resposta",r)}
-        ${!+r.preco&&link?`<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">Assistir resposta</a>`:!+r.preco?"":!S.uid?`<a class="btn sm ghost" href="#conta">Entre para comprar com TM Money</a>`:(S.editor||r.autor===S.uid||S.desbl?.has(r.id))?`<button class="btn sm" type="button" data-act="tm-ver" data-id="${esc(r.id)}">Assistir resposta</button>`:`<button class="btn sm grad" type="button" data-act="tm-comprar" data-id="${esc(r.id)}" data-preco="${+r.preco}">Comprar por ${tmf(r.preco)}</button>`}</div>`;}).join("")}
+        ${!+r.preco&&link?`<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">Assistir resposta</a>`:!+r.preco?"":!S.uid?`<a class="btn sm ghost" href="#conta">Entre para comprar com TM Money</a>`:(S.editor||r.autor===S.uid||S.desbl?.has(r.id)||S.conta?.vitalicio)?`<button class="btn sm" type="button" data-act="tm-ver" data-id="${esc(r.id)}">Assistir resposta</button>`:`<button class="btn sm grad" type="button" data-act="tm-comprar" data-id="${esc(r.id)}" data-preco="${+r.preco}">Comprar por ${tmf(r.preco)}</button>`}</div>`;}).join("")}
       ${S.editor&&(S.owner||q.autor===S.uid)?`<div class="acts"><button class="btn sm danger" data-act="del-pergunta" data-id="${esc(q.id)}">Remover pergunta</button></div>`:""}
       <details><summary>Responder em vídeo</summary>
         <form data-form="resposta" data-id="${esc(q.id)}" style="margin-top:12px">
-          <div class="two"><div class="fld"><label for="r-u-${esc(q.id)}">Link do vídeo da resposta</label><input id="r-u-${esc(q.id)}" name="url" type="url" required placeholder="https://youtube.com/..."></div>
-          ${S.conta?.vitalicio&&!S.editor?`<input type="hidden" name="preco" value="0"><p class="tiny">Como moderador, as suas respostas são gratuitas.</p>`:`<div class="fld"><label for="r-p-${esc(q.id)}">Valor para assistir (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"></div>`}</div>
+          <p class="small muted" style="margin:0">Responda em vídeo: cole o link <b>ou</b> anexe o arquivo do vídeo. Depois, coloque o valor que você quer para assistir à sua resposta.</p>
+          <div class="two"><div class="fld"><label for="r-u-${esc(q.id)}">Link do vídeo (YouTube, Drive...)</label><input id="r-u-${esc(q.id)}" name="url" type="url" placeholder="https://youtube.com/..."></div>
+          ${S.assets&&S.uid?`<div class="fld"><label for="r-f-${esc(q.id)}">Ou anexe o vídeo (até 50 MB)</label><input id="r-f-${esc(q.id)}" name="arquivo" type="file" accept="video/*"></div>`:""}</div>
+          ${S.conta?.vitalicio&&!S.editor?`<input type="hidden" name="preco" value="0"><p class="tiny">Como moderador, as suas respostas são gratuitas.</p>`:`<div class="fld" style="max-width:280px"><label for="r-p-${esc(q.id)}">Valor para assistir à resposta (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"><span class="tiny">Deixe 0 para uma resposta grátis. Moderadores vitalícios assistem de graça.</span></div>`}
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
           <button class="btn sm" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
         </form></details>
@@ -1270,7 +1272,10 @@ document.addEventListener("submit",async e=>{
         await sendInbox(kind,d);live().reset();say({team:"Pedido recebido. A equipe vai falar com você.",plataforma:"Proposta recebida. Respondemos em breve.",academy:"Candidatura recebida. Nos vemos no Discord."}[kind]||"Mensagem enviada.");break;
       case "coach-pedido": await sendInbox(kind,{...d,coach:f.dataset.coach});live().reset();say("Pedido enviado. A equipe faz a ponte com o coach.");break;
       case "resposta": { if(!podeQuiz()){say(semPlanoForum);break;} const q=S.perguntas.find(x=>x.id===f.dataset.id);
-        if(!safeUrl(d.url)){say("O link precisa começar com https://");break;}
+        { const fe=f.querySelector("input[type=file]");const file=fe?.files?.[0];
+          if(file){if(file.size>50*1024*1024){say("O vídeo tem mais de 50 MB. Envie pelo YouTube (pode ser não listado) e cole o link.");break;}
+            say("Enviando o vídeo…");try{d.url=(await S.assets.upload(file)).url;}catch{say("Não foi possível enviar o vídeo. Tente de novo ou cole um link.");break;}}
+          if(!safeUrl(d.url)){say("Cole o link do vídeo (começando com https://) ou anexe o arquivo.");break;} }
         await sendInbox("resposta",{...d,preco:S.conta?.vitalicio&&!S.editor?0:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
       case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
         if(!file&&!safeUrl(d.url)){say("Escolha um arquivo ou cole um link que comece com https://");break;}
