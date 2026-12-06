@@ -245,7 +245,7 @@ const S={db:null,user:null,assets:null,uid:null,editor:false,owner:false,ready:f
   membro:null,inbox:[],flt:{forumTipo:"Todos",ranking:"Geral",bib:"Todos",bibQ:"",videos:"Todos",forum:"Todas",grade:"Todas",inbox:"Todos"},painelTab:"recebidos",qdraft:[]};
 const PLANO_GRATIS_ATE="2027-02-03";
 const PLANOS={
- gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Vídeos Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
+ gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Move do Mestre Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
  basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
  total:{nome:"Total",preco:100,itens:["Tudo do Básico","Membro VIP no Discord","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
 const planoDe=c=>{if(PLANOS[c?.plano]&&!(c?.plano_ate&&new Date(c.plano_ate)<new Date()))return c.plano;return PLANOS[c?.vitalicio]?c.vitalicio:"gratuito";};
@@ -358,7 +358,7 @@ V.inicio=()=>`
       <h1>Veja a mão, pense no que deve ser feito, acerte e suba no ranking.</h1>
       <p class="sub" style="color:var(--ink);font-weight:600">Assista ao vídeo, pense na melhor jogada quando o quiz aparecer, acerte o maior número de respostas e fique no topo do ranking.</p>
       <p class="sub"><b style="color:var(--ink)">Reviews de torneios e mesas finais com quiz.</b> Analisamos o seu torneio de graça e montamos um quiz com as principais dúvidas que encontramos nele. Tem fórum de dúvidas, coaches e uma comunidade para quem quer evoluir no poker. Não tem banca para jogar? Vamos buscar investidores para te estaquear e montar um time. E você ainda pode participar das promoções dos nossos parceiros afiliados.</p>
-      <div class="acts"><a class="btn" href="#analise">Enviar meu torneio</a><a class="btn ghost" href="#videos">Ver Vídeos Quiz</a></div>
+      <div class="acts"><a class="btn" href="#analise">Enviar meu torneio</a><a class="btn ghost" href="#videos">Ver Move do Mestre Quiz</a></div>
     </div>
     <div class="panel">
       <span class="eyebrow">Do seu torneio ao ranking</span>
@@ -451,7 +451,7 @@ function videoCard(v){
 }
 function rankingTable(){
   const dur=S.flt.ranking||"Geral";const rows=rankingRows(dur);
-  const vazio=dur==="Geral"?"Ninguém pontuou ainda. Assim que alguém completar um vídeo quiz, o ranking começa a aparecer aqui.":`Ninguém completou um vídeo de ${dur} ainda.`;
+  const vazio=dur==="Geral"?"Ninguém pontuou ainda. Assim que alguém completar um Move do Mestre Quiz, o ranking começa a aparecer aqui.":`Ninguém completou um vídeo de ${dur} ainda.`;
   const tabs=`<div class="chips">${["Geral",...DURS].map(t=>`<button class="chip" aria-pressed="${t===dur}" data-flt="ranking" data-v="${t}">${t==="Geral"?"Ranking geral":t+" · peso "+PESO[t]}</button>`).join("")}</div>`;
   if(!rows.length) return `<div class="stack" style="gap:12px">${tabs}<div class="empty">${vazio}</div></div>`;
   const tbl=dur==="Geral"
@@ -488,11 +488,11 @@ V.videos=()=>{
 
 V.ranking=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Temporada</span><h2>Ranking</h2>
-    <p class="lead">Quem tem o plano Básico ou Total e completa um vídeo quiz já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
+    <p class="lead">Quem tem o plano Básico ou Total e completa um Move do Mestre Quiz já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
   <div class="cols">
     ${rankingTable()}
     <div class="panel"><h3>Como funciona a pontuação</h3><ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:8px">
-      <li>Você participa automaticamente com o plano Básico ou Total. Basta completar um vídeo quiz.</li>
+      <li>Você participa automaticamente com o plano Básico ou Total. Basta completar um Move do Mestre Quiz.</li>
       <li>Em minutos marcados do vídeo, aparece uma pergunta com alternativas. Cada alternativa vale um peso de pontos diferente, porque no poker existem jogadas ótimas, boas e ruins.</li>
       <li>Os pontos não aparecem na hora. No fim do vídeo você vê quanto fez e o seu percentual em relação ao perfeito (100%).</li>
       <li>Só a primeira vez que você assiste conta. Assistir de novo não pontua mais, então fique atento.</li>
@@ -665,7 +665,7 @@ const CAT_GROUPS=[
  ["Estudo e ferramentas",["Ranges","Matemática (pot odds, equidade, EV)","GTO e solvers","Exploit e leitura de oponentes","HUD e estatísticas","PokerTracker 4","Rotina de estudo"]],
  ["Fora da mesa",["Mindset e tilt","Bankroll","Staking e cotas","Rakeback e promoções","Regras e etiqueta","Outros"]]];
 const CATS=CAT_GROUPS.flatMap(g=>g[1]);
-const FTIPOS={pergunta:"Pergunta",correcao:"Correção de spot",observacao:"Observação"};
+const FTIPOS={pergunta:"Pergunta",mao:"Conte sua mão: foi standard?",correcao:"Correção de spot",observacao:"Observação"};
 const catSelect=(id,name,sel,all)=>`<select id="${id}" ${name?`name="${name}"`:""}>${all?`<option value="Todas" ${sel==="Todas"?"selected":""}>Todos os temas</option>`:""}${CAT_GROUPS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(c=>`<option ${c===sel?"selected":""}>${esc(c)}</option>`).join("")}</optgroup>`).join("")}</select>`;
 V.forum=()=>{
   const qs=S.perguntas.filter(q=>(S.flt.forum==="Todas"||q.categoria===S.flt.forum)&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
@@ -674,22 +674,26 @@ V.forum=()=>{
   <div class="head"><span class="eyebrow">Fórum</span><h2>Pergunte, corrija, comente</h2>
   <p class="lead">Pergunte qualquer coisa de poker, de MTT a Omaha 6. Viu um erro num spot que a gente postou? Mande a sua correção: a gente também erra, e corrigir junto deixa todo mundo melhor. Qualquer jogador pode responder em vídeo e definir um valor para assistir. A equipe aprova tudo antes de aparecer aqui.</p></div>
   <div class="cols">
-    <form class="panel" data-form="pergunta">
+    <div class="panel" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-color:rgba(176,38,255,.55)">
+      <div style="display:grid;gap:4px;flex:1 1 320px"><b style="font-size:20px">Conte sua mão e vamos analisar se foi standard</b><span class="muted small">Ficou na dúvida se jogou certo? Descreva a mão e a comunidade e a equipe dizem se foi a jogada padrão, ou o que seria melhor.</span></div>
+      <a class="btn grad" href="#forum-form" data-act="forum-mao">Contar minha mão</a>
+    </div>
+    <form class="panel" data-form="pergunta" id="forum-form">
       <h3>Escrever no fórum</h3>
-      <div class="chips" role="radiogroup" aria-label="O que você quer fazer">${Object.entries(FTIPOS).map(([k,t])=>`<label class="chip"><input type="radio" name="tipoPost" value="${k}" ${k===(S.fprefill?"correcao":"pergunta")?"checked":""} style="margin-right:6px">${t}</label>`).join("")}</div>
+      <div class="chips" role="radiogroup" aria-label="O que você quer fazer">${Object.entries(FTIPOS).map(([k,t])=>`<label class="chip"><input type="radio" name="tipoPost" value="${k}" ${k===(S.fprefill?"correcao":S.fmao?"mao":"pergunta")?"checked":""} style="margin-right:6px">${t}</label>`).join("")}</div>
       <div class="two"><div class="fld"><label for="fq-v">Sobre qual vídeo (para correções)</label><select id="fq-v" name="videoId"><option value="">Nenhum vídeo</option>${S.videos.slice().sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm))).map(v=>`<option value="${esc(v.id)}" ${S.fprefill?.videoId===v.id?"selected":""}>${esc(v.titulo)}</option>`).join("")}</select></div>
       <div class="fld"><label for="fq-m">Minuto ou pergunta do spot</label><input id="fq-m" name="minuto" maxlength="40" placeholder="Ex.: 12:30 ou pergunta 3" value="${esc(S.fprefill?.min||"")}"></div></div>
       <div class="fld"><label for="fq-t">Título</label><input id="fq-t" name="titulo" required maxlength="160" placeholder="Ex.: Quando dar shove com 12 bb no SB?"></div>
       <div class="fld"><label for="fq-c">Tema</label>${catSelect("fq-c","categoria","")}</div>
-      <div class="fld"><label for="fq-x">Detalhes</label><textarea id="fq-x" name="texto" maxlength="3000" placeholder="Stacks, posições, a mão. Numa correção, diga qual seria a melhor jogada e por quê."></textarea></div>
+      <div class="fld"><label for="fq-x">Detalhes</label><textarea id="fq-x" name="texto" maxlength="3000" rows="${S.fmao?7:4}" placeholder="${S.fmao?"Torneio e blinds:&#10;Sua posição e stack (em bb):&#10;Suas cartas:&#10;O que aconteceu no pré-flop, flop, turn e river:&#10;O que você fez e qual é a sua dúvida:":"Stacks, posições, a mão. Numa correção, diga qual seria a melhor jogada e por quê."}"></textarea></div>
       <button class="btn" type="submit" style="justify-self:start">Enviar</button><p class="status"></p>
     </form>
     <div class="panel"><h3>Como funcionam as respostas</h3><ol class="flow">
-      <li><span class="n">1</span><div><b>Alguém responde em vídeo</b><span>Coloca o link do vídeo e o valor para assistir.</span></div></li>
+      <li><span class="n">1</span><div><b>Alguém responde em vídeo</b><span>Coloca o link do vídeo e, se quiser, um valor em TM Money para assistir.</span></div></li>
       <li><span class="n">2</span><div><b>A equipe aprova</b><span>Só respostas aprovadas aparecem junto da pergunta.</span></div></li>
-      <li><span class="n">3</span><div><b>Você assiste</b><span>${membro?"Como membro, no período grátis você assiste sem pagar.":"Na fase grátis, membros assistem sem pagar."}</span></div></li></ol></div>
+      <li><span class="n">3</span><div><b>Você assiste</b><span>Respostas grátis abrem na hora. As pagas você compra com TM Money.</span></div></li></ol></div>
   </div>
-  <div class="chips">${["Todos",...Object.keys(FTIPOS)].map(k=>`<button class="chip" aria-pressed="${k===S.flt.forumTipo}" data-flt="forumTipo" data-v="${k}">${k==="Todos"?"Tudo":FTIPOS[k]+"s"}</button>`).join("")}</div>
+  <div class="chips">${["Todos",...Object.keys(FTIPOS)].map(k=>`<button class="chip" aria-pressed="${k===S.flt.forumTipo}" data-flt="forumTipo" data-v="${k}">${k==="Todos"?"Tudo":k==="mao"?"Foi standard?":FTIPOS[k]+"s"}</button>`).join("")}</div>
   <div class="fld" style="max-width:360px"><label for="flt-forum">Filtrar por tema</label>${catSelect("flt-forum","",S.flt.forum,true)}</div>
   <div class="stack" style="gap:14px">${qs.length?qs.map(q=>{
     const ans=S.respostas.filter(r=>r.perguntaId===q.id);
@@ -817,7 +821,7 @@ V.academy=()=>{const dc=safeUrl(S.config.discord);return `
     <p class="lead">A Academy é o nosso time e a nossa comunidade no Discord. Ali tem chat entre amigos e membros, revisão de mãos e acompanhamento. Quem ainda não tem banca começa aqui: a gente acompanha o seu jogo e, se você mostrar capacidade e honestidade, pode entrar nos investimentos do futuro.</p>
     <div class="acts">${dc?`<a class="btn grad" href="${esc(dc)}" target="_blank" rel="noopener">Conhecer a Academy no Discord</a>`:`<span class="btn" aria-disabled="true" style="opacity:.5">Conhecer a Academy no Discord (link em breve)</span>`}<a class="btn ghost" href="#investir">Ver Shark Nest Invista</a></div></div>
     <div class="panel"><span class="eyebrow">O caminho</span><ol class="flow">
-      <li><span class="n">1</span><div><b>Entre no Discord</b><span>Participe do chat, das revisões e dos Vídeos Quiz.</span></div></li>
+      <li><span class="n">1</span><div><b>Entre no Discord</b><span>Participe do chat, das revisões e dos Move do Mestre Quiz.</span></div></li>
       <li><span class="n">2</span><div><b>Mostre o seu jogo</b><span>Mande torneios, faça as provas, suba no ranking.</span></div></li>
       <li><span class="n">3</span><div><b>Avaliação</b><span>A equipe avalia capacidade técnica e honestidade.</span></div></li>
       <li><span class="n">4</span><div><b>Investimento</b><span>Aprovados podem ser investidos pelo Shark Nest.</span></div></li></ol></div>
@@ -893,7 +897,7 @@ V.afiliados=()=>`
       <div class="fld"><label for="pf-m">Mensagem</label><textarea id="pf-m" name="mensagem" maxlength="2000"></textarea></div>
       <button class="btn" type="submit" style="justify-self:start">Enviar proposta</button><p class="status"></p>
     </form>
-    <div class="panel"><h3>Anuncie na ThinktoMove</h3><p class="muted small">Banners em todas as páginas do site, com link direto para a sua plataforma, além de menção nos Vídeos Quiz e no Discord da Academy.</p>${banner("rodape")}</div>
+    <div class="panel"><h3>Anuncie na ThinktoMove</h3><p class="muted small">Banners em todas as páginas do site, com link direto para a sua plataforma, além de menção nos Move do Mestre Quiz e no Discord da Academy.</p>${banner("rodape")}</div>
   </div>
 </div></section>`;
 
@@ -943,6 +947,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
   if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent=`Confirmar: pagar ${tmf(pr)}`;return;}b.disabled=true;
   try{const ate=await rpc("tm_assinar_plano",{p_plano:b.dataset.plano});S.conta={...(S.conta||{}),plano:b.dataset.plano,plano_ate:ate};toast(`Plano ${PLANOS[b.dataset.plano].nome} ativo até ${fmtDate(ate)}`);await loadTM();}
   catch(err){b.disabled=false;b.dataset.armed="";toast(/saldo/.test(String(err?.message))?"Saldo insuficiente.":"Não foi possível assinar agora.");render();}});
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=forum-mao]");if(!b)return;e.preventDefault();S.fmao=true;S.fprefill=null;render();setTimeout(()=>{const f=$("#forum-form");f?.scrollIntoView({behavior:"smooth",block:"start"});const t=$("#fq-t");if(t&&!t.value){t.value="Foi standard? ";t.focus();}},50);});
 function tmPainel(){if(!sb||window.claude?.use)return "";const t=S.tm||{saldo:0,lanc:[]};
   const TIPO={compra:"Compra de TM Money",venda:"Venda",compra_resposta:"Compra de resposta",saque:"Saque",ajuste:"Ajuste",assinatura:"Assinatura"};
   return `<div class="panel"><span class="eyebrow">Carteira</span>
@@ -1227,7 +1232,7 @@ document.addEventListener("submit",async e=>{
         S.pendingFile=null;
         if(S.editor){S.prefill={...info,tipo:info.tipoConteudo};S.qdraft=[];S.painelTab="videos";location.hash="#painel";break;}
         await sendInbox("video",info);live().reset();const fn=$("#ev-fname");if(fn)fn.textContent="Arquivos até 20 MB. Vídeos maiores: use o link abaixo.";say("Vídeo enviado. Ele aparece no site depois que a equipe aprovar.");break;}
-      case "pergunta": { if(!podeQuiz()){say(semPlanoForum);break;} const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null; }
+      case "pergunta": { if(!podeQuiz()){say(semPlanoForum);break;} S.fmao=false; const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null; }
         if(S.editor){await S.db.doc("perguntas/"+newId()).set({...d,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",criadaEm:new Date().toISOString()});live().reset();say("Pergunta publicada.");break;}
         await sendInbox("pergunta",{...d,nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();say("Pergunta enviada. Ela aparece aqui depois que a equipe aprovar.");break;
       case "grade": await sendInbox("grade",{...d,valor:+d.valor||0,markup:+d.markup||1,percentual:+d.percentual||0});say("Anúncio enviado. Ele entra na grade depois que a equipe aprovar.");break;
