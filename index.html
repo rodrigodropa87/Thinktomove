@@ -747,6 +747,7 @@ V.coaches=()=>`
     ${coachAvatar(c,80)}
     <h3>${esc(c.nome)}</h3>${c.especialidade?`<span class="badge">${esc(c.especialidade)}</span>`:""}
     <p class="muted small">${esc(c.bio||"")}</p>
+    ${c.resultados?`<p class="small"><b>Resultados:</b> ${esc(c.resultados)}</p>`:""}
     <p class="price">${coachPreco(c)}</p>
     <div class="acts"><a class="btn sm" href="#coach-${esc(c.id)}">Ver aulas (${n})</a></div>
   </article>`;}).join(""):`<div class="empty">${S.ready?"As biografias dos coaches entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
@@ -758,6 +759,9 @@ V.coaches=()=>`
     <div class="two"><div class="fld"><label for="cc-e">Especialidade</label><input id="cc-e" name="especialidade" maxlength="80" placeholder="MTT, ICM, cash NL50..."></div>
     <div class="fld"><label for="cc-p">Valor por análise (R$)</label><input id="cc-p" name="preco" type="number" min="0" step="1"></div></div>
     <div class="fld"><label for="cc-b">Sua biografia</label><textarea id="cc-b" name="bio" maxlength="2000"></textarea></div>
+    <div class="fld"><label for="cc-r">Principais resultados</label><textarea id="cc-r" name="resultados" maxlength="1200" placeholder="Títulos, mesas finais, lucro, rankings, link do Sharkscope..."></textarea></div>
+    <div class="fld"><label for="cc-q">Como você agrega e ensina</label><textarea id="cc-q" name="qualidades" maxlength="1200" placeholder="Seu método, alunos que evoluíram, didática, o que te diferencia..."></textarea></div>
+    ${S.assets&&S.uid?`<div class="fld"><label for="cc-f">Sua foto (opcional)</label><input id="cc-f" name="foto" type="file" accept="image/*"></div>`:""}
     <button class="btn" type="submit" style="justify-self:start">Enviar</button><p class="status"></p>
   </form>
 </div></section>`;
@@ -770,6 +774,7 @@ V.coach=id=>{
   <a href="#coaches" class="small muted">← Todos os coaches</a>
   <div class="panel" style="grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px">${coachAvatar(c,96)}
     <div class="head"><h2>${esc(c.nome)}</h2>${c.especialidade?`<span class="badge">${esc(c.especialidade)}</span>`:""}<p class="muted">${esc(c.bio||"")}</p><p class="price">${coachPreco(c)}</p></div></div>
+  ${c.resultados||c.qualidades?`<div class="cols">${c.resultados?`<div class="panel"><h3>Principais resultados</h3><p class="muted" style="white-space:pre-line">${esc(c.resultados)}</p></div>`:""}${c.qualidades?`<div class="panel"><h3>Como agrega e ensina</h3><p class="muted" style="white-space:pre-line">${esc(c.qualidades)}</p></div>`:""}</div>`:""}
   <div class="head"><h3>Aulas e vídeos</h3></div>
   <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">As aulas de ${esc(c.nome)} aparecem aqui assim que forem publicadas.</div>`}</div>
   ${c.gratuito?"":`<div class="panel">${pedidoForm(c)}</div>`}
@@ -1019,7 +1024,7 @@ function meuPainel(){const c=S.conta;const pl=PLANOS[planoDe(c)];const saldo=sal
 /* --- Painel --- */
 const APROVA={resposta:"Aprovar resposta",pergunta:"Aprovar pergunta",grade:"Aprovar anúncio","grade-remover":"Remover anúncio"};
 const TIPO_INBOX={video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"Anúncio no Shark Nest","grade-remover":"Remover anúncio do Shark Nest",torneio:"Torneio para análise",resposta:"Resposta do fórum",team:"Team Quiz",contato:"Fale comigo (Academy)","coach-pedido":"Pedido de análise com coach","coach-candidato":"Quero ser coach",academy:"Candidatura Academy",investimento:"Quero investir",plataforma:"Proposta de plataforma"};
-const LABELS={reviewTotal:"Review do plano Total",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
+const LABELS={reviewTotal:"Review do plano Total",resultados:"Resultados",qualidades:"Como agrega e ensina",foto:"Foto",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
 V.painel=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
   const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
@@ -1029,7 +1034,7 @@ V.painel=()=>{
     const items=S.inbox.filter(i=>S.flt.inbox==="Todos"||i.tipo===S.flt.inbox).sort((a,b)=>String(b.enviadoEm).localeCompare(String(a.enviadoEm)));
     body=`<div class="acts"><select id="flt-inbox" style="max-width:320px" aria-label="Filtrar por tipo">${tipos.map(t=>`<option value="${t}" ${t===S.flt.inbox?"selected":""}>${t==="Todos"?"Todos os tipos":TIPO_INBOX[t]}</option>`).join("")}</select><button class="btn sm ghost" data-act="reload-inbox">Atualizar</button><span class="tiny">${S.inbox.filter(i=>i.status==="novo").length} novo(s)</span></div>
     <div class="stack" style="gap:10px">${items.length?items.map(i=>`<div class="li"><div class="acts" style="justify-content:space-between"><b>${esc(TIPO_INBOX[i.tipo]||i.tipo)}</b><span class="acts">${i.tipo==="torneio"?rankBadge(i._uid):""}<span class="badge ${i.status==="novo"?"g":""}">${esc(i.status)}</span></span></div>
-      ${Object.entries(i).filter(([k])=>LABELS[k]&&k!=="texto").map(([k,v])=>`<span class="small"><span class="muted">${LABELS[k]}:</span> ${k==="url"&&safeUrl(v)?`<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener">${esc(v)}</a>`:k==="preco"?brl(v):k==="tipoPost"?esc(FTIPOS[v]||v):esc(v)}</span>`).join("")}
+      ${Object.entries(i).filter(([k])=>LABELS[k]&&k!=="texto").map(([k,v])=>`<span class="small"><span class="muted">${LABELS[k]}:</span> ${k==="foto"&&blobUrl(v)?`<br><img src="${esc(blobUrl(v))}" alt="Foto enviada" style="width:96px;height:96px;object-fit:cover;border-radius:50%">`:k==="url"&&safeUrl(v)?`<a href="${esc(safeUrl(v))}" target="_blank" rel="noopener">${esc(v)}</a>`:k==="preco"?brl(v):k==="tipoPost"?esc(FTIPOS[v]||v):esc(v)}</span>`).join("")}
       ${Array.isArray(i.arquivos)&&i.arquivos.length?`<span class="small"><span class="muted">Arquivos TXT:</span> ${i.arquivos.map(a=>blobUrl(a.url)?`<a href="${esc(blobUrl(a.url))}" target="_blank" rel="noopener">${esc(a.nome)}</a>`:esc(a.nome)).join(", ")}</span>`:""}
       ${i.texto?`<pre>${esc(String(i.texto).slice(0,6000))}</pre>${String(i.texto).length>6000||i.cortado?`<button class="btn sm ghost" data-act="baixar-txt" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Baixar texto completo (.txt)</button>`:""}`:""}<span class="tiny">${new Date(i.enviadoEm).toLocaleString("pt-BR")}</span>
       <div class="acts">${APROVA[i.tipo]&&i.status==="novo"?`<button class="btn sm grad" data-act="aprovar" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">${APROVA[i.tipo]}</button><button class="btn sm danger" data-act="status" data-st="recusado" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Recusar</button>`:i.status==="novo"?`<button class="btn sm ghost" data-act="status" data-st="visto" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Marcar como visto</button>`:""}<button class="btn sm danger" data-act="del-inbox" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Apagar</button></div></div>`).join(""):`<div class="empty">Nada recebido ainda. Torneios, respostas do fórum, propostas e candidaturas chegam aqui.</div>`}</div>`;
@@ -1062,6 +1067,8 @@ V.painel=()=>{
       <div class="fld"><label for="ak-p">Valor por análise (R$)</label><input id="ak-p" name="preco" type="number" min="0"></div></div>
       <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="gratuito" value="1"> Aulas gratuitas</label>
       <div class="fld"><label for="ak-b">Biografia</label><textarea id="ak-b" name="bio" maxlength="2000"></textarea></div>
+      <div class="fld"><label for="ak-r">Principais resultados</label><textarea id="ak-r" name="resultados" maxlength="1200" placeholder="Títulos, mesas finais, lucro, rankings..."></textarea></div>
+      <div class="fld"><label for="ak-q">Como agrega e ensina</label><textarea id="ak-q" name="qualidades" maxlength="1200" placeholder="Método de ensino, alunos que evoluíram, didática, idiomas..."></textarea></div>
       ${S.assets?`<div class="fld"><label for="ak-f">Foto (opcional)</label><input id="ak-f" name="foto" type="file" accept="image/*"></div>`:""}
       <button class="btn" type="submit" style="justify-self:start">Adicionar</button><p class="status"></p></form>
       <div class="stack" style="gap:10px">${S.coaches.map(c=>`<div class="li"><b>${esc(c.nome)}</b><span class="tiny">${esc(c.especialidade||"")} · ${c.gratuito?"gratuito":+c.preco?brl(c.preco):"sob consulta"}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="coaches" data-id="${esc(c.id)}">Apagar</button></div></div>`).join("")}</div>`;
@@ -1255,6 +1262,7 @@ document.addEventListener("submit",async e=>{
         await sendInbox("torneio",{...d,texto:txt.slice(0,LIM),cortado,arquivos});S.txtFiles=[];live().reset();const fn=$("#t-fname");if(fn)fn.textContent=txtLabel();
         say("Recebemos o seu torneio. Quando o vídeo sair, a gente te avisa.");break;}
       case "contato": case "team": case "academy": case "plataforma": case "coach-candidato":
+        if(kind==="coach-candidato"){const fe=f.querySelector("input[type=file]");if(fe?.files?.[0]&&S.assets){try{d.foto=(await S.assets.upload(fe.files[0])).url;}catch{}}}
         await sendInbox(kind,d);live().reset();say({team:"Pedido recebido. A equipe vai falar com você.",plataforma:"Proposta recebida. Respondemos em breve.",academy:"Candidatura recebida. Nos vemos no Discord."}[kind]||"Mensagem enviada.");break;
       case "coach-pedido": await sendInbox(kind,{...d,coach:f.dataset.coach});live().reset();say("Pedido enviado. A equipe faz a ponte com o coach.");break;
       case "resposta": { if(!podeQuiz()){say(semPlanoForum);break;} const q=S.perguntas.find(x=>x.id===f.dataset.id);
