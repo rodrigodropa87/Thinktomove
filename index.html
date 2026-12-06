@@ -189,7 +189,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#enviar">Enviar vídeo/TXT</a>
     <a href="#team-quiz">Team Quiz</a>
     <a href="#analise">Análise grátis</a>
-    <a href="#forum">Fórum</a>
+    <a href="#forum">Fórum RPG</a>
     <a href="#coaches">Coaches</a>
     <a href="#academy">Academy</a>
     <a href="#investir">Shark Nest Invista</a>
@@ -678,7 +678,7 @@ V.forum=()=>{
   const qs=S.perguntas.filter(q=>(S.flt.forum==="Todas"||q.categoria===S.flt.forum)&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
   const membro=!!S.membro;
   return `<section class="band"><div class="wrap stack">
-  <div class="head"><span class="eyebrow">Fórum</span><h2>Pergunte, corrija, comente</h2>
+  <div class="head"><span class="eyebrow">Fórum RPG</span><h2>Pergunte, corrija, comente e suba de nível</h2>
   <p class="lead">Pergunte qualquer coisa de poker, de MTT a Omaha 6. Viu um erro num spot que a gente postou? Mande a sua correção: a gente também erra, e corrigir junto deixa todo mundo melhor. Qualquer jogador pode responder em vídeo e definir um valor para assistir. A equipe aprova tudo antes de aparecer aqui.</p></div>
   <div class="cols">
     <div class="panel" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-color:rgba(176,38,255,.55)">
