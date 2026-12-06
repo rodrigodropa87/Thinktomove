@@ -922,14 +922,14 @@ V.leilao=()=>{leilaoWatch();const L=S.lotes||[];const abertos=L.filter(l=>l.stat
   const meuCard=l=>`<article class="panel" style="gap:10px;border-color:rgba(176,38,255,.6)"><h3 style="margin:0">Você ganhou: US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)}</h3>
     <p class="small" style="margin:0">Preço: ${fmtR(l.preco_atual)} por US$ 1 · <b>Total: ${fmtR(l.total_brl)}</b> (${tmf(l.total_brl)})</p>
     ${l.status==="aguardando_pagamento"?(new Date(l.pagar_ate)<new Date()?`<p class="small muted">O prazo de pagamento acabou.</p>`:`<form class="acts" data-leilao-pagar="${esc(l.id)}" style="align-items:end"><div class="fld"><label for="ln-${esc(l.id)}">Seu nick na ${esc(l.sala)}</label><input id="ln-${esc(l.id)}" name="nick" required maxlength="60"></div><button class="btn grad" type="submit">Pagar com TM Money</button></form>
-      <p class="tiny">Pague até ${new Date(l.pagar_ate).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})}. Seu saldo: ${tmf(S.tm?.saldo||0)}. ${(S.tm?.saldo||0)<l.total_brl?`Falta saldo: <a href="#conta">compre TM Money pelo PIX</a> e volte aqui.`:""}</p>`):l.status==="pago"?`<p class="small"><b>Pago.</b> A equipe vai depositar os créditos no nick <b>${esc(l.nick_sala||"")}</b>.</p>`:`<p class="small"><b>Entregue.</b> Os créditos foram depositados no nick ${esc(l.nick_sala||"")}.</p>`}
+      <p class="tiny">Pague em até 2 minutos (até ${new Date(l.pagar_ate).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})}). Seu saldo: ${tmf(S.tm?.saldo||0)}. ${(S.tm?.saldo||0)<l.total_brl?`Falta saldo: <a href="#conta">compre TM Money pelo PIX</a> e volte aqui.`:""}</p>`):l.status==="pago"?`<p class="small"><b>Pago.</b> A equipe vai depositar os créditos no nick <b>${esc(l.nick_sala||"")}</b>.</p>`:`<p class="small"><b>Entregue.</b> Os créditos foram depositados no nick ${esc(l.nick_sala||"")}.</p>`}
   </article>`;
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Leilão</span><h2>Leilão de créditos online</h2>
   <p class="lead">A ThinktoMove compra créditos das salas de poker e leiloa em lotes pequenos. Dê o seu lance e leve os créditos pelo melhor preço.</p></div>
   <ol class="flow"><li><span class="n">1</span><div><b>Dê um lance</b><span>O lote começa na cotação do dólar do momento. Cada lance sobe 1 centavo por dólar. Não precisa ter saldo para dar lance.</span></div></li>
   <li><span class="n">2</span><div><b>30 segundos</b><span>Cada lance reinicia um relógio de 30 segundos. Se ninguém der outro lance, ganha quem deu o último.</span></div></li>
-  <li><span class="n">3</span><div><b>Pague em até 30 minutos</b><span>Quem ganha paga com TM Money (compre pelo PIX se precisar) e informa o nick na sala.</span></div></li>
+  <li><span class="n">3</span><div><b>Pague em até 2 minutos</b><span>Quem ganha paga com TM Money e informa o nick na sala. Dica: tenha saldo de TM Money antes de dar lance.</span></div></li>
   <li><span class="n">4</span><div><b>Receba os créditos</b><span>A equipe deposita os créditos na sua conta da sala.</span></div></li></ol>
   ${meus.length?`<div class="grid">${meus.map(meuCard).join("")}</div>`:""}
   <div class="head"><h3>Lotes abertos</h3></div>
