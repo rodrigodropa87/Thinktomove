@@ -305,6 +305,7 @@ const notaDe=uid=>{const n=(S.notas||[]).find(x=>x.id===uid);return n&&n.nota!==
 const NIVEIS=["Iniciante","Iniciante pouco perdedor","Empatado","Algo ganhador","Ganhador","Profissional"];
 const nivelDe=n=>n===null||n===undefined?0:Math.min(6,Math.max(1,Math.floor(n)));
 const saldoVoto=x=>(+x.gostei||0)-(+x.naoGostei||0);
+const forcaResp=r=>(notaDe(r.autor)??0)+0.1*(x=>x.pontosVoto!==undefined?+x.pontosVoto:saldoVoto(x))(r);
 const votoBtns=(tipo,x)=>{const meu=S.votos?.[tipo+":"+x.id]||0;const dis=!S.uid||(x.autor&&x.autor===S.uid);
   return `<span class="acts" style="gap:6px"><button class="btn sm ${meu===1?"":"ghost"}" type="button" data-act="votar" data-tipo="${tipo}" data-id="${esc(x.id)}" data-v="1" aria-pressed="${meu===1}" ${dis?"disabled":""}>Gostei · ${+x.gostei||0}</button><button class="btn sm ${meu===-1?"":"ghost"}" type="button" data-act="votar" data-tipo="${tipo}" data-id="${esc(x.id)}" data-v="-1" aria-pressed="${meu===-1}" ${dis?"disabled":""}>Não gostei · ${+x.naoGostei||0}</button></span>`;};
 const notaSelo=n=>{const l=nivelDe(n);return l?`Nível ${Number(n).toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})} · ${NIVEIS[l-1]}`:"";};
@@ -687,7 +688,7 @@ V.forum=()=>{
     </div>
     <div class="panel" style="grid-column:1/-1;display:grid;gap:12px">
       <h3 style="margin:0">Os 6 níveis de pensamento</h3>
-      <p class="muted small" style="margin:0">No Fórum RPG, todo jogador tem um nível de <b>0,0 a 6,9</b>. Ele começa pelo seu lucro por torneio (o profit dividido pelo número de torneios que você informa no perfil, conferido pela equipe no Sharkscope; sem esses dados, começa no 0,0) e muda com a comunidade: cada "gostei" que você recebe sobe 0,1 e cada "não gostei" desce 0,1.</p>
+      <p class="muted small" style="margin:0">No Fórum RPG, todo jogador tem um nível de <b>0,0 a 6,9</b>. Ele começa pelo seu lucro por torneio (o profit dividido pelo número de torneios que você informa no perfil, conferido pela equipe no Sharkscope; sem esses dados, começa no 0,0) e muda com a comunidade: cada "gostei" que você recebe sobe e cada "não gostei" desce, de 0,05 a 0,2 conforme o nível de quem votou.</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px">
         ${[["1","0,0 a 1,9","Iniciante","A cada mil torneios, perde mais de US$ 2 mil. Quem não informou os dados começa aqui, no 0,0."],["2","2,0 a 2,9","Iniciante pouco perdedor","A cada mil torneios, perde de US$ 300 a US$ 2 mil."],["3","3,0 a 3,9","Empatado","A cada mil torneios, fica entre US$ 300 de prejuízo e US$ 300 de lucro."],["4","4,0 a 4,9","Algo ganhador","A cada mil torneios, lucra de US$ 300 a US$ 1.500."],["5","5,0 a 5,9","Ganhador","A cada mil torneios, lucra mais de US$ 1.500."],["6","6,0 a 6,9","Profissional","Já lucrou US$ 1 milhão ou mais. Quanto mais lucrou, mais perto de 6,9."]].map(([n,f,t,d])=>`<div class="li" style="border:1px solid var(--line);border-radius:12px;padding:12px"><b>Nível ${n} · ${t}</b><span class="tiny">${f}</span><span class="small muted">${d}</span></div>`).join("")}
       </div>
@@ -706,12 +707,12 @@ V.forum=()=>{
       <li><span class="n">1</span><div><b>Alguém responde em vídeo</b><span>Coloca o link do vídeo e, se quiser, um valor em TM Money para assistir.</span></div></li>
       <li><span class="n">2</span><div><b>A equipe aprova</b><span>Só respostas aprovadas aparecem junto da pergunta.</span></div></li>
       <li><span class="n">3</span><div><b>Você assiste</b><span>Respostas grátis abrem na hora. As pagas você compra com TM Money.</span></div></li>
-      <li><span class="n">4</span><div><b>A comunidade vota</b><span>Cada "gostei" sobe 0,1 no nível de quem escreveu e cada "não gostei" desce 0,1. As respostas mais votadas sobem pro topo, seja de quem for.</span></div></li></ol></div>
+      <li><span class="n">4</span><div><b>A comunidade vota</b><span>Cada "gostei" sobe o nível de quem escreveu e cada "não gostei" desce. O voto de quem tem nível alto vale mais (até 2 vezes). No topo ficam as respostas com mais força: o nível de quem respondeu somado aos votos que a resposta recebeu. Uma resposta muito boa de um iniciante também chega lá.</span></div></li></ol></div>
   </div>
   <div class="chips">${["Todos",...Object.keys(FTIPOS)].map(k=>`<button class="chip" aria-pressed="${k===S.flt.forumTipo}" data-flt="forumTipo" data-v="${k}">${k==="Todos"?"Tudo":k==="mao"?"Foi standard?":FTIPOS[k]+"s"}</button>`).join("")}</div>
   <div class="fld" style="max-width:360px"><label for="flt-forum">Filtrar por tema</label>${catSelect("flt-forum","",S.flt.forum,true)}</div>
   <div class="stack" style="gap:14px">${qs.length?qs.map(q=>{
-    const ans=S.respostas.filter(r=>r.perguntaId===q.id).sort((a,b)=>saldoVoto(b)-saldoVoto(a)||(notaDe(b.autor)??-1)-(notaDe(a.autor)??-1)||String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));
+    const ans=S.respostas.filter(r=>r.perguntaId===q.id).sort((a,b)=>forcaResp(b)-forcaResp(a)||saldoVoto(b)-saldoVoto(a)||String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));
     return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
       <h3>${esc(q.titulo)}</h3>${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
       ${votoBtns("pergunta",q)}
