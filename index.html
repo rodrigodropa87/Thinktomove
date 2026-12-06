@@ -937,6 +937,7 @@ V.conta=()=>{
         <div class="two"><div class="fld"><label for="m-jg">Torneios jogados</label><input id="m-jg" name="moderarJogos" type="number" min="0" step="1" value="${esc(m?.moderarJogos??"")}" placeholder="Ex.: 8000"></div>
         <div class="fld"><label for="m-pf">Lucro total (profit, em US$)</label><input id="m-pf" name="moderarProfit" type="number" step="1" value="${esc(m?.moderarProfit??"")}" placeholder="Ex.: 8000 (ou negativo)"></div></div></div>
       <div class="note" style="display:grid;gap:8px"><b>Deseja monetizar a sua conta e ser um moderador que recebe por isso?</b>
+        <span class="tiny">Monetizar a conta é ser um moderador que cobra por algumas respostas no Fórum RPG. Você responde em vídeo, define um valor em TM Money para as respostas que quiser, e o que vender entra no seu saldo para sacar via PIX.</span>
         <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="querModerar" value="sim" ${m?.querModerar?"checked":""}> Sim, quero</label>
         <div class="two"><div class="fld"><label for="m-tp">Há quanto tempo joga</label><select id="m-tp" name="moderarTempo">${["","Menos de 1 ano","1 a 3 anos","3 a 5 anos","Mais de 5 anos"].map(t=>`<option value="${t}" ${(m?.moderarTempo||"")===t?"selected":""}>${t||"Escolha"}</option>`).join("")}</select></div>
         <div class="fld"><label for="m-ml">Modalidades e buy-ins</label><input id="m-ml" name="moderarJogo" maxlength="120" value="${esc(m?.moderarJogo||"")}" placeholder="Ex.: MTT, ABI de US$ 22"></div></div>
