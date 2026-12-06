@@ -302,7 +302,9 @@ async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({emai
 /* ---------- data ---------- */
 const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos","grade","notas"];
 const notaDe=uid=>+((S.notas||[]).find(n=>n.id===uid)?.nota||0);
-const notaSelo=n=>n>=80?"Regular forte":n>=50?"Regular":n>0?"Jogador":"";
+const NIVEIS=["Iniciante","Em evolução","Empatado","Ganhador","Muito ganhador","Super profissional"];
+const nivelDe=n=>n>0?Math.min(6,Math.ceil(n/(100/6))):0;
+const notaSelo=n=>{const l=nivelDe(n);return l?`Nível ${l} · ${NIVEIS[l-1]}`:"";};
 async function boot(){
   const API=window.claude?.use?window.claude:TTM;
   if(!window.claude?.use&&new URLSearchParams(location.search).has("entrar")){try{await sb.auth.getSession();}catch{} history.replaceState(null,"",location.pathname+"#conta");}
@@ -701,7 +703,7 @@ V.forum=()=>{
     const ans=S.respostas.filter(r=>r.perguntaId===q.id).sort((a,b)=>notaDe(b.autor)-notaDe(a.autor)||String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));
     return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
       <h3>${esc(q.titulo)}</h3>${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
-      ${ans.map(r=>{const link=safeUrl(r.url);const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}${nt?` <span class="badge g">${notaSelo(nt)} · ${nt}</span>`:""}</b><span class="price">${+r.preco?tmf(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
+      ${ans.map(r=>{const link=safeUrl(r.url);const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}${nt?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="price">${+r.preco?tmf(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
         ${!+r.preco&&link?`<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">Assistir resposta</a>`:!+r.preco?"":!S.uid?`<a class="btn sm ghost" href="#conta">Entre para comprar com TM Money</a>`:(S.editor||r.autor===S.uid||S.desbl?.has(r.id))?`<button class="btn sm" type="button" data-act="tm-ver" data-id="${esc(r.id)}">Assistir resposta</button>`:`<button class="btn sm grad" type="button" data-act="tm-comprar" data-id="${esc(r.id)}" data-preco="${+r.preco}">Comprar por ${tmf(r.preco)}</button>`}</div>`;}).join("")}
       ${S.editor&&(S.owner||q.autor===S.uid)?`<div class="acts"><button class="btn sm danger" data-act="del-pergunta" data-id="${esc(q.id)}">Remover pergunta</button></div>`:""}
       <details><summary>Responder em vídeo</summary>
