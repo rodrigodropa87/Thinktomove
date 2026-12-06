@@ -915,6 +915,10 @@ V.conta=()=>{
       <div class="fld"><label for="m-ig">Instagram</label><input id="m-ig" name="instagram" maxlength="60" value="${esc(m?.instagram||"")}" placeholder="@seuperfil" pattern="@?[A-Za-z0-9._]{1,30}" title="Use o @ do seu perfil, só letras, números, ponto e _"></div></div>
       <div class="fld"><label for="m-wa">WhatsApp</label><input id="m-wa" name="whatsapp" type="tel" maxlength="30" autocomplete="tel" value="${esc(m?.whatsapp||"")}" placeholder="(11) 90000-0000"></div>
       <div class="two"><div class="fld"><label for="m-pixt">Tipo da chave PIX</label><select id="m-pixt" name="pixTipo">${["CPF", "CNPJ", "E-mail", "Celular", "Chave aleatória"].map(t=>`<option${(m?.pixTipo||"CPF")===t?" selected":""}>${t}</option>`).join("")}</select></div><div class="fld"><label for="m-pix">Chave PIX (para receber o seu saldo)</label><input id="m-pix" name="pix" maxlength="120" value="${esc(m?.pix||"")}" placeholder="Digite a sua chave"></div></div>
+      <div class="note" style="display:grid;gap:8px"><b>Deseja monetizar a sua conta e ser um moderador que recebe por isso?</b>
+        <label class="small" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="querModerar" value="sim" ${m?.querModerar?"checked":""}> Sim, quero</label>
+        <div class="fld"><label for="m-pq">Por quê? (opcional)</label><textarea id="m-pq" name="moderarPorque" maxlength="600" rows="2" placeholder="Conte um pouco da sua experiência no poker e por que quer ajudar a comunidade.">${esc(m?.moderarPorque||"")}</textarea></div>
+        <span class="tiny">A equipe analisa os pedidos e entra em contato.</span></div>
       <button class="btn" type="submit" style="justify-self:start">${m?"Salvar":"Criar conta"}</button><p class="status"></p>
     </form>
     ${tmPainel()}${meuPainel()}
@@ -1051,7 +1055,7 @@ V.painel=()=>{
     body=`<div class="panel" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="head"><h3>A pagar no dia ${proxDia1().toLocaleDateString("pt-BR")}</h3><p class="muted small">Soma dos saldos de todos os membros.</p></div><div class="countdown">${brl(total)}</div></div>
     <div class="acts"><button class="btn sm ghost" data-act="load-saldos">Atualizar</button></div>
     <div class="stack" style="gap:12px">${S.admMembros?ms.length?ms.map(m=>{const c=contas[m.id]||{};const pend=(c.lancamentos||[]).filter(l=>l.status!=="pago");return `<div class="li">
-      <div class="acts" style="justify-content:space-between"><b>${esc(m.nome||"Membro")}${m.nick?` <span class="tiny">(${esc(m.nick)})</span>`:""}${m.instagram?` <span class="tiny">${esc(m.instagram)}</span>`:""}${m.whatsapp?` <span class="tiny">WhatsApp ${esc(m.whatsapp)}</span>`:""}</b><span class="price">${brl(saldoDe(c))}</span></div>
+      <div class="acts" style="justify-content:space-between"><b>${esc(m.nome||"Membro")}${m.nick?` <span class="tiny">(${esc(m.nick)})</span>`:""}${m.instagram?` <span class="tiny">${esc(m.instagram)}</span>`:""}${m.whatsapp?` <span class="tiny">WhatsApp ${esc(m.whatsapp)}</span>`:""}${m.querModerar?` <span class="badge g">Quer ser moderador</span>${m.moderarPorque?` <span class="tiny">“${esc(m.moderarPorque)}”</span>`:""}`:""}</b><span class="price">${brl(saldoDe(c))}</span></div>
       <span class="tiny">${esc(m.email||"")} · PIX: ${m.pix?(m.pixTipo?esc(m.pixTipo)+" ":"")+esc(m.pix):"não cadastrado"}</span>
       <div class="acts"><label class="small" for="pl-${esc(m.id)}">Plano</label><select id="pl-${esc(m.id)}" data-plano-uid="${esc(m.id)}" style="max-width:200px">${Object.entries(PLANOS).map(([k,p])=>`<option value="${k}" ${k===planoDe(c)?"selected":""}>${p.nome}${p.preco?" · vitalício":""}</option>`).join("")}</select>${c.vitalicio?`<span class="badge g">Vitalício</span>`:""}</div>
       ${pend.length?`<ul class="small muted" style="margin:0;padding-left:18px">${pend.map(l=>`<li>${fmtDate(l.data)} · ${esc(l.desc)} · ${brl(l.valor)}</li>`).join("")}</ul>`:""}
@@ -1236,7 +1240,7 @@ document.addEventListener("submit",async e=>{
         if(S.editor){await S.db.doc("perguntas/"+newId()).set({...d,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",criadaEm:new Date().toISOString()});live().reset();say("Pergunta publicada.");break;}
         await sendInbox("pergunta",{...d,nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();say("Pergunta enviada. Ela aparece aqui depois que a equipe aprovar.");break;
       case "grade": await sendInbox("grade",{...d,valor:+d.valor||0,markup:+d.markup||1,percentual:+d.percentual||0});say("Anúncio enviado. Ele entra na grade depois que a equipe aprovar.");break;
-      case "membro": if(d.instagram)d.instagram="@"+String(d.instagram).replace(/^@+/,"");await S.db.doc("membros/"+S.uid).set({...d,desde:S.membro?.desde||new Date().toISOString(),plano:"gratuito"});S.membro={...d};updateAcc();
+      case "membro": d.querModerar=d.querModerar==="sim"; if(d.instagram)d.instagram="@"+String(d.instagram).replace(/^@+/,"");await S.db.doc("membros/"+S.uid).set({...d,desde:S.membro?.desde||new Date().toISOString(),plano:"gratuito"});S.membro={...d};updateAcc();
         { const p=me(); if(p&&p.nome!==d.nick) try{await S.db.doc("pontos/"+S.uid).update({nome:d.nick});}catch{} }
         say("Perfil salvo.");toast("Bem-vindo à ThinktoMove");break;
       case "resp": { if(!podeQuiz()){say(semPlanoQuiz);break;} const v=S.videos.find(x=>x.id===f.dataset.id);if(!v)break;const i=+f.dataset.i;const k=+(new FormData(f).get("r"));
