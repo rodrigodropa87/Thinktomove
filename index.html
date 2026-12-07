@@ -371,7 +371,7 @@ const TTM=(()=>{if(!sb)return null;
       let adm=null;const isAdm=async()=>{if(adm===null){const{data}=await sb.rpc("is_admin");adm=!!data;}return adm;};
       return{id:async()=>u.id,email:u.email,canEdit:isAdm,isOwner:isAdm};}
     return null;}};})();
-if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")location.reload();});
+if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")location.reload();if(ev==="PASSWORD_RECOVERY")setTimeout(async()=>{const np=prompt("Escreva a sua senha nova (mínimo 6 letras ou números):");if(np&&np.length>=6){const{error}=await sb.auth.updateUser({password:np});toast(error?"Não deu para trocar a senha. Tente de novo.":"Senha nova salva!");}},400);});
 const tmf=v=>Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})+" TM Money";
 const TM_TAXA=0.05;const tmPreco=n=>Math.round(n*(1+TM_TAXA)*100)/100;
 async function rpc(fn,args){if(!sb)throw new Error("offline");const{data,error}=await sb.rpc(fn,args||{});if(error)throw error;return data;}
@@ -1620,7 +1620,15 @@ V.afiliados=()=>`
 /* --- Conta --- */
 V.conta=()=>{
   const m=S.membro;const ate=new Date(PLANO_GRATIS_ATE+"T12:00:00").toLocaleDateString("pt-BR");
-  if(!S.uid) return `<section class="band"><div class="wrap stack"><div class="panel" style="max-width:560px"><span class="eyebrow">Área de membros</span><h2>Entrar</h2><p class="muted">Entre com a sua conta para criar o seu perfil de membro, fazer as provas e aparecer no ranking.</p>${sb?`<form class="panel" id="login-form" style="padding:0;border:0;background:none;backdrop-filter:none"><div class="fld"><label for="l-email">Seu e-mail</label><input id="l-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="voce@email.com"></div><button class="btn grad" type="submit" style="justify-self:start">Receber link de acesso</button><p class="status"></p><p class="tiny">Mandamos um link para o seu e-mail. É só clicar nele para entrar, sem senha. Se não chegar em alguns minutos, olhe o spam.</p></form>`:`<p class="note">O login está indisponível agora. Tente de novo em instantes.</p>`}</div></div></section>`;
+  if(!S.uid) return `<section class="band"><div class="wrap stack"><div class="panel" style="max-width:560px"><span class="eyebrow">Área de membros</span><h2>Entrar</h2><p class="muted">Entre com a sua conta para criar o seu perfil de membro, fazer as provas e aparecer no ranking.</p>${sb?`${S.config?.googleLogin?`<button type="button" class="btn" id="lg-google" style="justify-self:start;gap:10px;background:#fff;color:#111"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.5 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.8 2.3-8.4 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>Continuar com Google</button><div class="tiny">ou com e-mail e senha:</div>`:""}
+  <div class="chips" role="tablist" aria-label="Entrar ou criar conta"><button type="button" class="chip" data-act="lg-modo" data-v="entrar" aria-pressed="${S.lgModo!=="criar"}">Já tenho conta</button><button type="button" class="chip" data-act="lg-modo" data-v="criar" aria-pressed="${S.lgModo==="criar"}">Criar conta</button></div>
+  <form class="panel" id="login-form" style="padding:0;border:0;background:none;backdrop-filter:none">
+    <div class="fld"><label for="l-email">Seu e-mail</label><input id="l-email" name="email" type="email" required maxlength="120" autocomplete="email" placeholder="voce@email.com"></div>
+    <div class="fld"><label for="l-senha">${S.lgModo==="criar"?"Crie uma senha (mínimo 6 letras ou números)":"Sua senha"}</label><input id="l-senha" name="senha" type="password" required minlength="6" maxlength="72" autocomplete="${S.lgModo==="criar"?"new-password":"current-password"}"></div>
+    ${S.lgModo==="criar"?`<div class="fld"><label for="l-senha2">Repita a senha</label><input id="l-senha2" name="senha2" type="password" required minlength="6" maxlength="72" autocomplete="new-password"></div>`:""}
+    <button class="btn grad" type="submit" style="justify-self:start">${S.lgModo==="criar"?"Criar a minha conta grátis":"Entrar"}</button><p class="status" role="status"></p>
+  </form>
+  <div class="acts">${S.lgModo!=="criar"?`<button type="button" class="btn sm ghost" data-act="lg-esqueci">Esqueci a senha</button>`:""}<button type="button" class="btn sm ghost" data-act="lg-link">Entrar sem senha (link no e-mail)</button></div>`:`<p class="note">O login está indisponível agora. Tente de novo em instantes.</p>`}</div></div></section>`;
   return `<section class="band"><div class="wrap stack">
   <div class="cols">
     <form class="panel" data-form="membro">
@@ -1999,10 +2007,22 @@ function bibFilter(){const g=document.getElementById("bib-grid");if(!g)return;co
   const none=document.getElementById("bib-none");if(none)none.hidden=n>0;}
 document.addEventListener("input",e=>{if(e.target.id==="bib-q"){S.flt.bibQ=e.target.value;bibFilter();}});
 
+const lgErro=err=>{const m=String(err?.message||"");return /invalid login|invalid credentials/i.test(m)?"E-mail ou senha errados. Confira e tente de novo, ou clique em Esqueci a senha.":/already registered|already exists/i.test(m)?"Esse e-mail já tem conta. Clique em Já tenho conta e entre com a sua senha.":/not confirmed/i.test(m)?"Falta confirmar o e-mail: abra a mensagem que mandamos e clique no link.":/rate|limit|seconds/i.test(m)?"Muitos pedidos seguidos. Espere um pouco e tente de novo.":/password/i.test(m)?"A senha precisa ter pelo menos 6 letras ou números.":"Não deu certo agora. Confira os dados e tente de novo.";};
 document.addEventListener("submit",async e=>{const f=e.target.closest?.("#login-form");if(!f)return;e.preventDefault();
-  const st=f.querySelector(".status"),btn=f.querySelector("button"),em=f.email.value.trim();btn.disabled=true;st.textContent="Enviando…";
-  try{await entrarEmail(em);st.textContent="Pronto! Abra o seu e-mail e clique no link para entrar.";}
-  catch(err){btn.disabled=false;st.textContent=/rate|limit|seconds/i.test(String(err?.message))?"Muitos pedidos seguidos. Espere um minuto e tente de novo.":"Não foi possível enviar agora. Confira o e-mail e tente de novo.";}});
+  const st=f.querySelector(".status"),btn=f.querySelector("button[type=submit]"),em=f.email.value.trim(),pw=f.senha.value;btn.disabled=true;st.textContent="Um momento…";
+  try{if(S.lgModo==="criar"){if(pw!==f.senha2.value){btn.disabled=false;st.textContent="As duas senhas estão diferentes.";return;}
+      const{data,error}=await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+"/?entrar=1"}});if(error)throw error;
+      if(data.session){st.textContent="Conta criada! Entrando…";location.hash="#conta";location.reload();}else{st.textContent="Conta criada! Abra o seu e-mail e clique no link para confirmar. Depois é só entrar com a sua senha.";}}
+    else{const{error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;st.textContent="Entrando…";location.reload();}}
+  catch(err){btn.disabled=false;st.textContent=lgErro(err);}});
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act^=lg-],#lg-google");if(!b)return;e.preventDefault();if(b.dataset.act==="lg-modo"){S.lgModo=b.dataset.v;render();return;}if(!sb)return;const st=$("#login-form .status");const em=$("#l-email")?.value.trim();
+  if(b.id==="lg-google"){const{error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+"/?entrar=1"}});if(error&&st)st.textContent="O login com Google não está disponível agora. Use e-mail e senha.";return;}
+  const a=b.dataset.act;
+  if(a==="lg-modo"){S.lgModo=b.dataset.v;render();return;}
+  if(!em){if(st)st.textContent="Escreva o seu e-mail primeiro.";$("#l-email")?.focus();return;}
+  try{if(a==="lg-esqueci"){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/?entrar=1"});if(error)throw error;if(st)st.textContent="Mandamos um link para o seu e-mail para você criar uma senha nova.";}
+    else if(a==="lg-link"){await entrarEmail(em);if(st)st.textContent="Pronto! Abra o seu e-mail e clique no link para entrar.";}}
+  catch(err){if(st)st.textContent=lgErro(err);}});
 document.addEventListener("click",async e=>{if(e.target.closest?.("#sair")){await sb.auth.signOut();}});
 document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act=tm-ver],[data-act=tm-comprar]");if(!b)return;e.preventDefault();
   const id=b.dataset.id,compra=b.dataset.act==="tm-comprar";
