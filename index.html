@@ -360,10 +360,10 @@ const AJUDA={
  videos:["Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.","Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada spot.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
  ranking:["Ranking","A classificação de quem mais acerta nos quizzes.",["Os pontos vêm dos quizzes do Move do Mestre Quiz.","Dá para ver o ranking geral e por tipo de vídeo.","Só entra no ranking quem tem o plano Básico ou Total."]],
- review:["Vídeos","A biblioteca de vídeos de poker, sem quiz e sem pontuação.",["Filtre por tipo de vídeo: torneios, bastidores, aulas e mais.","Clique em um vídeo para assistir.","Quer mandar o seu? Use a aba Análise grátis."]],
- enviar:["Análise grátis","Mande o seu torneio ou o seu vídeo.",["Para a análise grátis, mande o TXT do seu torneio.","Para o arsenal de vídeos, arraste o vídeo (até 50 MB) ou cole o link.","Coach: mande um torneio seu analisado por você.","A equipe confere, aprova e publica. Nada aparece antes da aprovação."]],
+ review:["Vídeos","A biblioteca de vídeos de poker, sem quiz e sem pontuação.",["Filtre por tipo de vídeo: torneios, bastidores, aulas e mais.","Clique em um vídeo para assistir.","Quer mandar o seu? Clique em Enviar vídeo."]],
+ enviar:["Enviar vídeo","Mande qualquer vídeo de poker para o arsenal.",["Arraste o vídeo (até 50 MB) ou cole o link do YouTube, Drive ou Vimeo.","Coach: escolha Sou coach e mande um torneio seu analisado por você.","A equipe assiste, aprova e publica na aba Vídeos. Nada aparece antes da aprovação."]],
  "team-quiz":["Team Quiz","Uma prova para descobrir o nível técnico real de cada jogador do seu time.",["O time inteiro responde ao mesmo quiz.","Você recebe a nota de cada jogador e os principais erros de cada um.","Peça o seu Team Quiz pelo formulário da página."]],
- analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o TXT do torneio na sua sala. O tutorial ensina, sala por sala.","Arraste o arquivo ou cole o texto e envie.","A equipe escolhe os melhores spots, monta um quiz e grava um vídeo comentando.","Quem tem o plano Total pode usar um dos 5 reviews do mês, com prioridade.","Na mesma aba você manda vídeos (até 50 MB ou por link). Coach: mande um torneio seu analisado por você."]],
+ analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o TXT do torneio na sua sala. O tutorial ensina, sala por sala.","Arraste o arquivo ou cole o texto e envie.","A equipe escolhe os melhores spots, monta um quiz e grava um vídeo comentando.","Quem tem o plano Total pode usar um dos 5 reviews do mês, com prioridade."]],
  forum:["Fórum RPG","Pergunte, corrija, comente e suba de nível.",["Conte a sua mão e pergunte se foi standard.","Responda em vídeo, com link ou arquivo, e cobre em TM Money se quiser.","Vote com Gostei ou Não gostei. Cada voto sobe ou desce o nível de quem escreveu.","Cada jogador tem um nível de pensamento de 0,0 a 6,9. As respostas com mais força ficam no topo."]],
  coaches:["Coaches","Fale com coaches e peça review do seu torneio.",["Veja a foto, os resultados e o valor por review de cada coach.","Clique em um coach para ver as aulas e pedir um review.","É coach? Mostre a sua qualidade pelo formulário da página."]],
  coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça um review de torneio.","Preencha o pedido e o coach entra em contato."]],
@@ -902,16 +902,11 @@ function tutorialTxt(){const t=S.tutTab||"ps";const r=(id,n)=>`<input type="radi
         <li><b>Não achou?</b> Abra o replayer da sala, copie as mãos e cole no campo de texto aqui embaixo.</li>
       </ol></div>
     </div>`;}
-V.analise=()=>{const coach=!!S.evCoach;return `
+V.analise=()=>`
 <section class="band"><div class="wrap stack">
-  <div class="head"><span class="eyebrow">Análise grátis</span><h2>Mande o seu torneio ou o seu vídeo</h2>
-  <p class="lead">Tudo o que você manda para a ThinktoMove passa por aqui. Escolha o que você quer fazer: a equipe confere, aprova e publica. Nada aparece para o público antes da aprovação.</p></div>
-  <div class="three">
-    <button type="button" class="panel tile" data-act="ir" data-alvo="form-txt" style="text-align:left;cursor:pointer;color:inherit;font:inherit"><span class="eyebrow">Jogador · grátis</span><h3 style="margin:0">Analisar o meu torneio</h3><span class="muted small">Mande o TXT do torneio. A gente escolhe os spots, monta um quiz e grava um vídeo comentando.</span></button>
-    <button type="button" class="panel tile" data-act="ir" data-alvo="form-video" data-quem="jogador" style="text-align:left;cursor:pointer;color:inherit;font:inherit"><span class="eyebrow">Jogador</span><h3 style="margin:0">Mandar um vídeo de poker</h3><span class="muted small">Mesa final, bastidores, estudo ou entretenimento. Os aprovados entram no arsenal de vídeos.</span></button>
-    <button type="button" class="panel tile" data-act="ir" data-alvo="form-video" data-quem="coach" style="text-align:left;cursor:pointer;color:inherit;font:inherit;border-color:rgba(176,38,255,.55)"><span class="eyebrow">Coach</span><h3 style="margin:0">Mandar um torneio meu analisado por mim</h3><span class="muted small">Grave a análise de um torneio seu. Depois de aprovado, o vídeo entra no arsenal do site com o seu nome.</span></button>
-  </div>
-  <div class="head" id="form-txt" style="margin-top:12px;scroll-margin-top:90px"><span class="eyebrow">1 · Análise grátis</span><h3>Analisamos o seu torneio de graça</h3><p class="muted">Arraste os arquivos TXT do seu torneio (o histórico de mãos que a sala ou o PokerTracker salvam) ou cole o texto. Não sabe pegar o TXT? O tutorial logo abaixo ensina.</p></div>
+  <div class="head"><span class="eyebrow">Grátis</span><h2>Analisamos o seu torneio de graça</h2>
+  <p class="lead">Quer um review do seu torneio? Arraste os arquivos TXT (o histórico de mãos que a sala ou o PokerTracker salvam) ou cole o texto abaixo. Não sabe pegar o TXT? O tutorial logo abaixo ensina. A gente escolhe os spots mais legais, monta um quiz e grava um vídeo comentando.</p>
+  <p class="small muted" style="margin:0">Quer mandar outro tipo de vídeo de poker? Use <a href="#enviar">Enviar vídeo</a>, na aba Vídeos.</p></div>
   ${tutorialTxt()}
   <div class="cols">
     <div class="panel">
@@ -926,9 +921,7 @@ V.analise=()=>{const coach=!!S.evCoach;return `
     </div>
     ${torneioForm()}
   </div>
-  <div class="head" id="form-video" style="margin-top:12px;scroll-margin-top:90px"><span class="eyebrow">2 · Vídeos</span><h3>Mande o seu vídeo</h3><p class="muted">Vídeo de review, mesa final, aula ou qualquer vídeo de poker. Arraste o arquivo ou cole o link do YouTube, Drive ou Vimeo. Coach: mande aqui o torneio seu que você mesmo analisou.</p></div>
-  ${videoForm(coach)}
-</div></section>`;};
+</div></section>`;
 function videoForm(coach){const canFile=!!S.assets;
   if(!canSend())return `<div class="note">${needLogin}</div>`;
   return `<form class="panel" data-form="enviar-video">
@@ -940,7 +933,7 @@ function videoForm(coach){const canFile=!!S.assets;
     <div class="fld"><label for="ev-t">Título</label><input id="ev-t" name="titulo" required maxlength="140" placeholder="${coach?"Ex.: Análise da minha mesa final no Sunday Million":""}"></div>
     <div class="two"><div class="fld"><label for="ev-c">Conteúdo</label><select id="ev-c" name="tipoConteudo">${TIPOS.filter(t=>t!=="Team Quiz").map(t=>`<option ${coach&&t==="Review completo (PT4)"?"selected":""}>${t}</option>`).join("")}</select></div>
     <div class="fld"><label for="ev-du">Duração</label><select id="ev-du" name="duracao">${DURS_ALL.map(t=>`<option>${t}</option>`).join("")}</select></div></div>
-    <div class="fld"><label for="ev-d">Descrição</label><textarea id="ev-d" name="descricao" maxlength="2000" placeholder="Torneio, buy-in, o que acontece no vídeo..."></textarea></div>
+    <div class="fld"><label for="ev-d">Sobre o que é o vídeo? (obrigatório)</label><textarea id="ev-d" name="descricao" required minlength="20" maxlength="2000" rows="4" placeholder="Explique o vídeo: qual torneio ou jogo, buy-in, o que acontece, o que a pessoa vai aprender ou ver..."></textarea><span class="tiny">Conte em pelo menos 20 letras. Sem essa explicação, o vídeo não é enviado.</span></div>
     <div class="fld"><label for="ev-n">Seu nome</label><input id="ev-n" name="nome" required maxlength="80" value="${esc(S.membro?.nome||"")}"></div>
     <button class="btn grad" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
     <p class="tiny" style="margin:0">Vídeo maior que ${VLIM_MB} MB? Suba no YouTube como <b>não listado</b> ou no Google Drive com acesso por link, e cole o link acima.</p>
@@ -1081,10 +1074,16 @@ V.review=()=>{
     <div class="chips">${["Todos",...BIB].map(t=>`<button class="chip" aria-pressed="${t===S.flt.bib}" data-flt="bib" data-v="${esc(t)}">${esc(t)} <span class="tiny">${cnt(t)}</span></button>`).join("")}</div>
   </div>
   <div class="grid" id="bib-grid">${list.length?list.map(v=>`<div class="bib-it" data-s="${esc(bibText(v))}" ${bibMatch(v)?"":"hidden"}>${card(v)}</div>`).join("")+`<div class="empty" id="bib-none" hidden>Nenhum vídeo encontrado para essa busca.</div>`:`<div class="empty">${S.ready?(all.length?"Nenhum vídeo nessa categoria ainda.":"A biblioteca está sendo montada. Os vídeos publicados no Painel com um tipo “Biblioteca” aparecem aqui."):LOAD+"Carregando…"}</div>`}</div>
-  <div class="panel" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="head"><h3>Tem um vídeo de poker para a biblioteca?</h3><p class="muted small">Qualquer vídeo de poker, de estudo ou de entretenimento. A equipe aprova antes de publicar.</p></div><a class="btn grad" href="#analise">Enviar vídeo</a></div>
+  <div class="panel" style="grid-template-columns:minmax(0,1fr) auto;align-items:center"><div class="head"><h3>Tem um vídeo de poker para a biblioteca?</h3><p class="muted small">Qualquer vídeo de poker, de estudo ou de entretenimento. A equipe aprova antes de publicar.</p></div><a class="btn grad" href="#enviar">Enviar vídeo</a></div>
 </div></section>`;};
 
-V.enviar=()=>V.analise();
+V.enviar=()=>`<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Vídeos · Enviar</span><h2>Mande qualquer vídeo de poker</h2>
+  <p class="lead">Mesa final, review, aula, bastidores, estudo ou entretenimento. Arraste o arquivo (até ${VLIM_MB} MB) ou cole o link do YouTube, Drive ou Vimeo. A equipe assiste, aprova e coloca no arsenal de vídeos. Nada aparece para o público antes da aprovação.</p>
+  <p class="small muted" style="margin:0">É coach? Escolha <b>Sou coach</b> e mande um torneio seu analisado por você. Quer só um review grátis do seu torneio? Use a <a href="#analise">Análise grátis</a>.</p></div>
+  ${videoForm(!!S.evCoach)}
+  <div class="acts"><a class="btn ghost" href="#review">Voltar para os vídeos</a></div>
+</div></section>`;
 
 V.aprovar=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para administradores.</div></div></section>`;
@@ -1612,7 +1611,7 @@ function render(){
   app.innerHTML=html;app.dataset.view=h;
   if(sameView){app.querySelectorAll("details").forEach((d,i)=>{if(openD[i])d.open=true;});app.querySelectorAll("form[data-form] .status").forEach((x,i)=>{if(stats[i])x.innerHTML=stats[i];});for(const[k,v]of Object.entries(keep)){if(k.startsWith("r:")){const[,n,val]=k.split(":");const r=app.querySelector(`input[type=radio][name="${n}"][value="${val}"]`);if(r)r.checked=true;}else{const el=document.getElementById(k);if(el&&el.type!=="file")el.value=v;}}
     if(focusId){const f=document.getElementById(focusId);if(f)f.focus({preventScroll:true});}}
-  document.querySelectorAll("#mainnav a").forEach(a=>{if(a.getAttribute("href")==="#"+h||(h.startsWith("coach-")&&a.getAttribute("href")==="#coaches"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.querySelectorAll("#mainnav a").forEach(a=>{if(a.getAttribute("href")==="#"+h||(h==="enviar"&&a.getAttribute("href")==="#review")||(h.startsWith("coach-")&&a.getAttribute("href")==="#coaches"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   bibFilter();
   clearInterval(cdTimer);const cd=$("#cd");
   if(cd){const tick=()=>{const ms=+cd.dataset.t-Date.now();if(ms<=0){clearInterval(cdTimer);render();return;}const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);cd.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");};tick();cdTimer=setInterval(tick,1000);}
@@ -1732,6 +1731,7 @@ document.addEventListener("submit",async e=>{
         await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
       case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
         if(!file&&!safeUrl(d.url)){say("Escolha um arquivo ou cole um link que comece com https://");break;}
+        if(String(d.descricao||"").trim().length<20){say("Explique sobre o que é o vídeo (pelo menos 20 letras).");break;}
         if(file&&file.size>VLIM){say(`Este arquivo tem mais de ${VLIM_MB} MB. Suba no YouTube (não listado) ou no Google Drive e cole o link.`);break;}
         let assetUrl="",assetId="";
         if(file){if(!S.assets){say("O envio de arquivo não está disponível para a sua conta. Cole um link.");break;}say("Enviando o vídeo… pode levar um pouco.");const r=await S.assets.upload(file);assetUrl=r.url;assetId=r.id;}
