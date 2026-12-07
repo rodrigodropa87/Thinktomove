@@ -227,7 +227,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .sp-modo{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(10,7,16,.6);color:var(--ink);font:500 14px Barlow,system-ui,sans-serif;cursor:pointer}
 .sp-modo b{font-size:18px}.sp-modo span{color:var(--mute)}
 .sp-modo[aria-pressed=true]{border-color:#b026ff;box-shadow:0 0 16px rgba(176,38,255,.45);background:#160b22}
-.sp-sec{display:grid;gap:8px}.sp-rua{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-aum{display:grid;gap:8px;padding:12px;border:1px dashed rgba(176,38,255,.5);border-radius:12px}.sp-vez{gap:4px!important}.sp-jog{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-jog>b{font-size:15px}.sp-sec>b{font-size:17px}
+.sp-sec{display:grid;gap:8px}.sp-aqui{display:grid;gap:8px;padding:10px;border-radius:12px;border:1.5px solid #c77dff;box-shadow:0 0 14px rgba(199,125,255,.35)}.sp-rua{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-aum{display:grid;gap:8px;padding:12px;border:1px dashed rgba(176,38,255,.5);border-radius:12px}.sp-vez{gap:4px!important}.sp-jog{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-jog>b{font-size:15px}.sp-sec>b{font-size:17px}
 .sp-slots{display:flex;flex-wrap:wrap;gap:10px}
 .sp-slot{display:grid;gap:4px;padding:8px;border:1.5px solid var(--line);border-radius:12px}
 .sp-slot.on{border-color:#c77dff;box-shadow:0 0 12px rgba(199,125,255,.5)}
@@ -1089,17 +1089,17 @@ function estadoMao(H){const n=Math.min(9,Math.max(2,+H.n||2));const st=H.players
   const post=(i,v)=>{const a=Math.min(st[i],v);st[i]-=a;cm[i]+=a;};post(sbI,.5);post(bbI,1);
   const ordem=r=>r==="pre"?[...Array(n).keys()]:n===2?[1,0]:[sbI,bbI,...Array(n-2).keys()];
   for(const[rua]of RP_RUAS){if(rua!=="pre"){pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);}
-    const ord=ordem(rua);let maxB=Math.max(...cm);let agiu=new Set();let pi=0;let inc=1;
+    const ord=ordem(rua);let maxB=Math.max(...cm);let agiu=new Set();let pi=0;let inc=1;let nr=0;
     for(const x of H.acts?.[rua]||[]){const i=+x.p;if(!(i>=0&&i<n)||fold[i])continue;
       if(x.a==="fold")fold[i]=true;
       else if(x.a==="call"){const need=Math.min(st[i],maxB-cm[i]);st[i]-=need;cm[i]+=need;}
-      else if(x.a==="allin"){cm[i]+=st[i];st[i]=0;if(cm[i]>maxB){inc=Math.max(inc,cm[i]-maxB);maxB=cm[i];agiu=new Set();}}
-      else if(x.a==="bet"||x.a==="raise"){let to=+x.v||0;if(to<=maxB)to=maxB>0?maxB*2:1;const add=Math.min(st[i],to-cm[i]);st[i]-=add;cm[i]+=add;if(cm[i]>maxB){inc=Math.max(inc,cm[i]-maxB);maxB=cm[i];agiu=new Set();}}
+      else if(x.a==="allin"){cm[i]+=st[i];st[i]=0;if(cm[i]>maxB){nr++;inc=Math.max(inc,cm[i]-maxB);maxB=cm[i];agiu=new Set();}}
+      else if(x.a==="bet"||x.a==="raise"){let to=+x.v||0;if(to<=maxB)to=maxB>0?maxB*2:1;const add=Math.min(st[i],to-cm[i]);st[i]-=add;cm[i]+=add;if(cm[i]>maxB){nr++;inc=Math.max(inc,cm[i]-maxB);maxB=cm[i];agiu=new Set();}}
       agiu.add(i);pi=(ord.indexOf(i)+1)%ord.length;}
     const vivos=ord.filter(i=>!fold[i]);if(vivos.length<=1)return{fim:true,motivo:"todos desistiram",pot:pot+cm.reduce((a,b)=>a+b,0)};
     const ativos=vivos.filter(i=>st[i]>0);
     const fechou=ativos.length===0||(ativos.length===1&&cm[ativos[0]]>=maxB)||ativos.every(i=>agiu.has(i)&&cm[i]===maxB);
-    if(!fechou){let k=pi;for(let t=0;t<ord.length;t++){const i=ord[(k+t)%ord.length];if(!fold[i]&&st[i]>0&&!(agiu.has(i)&&cm[i]===maxB))return{rua,actor:i,toCall:Math.min(st[i],maxB-cm[i]),maxB,minTo:Math.round((maxB+inc)*100)/100,maxTo:Math.round((st[i]+cm[i])*100)/100,cm:cm.slice(),st:st.slice(),pot:pot+cm.reduce((a,b)=>a+b,0),n};}}}
+    if(!fechou){let k=pi;for(let t=0;t<ord.length;t++){const i=ord[(k+t)%ord.length];if(!fold[i]&&st[i]>0&&!(agiu.has(i)&&cm[i]===maxB))return{rua,actor:i,toCall:Math.min(st[i],maxB-cm[i]),maxB,nr,minTo:Math.round((maxB+inc)*100)/100,maxTo:Math.round((st[i]+cm[i])*100)/100,cm:cm.slice(),st:st.slice(),pot:pot+cm.reduce((a,b)=>a+b,0),n};}}}
   return{fim:true,motivo:"showdown",pot};}
 function simplesAcao(a,v){const H=S.hand;const e=estadoMao(H);if(e.fim)return;H.acts[e.rua].push({p:e.actor,a,v:v||0});
   const e2=estadoMao(H);if(!e2.fim&&e2.rua!==e.rua){const need={flop:"flop",turn:"turn",river:"river"}[e2.rua];if(!parseCards(H.board[need]).length)S.pickAlvo=need;}}
@@ -1118,12 +1118,12 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
     if(e.rua==="pre"){opts=e.maxB<=1?[2,2.2,2.5,3].map(x=>[x,`${String(x).replace(".",",")}x o BB`]):[2.5,3,4].map(x=>[f(e.maxB*x),`${String(x).replace(".",",")}x a aposta`]);}
     else opts=e.maxB===0?[[.33,"1/3 do pote"],[.5,"1/2 do pote"],[.75,"3/4 do pote"],[1,"o pote"]].map(([m,l])=>[f(pot*m),l]):[[2.5,"2,5x a aposta"],[3,"3x a aposta"],[0,"tamanho do pote"]].map(([m,l])=>[f(m?e.maxB*m:e.maxB+(pot+e.toCall)),l]);
     opts=opts.filter(([v])=>v>=e.minTo-0.001&&v<e.maxTo);
-    const verbo=e.maxB>0?"Aumentar para":"Apostar";const sug=Math.min(e.maxTo,Math.max(e.minTo,opts[0]?.[0]||e.minTo));
+    const verbo=e.rua==="pre"?(["Aumentar para (open raise)","3-bet para","4-bet para"][e.nr]||"5-bet para"):e.maxB>0?(e.nr>=1?"Aumentar (raise) para":"Apostar"):"Apostar";const sug=Math.min(e.maxTo,Math.max(e.minTo,opts[0]?.[0]||e.minTo));
     acoes=`<div class="sp-vez"><b>Vez de ${esc(P)}${e.actor===+H.hero?" (você)":vils.includes(e.actor)?" ("+nomeVil(H,e.actor).toLowerCase()+")":""}</b>
       <span class="small">${{pre:"Pré-flop",flop:"Flop",turn:"Turn",river:"River"}[e.rua]} · pote <b>${bb(e.pot)}</b>${e.toCall>0?` · para pagar <b>${bb(e.toCall)}</b>`:" · ninguém apostou ainda"} · stack de ${esc(P)}: <b>${bb(e.st[e.actor])}</b></span>
       ${podeAum?`<span class="small" style="color:#e9d5ff">${e.maxB>0?"Pode aumentar":"Pode apostar"} de <b>${bb(e.minTo)}</b> até <b>${bb(e.maxTo)}</b> (all-in).</span>`:`<span class="small">Não dá para aumentar: o stack só cobre o call.</span>`}</div>
       <div class="acts"><button type="button" class="btn sm ghost" data-act="sp-ac" data-a="fold">Fold (desistir)</button>
-      <button type="button" class="btn sm" data-act="sp-ac" data-a="${e.toCall>0?"call":"check"}">${e.toCall>0?`Pagar ${bb(e.toCall)}`:"Check (passar)"}</button>
+      <button type="button" class="btn sm" data-act="sp-ac" data-a="${e.toCall>0?"call":"check"}">${e.toCall>0?(e.rua==="pre"&&e.nr===0&&e.maxB<=1?`Limp (pagar ${bb(e.toCall)})`:`Pagar ${bb(e.toCall)} (call)`):"Check (passar)"}</button>
       <button type="button" class="btn sm grad" data-act="sp-ac" data-a="allin">All-in (${bb(e.maxTo)})</button></div>
       ${podeAum?`<div class="sp-aum"><b class="small">${verbo}:</b><div class="acts">${opts.map(([v,l])=>`<button type="button" class="btn sm ghost" data-act="sp-ac" data-a="${ag}" data-v="${v}">${bb(v)} <span class="tiny">(${l})</span></button>`).join("")}</div>
       <div class="acts" style="align-items:center"><span class="small">Outro valor:</span><button type="button" class="btn sm ghost" data-act="sp-mais" data-d="-0.5" aria-label="Menos meio big blind">−</button><input id="sp-outro" type="number" min="${e.minTo}" max="${e.maxTo}" step="0.1" value="${sug}" data-maxb="${e.maxB}" data-pot="${pot}" style="max-width:100px" aria-label="${verbo} quantos bb"><span class="small">bb</span><button type="button" class="btn sm ghost" data-act="sp-mais" data-d="0.5" aria-label="Mais meio big blind">+</button><button type="button" class="btn sm" data-act="sp-outro" data-a="${ag}" data-min="${e.minTo}" data-max="${e.maxTo}">${verbo} esse valor</button></div>
@@ -1157,9 +1157,9 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
       <span class="tiny">Quantos jogadores na mesa</span><div class="chips">${[2,3,4,5,6,7,8,9].map(k=>chip(k===n,`data-act="sp-n" data-v="${k}"`,k)).join("")}</div>
       <span class="tiny">Quantas pessoas jogaram a mão, contando você (quem viu o flop ou entrou no pote)</span><div class="chips">${Array.from({length:Math.min(n,6)-1},(_,k)=>k+2).map(k=>chip(k===vils.length+1,`data-act="sp-qtd" data-v="${k}"`,k===2?"2 · heads-up":k+"-way")).join("")}</div>
       <div class="sp-jog"><b>Você</b><span class="tiny">Sua posição</span><div class="chips">${pos.map((p,i)=>chip(i===+H.hero,`data-act="sp-hero" data-v="${i}"`,esc(p))).join("")}</div>
-        <div class="fld" style="max-width:200px"><label for="hb-ss-h">Seu stack (bb)</label><input id="hb-ss-h" type="number" min="0" step="0.1" data-hb="players.${+H.hero}.stack" value="${esc(H.players[+H.hero].stack)}"></div></div>
+        <div class="fld" style="max-width:200px"><label for="hb-ss-h">Seu stack (bb)</label><input id="hb-ss-h" type="number" min="0" step="0.1" data-hb="players.${+H.hero}.stack" value="${esc(H.players[+H.hero].stack)}"></div>${(()=>{const i=+H.hero;const pre=T.steps.filter(x=>x.who===i&&x.rua==="pre").map(semPos);return `${pre.length?`<span class="small"><b>Pré-flop:</b> ${esc(pre.join(", "))}</span>`:""}${!e.fim&&e.rua==="pre"?(e.actor===i?`<div class="sp-aqui"><span class="eyebrow">É a sua vez no pré-flop: o que ele fez?</span>${acoes}</div>`:!pre.length?`<span class="tiny">Ainda vai agir no pré-flop.</span>`:""):""}`;})()}</div>
       ${vils.map((vi,k)=>`<div class="sp-jog"><b>${nomeVil(H,vi)}</b><span class="tiny">Posição do ${nomeVil(H,vi).toLowerCase()}</span><div class="chips">${pos.map((p,i)=>i===+H.hero?"":chip(i===vi,`data-act="sp-vpos" data-k="${k}" data-v="${i}" ${vils.includes(i)&&i!==vi?"disabled":""}`,esc(p))).join("")}</div>
-        <div class="fld" style="max-width:200px"><label for="hb-ss-${vi}">Stack do ${nomeVil(H,vi).toLowerCase()} (bb)</label><input id="hb-ss-${vi}" type="number" min="0" step="0.1" data-hb="players.${vi}.stack" value="${esc(H.players[vi].stack)}"></div></div>`).join("")}
+        <div class="fld" style="max-width:200px"><label for="hb-ss-${vi}">Stack do ${nomeVil(H,vi).toLowerCase()} (bb)</label><input id="hb-ss-${vi}" type="number" min="0" step="0.1" data-hb="players.${vi}.stack" value="${esc(H.players[vi].stack)}"></div>${(()=>{const i=vi;const pre=T.steps.filter(x=>x.who===i&&x.rua==="pre").map(semPos);return `${pre.length?`<span class="small"><b>Pré-flop:</b> ${esc(pre.join(", "))}</span>`:""}${!e.fim&&e.rua==="pre"?(e.actor===i?`<div class="sp-aqui"><span class="eyebrow">É a vez dele no pré-flop: o que ele fez?</span>${acoes}</div>`:!pre.length?`<span class="tiny">Ainda vai agir no pré-flop.</span>`:""):""}`;})()}</div>`).join("")}
       <span class="tiny">Quem não está na mão desiste sozinho na hora dele.</span></div>
     <div class="sp-sec"><b>2. As cartas</b><span class="tiny">Toque no espaço e depois na carta. Para tirar uma carta, toque nela.</span>
       <div class="sp-slots">${slotH("hero","Suas cartas")}${slotH("flop","Flop")}${slotH("turn","Turn")}${slotH("river","River")}${vils.map(i=>slotH("vil:"+i,`${nomeVil(H,i)} ${esc(pos[i])} (se souber)`)).join("")}</div>
@@ -1176,7 +1176,7 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
 </div>
     <div class="sp-sec"><b>4. A mão, rua por rua</b><span class="tiny">Os blinds entram sozinhos e quem não está na mão desiste sozinho. O site mostra de quem é a vez: é só tocar no que cada um fez.</span>
       ${ruasHTML}
-      ${acoes}
+      ${e.fim||e.rua!=="pre"?acoes:`<p class="small" style="margin:0">Pré-flop: escolha a ação na caixa do jogador da vez, lá em cima em <b>1. A mesa</b>.</p>`}
       ${Object.values(H.acts).some(l=>l.length)?`<div class="acts"><button type="button" class="btn sm ghost" data-act="sp-desfaz">↶ Desfazer a última ação</button></div>`:""}</div>
     <div class="head" style="margin-top:6px"><span class="eyebrow">Prévia</span><b>Assim a mão vai aparecer no fórum</b></div>
     ${replayerHTML("preview",maoLimpa(H))}
