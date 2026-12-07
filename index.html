@@ -239,6 +239,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#team-quiz">Team Quiz</a>
     <a href="#ranking">Ranking</a>
     <a href="#coaches">Coaches</a>
+    <a href="#mao">Conte sua mão</a>
     <a href="#forum">Fórum RPG</a>
     <a href="#review">Vídeos</a>
     <a href="#academy">Academy</a>
@@ -364,6 +365,7 @@ const AJUDA={
  enviar:["Enviar vídeo","Mande qualquer vídeo de poker para o arsenal.",["Arraste o vídeo (até 50 MB) ou cole o link do YouTube, Drive ou Vimeo.","Coach: escolha Sou coach e mande um torneio seu analisado por você.","A equipe assiste, aprova e publica na aba Vídeos. Nada aparece antes da aprovação."]],
  "team-quiz":["Team Quiz","Uma prova para descobrir o nível técnico real de cada jogador do seu time.",["O time inteiro responde ao mesmo quiz.","Você recebe a nota de cada jogador e os principais erros de cada um.","Peça o seu Team Quiz pelo formulário da página."]],
  analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o TXT do torneio na sua sala. O tutorial ensina, sala por sala.","Arraste o arquivo ou cole o texto e envie.","A equipe escolhe os melhores spots, monta um quiz e grava um vídeo comentando.","Quem tem o plano Total pode usar um dos 5 reviews do mês, com prioridade."]],
+ mao:["Conte sua mão","Mostre a mão no replayer e pergunte se foi standard.",["Escolha quantos jogadores, as posições e as stacks em bb.","Coloque as suas cartas, as do vilão se souber, e o range que você deu para ele (escreva ou clique no quadro).","Coloque o flop, o turn, o river e cada ação, na ordem.","A prévia mostra a mão sendo jogada, com a equidade em cada rua. Envie e responda no Fórum RPG."]],
  forum:["Fórum RPG","Pergunte, corrija, comente e suba de nível.",["Conte a sua mão e pergunte se foi standard.","Responda em vídeo, com link ou arquivo, e cobre em TM Money se quiser.","Vote com Gostei ou Não gostei. Cada voto sobe ou desce o nível de quem escreveu.","Cada jogador tem um nível de pensamento de 0,0 a 6,9. As respostas com mais força ficam no topo."]],
  coaches:["Coaches","Fale com coaches e peça review do seu torneio.",["Veja a foto, os resultados e o valor por review de cada coach.","Clique em um coach para ver as aulas e pedir um review.","É coach? Mostre a sua qualidade pelo formulário da página."]],
  coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça um review de torneio.","Preencha o pedido e o coach entra em contato."]],
@@ -609,7 +611,12 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act]");i
   if(a==="hb-del"){S.hand.acts[b.dataset.r].splice(+b.dataset.j,1);render();return;}
   if(a==="hb-cell"){const H=S.hand;const set=parseRange(H.range);const h=b.dataset.h;set.has(h)?set.delete(h):set.add(h);H.range=rangeTxt(set);S.hbGrid=true;render();return;}
   if(a==="hb-limpar-rg"){S.hand.range="";render();return;}
-  if(a==="hb-reset"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar: apagar a mão";return;}S.hand=maoNova();S.rp.preview={i:0,un:"bb",vil:false};render();return;}
+  if(a==="mao-pronta"){const M=maoLimpa(S.hand||maoNova());const st=$("#mao-st");
+    if(parseCards(M.players[M.hero].cards).length!==2){if(st)st.textContent="Coloque as suas duas cartas antes (ex.: Ah Kd).";return;}
+    if(!Object.values(M.acts).some(l=>l.length)){if(st)st.textContent="Coloque pelo menos uma ação da mão.";return;}
+    S.maoPronta=true;S.rp.preview={i:0,un:"bb",vil:false};render();setTimeout(()=>$("#mao-form")?.scrollIntoView({behavior:"smooth",block:"start"}),30);return;}
+  if(a==="mao-editar"){S.maoPronta=false;render();return;}
+  if(a==="hb-reset"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar: apagar a mão";return;}S.hand=maoNova();S.maoPronta=false;S.rp.preview={i:0,un:"bb",vil:false};render();return;}
 });
 
 /* ---------- views ---------- */
@@ -958,7 +965,7 @@ V.forum=()=>{
   <div class="cols">
     <div class="panel" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-color:rgba(176,38,255,.55)">
       <div style="display:grid;gap:4px;flex:1 1 320px"><b style="font-size:20px">Conte sua mão e vamos analisar se foi standard</b><span class="muted small">Ficou na dúvida se jogou certo? Descreva a mão e a comunidade e a equipe dizem se foi a jogada padrão, ou o que seria melhor.</span></div>
-      <a class="btn grad" href="#forum-form" data-act="forum-mao">Contar minha mão</a>
+      <a class="btn grad" href="#mao">Contar minha mão</a>
     </div>
     <div class="panel" style="grid-column:1/-1;display:grid;gap:12px">
       <h3 style="margin:0">Os 6 níveis de pensamento</h3>
@@ -967,15 +974,15 @@ V.forum=()=>{
         ${[["1","0,0 a 1,9","Iniciante","A cada mil torneios, perde mais de US$ 2 mil. Quem não informou os dados começa aqui, no 0,0."],["2","2,0 a 2,9","Iniciante pouco perdedor","A cada mil torneios, perde de US$ 300 a US$ 2 mil."],["3","3,0 a 3,9","Empatado","A cada mil torneios, fica entre US$ 300 de prejuízo e US$ 300 de lucro."],["4","4,0 a 4,9","Algo ganhador","A cada mil torneios, lucra de US$ 300 a US$ 1.500."],["5","5,0 a 5,9","Ganhador","A cada mil torneios, lucra mais de US$ 1.500."],["6","6,0 a 6,9","Profissional","Já lucrou US$ 1 milhão ou mais. Quanto mais lucrou, mais perto de 6,9."]].map(([n,f,t,d])=>`<div class="li" style="border:1px solid var(--line);border-radius:12px;padding:12px"><b>Nível ${n} · ${t}</b><span class="tiny">${f}</span><span class="small muted">${d}</span></div>`).join("")}
       </div>
     </div>
-    <form class="panel" data-form="pergunta" id="forum-form" ${S.fmao?'style="grid-column:1/-1"':""}>
+    <form class="panel" data-form="pergunta" id="forum-form">
       <h3>Escrever no fórum</h3>
-      <div class="chips" role="radiogroup" aria-label="O que você quer fazer">${Object.entries(FTIPOS).map(([k,t])=>`<label class="chip"><input type="radio" name="tipoPost" value="${k}" ${k===(S.fmao?"mao":S.fprefill?"correcao":(S.ftipo||"pergunta"))?"checked":""} style="margin-right:6px">${t}</label>`).join("")}</div>
+      <div class="chips" role="radiogroup" aria-label="O que você quer fazer">${Object.entries(FTIPOS).filter(([k])=>k!=="mao").map(([k,t])=>`<label class="chip"><input type="radio" name="tipoPost" value="${k}" ${k===(S.fprefill?"correcao":(S.ftipo&&S.ftipo!=="mao"?S.ftipo:"pergunta"))?"checked":""} style="margin-right:6px">${t}</label>`).join("")}</div>
       <div class="two"><div class="fld"><label for="fq-v">Sobre qual vídeo (para correções)</label><select id="fq-v" name="videoId"><option value="">Nenhum vídeo</option>${S.videos.slice().sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm))).map(v=>`<option value="${esc(v.id)}" ${S.fprefill?.videoId===v.id?"selected":""}>${esc(v.titulo)}</option>`).join("")}</select></div>
       <div class="fld"><label for="fq-m">Minuto ou pergunta do spot</label><input id="fq-m" name="minuto" maxlength="40" placeholder="Ex.: 12:30 ou pergunta 3" value="${esc(S.fprefill?.min||"")}"></div></div>
       <div class="fld"><label for="fq-t">Título</label><input id="fq-t" name="titulo" required maxlength="160" placeholder="Ex.: Quando dar shove com 12 bb no SB?"></div>
       <div class="fld"><label for="fq-c">Tema</label>${catSelect("fq-c","categoria","")}</div>
-      <div class="fld"><label for="fq-x">Detalhes</label><textarea id="fq-x" name="texto" maxlength="3000" rows="${S.fmao?7:4}" placeholder="${S.fmao?"Torneio e nível dos blinds:&#10;Como você leu o vilão:&#10;Qual é a sua dúvida:":"Stacks, posições, a mão. Numa correção, diga qual seria a melhor jogada e por quê."}"></textarea>${S.fmao?`<span class="tiny">A mão em si você monta no replayer logo abaixo. Aqui, conte o contexto e a sua dúvida.</span>`:""}</div>
-      ${S.fmao?maoBuilder():""}
+      <div class="fld"><label for="fq-x">Detalhes</label><textarea id="fq-x" name="texto" maxlength="3000" rows="4" placeholder="Stacks, posições, a mão. Numa correção, diga qual seria a melhor jogada e por quê."></textarea></div>
+
       <button class="btn" type="submit" style="justify-self:start">Enviar</button><p class="status"></p>
     </form>
     <div class="panel"><h3>Como funcionam as respostas</h3><ol class="flow">
@@ -1005,6 +1012,38 @@ V.forum=()=>{
           <button class="btn sm" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
         </form></details>
     </article>`;}).join(""):`<div class="empty">${S.ready?"Nenhuma pergunta ainda. Faça a primeira.":LOAD+"Carregando…"}</div>`}</div>
+</div></section>`;};
+
+
+/* --- Conte sua mão --- */
+V.mao=()=>{const maos=S.perguntas.filter(q=>q.tipoPost==="mao").sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
+  return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Conte sua mão</span><h2>Foi standard? Mostre a mão e a comunidade analisa</h2>
+  <p class="lead">Monte a mão no replayer: as posições, as stacks, as suas cartas, o range que você deu ao vilão e cada ação. Todo mundo vê a mão sendo jogada, com a equidade em cada rua, e responde no Fórum RPG. A equipe aprova antes de aparecer.</p></div>
+  <ol class="flow" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
+    <li><span class="n">1</span><div><b>Monte a mão</b><span>Mesa, stacks, cartas, range e cada ação. Confira na prévia se ficou clara.</span></div></li>
+    <li><span class="n">2</span><div><b>Conte os detalhes</b><span>Depois, a gente pergunta sobre o torneio, a leitura do vilão e a sua dúvida.</span></div></li>
+    <li><span class="n">3</span><div><b>Vai para o Fórum RPG</b><span>A equipe aprova e a comunidade responde.</span></div></li></ol>
+  <form class="panel" data-form="pergunta" id="mao-form" style="gap:14px">
+    <input type="hidden" name="tipoPost" value="mao">
+    ${!S.maoPronta?`${maoBuilder()}
+    <div class="acts"><button type="button" class="btn grad" data-act="mao-pronta">Terminei a mão: enviar para o Fórum RPG</button></div><p class="status" id="mao-st"></p>`
+    :`<div class="head"><span class="eyebrow">Passo 2 de 2</span><h3 style="margin:0">Agora conte os detalhes da mão</h3><p class="muted small" style="margin:0">Quanto mais claro, melhores as respostas.</p></div>
+    ${replayerHTML("preview",maoLimpa(S.hand||maoNova()))}
+    <div class="acts"><button type="button" class="btn sm ghost" data-act="mao-editar">Voltar e editar a mão</button></div>
+    <div class="fld"><label for="mq-t">Título da mão</label><input id="mq-t" name="titulo" required maxlength="160" placeholder="Ex.: AK no BTN contra 3-bet do BB: foi standard?"></div>
+    <div class="two"><div class="fld"><label for="mq-c">Qual é o spot principal?</label>${catSelect("mq-c","categoria","Pré-flop")}</div>
+    <div class="fld"><label for="mq-mod">Modalidade</label><select id="mq-mod" name="modalidade">${["MTT","Cash game","Sit & Go","Spin & Go","Omaha","Poker ao vivo","Outro"].map(x=>`<option>${x}</option>`).join("")}</select></div></div>
+    <div class="two"><div class="fld"><label for="mq-tor">Torneio ou jogo, buy-in</label><input id="mq-tor" name="torneio" maxlength="120" placeholder="Ex.: Sunday Million US$ 109"></div>
+    <div class="fld"><label for="mq-fase">Momento do torneio</label><select id="mq-fase" name="fase">${["Começo","Meio","Perto da bolha","Bolha","ITM","Mesa final","Heads-up","Não se aplica"].map(x=>`<option>${x}</option>`).join("")}</select></div></div>
+    <div class="fld"><label for="mq-lei">Como você leu o vilão?</label><textarea id="mq-lei" name="leitura" maxlength="800" rows="2" placeholder="Ex.: regular agressivo, 3-beta muito do BB, nunca tinha mostrado bluff"></textarea></div>
+    <div class="fld"><label for="mq-duv">Qual é a sua dúvida? (obrigatório)</label><textarea id="mq-duv" name="duvida" required minlength="10" maxlength="1500" rows="3" placeholder="Ex.: o call no flop foi certo ou eu devia ter dado shove?"></textarea></div>
+    <button class="btn grad" type="submit" style="justify-self:start">Enviar para o Fórum RPG</button><p class="status"></p>`}
+  </form>
+  <div class="head"><h3>Mãos da comunidade</h3><p class="muted small" style="margin:0">Toque cada mão, veja a equidade e responda no Fórum RPG.</p></div>
+  <div class="stack" style="gap:14px">${maos.length?maos.map(q=>`<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="badge">${esc(q.categoria)}</span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
+    <h3>${esc(q.titulo)}</h3>${q.mao?replayerHTML("m-"+q.id,q.mao):""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
+    <div class="acts">${votoBtns("pergunta",q)}<a class="btn sm ghost" href="#forum" data-flt="forumTipo" data-v="mao">Ver e responder no Fórum RPG</a></div></article>`).join(""):`<div class="empty">${S.ready?"Nenhuma mão ainda. Monte a primeira.":LOAD+"Carregando…"}</div>`}</div>
 </div></section>`;};
 
 /* --- Coaches --- */
@@ -1740,7 +1779,8 @@ document.addEventListener("submit",async e=>{
         if(S.editor){S.prefill={...info,tipo:info.tipoConteudo};S.qdraft=[];S.painelTab="videos";location.hash="#painel";break;}
         await sendInbox("video",info);live().reset();const fn=$("#ev-fname");if(fn)fn.textContent=VLIM_TXT;S.evCoach=false;say("Vídeo enviado. Ele aparece no site depois que a equipe aprovar.");break;}
       case "pergunta": { if(!podeQuiz()){say(semPlanoForum);break;} S.fmao=false; const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null;
-        if(d.tipoPost==="mao"&&S.hand){const M=maoLimpa(S.hand);if(parseCards(M.players[M.hero].cards).length!==2){say("No replayer, coloque as suas duas cartas (ex.: Ah Kd).");break;}d.mao=M;} }
+        if(d.tipoPost==="mao"&&S.hand){const M=maoLimpa(S.hand);if(parseCards(M.players[M.hero].cards).length!==2){say("No replayer, coloque as suas duas cartas (ex.: Ah Kd).");break;}d.mao=M;
+          d.texto=[d.modalidade&&"Modalidade: "+d.modalidade,d.torneio&&"Torneio: "+d.torneio,d.fase&&d.fase!=="Não se aplica"&&"Momento: "+d.fase,d.leitura&&"Leitura do vilão: "+d.leitura,d.duvida&&"Dúvida: "+d.duvida].filter(Boolean).join("\n");S.maoPronta=false;} }
         if(S.editor){await S.db.doc("perguntas/"+newId()).set({...d,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",criadaEm:new Date().toISOString()});live().reset();if(d.mao){S.hand=null;S.fmao=false;}say("Pergunta publicada.");break;}
         await sendInbox("pergunta",{...d,nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();if(d.mao){S.hand=null;S.fmao=false;}say("Pergunta enviada. Ela aparece aqui depois que a equipe aprovar.");break;
       case "grade": await sendInbox("grade",{...d,valor:+d.valor||0,markup:+d.markup||1,percentual:+d.percentual||0});say("Anúncio enviado. Ele entra na grade depois que a equipe aprovar.");break;
