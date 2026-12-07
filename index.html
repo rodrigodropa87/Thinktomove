@@ -1229,7 +1229,7 @@ V.maoUma=id=>{const q=S.perguntas.find(x=>x.id===id);return `<section class="ban
 V.mao=()=>{const maos=S.perguntas.filter(q=>q.tipoPost==="mao").sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Conte sua mão</span><h2>Foi standard? Mostre a mão e a comunidade analisa</h2>
-  <p class="lead">Monte a mão no replayer: as posições, as stacks, as suas cartas, o range que você deu ao vilão e cada ação. Todo mundo vê a mão sendo jogada, com a equidade em cada rua, e responde no Fórum RPG. A equipe aprova antes de aparecer.</p></div>
+  <p class="lead">Qualquer pessoa com conta, até no plano grátis, pode postar a sua mão. Comentar é para membros do plano Básico (R$ 20 por mês) ou Total. Monte a mão no replayer: as posições, as stacks, as suas cartas, o range que você deu ao vilão e cada ação. Todo mundo vê a mão sendo jogada, com a equidade em cada rua, e responde no Fórum RPG. A equipe aprova antes de aparecer.</p></div>
   <ol class="flow" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
     <li><span class="n">1</span><div><b>Monte a mão</b><span>Mesa, stacks, cartas, range e cada ação. Confira na prévia se ficou clara.</span></div></li>
     <li><span class="n">2</span><div><b>Conte os detalhes</b><span>Depois, a gente pergunta sobre o torneio, a leitura do vilão e a sua dúvida.</span></div></li>
@@ -1996,7 +1996,7 @@ document.addEventListener("submit",async e=>{
         if(String(d.texto||"").trim().length<2){say("Escreva o seu comentário.");break;}
         if(S.editor){await S.db.doc("respostas/"+newId()).set({tipo:"comentario",perguntaId:f.dataset.id,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",texto:d.texto,preco:0,aprovadaEm:new Date().toISOString()});live().reset();say("Comentário publicado.");break;}
         await sendInbox("comentario",{texto:d.texto,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();say("Comentário enviado. Ele aparece depois que a equipe aprovar.");break;}
-      case "pergunta": { if(!podeQuiz()){say(semPlanoForum);break;} S.fmao=false; const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null;
+      case "pergunta": { if(d.tipoPost!=="mao"&&!podeQuiz()){say(semPlanoForum);break;} S.fmao=false; const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null;
         if(d.tipoPost==="mao"&&S.hand){const M=maoLimpa(S.hand);if(parseCards(M.players[M.hero].cards).length!==2){say("No replayer, coloque as suas duas cartas (ex.: Ah Kd).");break;}d.mao=M;
           d.texto=[d.modalidade&&"Modalidade: "+d.modalidade,d.torneio&&"Torneio: "+d.torneio,d.fase&&d.fase!=="Não se aplica"&&"Momento: "+d.fase,d.leitura&&"Leitura do vilão: "+d.leitura,d.duvida&&"Dúvida: "+d.duvida].filter(Boolean).join("\n");S.maoPronta=false;} }
         if(S.editor){const pid=newId();await S.db.doc("perguntas/"+pid).set({...d,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",criadaEm:new Date().toISOString()});live().reset();if(d.mao){S.hand=null;S.fmao=false;S.maoEnviada=pid;render();break;}say("Pergunta publicada.");break;}
