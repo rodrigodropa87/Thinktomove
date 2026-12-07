@@ -1,7 +1,7 @@
 <title>ThinktoMove</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%230a0710%22%20stroke%3D%22%23b026ff%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2212%2025.7%22/%3E%3Cpath%20d%3D%22M42%2050%20L60%2040%20L78%2052%20L68%2074%20L50%2072%20Z%22%20stroke%3D%22%23c77dff%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2210%22%20fill%3D%22%23b026ff%22/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vídeos com quiz, análise grátis de torneios, fórum, coaches, Academy, Shark Nest Invista e afiliados.">
+<meta name="description" content="Vídeos com quiz, análise grátis de torneios, fórum, coaches, Academy, Shark Nest e afiliados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
@@ -273,7 +273,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#forum">Fórum RPG</a>
     <a href="#review">Vídeos</a>
     <a href="#academy">Academy</a>
-    <a href="#investir">Shark Nest Invista</a>
+    <a href="#investir">Shark Nest</a>
     <a href="#creditos">Créditos e Leilão</a>
     <a href="#ferramentas">Ferramentas</a>
     <a href="#aovivo">Clubes ao vivo</a>
@@ -400,7 +400,7 @@ const AJUDA={
  coaches:["Coaches","Fale com coaches e peça review do seu torneio.",["Veja a foto, os resultados e o valor por review de cada coach.","Clique em um coach para ver as aulas e pedir um review.","É coach? Mostre a sua qualidade pelo formulário da página."]],
  coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça um review de torneio.","Preencha o pedido e o coach entra em contato."]],
  academy:["Academy","A nossa comunidade no Discord.",["Entre no Discord da THINKtoMOVE Academy, aberto também para o plano Gratuito.","Participe do chat, das revisões de mãos e dos quizzes.","Mostrou capacidade e seriedade? Você pode ser investido."]],
- investir:["Shark Nest Invista","Invista em jogadores ou seja investido.",["Jogadores anunciam a grade que querem jogar e quanto buscam.","Investidores escolhem em quem apostar.","O acompanhamento acontece no aplicativo Shark Nest."]],
+ investir:["Shark Nest","A plataforma parceira com ferramentas de poker, e a área de investimento.",["Conheça as ferramentas do Shark Nest: dados, bankroll, grade, replayer, ranges, estudo e poker ao vivo.","Veja toda a grade de poker ao vivo que rola em Curitiba.","Investimento: jogadores anunciam a grade e quanto buscam, e investidores escolhem em quem apostar."]],
  creditos:["Créditos e Leilão","Compre, venda e leiloe créditos das salas de poker.",["Para comprar, fale com um dos nossos parceiros.","Para vender, anuncie em Quero vender e transfira para o nick da ThinktoMove. O valor fica travado na sua carteira.","Os créditos vendidos vão para o leilão, na mesma página. Quando o lote é vendido, você recebe o valor de compra mais 40% do lucro.","Leilão: sessões das 15h às 16h e das 20h às 21h. Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos."]],
  leilao:["Leilão","Lotes de créditos online pelo melhor preço.",["As sessões são todos os dias, das 15h às 16h e das 20h às 21h.","Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos.","Se ninguém der outro lance, ganha quem deu o último.","Para dar lance, você precisa ter TM Money para pagar o lote. Quem ganha paga em até 2 minutos."]],
  ferramentas:["Ferramentas","Ferramentas de poker indicadas pela ThinktoMove e espaço para quem cria ferramentas.",["Jogador: veja as ferramentas aprovadas pela equipe e clique em Conhecer a ferramenta para ir ao site.","Criador de ferramenta: entre na sua conta e preencha Adicione a sua ferramenta, com o produto, o link e onde ela aparece.","Conte qual proposta de afiliado você sugere, por exemplo uma comissão por venda ou um cupom para a comunidade.","A equipe analisa, entra em contato para negociar e, quando fecha o acordo, publica a ferramenta aqui."]],
@@ -550,6 +550,7 @@ function setRange(H,i,t){H.ranges=H.ranges||{};H.ranges[i]=t;if(i===+H.vil)H.ran
 function syncVils(H){const v=vilsDe(H);H.vils=v;H.vil=v.length?v[0]:-1;H.range=v.length?rangeDe(H,v[0]):"";}
 const rgAlvo=H=>{const v=vilsDe(H);return v.includes(+S.rgVil)?+S.rgVil:v[0];};
 const nomeVil=(H,i)=>{const v=vilsDe(H);return v.length>1?`Vilão ${v.indexOf(i)+1}`:"Vilão";};
+function devolve(cm,st){const o=[...cm].sort((a,b)=>b-a);if(o[0]>(o[1]||0)){const i=cm.indexOf(o[0]);const ex=o[0]-(o[1]||0);cm[i]-=ex;st[i]+=ex;}}
 /* modelo da mão */
 function maoNova(){return{n:6,bbFichas:"",anteTipo:"bb",ante:1,players:Array.from({length:9},()=>({nick:"",stack:25,cards:""})),hero:3,vil:5,vils:[5],ranges:{},range:"",board:{flop:"",turn:"",river:""},acts:{pre:[],flop:[],turn:[],river:[]}};}
 function maoLimpa(H){const n=Math.min(9,Math.max(2,+H.n||6));return{n,bbFichas:+H.bbFichas||0,anteTipo:H.anteTipo||"nenhum",ante:+H.ante||0,
@@ -567,7 +568,7 @@ function linhaTempo(H,fmt){const n=Math.min(9,Math.max(2,+H.n||2)),pos=RP_POS[n]
   snap("pre",`Blinds: SB ${fmt(.5)} e BB ${fmt(1)}${anteTxt}`,-1,0);
   const nomes={flop:"Flop",turn:"Turn",river:"River"},cartasRua={flop:[0,3],turn:[3,4],river:[4,5]};
   for(const[rua]of RP_RUAS){const acts=H.acts?.[rua]||[];
-    if(rua!=="pre"){const bn={flop:3,turn:4,river:5}[rua];if(board.length<bn&&!acts.length)break;pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);if(fold.filter(x=>!x).length<2)break;
+    if(rua!=="pre"){const bn={flop:3,turn:4,river:5}[rua];if(board.length<bn&&!acts.length)break;devolve(cm,st);pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);if(fold.filter(x=>!x).length<2)break;
       const[a,b]=cartasRua[rua];snap(rua,`${nomes[rua]}: ${board.slice(a,b).map(c=>c[0]+SUSYM[c[1]]).join(" ")||"(cartas não informadas)"} · pote ${fmt(pot)}`,-1,Math.min(bn,board.length));}
     let maxB=Math.max(...cm);
     for(const x of acts){const i=+x.p;if(!(i>=0&&i<n)||fold[i])continue;const P=pos[i];let txt="";
@@ -577,11 +578,11 @@ function linhaTempo(H,fmt){const n=Math.min(9,Math.max(2,+H.n||2)),pos=RP_POS[n]
       else if(x.a==="allin"){cm[i]+=st[i];st[i]=0;maxB=Math.max(maxB,cm[i]);txt=`${P} vai all-in: ${fmt(cm[i])}`;}
       else{let to=+x.v||0;if(to<=maxB)to=maxB>0?maxB*2:1;const add=Math.min(st[i],to-cm[i]);st[i]-=add;cm[i]+=add;maxB=Math.max(maxB,cm[i]);txt=`${P} ${x.a==="bet"?"aposta":"aumenta para"} ${fmt(cm[i])}${st[i]===0?" (all-in)":""}`;}
       snap(rua,txt,i,steps[steps.length-1].bn);}}
-  pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);snap("fim",`Fim da mão · pote final ${fmt(pot)}`,-1,board.length);
+  devolve(cm,st);pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);snap("fim",`Fim da mão · pote final ${fmt(pot)}`,-1,board.length);
   return{steps,board,pos,n,sbI,bbI};}
 S.rp={};S.eqc={};
 function eqPedir(key,fn){if(key in S.eqc)return S.eqc[key];S.eqc[key]=undefined;setTimeout(()=>{try{S.eqc[key]=fn();}catch{S.eqc[key]=null;}render();},30);return undefined;}
-function replayerHTML(id,H){if(!H||!H.players)return "";const R=S.rp[id]||(S.rp[id]={i:0,un:"bb",vil:false});
+function replayerHTML(id,H,tit){if(!H||!H.players)return "";(S.rpH||(S.rpH={}))[id]=H;const R=S.rp[id]||(S.rp[id]={i:0,un:"bb",vil:false});
   const bbF=+H.bbFichas||0;const emF=R.un==="fichas"&&bbF>0;
   const fmt=v=>emF?Math.round(v*bbF).toLocaleString("pt-BR")+" fichas":Number(v.toFixed(2)).toLocaleString("pt-BR")+" bb";
   const T=linhaTempo(H,fmt);const N=T.steps.length;R.i=Math.min(Math.max(0,R.i),N-1);const s=T.steps[R.i];
@@ -613,7 +614,7 @@ function replayerHTML(id,H){if(!H||!H.players)return "";const R=S.rp[id]||(S.rp[
     <div class="rp-mesa"><div class="rp-feltro"><div class="rp-board">${boardH}</div><div class="rp-pote">Pote: <b>${fmt(s.pot+s.cm.reduce((a,c)=>a+c,0))}</b></div></div>${seats}</div>
     <p class="rp-log"><span class="badge">${R.i+1}/${N}</span> ${esc(s.txt)}</p>
     <div class="acts rp-ctl">${b("first","⏮","Início",R.i===0)}${b("prev","◀ Voltar","Ação anterior",R.i===0)}${b("play",S.rpPlay===id?"⏸ Pausar":"▶ Tocar",S.rpPlay===id?"Pausar":"Tocar a mão")}${b("next","Avançar ▶","Próxima ação",R.i>=N-1)}${b("last","⏭","Fim",R.i>=N-1)}
-      ${bbF?b("unit",emF?"Ver em bb":"Ver em fichas","Trocar unidade"):""}${temVc&&s.rua!=="fim"?b("vil",R.vil?"Esconder cartas dos vilões":"Mostrar cartas dos vilões","Cartas dos vilões"):""}</div>
+      ${bbF?b("unit",emF?"Ver em bb":"Ver em fichas","Trocar unidade"):""}<button class="btn sm grad" type="button" data-act="rp-video" data-id="${esc(id)}" data-t="${esc(tit||"")}">🎬 Baixar vídeo da mão</button>${temVc&&s.rua!=="fim"?b("vil",R.vil?"Esconder cartas dos vilões":"Mostrar cartas dos vilões","Cartas dos vilões"):""}</div>
     <div class="rp-eqbox"><b class="small">Equidade agora (${esc({pre:"pré-flop",flop:"flop",turn:"turn",river:"river",fim:bd.length===5?"river":bd.length>=3?"mesa até aqui":"pré-flop"}[s.rua])})</b>${eqH}</div>
     ${vils.filter(i=>rangeDe(H,i)).map(i=>`<p class="tiny" style="margin:0">Range que você deu ao ${nomeVil(H,i).toLowerCase()} (${esc(T.pos[i])}): ${esc(rangeDe(H,i))}</p>`).join("")}
   </div>`;}
@@ -708,7 +709,7 @@ V.inicio=()=>`
        ["forum","💬","Fórum RPG","Pergunte, corrija spots e responda em vídeo. Cada jogador tem um nível de 0,0 a 6,9 e as melhores respostas ficam no topo."],
        ["review","📺","Vídeos","A biblioteca de vídeos de poker: torneios, aulas, bastidores. Mande os seus vídeos também."],
        ["academy","🦈","Academy","A nossa comunidade no Discord, aberta até para o plano grátis: chat, revisões de mãos e quizzes."],
-       ["investir","💰","Shark Nest Invista","Invista em jogadores ou seja investido: jogadores anunciam a grade e investidores escolhem em quem apostar."],
+       ["investir","🦈","Shark Nest","Plataforma parceira com ferramentas de dados, bankroll, estudo e a grade ao vivo de Curitiba. E a área de investimento."],
        ["creditos","💳","Créditos e Leilão","Compre e venda créditos das salas. O que você vende vai a leilão e você recebe o valor mais 40% do lucro."],
        ["ferramentas","🛠️","Ferramentas","Ferramentas de poker indicadas pela equipe. Criadores de ferramentas podem se candidatar."],
        ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro, por estado, com data, buy-in e garantido."],
@@ -1067,7 +1068,7 @@ V.forum=()=>{
   <div class="stack" style="gap:14px">${qs.length?qs.map(q=>{
     const ans=S.respostas.filter(r=>r.perguntaId===q.id).sort((a,b)=>forcaResp(b)-forcaResp(a)||saldoVoto(b)-saldoVoto(a)||String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));
     return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
-      <h3>${esc(q.titulo)}</h3>${q.mao?replayerHTML("q-"+q.id,q.mao)+`<div class="acts">${btnLink(q.id)}</div>`:""}${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
+      <h3>${esc(q.titulo)}</h3>${q.mao?replayerHTML("q-"+q.id,q.mao,q.titulo)+`<div class="acts">${btnLink(q.id)}</div>`:""}${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
       ${votoBtns("pergunta",q)}
       ${ans.map(r=>{if(r.tipo==="comentario")return comentHTML(r);const link=safeUrl(r.url);const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}${nt!==null?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="price">${+r.preco?tmf(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
         ${votoBtns("resposta",r)}
@@ -1100,7 +1101,7 @@ function estadoMao(H){const n=Math.min(9,Math.max(2,+H.n||2));const st=H.players
   if(H.anteTipo==="bb"&&+H.ante>0){const a=Math.min(st[bbI],+H.ante);st[bbI]-=a;pot+=a;}
   const post=(i,v)=>{const a=Math.min(st[i],v);st[i]-=a;cm[i]+=a;};post(sbI,.5);post(bbI,1);
   const ordem=r=>r==="pre"?[...Array(n).keys()]:n===2?[1,0]:[sbI,bbI,...Array(n-2).keys()];
-  for(const[rua]of RP_RUAS){if(rua!=="pre"){pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);}
+  for(const[rua]of RP_RUAS){if(rua!=="pre"){devolve(cm,st);pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);}
     const ord=ordem(rua);let maxB=Math.max(...cm);let agiu=new Set();let pi=0;let inc=1;let nr=0;
     for(const x of H.acts?.[rua]||[]){const i=+x.p;if(!(i>=0&&i<n)||fold[i])continue;
       if(x.a==="fold")fold[i]=true;
@@ -1112,7 +1113,7 @@ function estadoMao(H){const n=Math.min(9,Math.max(2,+H.n||2));const st=H.players
     const ativos=vivos.filter(i=>st[i]>0);
     const fechou=ativos.length===0||(ativos.length===1&&cm[ativos[0]]>=maxB)||ativos.every(i=>agiu.has(i)&&cm[i]===maxB);
     if(!fechou){let k=pi;for(let t=0;t<ord.length;t++){const i=ord[(k+t)%ord.length];if(!fold[i]&&st[i]>0&&!(agiu.has(i)&&cm[i]===maxB))return{rua,actor:i,toCall:Math.min(st[i],maxB-cm[i]),maxB,nr,minTo:Math.round((maxB+inc)*100)/100,maxTo:Math.round((st[i]+cm[i])*100)/100,cm:cm.slice(),st:st.slice(),pot:pot+cm.reduce((a,b)=>a+b,0),n};}}}
-  return{fim:true,motivo:"showdown",pot:pot+cm.reduce((a,b)=>a+b,0)};}
+  return{fim:true,motivo:"showdown",pot:(devolve(cm,st),pot+cm.reduce((a,b)=>a+b,0))};}
 function simplesAcao(a,v){const H=S.hand;const e=estadoMao(H);if(e.fim)return;H.acts[e.rua].push({p:e.actor,a,v:v||0});
   const e2=estadoMao(H);if(!e2.fim&&e2.rua!==e.rua){const need={flop:"flop",turn:"turn",river:"river"}[e2.rua];if(!parseCards(H.board[need]).length)S.pickAlvo=need;}}
 function slotsDe(H){const o={hero:parseCards(H.players[+H.hero]?.cards).slice(0,2)};vilsDe(H).forEach(i=>o["vil:"+i]=parseCards(H.players[i]?.cards).slice(0,2));return{...o,flop:parseCards(H.board.flop).slice(0,3),turn:parseCards(H.board.turn).slice(0,1),river:parseCards(H.board.river).slice(0,1)};}
@@ -1143,11 +1144,25 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
 
   const log=T.steps.slice(1).filter(s=>s.rua!=="fim");
   const bbS=v=>String(Math.round((+v||0)*10)/10).replace(".",",")+" bb";
-  const env=[+H.hero,...vils];const quem=i=>i===+H.hero?"Você":`${nomeVil(H,i)}`;
+  const env=[+H.hero,...vils];const quem=i=>{const nk=String(H.players[i]?.nick||"").trim();return (i===+H.hero?"Você":nomeVil(H,i))+(nk?` "${nk}"`:"");};
   const semPos=(sx)=>{const P=pos[sx.who];return sx.txt.startsWith(P+" ")?sx.txt.slice(P.length+1):sx.txt;};
   const NOMES={pre:"Pré-flop",flop:"Flop",turn:"Turn",river:"River"};
   const linhasDe=i=>{const L=RP_RUAS.map(([r])=>[r,T.steps.filter(x=>x.who===i&&x.rua===r).map(semPos)]).filter(([,l])=>l.length);
     return L.length?`<span class="small">${L.map(([r,l])=>`<b>${NOMES[r]}:</b> ${esc(l.join(", "))}`).join(" · ")}</span>`:`<span class="tiny">Ainda sem ação.</span>`;};
+
+
+    const deckHTML=k=>`<div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(rk=>{const c=rk+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" data-alvo="${k}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div>`;
+  const cartasBox=(k,titulo,opc)=>{const cs=sl[k]||[];const aberto=(!opc&&cs.length<2)||(S.deckAberto===k&&cs.length<2);
+    return `<div class="sp-cartas"><span class="tiny">${titulo}</span><div class="acts" style="align-items:center">${[0,1].map(j=>cs[j]?`<button type="button" class="sp-c" data-act="sp-tira" data-k="${k}" data-i="${j}" aria-label="Tirar ${cs[j]}">${cardHTML(cs[j])}</button>`:`<span class="cd cd-vazio"></span>`).join("")}${!aberto?`<button type="button" class="btn sm ghost" data-act="sp-deck" data-k="${k}">${cs.length?"Trocar":"Escolher"} cartas</button>`:opc?`<button type="button" class="btn sm ghost" data-act="sp-deck" data-k="">Fechar</button>`:""}</div>${aberto?deckHTML(k):""}</div>`;};
+  const preBox=(i,voce)=>{const pre=T.steps.filter(x=>x.who===i&&x.rua==="pre").map(semPos);return `${pre.length?`<span class="small"><b>Pré-flop:</b> ${esc(pre.join(", "))}</span>`:""}${!e.fim&&e.rua==="pre"?(e.actor===i?`<div class="sp-aqui"><b style="font-size:18px;color:#e9d5ff">${voce?"O que você fez no pré-flop?":`O que o ${nomeVil(H,i).toLowerCase()} (${esc(pos[i])}) fez no pré-flop?`}</b>${acoes}</div>`:!pre.length?`<span class="tiny">Ainda vai agir no pré-flop.</span>`:""):""}`;};
+  const ult=T.steps[T.steps.length-1];
+  const eqNow=(()=>{if(sl.hero.length!==2)return null;const hid=sl.hero.map(cid);const bid=[...sl.flop,...sl.turn,...sl.river].map(cid);const vivos=vils.filter(i=>!ult.fold[i]);if(!vivos.length)return null;
+    const opps=vivos.map(i=>{const r=parseRangeW(rangeDe(H,i));const k2=sl["vil:"+i]||[];return{i,cards:!r.size&&k2.length===2?k2.map(cid):null,range:r.size?r:new Map(ALL169.map(h=>[h,1]))};});
+    const tot=new Set([...hid,...bid,...opps.flatMap(o=>o.cards||[])]);if(tot.size!==hid.length+bid.length+opps.reduce((a,o)=>a+(o.cards?2:0),0))return null;
+    const key="s|"+hid+"|"+bid+"|"+opps.map(o=>o.i+":"+(o.cards||rangeDe(H,o.i))).join("/");
+    return{r:eqPedir(key,()=>equidadeMulti(hid,opps.map(o=>({cards:o.cards,range:o.range})),bid,opps.length>2?3000:5000)),idx:new Map(opps.map((o,k)=>[o.i,k+1]))};})();
+  const eqDe=i=>{if(!eqNow)return i===+H.hero&&sl.hero.length!==2?`<span class="tiny">Escolha as suas cartas para ver a equidade.</span>`:"";const{r,idx}=eqNow;if(r===undefined)return `<span class="tiny">${LOAD}calculando a equidade…</span>`;if(!r)return "";const k=i===+H.hero?0:idx.get(i);if(k===undefined)return `<span class="tiny">Saiu da mão.</span>`;const v=r.eqs[k];
+    return `<div class="rp-eq"><span class="small">Equidade agora${[...sl.flop,...sl.turn,...sl.river].length?"":" (pré-flop)"}</span><div class="rp-bar"><i style="width:${(v*100).toFixed(1)}%"></i></div><b>${(v*100).toFixed(1)}%</b></div>`;};
   const ruasHTML=(()=>{let out="";const steps=T.steps;const bd={flop:sl.flop,turn:sl.turn,river:sl.river};const need={flop:3,turn:1,river:1};
     const deckRua=r=>`<div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(rk=>{const c=rk+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" data-alvo="${r}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div>`;
     const showdown=e.fim&&e.motivo==="showdown";
@@ -1169,9 +1184,9 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
       let h=`<div class="sp-rua"${atual||faltaRua===r?' style="border-color:#c77dff"':""}><div class="acts" style="align-items:center"><b style="font-size:18px">${NOMES[r]}</b>${temCartas?bd[r].map((c,j)=>`<button type="button" class="sp-c" data-act="sp-tira" data-k="${r}" data-i="${j}" aria-label="Tirar ${c}" title="Toque para trocar">${cardHTML(c,"sm")}</button>`).join(""):""}<span class="tiny">pote ${bbS(potIni)} · ${vivos.length} na mão</span></div>`;
       if(!temCartas){h+=`<b>Que carta${need[r]>1?"s":""} ${need[r]>1?"bateram":"bateu"} no ${NOMES[r].toLowerCase()}?</b><span class="tiny">Toque ${need[r]>1?`nas ${need[r]} cartas`:"na carta"} do baralho.${showdown?" A mão já foi decidida no all-in, mas o board mostra quem ganhou.":""}</span>${deckRua(r)}</div>`;out+=h;break;}
       if(!showdown||st.some(x=>x.who>=0)){
-        h+=`<div class="sp-jogs">${vivos.map(i=>{const feitas=st.filter(x=>x.who===i).map(semPos);const stk=atual?e.st[i]:prox?prox.st[i]:(steps[steps.length-1].st[i]);const foi=prox?prox.fold[i]:(atual?false:steps[steps.length-1].fold[i]);
+        h+=`<div class="sp-jogs">${vivos.map(i=>{const feitas=st.filter(x=>x.who===i).map(semPos);const stk=abre?abre.st[i]:(atual?e.st[i]:steps[steps.length-1].st[i]);const foi=prox?prox.fold[i]:(atual?false:steps[steps.length-1].fold[i]);
           const vez=atual&&e.actor===i;
-          return `<div class="sp-jog${vez?" sp-vezbox":""}"><b>${i===+H.hero?"Você":nomeVil(H,i)} (${esc(pos[i])}) · stack ${bbS(stk)}${foi?` · <span style="color:#ff9db0">desistiu</span>`:""}</b>
+          return `<div class="sp-jog${vez?" sp-vezbox":""}"><b>${i===+H.hero?"Você":nomeVil(H,i)} (${esc(pos[i])}) · stack no início do ${NOMES[r].toLowerCase()}: ${bbS(stk)}${foi?` · <span style="color:#ff9db0">desistiu</span>`:""}</b>
             ${feitas.length?`<span class="small"><b>${NOMES[r]}:</b> ${esc(feitas.join(", "))}</span>`:atual&&!vez?`<span class="tiny">Ainda vai agir no ${NOMES[r].toLowerCase()}.</span>`:!feitas.length&&!atual?`<span class="tiny">Sem ação nesta rua (all-in).</span>`:""}
             ${vez?`<div class="sp-aqui"><b style="font-size:18px;color:#e9d5ff">${i===+H.hero?`O que você fez no ${NOMES[r].toLowerCase()}?`:`O que o ${nomeVil(H,i).toLowerCase()} (${esc(pos[i])}) fez no ${NOMES[r].toLowerCase()}?`}</b>${acoes}</div>`:""}</div>`;}).join("")}</div>`;}
       if(atual)h+=`${eqDe(+H.hero)}`;
@@ -1187,28 +1202,15 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
         else res=`<b style="font-size:18px">Showdown · pote de ${bbS(e.pot)}</b><span class="small">${sem.length?`Para mostrar quem ganhou, coloque as cartas de ${sem.map(i=>quem(i)).join(" e ")} na caixa lá em cima (se você souber).`:"Complete o board para mostrar quem ganhou."}</span>`;}
       out+=`<div class="sp-rua" style="border-color:#4ade80">${res}<span class="tiny">A mão está completa. Confira a prévia embaixo e clique em <b>Terminei a mão</b>.</span></div>`;}
     return out;})();
-
-    const deckHTML=k=>`<div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(rk=>{const c=rk+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" data-alvo="${k}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div>`;
-  const cartasBox=(k,titulo,opc)=>{const cs=sl[k]||[];const aberto=(!opc&&cs.length<2)||(S.deckAberto===k&&cs.length<2);
-    return `<div class="sp-cartas"><span class="tiny">${titulo}</span><div class="acts" style="align-items:center">${[0,1].map(j=>cs[j]?`<button type="button" class="sp-c" data-act="sp-tira" data-k="${k}" data-i="${j}" aria-label="Tirar ${cs[j]}">${cardHTML(cs[j])}</button>`:`<span class="cd cd-vazio"></span>`).join("")}${!aberto?`<button type="button" class="btn sm ghost" data-act="sp-deck" data-k="${k}">${cs.length?"Trocar":"Escolher"} cartas</button>`:opc?`<button type="button" class="btn sm ghost" data-act="sp-deck" data-k="">Fechar</button>`:""}</div>${aberto?deckHTML(k):""}</div>`;};
-  const preBox=(i,voce)=>{const pre=T.steps.filter(x=>x.who===i&&x.rua==="pre").map(semPos);return `${pre.length?`<span class="small"><b>Pré-flop:</b> ${esc(pre.join(", "))}</span>`:""}${!e.fim&&e.rua==="pre"?(e.actor===i?`<div class="sp-aqui"><b style="font-size:18px;color:#e9d5ff">${voce?"O que você fez no pré-flop?":`O que o ${nomeVil(H,i).toLowerCase()} (${esc(pos[i])}) fez no pré-flop?`}</b>${acoes}</div>`:!pre.length?`<span class="tiny">Ainda vai agir no pré-flop.</span>`:""):""}`;};
-  const ult=T.steps[T.steps.length-1];
-  const eqNow=(()=>{if(sl.hero.length!==2)return null;const hid=sl.hero.map(cid);const bid=[...sl.flop,...sl.turn,...sl.river].map(cid);const vivos=vils.filter(i=>!ult.fold[i]);if(!vivos.length)return null;
-    const opps=vivos.map(i=>{const r=parseRangeW(rangeDe(H,i));const k2=sl["vil:"+i]||[];return{i,cards:!r.size&&k2.length===2?k2.map(cid):null,range:r.size?r:new Map(ALL169.map(h=>[h,1]))};});
-    const tot=new Set([...hid,...bid,...opps.flatMap(o=>o.cards||[])]);if(tot.size!==hid.length+bid.length+opps.reduce((a,o)=>a+(o.cards?2:0),0))return null;
-    const key="s|"+hid+"|"+bid+"|"+opps.map(o=>o.i+":"+(o.cards||rangeDe(H,o.i))).join("/");
-    return{r:eqPedir(key,()=>equidadeMulti(hid,opps.map(o=>({cards:o.cards,range:o.range})),bid,opps.length>2?3000:5000)),idx:new Map(opps.map((o,k)=>[o.i,k+1]))};})();
-  const eqDe=i=>{if(!eqNow)return i===+H.hero&&sl.hero.length!==2?`<span class="tiny">Escolha as suas cartas para ver a equidade.</span>`:"";const{r,idx}=eqNow;if(r===undefined)return `<span class="tiny">${LOAD}calculando a equidade…</span>`;if(!r)return "";const k=i===+H.hero?0:idx.get(i);if(k===undefined)return `<span class="tiny">Saiu da mão.</span>`;const v=r.eqs[k];
-    return `<div class="rp-eq"><span class="small">Equidade agora${[...sl.flop,...sl.turn,...sl.river].length?"":" (pré-flop)"}</span><div class="rp-bar"><i style="width:${(v*100).toFixed(1)}%"></i></div><b>${(v*100).toFixed(1)}%</b></div>`;};
   return `<div class="panel hb" style="gap:16px;border-color:rgba(176,38,255,.55)">
     <div class="sp-sec"><b>1. A mesa e quem jogou a mão</b>
       <span class="tiny">Quantos jogadores na mesa</span><div class="chips">${[2,3,4,5,6,7,8,9].map(k=>chip(k===n,`data-act="sp-n" data-v="${k}"`,k)).join("")}</div>
       <span class="tiny">Quantas pessoas jogaram a mão, contando você (quem viu o flop ou entrou no pote)</span><div class="chips">${Array.from({length:Math.min(n,6)-1},(_,k)=>k+2).map(k=>chip(k===vils.length+1,`data-act="sp-qtd" data-v="${k}"`,k===2?"2 · heads-up":k+"-way")).join("")}</div>
       <div class="sp-jog" style="border-color:rgba(255,255,255,.5)"><b>Você (hero)</b><span class="tiny">Sua posição</span><div class="chips">${pos.map((p,i)=>chip(i===+H.hero,`data-act="sp-hero" data-v="${i}"`,esc(p))).join("")}</div>
-        <div class="fld" style="max-width:200px"><label for="hb-ss-h">Seu stack (bb)</label><input id="hb-ss-h" type="number" min="0" step="0.1" data-hb="players.${+H.hero}.stack" value="${esc(H.players[+H.hero].stack)}"></div>
+        <div class="fld" style="max-width:200px"><label for="hb-ss-h">Seu stack (bb)</label><input id="hb-ss-h" type="number" min="0" step="0.1" data-hb="players.${+H.hero}.stack" value="${esc(H.players[+H.hero].stack)}"></div><div class="fld" style="max-width:320px"><label for="hb-nk-h">Seu nome ou nick (opcional)</label><input id="hb-nk-h" maxlength="30" data-hb="players.${+H.hero}.nick" value="${esc(H.players[+H.hero].nick||"")}" placeholder="Ex.: Dropa"></div>
         ${cartasBox("hero","Suas cartas",false)}${eqDe(+H.hero)}${preBox(+H.hero,true)}</div>
       ${vils.map((vi,k)=>{const st=parseRangeW(rangeDe(H,vi));const pc=st.size?Math.round(combosW(st)/1326*1000)/10:0;return `<div class="sp-jog"><b>${nomeVil(H,vi)}${pc?` · <span style="color:#c77dff">range de ${String(pc).replace(".",",")}% das mãos</span>`:""}</b><span class="tiny">Posição do ${nomeVil(H,vi).toLowerCase()}</span><div class="chips">${pos.map((p,i)=>i===+H.hero?"":chip(i===vi,`data-act="sp-vpos" data-k="${k}" data-v="${i}" ${vils.includes(i)&&i!==vi?"disabled":""}`,esc(p))).join("")}</div>
-        <div class="fld" style="max-width:200px"><label for="hb-ss-${vi}">Stack do ${nomeVil(H,vi).toLowerCase()} (bb)</label><input id="hb-ss-${vi}" type="number" min="0" step="0.1" data-hb="players.${vi}.stack" value="${esc(H.players[vi].stack)}"></div>
+        <div class="fld" style="max-width:200px"><label for="hb-ss-${vi}">Stack do ${nomeVil(H,vi).toLowerCase()} (bb)</label><input id="hb-ss-${vi}" type="number" min="0" step="0.1" data-hb="players.${vi}.stack" value="${esc(H.players[vi].stack)}"></div><div class="fld" style="max-width:320px"><label for="hb-nk-${vi}">Nome ou nick do ${nomeVil(H,vi).toLowerCase()} (opcional)</label><input id="hb-nk-${vi}" maxlength="30" data-hb="players.${vi}.nick" value="${esc(H.players[vi].nick||"")}" placeholder="Ex.: o nick dele na mesa"></div>
         <span class="tiny">Range que você deu a ele (porcentagem do baralho, 100% = qualquer mão)</span>
         <div class="chips">${[5,10,15,20,25,30,40,50,75,100].map(x=>chip(Math.abs(pc-x)<1.2,`data-act="sp-pct" data-i="${vi}" data-v="${x}"`,x+"%")).join("")}</div>
         <div class="acts" style="align-items:end"><div class="fld" style="max-width:150px"><label for="sp-pc-${vi}">Outra %</label><input id="sp-pc-${vi}" type="number" min="0.5" max="100" step="0.5" placeholder="Ex.: 12"></div><button type="button" class="btn sm ghost" data-act="sp-pctx" data-i="${vi}">Usar</button><button type="button" class="btn sm grad" data-act="rg-abrir" data-v="${vi}">Abrir seletor de mãos (como no Equilab)</button></div>
@@ -1231,7 +1233,7 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act^=sp-
   else if(a==="sp-stk"){H.players.forEach(p=>p.stack=+v);}
   else if(a==="sp-qtd"){const q=+v-1;let vs=vilsDe(H);const livres=[];for(let i=+H.n-1;i>=0;i--)if(i!==+H.hero&&!vs.includes(i))livres.push(i);
     while(vs.length<q&&livres.length)vs.push(livres.shift());vs.slice(q).forEach(i=>H.players[i].cards="");vs=vs.slice(0,q);H.vils=vs;syncVils(H);H.acts={pre:[],flop:[],turn:[],river:[]};}
-  else if(a==="sp-vpos"){const k=+b.dataset.k,i=+v;const vs=vilsDe(H);if(vs.includes(i)||i===+H.hero)return;const old=vs[k];const c=H.players[old].cards,st=H.players[old].stack;H.players[i].cards=c;H.players[old].cards="";H.players[i].stack=st;
+  else if(a==="sp-vpos"){const k=+b.dataset.k,i=+v;const vs=vilsDe(H);if(vs.includes(i)||i===+H.hero)return;const old=vs[k];const c=H.players[old].cards,st=H.players[old].stack,nk=H.players[old].nick;H.players[i].cards=c;H.players[old].cards="";H.players[i].stack=st;H.players[i].nick=nk;H.players[old].nick="";
     if(H.ranges&&H.ranges[old]!==undefined){H.ranges[i]=H.ranges[old];delete H.ranges[old];}vs[k]=i;H.vils=vs;syncVils(H);H.acts={pre:[],flop:[],turn:[],river:[]};}
   else if(a==="sp-pct"){const i=+b.dataset.i;setRange(H,i,rangeTxt(rangePct(+v)));}
   else if(a==="sp-pctx"){const i=+b.dataset.i;const x=+$("#sp-pc-"+i)?.value;if(!(x>0&&x<=100))return;setRange(H,i,rangeTxt(rangePct(x)));}
@@ -1295,8 +1297,10 @@ function comentForm(q){const tit=`<b>Comente a mão</b>`;
   if(!S.uid)return `<div class="note small">${tit}: só membros da comunidade comentam. <a href="#conta">Entre na sua conta</a> e assine o plano Básico (R$ 20 por mês) ou o Total.</div>`;
   if(!podeQuiz())return `<div class="note small">${tit}: comentar nas mãos é para membros do plano <b>Básico (R$ 20 por mês)</b> ou <b>Total</b>. <a href="#conta">Ver planos</a></div>`;
   return `<form class="stack" data-form="comentario" data-id="${esc(q.id)}" style="gap:8px"><label for="cm-${esc(q.id)}">${tit}: o que você faria nessa mão?</label><textarea id="cm-${esc(q.id)}" name="texto" required minlength="2" maxlength="1500" rows="3" placeholder="Ex.: eu daria fold no turn, porque o range dele aqui é muito forte..."></textarea><button class="btn sm grad" type="submit" style="justify-self:start">Enviar comentário</button><p class="status"></p></form>`;}
+const nomesMao=M=>{if(!M||!M.players)return "";const vs=vilsDe(M);const P=RP_POS[Math.min(9,Math.max(2,+M.n||2))]||[];const L=[[+M.hero,"Hero"],...vs.map((i,k)=>[i,vs.length>1?"Vilão "+(k+1):"Vilão"])].filter(([i])=>String(M.players[i]?.nick||"").trim());
+  return L.length?`<p class="small" style="margin:0">${L.map(([i,r])=>`<b>${r}:</b> ${esc(M.players[i].nick)} (${esc(P[i]||"")})`).join(" · ")}</p>`:"";};
 function maoCard(q,solo){return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="badge">${esc(q.categoria)}</span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
-    <h3>${esc(q.titulo)}</h3>${q.mao?replayerHTML("m-"+q.id,q.mao):""}${q.texto?`<p class="muted" style="white-space:pre-line">${esc(q.texto)}</p>`:""}
+    <h3>${esc(q.titulo)}</h3>${nomesMao(q.mao)}${q.mao?replayerHTML("m-"+q.id,q.mao,q.titulo):""}${q.texto?`<p class="muted" style="white-space:pre-line">${esc(q.texto)}</p>`:""}
     <div class="acts">${votoBtns("pergunta",q)}${btnLink(q.id)}</div>
     ${(()=>{const cs=S.respostas.filter(r=>r.perguntaId===q.id).sort((a,b)=>String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));const com=cs.filter(r=>r.tipo==="comentario"),vid=cs.length-com.length;
       return `<div class="stack" style="gap:10px"><b class="small">${com.length?com.length+" comentário"+(com.length>1?"s":""):"Nenhum comentário ainda"}${vid?` · ${vid} resposta${vid>1?"s":""} em vídeo no <a href="#forum">Fórum RPG</a>`:""}</b>${(solo?com:com.slice(-3)).map(comentHTML).join("")}${!solo&&com.length>3?`<a class="small" href="#mao-${esc(q.id)}">Ver todos os ${com.length} comentários</a>`:""}${comentForm(q)}</div>`;})()}</article>`;}
@@ -1305,8 +1309,74 @@ V.maoUma=id=>{const q=S.perguntas.find(x=>x.id===id);return `<section class="ban
   ${q?maoCard(q,true):`<div class="empty">${S.ready?"Essa mão ainda está esperando a aprovação da equipe, ou não existe mais. Assim que for aprovada, ela aparece neste link.":LOAD+"Carregando…"}</div>`}
   <div class="acts"><a class="btn grad" href="#mao">Contar a minha mão</a><a class="btn ghost" href="#forum">Ir para o Fórum RPG</a></div>
 </div></section>`;};
+document.addEventListener("change",e=>{if(e.target.id==="mao-busca"){S.maoBusca=e.target.value;render();}});
+/* ---------- vídeo da mão (para Instagram / WhatsApp) ---------- */
+async function gravarVideoMao(H,titulo,btn){
+  if(!window.MediaRecorder||!HTMLCanvasElement.prototype.captureStream){toast("Este navegador não grava vídeo. Tente pelo Chrome.");return;}
+  const W=1080,Hh=1920,cv=document.createElement("canvas");cv.width=W;cv.height=Hh;const g=cv.getContext("2d");
+  const fmt=v=>Number(v.toFixed(1)).toLocaleString("pt-BR")+" bb";
+  const T=linhaTempo(H,fmt);const n=T.n,hero=+H.hero,vils=vilsDe(H);
+  const hc=parseCards(H.players[hero]?.cards).slice(0,2);const vc={};vils.forEach(i=>{const c=parseCards(H.players[i]?.cards).slice(0,2);if(c.length===2)vc[i]=c;});
+  const old=btn?.textContent;if(btn){btn.disabled=true;btn.textContent="Preparando o vídeo…";}
+  // equidade de cada passo
+  const eqs=[];for(const s of T.steps){const bd=T.board.slice(0,s.bn).map(cid);const viv=vils.filter(i=>!s.fold[i]);let r=null;
+    if(hc.length===2&&viv.length){const fim=s.rua==="fim";const opps=viv.map(i=>{const W2=parseRangeW(rangeDe(H,i));const cards=(fim||!W2.size)&&vc[i]?vc[i].map(cid):null;return{cards,range:W2.size?W2:new Map(ALL169.map(h=>[h,1]))};});
+      try{r=equidadeMulti(hc.map(cid),opps,bd,1500);}catch{}}
+    eqs.push({r,viv});await new Promise(z=>setTimeout(z,0));}
+  const RR=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();};
+  const COR={s:"#111",h:"#d1132a",d:"#1858d6",c:"#0f8a3c"};
+  const carta=(c,x,y,w)=>{const h=w*1.4;g.save();g.shadowColor="rgba(0,0,0,.5)";g.shadowBlur=8;RR(x,y,w,h,w*.14);
+    if(c){g.fillStyle="#fff";g.fill();g.restore();g.fillStyle=COR[c[1]];g.textAlign="center";g.textBaseline="middle";g.font=`800 ${w*.5}px Barlow, Arial, sans-serif`;g.fillText(c[0]==="T"?"10":c[0],x+w/2,y+h*.36);g.font=`${w*.42}px Arial, sans-serif`;g.fillText(SUSYM[c[1]],x+w/2,y+h*.72);}
+    else{const gr=g.createLinearGradient(x,y,x+w,y+h);gr.addColorStop(0,"#b026ff");gr.addColorStop(1,"#5b129a");g.fillStyle=gr;g.fill();g.restore();g.strokeStyle="#fff";g.lineWidth=3;RR(x+4,y+4,w-8,h-8,w*.1);g.stroke();}};
+  const txt=(t,x,y,font,col,al="center")=>{g.font=font;g.fillStyle=col;g.textAlign=al;g.textBaseline="middle";g.fillText(t,x,y);};
+  const cut=(t,max,font)=>{g.font=font;if(g.measureText(t).width<=max)return t;while(t.length>3&&g.measureText(t+"…").width>max)t=t.slice(0,-1);return t+"…";};
+  const quadro=(k)=>{const s=T.steps[k];const E=eqs[k];const fim=s.rua==="fim";
+    const bg=g.createLinearGradient(0,0,0,Hh);bg.addColorStop(0,"#1a0533");bg.addColorStop(.45,"#0a0710");bg.addColorStop(1,"#14062a");g.fillStyle=bg;g.fillRect(0,0,W,Hh);
+    const rg=g.createRadialGradient(W*.2,120,10,W*.2,120,700);rg.addColorStop(0,"rgba(176,38,255,.45)");rg.addColorStop(1,"rgba(176,38,255,0)");g.fillStyle=rg;g.fillRect(0,0,W,Hh);
+    txt("Thinkto",70,110,"400 64px Anton, Impact, sans-serif","#fff","left");const wT=g.measureText("Thinkto").width;txt("Move",70+wT,110,"400 64px Anton, Impact, sans-serif","#c77dff","left");
+    txt("CONTE SUA MÃO",W-70,112,"700 30px Montserrat, Arial, sans-serif","#d8a6ff","right");
+    txt(cut(titulo||"Foi standard?",W-140,"400 62px Anton, Impact, sans-serif"),W/2,195,"400 62px Anton, Impact, sans-serif","#fff");
+    // mesa
+    const cx=W/2,cy=830,rx=400,ry=420;
+    g.save();g.shadowColor="rgba(176,38,255,.8)";g.shadowBlur=40;g.beginPath();g.ellipse(cx,cy,rx-60,ry-90,0,0,Math.PI*2);const fe=g.createRadialGradient(cx,cy,20,cx,cy,rx);fe.addColorStop(0,"#2a0f45");fe.addColorStop(1,"#150823");g.fillStyle=fe;g.fill();g.restore();
+    g.lineWidth=8;g.strokeStyle="#b026ff";g.beginPath();g.ellipse(cx,cy,rx-60,ry-90,0,0,Math.PI*2);g.stroke();
+    const bd=T.board.slice(0,s.bn);for(let i=0;i<5;i++){const x=cx-5*96/2+i*96+6;if(bd[i])carta(bd[i],x,cy-110,84);else{g.strokeStyle="rgba(255,255,255,.25)";g.setLineDash([8,8]);g.lineWidth=3;RR(x,cy-110,84,118,12);g.stroke();g.setLineDash([]);}}
+    txt("Pote: "+fmt(s.pot+s.cm.reduce((a,c)=>a+c,0)),cx,cy+60,"700 40px Montserrat, Arial, sans-serif","#e9d5ff");
+    T.pos.forEach((P,k2)=>{const a=(90+(k2-hero)*360/n)*Math.PI/180;const x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);const bx=cx+(rx-170)*Math.cos(a),by=cy+(ry-200)*Math.sin(a);
+      const isV=vils.includes(k2),isH=k2===hero,on=s.who===k2,off=s.fold[k2];g.globalAlpha=off?.35:1;
+      const cards=isH?hc:isV&&fim&&vc[k2]?vc[k2]:[];if(!off&&(isH||isV)){const cw=66;carta(cards[0]||null,x-cw-4,y-150,cw);carta(cards[1]||null,x+4,y-150,cw);}
+      g.save();if(on){g.shadowColor="#c77dff";g.shadowBlur=30;}RR(x-110,y-58,220,120,18);g.fillStyle="#0a0710";g.fill();g.lineWidth=on?6:3;g.strokeStyle=on?"#c77dff":isH?"#fff":"rgba(255,255,255,.25)";g.stroke();g.restore();
+      const nk=String(H.players[k2]?.nick||"").trim();const rot=isH?"Você":isV?nomeVil(H,k2):"";
+      txt(P+(rot?" · "+rot:""),x,y-28,"700 26px Montserrat, Arial, sans-serif","#fff");
+      if(nk)txt(cut(nk,200,"500 22px Montserrat, Arial, sans-serif"),x,y+2,"500 22px Montserrat, Arial, sans-serif","#d8a6ff");
+      txt(fmt(s.st[k2]),x,y+(nk?34:20),"800 28px Montserrat, Arial, sans-serif","#c77dff");
+      if(s.cm[k2]>0){g.globalAlpha=1;RR(bx-80,by-24,160,48,24);g.fillStyle="#f5c542";g.fill();txt(fmt(s.cm[k2]),bx,by,"800 26px Montserrat, Arial, sans-serif","#1a1200");}
+      g.globalAlpha=1;});
+    // ação
+    RR(60,1370,W-120,130,24);g.fillStyle="rgba(20,8,34,.9)";g.fill();g.lineWidth=3;g.strokeStyle="#b026ff";g.stroke();
+    txt(({pre:"PRÉ-FLOP",flop:"FLOP",turn:"TURN",river:"RIVER",fim:"FIM DA MÃO"})[s.rua]+`  ·  ${k+1}/${T.steps.length}`,W/2,1405,"700 26px Montserrat, Arial, sans-serif","#c77dff");
+    txt(cut(s.txt,W-170,"700 38px Montserrat, Arial, sans-serif"),W/2,1455,"700 38px Montserrat, Arial, sans-serif","#fff");
+    // equidade
+    let y=1560;txt("EQUIDADE AGORA",70,y,"700 26px Montserrat, Arial, sans-serif","#d8a6ff","left");y+=46;
+    if(E.r){const lin=[[String(H.players[hero]?.nick||"").trim()||"Você",E.r.eqs[0]],...E.viv.map((i,q)=>[(String(H.players[i]?.nick||"").trim()||nomeVil(H,i))+" ("+T.pos[i]+")",E.r.eqs[q+1]])];
+      for(const[nm,v]of lin){txt(cut(nm,300,"600 28px Montserrat, Arial, sans-serif"),70,y,"600 28px Montserrat, Arial, sans-serif","#fff","left");RR(400,y-14,500,28,14);g.fillStyle="#3a2a4d";g.fill();RR(400,y-14,Math.max(28,500*v),28,14);const gb=g.createLinearGradient(400,0,900,0);gb.addColorStop(0,"#b026ff");gb.addColorStop(1,"#c77dff");g.fillStyle=gb;g.fill();txt((v*100).toFixed(1)+"%",W-70,y,"800 28px Montserrat, Arial, sans-serif","#fff","right");y+=52;}}
+    else txt(hc.length===2?"—":"Coloque as suas cartas para ver a equidade",70,y,"500 26px Montserrat, Arial, sans-serif","#aaa","left");
+    txt("thinktomove.com.br  ·  @thinktomove",W/2,Hh-70,"700 32px Montserrat, Arial, sans-serif","#c77dff");};
+  const tipos=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm"];const tipo=tipos.find(t=>MediaRecorder.isTypeSupported(t))||"";
+  const stream=cv.captureStream(30);const rec=new MediaRecorder(stream,tipo?{mimeType:tipo,videoBitsPerSecond:6e6}:{});const parts=[];rec.ondataavailable=ev=>{if(ev.data.size)parts.push(ev.data);};
+  const done=new Promise(z=>rec.onstop=z);rec.start(250);if(btn)btn.textContent="Gravando o vídeo… 0%";
+  const tempo=k=>T.steps[k].rua==="fim"?3200:k===0?2200:1700;
+  for(let k=0;k<T.steps.length;k++){const fim=performance.now()+tempo(k);quadro(k);if(btn)btn.textContent=`Gravando o vídeo… ${Math.round((k+1)/T.steps.length*100)}%`;
+    while(performance.now()<fim){await new Promise(z=>requestAnimationFrame(z));quadro(k);}}
+  rec.stop();await done;const ext=(rec.mimeType||tipo).includes("mp4")?"mp4":"webm";const blob=new Blob(parts,{type:ext==="mp4"?"video/mp4":"video/webm"});
+  const nome=`mao-thinktomove.${ext}`;const file=new File([blob],nome,{type:blob.type});
+  if(navigator.canShare&&navigator.canShare({files:[file]})&&/Android|iPhone|iPad/i.test(navigator.userAgent)){try{await navigator.share({files:[file],title:"Mão no ThinktoMove"});}catch{}}
+  else{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);}
+  if(btn){btn.disabled=false;btn.textContent=old;}toast(ext==="mp4"?"Vídeo pronto! Já dá para postar no Instagram.":"Vídeo pronto! Se o Instagram não aceitar este formato, abra pelo Chrome atualizado ou pelo iPhone.");}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=rp-video]");if(!b)return;e.preventDefault();const id=b.dataset.id;const H=S.rpH?.[id];if(!H)return;gravarVideoMao(H,b.dataset.t||"",b);});
+
 /* --- Conte sua mão --- */
-V.mao=()=>{const maos=S.perguntas.filter(q=>q.tipoPost==="mao").sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
+V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.perguntas.filter(q=>q.tipoPost==="mao"&&(!bq||(q.mao?.players||[]).some(p=>String(p.nick||"").toLowerCase().includes(bq))||String(q.titulo||"").toLowerCase().includes(bq))).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Conte sua mão</span><h2>Foi standard? Mostre a mão e a comunidade analisa</h2>
   <p class="lead">Qualquer pessoa com conta, até no plano grátis, pode postar a sua mão. Comentar é para membros do plano Básico (R$ 20 por mês) ou Total. Monte a mão no replayer: as posições, as stacks, as suas cartas, o range que você deu ao vilão e cada ação. Todo mundo vê a mão sendo jogada, com a equidade em cada rua, e responde no Fórum RPG. A equipe aprova antes de aparecer.</p></div>
@@ -1334,7 +1404,7 @@ V.mao=()=>{const maos=S.perguntas.filter(q=>q.tipoPost==="mao").sort((a,b)=>Stri
     <div class="fld"><label for="mq-duv">Qual é a sua dúvida? (obrigatório)</label><textarea id="mq-duv" name="duvida" required minlength="10" maxlength="1500" rows="3" placeholder="Ex.: o call no flop foi certo ou eu devia ter dado shove?"></textarea></div>
     <button class="btn grad" type="submit" style="justify-self:start">Enviar para o Fórum RPG</button><p class="status"></p>`}
   </form>
-  <div class="head"><h3>Mãos da comunidade</h3><p class="muted small" style="margin:0">Toque cada mão, veja a equidade e responda no Fórum RPG.</p></div>
+  <div class="head"><h3>Mãos da comunidade</h3><p class="muted small" style="margin:0">Toque cada mão, veja a equidade e responda no Fórum RPG.</p></div><div class="fld" style="max-width:360px"><label for="mao-busca">Buscar mãos por jogador ou título</label><input id="mao-busca" type="search" value="${esc(S.maoBusca||"")}" placeholder="Ex.: o nick de um jogador"></div>
   <div class="stack" style="gap:14px">${maos.length?maos.map(q=>maoCard(q)).join(""):`<div class="empty">${S.ready?"Nenhuma mão ainda. Monte a primeira.":LOAD+"Carregando…"}</div>`}</div>
 </div></section>`;};
 
@@ -1439,7 +1509,7 @@ V.academy=()=>{const dc=safeUrl(S.config.discord);return `
   <div class="hero">
     <div class="head" style="gap:16px"><span class="eyebrow">THINKtoMOVE Academy</span><h2>A comunidade de quem joga sério</h2>
     <p class="lead">A Academy é o nosso time e a nossa comunidade no Discord. Ali tem chat entre amigos e membros, revisão de mãos e acompanhamento. Quem ainda não tem banca começa aqui: a gente acompanha o seu jogo e, se você mostrar capacidade e honestidade, pode entrar nos investimentos do futuro.</p>
-    <div class="acts">${dc?`<a class="btn grad" href="${esc(dc)}" target="_blank" rel="noopener">Conhecer a Academy no Discord</a>`:`<span class="btn" aria-disabled="true" style="opacity:.5">Conhecer a Academy no Discord (link em breve)</span>`}<a class="btn ghost" href="#investir">Ver Shark Nest Invista</a></div></div>
+    <div class="acts">${dc?`<a class="btn grad" href="${esc(dc)}" target="_blank" rel="noopener">Conhecer a Academy no Discord</a>`:`<span class="btn" aria-disabled="true" style="opacity:.5">Conhecer a Academy no Discord (link em breve)</span>`}</div></div>
     <div class="panel"><span class="eyebrow">O caminho</span><ol class="flow">
       <li><span class="n">1</span><div><b>Entre no Discord</b><span>Participe do chat, das revisões e dos Move do Mestre Quiz.</span></div></li>
       <li><span class="n">2</span><div><b>Mostre o seu jogo</b><span>Mande torneios, faça as provas, suba no ranking.</span></div></li>
@@ -1457,17 +1527,23 @@ V.academy=()=>{const dc=safeUrl(S.config.discord);return `
   </form>
 </div></section>`;};
 
-/* --- Shark Nest Invista --- */
+/* --- Shark Nest --- */
 V.investir=()=>{
-  const sn=safeUrl(S.config.sharknest);
+  const sn=safeUrl(S.config.sharknest)||"https://sharknest.poker";
   const plats=[...new Set(S.grade.map(g=>g.plataforma).filter(Boolean))];
   const list=S.grade.filter(g=>S.flt.grade==="Todas"||g.plataforma===S.flt.grade).sort((a,b)=>String(b.atualizadoEm).localeCompare(String(a.atualizadoEm)));
   const mine=S.grade.find(g=>g.id===S.uid);
+  const F=[["🏠","Início","Um painel com o resumo de tudo o que importa no seu jogo."],["🎯","Meu jogo","Acompanhe a sua evolução e os seus resultados ao longo do tempo."],["📝","Lançar meus dados","Registre as suas sessões e torneios para ter os números sempre em dia."],["💰","Meu bankroll","Controle a sua banca: quanto entrou, quanto saiu e como ela está agora."],["🌐","Sites e dados","Organize as salas em que você joga e os dados de cada uma."],["🗓️","Minha grade","Monte e acompanhe a grade de torneios que você vai jogar."],["🃏","Replayer de mão","Reveja as suas mãos para estudar as decisões."],["📚","Biblioteca de range","Consulte ranges para estudar as situações do jogo."],["💻","Estudar online","Conteúdo para estudar e evoluir de onde estiver."],["📍","Ao vivo","A grade de poker ao vivo, com os torneios e séries que rolam em Curitiba e região."]];
   return `<section class="band"><div class="wrap stack">
-  <div class="hero">
-    <div class="head" style="gap:16px"><span class="eyebrow">Shark Nest Invista</span><h2>Invista em jogadores. Seja investido.</h2>
+  <div class="head" style="gap:12px"><span class="eyebrow">Parceiro da ThinktoMove</span><h2>Conheça o Shark Nest</h2>
+    <p class="lead"><b style="color:var(--ink)">Resultados, ranking e controle do seu time de poker, num painel só.</b> O Shark Nest junta tudo o que um jogador e um time precisam para levar o poker a sério: os seus dados e a sua banca organizados, estudo com replayer e ranges, a sua grade e a agenda do poker ao vivo.</p><p class="sub" style="margin:0">Conheça o Shark Nest e toda a grade de poker ao vivo que rola em Curitiba.</p>
+    <div class="acts"><a class="btn grad" href="${esc(sn)}" target="_blank" rel="noopener">Conhecer o Shark Nest</a><a class="btn ghost" href="https://sharknest.poker/ferramentas?tab=series" target="_blank" rel="noopener">Ver a grade de poker ao vivo</a></div></div>
+  <div class="grid eco">${F.map(([i,t,d])=>`<a class="panel tile" href="${esc(sn)}" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p></a>`).join("")}</div>
+  <p class="tiny" style="margin:0">O Shark Nest é uma plataforma independente, parceira da ThinktoMove. As ferramentas ficam no site deles.</p>
+  <div class="hero" style="margin-top:12px">
+    <div class="head" style="gap:16px"><span class="eyebrow">Shark Nest · Investimento</span><h2>Invista em jogadores. Seja investido.</h2>
     <p class="lead">Jogadores anunciam a grade que querem jogar, em qual plataforma e quanto buscam. Investidores escolhem em quem apostar. O acompanhamento acontece no aplicativo Shark Nest.</p>
-    <div class="acts">${sn?`<a class="btn grad" href="${esc(sn)}" target="_blank" rel="noopener">Abrir o Shark Nest</a>`:`<span class="btn" aria-disabled="true" style="opacity:.5">Link do Shark Nest em breve</span>`}<a class="btn ghost" href="#anunciar">Anunciar minha grade</a></div></div>
+    <div class="acts"><a class="btn grad" href="#anunciar">Anunciar minha grade</a></div></div>
     <div class="panel"><span class="eyebrow">Como funciona</span><ol class="flow">
       <li><span class="n">1</span><div><b>O jogador anuncia</b><span>Plataforma, torneios, buy-ins, valor, markup e quanto da ação está à venda.</span></div></li>
       <li><span class="n">2</span><div><b>O investidor escolhe</b><span>Filtra por plataforma e diz em quem quer investir.</span></div></li>
@@ -1507,6 +1583,7 @@ V.aovivo=()=>{const uf=S.aovUF||"";const hoje=hojeISO();
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Clubes ao vivo</span><h2>Grade de torneios ao vivo</h2>
   <p class="lead">Os torneios de poker ao vivo dos clubes e circuitos do Brasil inteiro, num lugar só. Escolha o seu estado e veja onde jogar.</p></div>
+  <div class="panel" style="gap:10px;border-color:rgba(176,38,255,.55)"><span class="eyebrow">Parceiro · Shark Nest</span><h3 style="margin:0">Conheça o Shark Nest</h3><p class="muted small" style="margin:0">Conheça o Shark Nest e toda a grade de poker ao vivo que rola em Curitiba.</p><div class="acts"><a class="btn grad" href="https://sharknest.poker/ferramentas?tab=series" target="_blank" rel="noopener">Ver a grade ao vivo no Shark Nest</a></div></div>
   <div class="fld" style="max-width:280px"><label for="aov-uf">Estado</label><select id="aov-uf"><option value="">Todo o Brasil</option>${ufs.map(u=>`<option ${u===uf?"selected":""}>${u}</option>`).join("")}</select></div>
   ${L.length?Object.keys(dias).map(d=>`<div class="stack" style="gap:10px"><h3 style="margin:8px 0 0;text-transform:capitalize">${esc(diaBR(d))}</h3><div class="grid">${dias[d].map(card).join("")}</div></div>`).join(""):`<div class="empty">${S.ready?(uf?"Nenhum torneio neste estado por enquanto.":"A grade de torneios ao vivo entra aqui em breve."):LOAD+"Carregando…"}</div>`}
   <div class="panel"><h3>Tem um clube ou circuito?</h3><p class="small muted" style="margin:0">Coloque os seus torneios na grade da ThinktoMove e apareça para toda a comunidade. Você também pode anunciar o seu clube da Suprema na aba Afiliados ou com um banner no site.</p>
