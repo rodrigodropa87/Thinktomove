@@ -285,7 +285,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
 <footer><div class="wrap">
   <span>© <span id="yr"></span> ThinktoMove · Think together. Grow together. · Conteúdo para maiores de 18 anos. Jogue com responsabilidade.</span>
-  <nav aria-label="Redes"><a href="#academy">Discord</a><a href="https://www.youtube.com/" rel="noopener">YouTube</a><a href="https://www.instagram.com/thinktomove" rel="noopener">Instagram</a></nav>
+  <nav aria-label="Redes"><a id="ft-dc" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Discord</a><a href="https://www.youtube.com/" rel="noopener">YouTube</a><a href="https://www.instagram.com/thinktomove" rel="noopener">Instagram</a></nav>
 </div></footer>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -439,7 +439,7 @@ async function boot(){
   let pending=PUB.length+1;
   const done=()=>{if(--pending<=0&&!S.ready){S.ready=true;clearTimeout(timer);}};
   PUB.forEach(c=>{let first=true;d.collection(c).onSnapshot(s=>{S[c]=s.docs.map(x=>({id:x.id,...x.data()}));if(first&&!s.metadata.fromCache){first=false;done();}render();},()=>{if(first){first=false;done();}render();});});
-  let f2=true;d.doc("config/site").onSnapshot(s=>{S.config=s.exists?s.data():{};if(f2&&!s.metadata.fromCache){f2=false;done();}render();},()=>{if(f2){f2=false;done();}});
+  let f2=true;d.doc("config/site").onSnapshot(s=>{S.config=s.exists?s.data():{};{const u=safeUrl(S.config.discord),a=document.getElementById("ft-dc");if(u&&a)a.href=u;}if(f2&&!s.metadata.fromCache){f2=false;done();}render();},()=>{if(f2){f2=false;done();}});
   if(S.uid){try{const m=await d.doc("membros/"+S.uid).get();S.membro=m.exists?m.data():null;}catch{} updateAcc();render();
     loadTM();
     try{d.doc("contas/"+S.uid).onSnapshot(x=>{S.conta=x.exists?x.data():null;render();},()=>{});}catch{}}
