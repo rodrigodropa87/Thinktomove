@@ -685,24 +685,19 @@ V.inicio=()=>`
 <section class="band"><div class="wrap stack">
   <div class="hero">
     <div class="head" style="gap:18px">
-      <span class="eyebrow">Bem-vindo ao ecossistema ThinktoMove · Think together. Grow together.</span>
-      <h1>Veja a mão, pense no que deve ser feito, acerte e suba no ranking.</h1>
-      <p class="sub" style="color:var(--ink);font-weight:600">Assista ao vídeo, pense na melhor jogada quando o quiz aparecer, acerte o maior número de respostas e fique no topo do ranking.</p>
-      <p class="sub"><b style="color:var(--ink)">Reviews de torneios e mesas finais com quiz.</b> Analisamos o seu torneio de graça e montamos um quiz com as principais dúvidas que encontramos nele. Tem fórum de dúvidas, coaches e uma comunidade para quem quer evoluir no poker. Não tem banca para jogar? Vamos buscar investidores para te estaquear e montar um time. E você ainda pode participar das promoções dos nossos parceiros afiliados.</p>
-      <div class="acts"><a class="btn" href="#analise">Enviar meu torneio</a><a class="btn ghost" href="#videos">Ver Move do Mestre Quiz</a></div>
+      <span class="eyebrow">ThinktoMove · Ecossistema de poker</span>
+      <h1>Um ecossistema de poker com várias ferramentas para você evoluir.</h1>
+      <p class="sub" style="color:var(--ink);font-weight:600">Estudo, jogo, comunidade e oportunidades num lugar só.</p>
+      <p class="sub">Veja a mão, pense no move, acerte e suba no ranking. <b style="color:var(--ink)">Think together. Grow together.</b></p>
+      <div class="acts"><a class="btn grad" href="#conta">Criar conta grátis</a><button type="button" class="btn ghost" data-act="ir" data-alvo="eco">Conhecer as ferramentas</button></div>
     </div>
-    <div class="panel">
-      <span class="eyebrow">Do seu torneio ao ranking</span>
-      <ol class="flow">
-        <li><span class="n">1</span><div><b>Você manda o torneio</b><span>Cola o texto do torneio aqui no site.</span></div></li>
-        <li><span class="n">2</span><div><b>A gente analisa</b><span>Separamos os spots mais interessantes que você jogou.</span></div></li>
-        <li><span class="n">3</span><div><b>Vira vídeo e quiz</b><span>Cada spot vira uma pergunta comentada no vídeo.</span></div></li>
-        <li><span class="n">4</span><div><b>Quiz e ranking</b><span>As perguntas aparecem durante o vídeo. Mais pontos, mais alto no ranking.</span></div></li>
-      </ol>
+    <div class="panel" style="gap:14px">
+      <span class="eyebrow">14 ferramentas num só lugar</span>
+      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","💰 Staking"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],["afiliados","🤝 Afiliados"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
     </div>
   </div>
   ${banner("topo")}
-  <div class="head"><span class="eyebrow">Bem-vindo ao ecossistema ThinktoMove</span><h2>Tudo o que você encontra aqui</h2><p class="muted" style="margin:0">Estudo, jogo, comunidade e oportunidades no poker, num lugar só. Toque em qualquer parte para conhecer.</p></div>
+  <div class="head" id="eco" style="scroll-margin-top:90px"><span class="eyebrow">Bem-vindo ao ecossistema ThinktoMove</span><h2>Tudo o que você encontra aqui</h2><p class="muted" style="margin:0">Estudo, jogo, comunidade e oportunidades no poker, num lugar só. Toque em qualquer parte para conhecer.</p></div>
   <div class="grid eco">
     ${[["videos","🎥","Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto: o quiz aparece no vídeo, você escolhe a jogada e ganha pontos."],
        ["analise","🔍","Análise grátis","Mande o TXT do seu torneio. A gente analisa de graça, escolhe os melhores spots e transforma em vídeo com quiz."],
