@@ -223,6 +223,24 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .rg-c.pp{background:#2a1a3d}.rg-c.su{background:#22152f}
 .rg-c.on{background:#b026ff;color:#fff}
 @media(max-width:600px){.rp-mesa{aspect-ratio:4/5;min-height:340px}.rp-feltro{inset:10% 14%}.rp-seat{min-width:58px;padding:3px 5px;font-size:11px}.hb-row{grid-template-columns:52px minmax(0,1fr) 64px 76px}.hb-h span:nth-child(2){visibility:hidden}.hb-act{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rg-c{font-size:8px}}
+.sp-modos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sp-modo,.hb,.sp-sec{min-width:0}#mao-form,#forum-form,.hb,.sp-sec{grid-template-columns:minmax(0,1fr)}.sp-modo span{overflow-wrap:anywhere}.hb .chips{flex-wrap:wrap}
+.sp-modo{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(10,7,16,.6);color:var(--ink);font:500 14px Barlow,system-ui,sans-serif;cursor:pointer}
+.sp-modo b{font-size:18px}.sp-modo span{color:var(--mute)}
+.sp-modo[aria-pressed=true]{border-color:#b026ff;box-shadow:0 0 16px rgba(176,38,255,.45);background:#160b22}
+.sp-sec{display:grid;gap:8px}.sp-sec>b{font-size:17px}
+.sp-slots{display:flex;flex-wrap:wrap;gap:10px}
+.sp-slot{display:grid;gap:4px;padding:8px;border:1.5px solid var(--line);border-radius:12px}
+.sp-slot.on{border-color:#c77dff;box-shadow:0 0 12px rgba(199,125,255,.5)}
+.sp-slot-t{background:none;border:0;color:var(--ink);font:700 12px Barlow,system-ui,sans-serif;text-align:left;padding:0;cursor:pointer}
+.sp-cs{display:flex;gap:4px}
+.sp-c,.sp-dc{background:none;border:0;padding:0;cursor:pointer;line-height:0}
+.sp-deck{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;max-width:520px}
+.sp-dc .cd{width:100%;height:auto;aspect-ratio:5/7}
+.sp-dc:disabled{opacity:.15;cursor:default}
+.sp-vez{display:grid;gap:2px;padding:10px 12px;border-radius:10px;background:#160b22;border:1px solid rgba(176,38,255,.5)}
+.sp-log{margin:0;padding-left:22px;display:grid;gap:2px;font-size:14px}
+.sp-log li.rua{list-style:none;margin-left:-22px;font-weight:700;color:#c77dff;margin-top:4px}
+@media(max-width:600px){.sp-modo{padding:10px}.sp-modo b{font-size:16px}.sp-modo span{font-size:12px}.sp-deck{gap:2px}}
 </style>
 
 <div id="loader" role="status" aria-label="Carregando"><div class="chip"><svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg></div><p>Carregando</p></div>
@@ -1015,6 +1033,89 @@ V.forum=()=>{
 </div></section>`;};
 
 
+/* --- Conte sua mão: modo simples (só cliques) --- */
+const RANGES_PRONTOS=[["Só premium","QQ+, AKs, AKo"],["Forte","TT+, AQs+, AKo"],["Médio","77+, ATs+, KQs, AJo+"],["Largo","22+, A2s+, K9s+, Q9s+, J9s+, T9s, 98s, ATo+, KJo+"],["Muito largo","22+, A2s+, K2s+, Q5s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o"]];
+function estadoMao(H){const n=Math.min(9,Math.max(2,+H.n||2));const st=H.players.slice(0,n).map(p=>Math.max(0,+p.stack||0));const cm=new Array(n).fill(0),fold=new Array(n).fill(false);let pot=0;
+  const sbI=n===2?0:n-2,bbI=n-1;
+  if(H.anteTipo==="todos"&&+H.ante>0)for(let i=0;i<n;i++){const a=Math.min(st[i],+H.ante);st[i]-=a;pot+=a;}
+  if(H.anteTipo==="bb"&&+H.ante>0){const a=Math.min(st[bbI],+H.ante);st[bbI]-=a;pot+=a;}
+  const post=(i,v)=>{const a=Math.min(st[i],v);st[i]-=a;cm[i]+=a;};post(sbI,.5);post(bbI,1);
+  const ordem=r=>r==="pre"?[...Array(n).keys()]:n===2?[1,0]:[sbI,bbI,...Array(n-2).keys()];
+  for(const[rua]of RP_RUAS){if(rua!=="pre"){pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);}
+    const ord=ordem(rua);let maxB=Math.max(...cm);let agiu=new Set();let pi=0;
+    for(const x of H.acts?.[rua]||[]){const i=+x.p;if(!(i>=0&&i<n)||fold[i])continue;
+      if(x.a==="fold")fold[i]=true;
+      else if(x.a==="call"){const need=Math.min(st[i],maxB-cm[i]);st[i]-=need;cm[i]+=need;}
+      else if(x.a==="allin"){cm[i]+=st[i];st[i]=0;if(cm[i]>maxB){maxB=cm[i];agiu=new Set();}}
+      else if(x.a==="bet"||x.a==="raise"){let to=+x.v||0;if(to<=maxB)to=maxB>0?maxB*2:1;const add=Math.min(st[i],to-cm[i]);st[i]-=add;cm[i]+=add;if(cm[i]>maxB){maxB=cm[i];agiu=new Set();}}
+      agiu.add(i);pi=(ord.indexOf(i)+1)%ord.length;}
+    const vivos=ord.filter(i=>!fold[i]);if(vivos.length<=1)return{fim:true,motivo:"todos desistiram",pot:pot+cm.reduce((a,b)=>a+b,0)};
+    const ativos=vivos.filter(i=>st[i]>0);
+    const fechou=ativos.length===0||(ativos.length===1&&cm[ativos[0]]>=maxB)||ativos.every(i=>agiu.has(i)&&cm[i]===maxB);
+    if(!fechou){let k=pi;for(let t=0;t<ord.length;t++){const i=ord[(k+t)%ord.length];if(!fold[i]&&st[i]>0&&!(agiu.has(i)&&cm[i]===maxB))return{rua,actor:i,toCall:Math.min(st[i],maxB-cm[i]),maxB,cm:cm.slice(),st:st.slice(),pot:pot+cm.reduce((a,b)=>a+b,0),n};}}}
+  return{fim:true,motivo:"showdown",pot};}
+function simplesAcao(a,v){const H=S.hand;const e=estadoMao(H);if(e.fim)return;H.acts[e.rua].push({p:e.actor,a,v:v||0});
+  const e2=estadoMao(H);if(!e2.fim&&e2.rua!==e.rua){const need={flop:"flop",turn:"turn",river:"river"}[e2.rua];if(!parseCards(H.board[need]).length)S.pickAlvo=need;}}
+function slotsDe(H){return{hero:parseCards(H.players[+H.hero]?.cards).slice(0,2),vil:parseCards(H.players[+H.vil]?.cards).slice(0,2),flop:parseCards(H.board.flop).slice(0,3),turn:parseCards(H.board.turn).slice(0,1),river:parseCards(H.board.river).slice(0,1)};}
+const SLOT_MAX={hero:2,vil:2,flop:3,turn:1,river:1};
+function slotSet(H,k,arr){const t=arr.join(" ");if(k==="hero")H.players[+H.hero].cards=t;else if(k==="vil")H.players[+H.vil].cards=t;else H.board[k]=t;}
+function maoSimples(){const H=S.hand||(S.hand=maoNova());const n=+H.n,pos=RP_POS[n];const sl=slotsDe(H);const usadas=new Set(Object.values(sl).flat());
+  const alvo=S.pickAlvo||"hero";const rg=parseRange(H.range);const stk=+H.players[0].stack;const igual=H.players.slice(0,n).every(p=>+p.stack===stk);
+  const chip=(on,attrs,t)=>`<button type="button" class="chip" aria-pressed="${!!on}" ${attrs}>${t}</button>`;
+  const slotH=(k,t)=>`<div class="sp-slot${alvo===k?" on":""}"><button type="button" class="sp-slot-t" data-act="sp-alvo" data-k="${k}">${t}</button><div class="sp-cs">${Array.from({length:SLOT_MAX[k]},(_,i)=>sl[k][i]?`<button type="button" class="sp-c" data-act="sp-tira" data-k="${k}" data-i="${i}" aria-label="Tirar ${sl[k][i]}">${cardHTML(sl[k][i],"sm")}</button>`:`<button type="button" class="sp-c" data-act="sp-alvo" data-k="${k}" aria-label="Escolher carta">${`<span class="cd cd-vazio sm"></span>`}</button>`).join("")}</div></div>`;
+  const e=estadoMao(H);const T=linhaTempo(maoLimpa(H),v=>Number(v.toFixed(2)).toLocaleString("pt-BR")+" bb");
+  let acoes="";
+  if(e.fim)acoes=`<p class="small" style="margin:0"><b>Ações completas</b> (${e.motivo==="todos desistiram"?"os outros desistiram":"a mão foi até o fim"}). ${e.motivo==="showdown"&&!sl.river.length?"Falta só completar o board lá em cima, se quiser.":""}</p>`;
+  else{const P=pos[e.actor];const f=x=>Math.round(x*10)/10;const pot=e.pot;let opts=[];
+    if(e.rua==="pre"){opts=e.maxB<=1?[2,2.2,2.5,3].map(x=>[x,`${String(x).replace(".",",")} bb`]):[2.5,3,4].map(x=>[f(e.maxB*x),`${String(x).replace(".",",")}x (${String(f(e.maxB*x)).replace(".",",")} bb)`]);}
+    else opts=e.maxB===0?[[.33,"1/3 do pote"],[.5,"1/2 pote"],[.75,"3/4 do pote"],[1,"Pote"]].map(([m,l])=>[f(pot*m),`${l} (${String(f(pot*m)).replace(".",",")} bb)`]):[2.5,3].map(x=>[f(e.maxB*x),`${String(x).replace(".",",")}x (${String(f(e.maxB*x)).replace(".",",")} bb)`]);
+    opts=opts.filter(([v])=>v<e.st[e.actor]+e.cm[e.actor]);const ag=e.maxB>(e.rua==="pre"?0:0)&&e.maxB>0?"raise":"bet";
+    acoes=`<div class="sp-vez"><b>Vez de ${esc(P)}${e.actor===+H.hero?" (você)":e.actor===+H.vil?" (vilão)":""}</b><span class="tiny">${{pre:"Pré-flop",flop:"Flop",turn:"Turn",river:"River"}[e.rua]} · pote ${String(f(e.pot)).replace(".",",")} bb${e.toCall>0?` · para pagar ${String(f(e.toCall)).replace(".",",")} bb`:""}</span></div>
+      <div class="acts"><button type="button" class="btn sm ghost" data-act="sp-ac" data-a="fold">Fold</button>
+      <button type="button" class="btn sm" data-act="sp-ac" data-a="${e.toCall>0?"call":"check"}">${e.toCall>0?`Pagar ${String(f(e.toCall)).replace(".",",")}`:"Check"}</button>
+      ${opts.map(([v,l])=>`<button type="button" class="btn sm ghost" data-act="sp-ac" data-a="${ag}" data-v="${v}">${e.maxB>0?"Aumentar":"Apostar"} ${l}</button>`).join("")}
+      <button type="button" class="btn sm grad" data-act="sp-ac" data-a="allin">All-in (${String(f(e.st[e.actor]+e.cm[e.actor])).replace(".",",")} bb)</button></div>
+      <div class="acts" style="align-items:end"><div class="fld" style="max-width:170px"><label for="sp-outro">Outro valor (bb)</label><input id="sp-outro" type="number" min="0" step="0.1"></div><button type="button" class="btn sm ghost" data-act="sp-outro" data-a="${ag}">${e.maxB>0?"Aumentar para":"Apostar"} esse valor</button></div>`;}
+  const log=T.steps.slice(1).filter(s=>s.rua!=="fim");
+  return `<div class="panel hb" style="gap:16px;border-color:rgba(176,38,255,.55)">
+    <div class="sp-sec"><b>1. A mesa</b>
+      <span class="tiny">Quantos jogadores</span><div class="chips">${[2,3,4,5,6,7,8,9].map(k=>chip(k===n,`data-act="sp-n" data-v="${k}"`,k)).join("")}</div>
+      <span class="tiny">Stack de todo mundo (bb)${igual?"":" · hoje estão diferentes, use o modo completo para ajustar um por um"}</span><div class="chips">${[10,15,20,25,30,40,60,100].map(k=>chip(igual&&k===stk,`data-act="sp-stk" data-v="${k}"`,k)).join("")}</div>
+      <span class="tiny">Você está em</span><div class="chips">${pos.map((p,i)=>chip(i===+H.hero,`data-act="sp-hero" data-v="${i}"`,esc(p))).join("")}</div>
+      <span class="tiny">O vilão está em</span><div class="chips">${pos.map((p,i)=>chip(i===+H.vil,`data-act="sp-vil" data-v="${i}"`,esc(p))).join("")}</div></div>
+    <div class="sp-sec"><b>2. As cartas</b><span class="tiny">Toque no espaço e depois na carta. Para tirar uma carta, toque nela.</span>
+      <div class="sp-slots">${slotH("hero","Suas cartas")}${slotH("flop","Flop")}${slotH("turn","Turn")}${slotH("river","River")}${slotH("vil","Vilão (se souber)")}</div>
+      <div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(r=>{const c=r+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div></div>
+    <div class="sp-sec"><b>3. O range que você deu ao vilão</b><div class="chips">${RANGES_PRONTOS.map(([l,r])=>chip(H.range===r,`data-act="sp-rg" data-v="${esc(r)}"`,l)).join("")}</div>
+      <details ${S.hbGrid?"open":""} data-hbgrid><summary>Ajustar no quadro${rg.size?` · ${[...rg].reduce((a,h)=>a+combosOf(h).length,0)} combinações`:""}</summary>${rangeGrid(rg)}<div class="acts" style="margin-top:8px"><button type="button" class="btn sm ghost" data-act="hb-limpar-rg">Limpar range</button></div></details></div>
+    <div class="sp-sec"><b>4. As ações</b><span class="tiny">Os blinds entram sozinhos. O site mostra de quem é a vez: é só tocar no que a pessoa fez.</span>
+      ${log.length?`<ol class="sp-log">${log.map(s=>`<li${s.who<0?' class="rua"':""}>${esc(s.txt)}</li>`).join("")}</ol>`:""}
+      ${acoes}
+      ${Object.values(H.acts).some(l=>l.length)?`<div class="acts"><button type="button" class="btn sm ghost" data-act="sp-desfaz">↶ Desfazer a última ação</button></div>`:""}</div>
+    <div class="head" style="margin-top:6px"><span class="eyebrow">Prévia</span><b>Assim a mão vai aparecer no fórum</b></div>
+    ${replayerHTML("preview",maoLimpa(H))}
+    <div class="acts"><button type="button" class="btn sm danger" data-act="hb-reset">Recomeçar a mão</button></div>
+  </div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act^=sp-]");if(!b)return;e.preventDefault();const H=S.hand||(S.hand=maoNova());const a=b.dataset.act,v=b.dataset.v;
+  const moveCartas=(de,para)=>{if(de===para)return;const c=H.players[de].cards;H.players[de].cards=H.players[para].cards;H.players[para].cards=c;};
+  if(a==="sp-n"){const nn=+v;const hc=H.players[+H.hero].cards,vc=H.players[+H.vil].cards;H.players[+H.hero].cards="";H.players[+H.vil].cards="";hbSet("n",nn);
+    const ph=RP_POS[nn].indexOf("BTN")>=0?RP_POS[nn].indexOf("BTN"):0;H.hero=Math.min(+H.hero,nn-1);H.vil=Math.min(+H.vil,nn-1);if(H.hero===H.vil){H.hero=ph;H.vil=nn-1;}
+    H.players[+H.hero].cards=hc;H.players[+H.vil].cards=vc;H.acts={pre:[],flop:[],turn:[],river:[]};}
+  else if(a==="sp-stk"){H.players.forEach(p=>p.stack=+v);}
+  else if(a==="sp-hero"){const i=+v;if(i===+H.vil){H.vil=+H.hero;}moveCartas(+H.hero,i);H.hero=i;}
+  else if(a==="sp-vil"){const i=+v;if(i===+H.hero)return;const c=H.players[+H.vil].cards;H.players[+H.vil].cards="";H.vil=i;H.players[i].cards=c;}
+  else if(a==="sp-alvo"){S.pickAlvo=b.dataset.k;}
+  else if(a==="sp-tira"){const k=b.dataset.k;const sl=slotsDe(H)[k];sl.splice(+b.dataset.i,1);slotSet(H,k,sl);S.pickAlvo=k;}
+  else if(a==="sp-carta"){const sl=slotsDe(H);let k=S.pickAlvo||"hero";if(sl[k].length>=SLOT_MAX[k]){const ord=["hero","flop","turn","river"];k=ord.find(x=>sl[x].length<SLOT_MAX[x])||k;}
+    if(sl[k].length>=SLOT_MAX[k])return;sl[k].push(b.dataset.c);slotSet(H,k,sl[k]);
+    if(sl[k].length>=SLOT_MAX[k]){const ord=k==="vil"?["vil"]:["hero","flop","turn","river"];S.pickAlvo=ord.find(x=>sl[x].length<SLOT_MAX[x])||k;}else S.pickAlvo=k;}
+  else if(a==="sp-rg"){H.range=H.range===v?"":v;}
+  else if(a==="sp-ac"){simplesAcao(b.dataset.a,+b.dataset.v||0);}
+  else if(a==="sp-outro"){const x=+$("#sp-outro")?.value;if(!(x>0))return;simplesAcao(b.dataset.a,x);}
+  else if(a==="sp-desfaz"){for(const r of ["river","turn","flop","pre"])if(H.acts[r].length){H.acts[r].pop();break;}}
+  else if(a==="sp-modo"){S.maoModo=v;}
+  if(S.rp.preview)S.rp.preview.i=999;render();});
+
 /* --- Conte sua mão --- */
 V.mao=()=>{const maos=S.perguntas.filter(q=>q.tipoPost==="mao").sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
   return `<section class="band"><div class="wrap stack">
@@ -1026,8 +1127,9 @@ V.mao=()=>{const maos=S.perguntas.filter(q=>q.tipoPost==="mao").sort((a,b)=>Stri
     <li><span class="n">3</span><div><b>Vai para o Fórum RPG</b><span>A equipe aprova e a comunidade responde.</span></div></li></ol>
   <form class="panel" data-form="pergunta" id="mao-form" style="gap:14px">
     <input type="hidden" name="tipoPost" value="mao">
-    ${!S.maoPronta?`${maoBuilder()}
-    <div class="acts"><button type="button" class="btn grad" data-act="mao-pronta">Terminei a mão: enviar para o Fórum RPG</button></div><p class="status" id="mao-st"></p>`
+    ${!S.maoPronta?`<div class="sp-modos" role="group" aria-label="Como montar a mão"><button type="button" class="sp-modo" data-act="sp-modo" data-v="simples" aria-pressed="${S.maoModo!=="completo"}"><b>Simples</b><span>Só cliques: escolha as cartas no baralho e toque em cada ação.</span></button><button type="button" class="sp-modo" data-act="sp-modo" data-v="completo" aria-pressed="${S.maoModo==="completo"}"><b>Completa</b><span>Todos os detalhes: nick e stack de cada jogador, ante, fichas e ações digitadas.</span></button></div>
+    ${S.maoModo==="completo"?maoBuilder():maoSimples()}
+    <div class="acts"><button type="button" class="btn grad" data-act="mao-pronta" style="white-space:normal;height:auto;min-height:44px;text-align:left">Terminei a mão: enviar para o Fórum RPG</button></div><p class="status" id="mao-st"></p>`
     :`<div class="head"><span class="eyebrow">Passo 2 de 2</span><h3 style="margin:0">Agora conte os detalhes da mão</h3><p class="muted small" style="margin:0">Quanto mais claro, melhores as respostas.</p></div>
     ${replayerHTML("preview",maoLimpa(S.hand||maoNova()))}
     <div class="acts"><button type="button" class="btn sm ghost" data-act="mao-editar">Voltar e editar a mão</button></div>
