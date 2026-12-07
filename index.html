@@ -251,6 +251,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .rgd-c small{position:absolute;right:1px;bottom:0;font-size:8px;opacity:.85}
 #rgd-sl{width:100%;accent-color:#b026ff}
 @media(max-width:600px){.rgd-c{font-size:8px}#rgdlg .in{padding:12px}}
+.eco{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}.eco .tile{display:grid;gap:8px;align-content:start}.eco-i{font-size:34px;line-height:1;font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
 </style>
 
 <div id="loader" role="status" aria-label="Carregando"><div class="chip"><svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg></div><p>Carregando</p></div>
@@ -385,7 +386,7 @@ async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({emai
 
 /* ---------- ajuda: "Clique aqui para entender esta aba" ---------- */
 const AJUDA={
- inicio:["Página inicial","O resumo de tudo o que a ThinktoMove oferece.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Use o menu lá em cima para ir a cada parte do site.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
+ inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Embaixo tem um quadro para cada parte do site, com um resumo. Toque para conhecer.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
  sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça o Rodrigo Dropa e a proposta da ThinktoMove.","Entenda como funcionam as reviews, os coaches, a Academy e os investimentos.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
  videos:["Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.","Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada spot.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
@@ -394,7 +395,7 @@ const AJUDA={
  enviar:["Enviar vídeo","Mande qualquer vídeo de poker para o arsenal.",["Arraste o vídeo (até 50 MB) ou cole o link do YouTube, Drive ou Vimeo.","Coach: escolha Sou coach e mande um torneio seu analisado por você.","A equipe assiste, aprova e publica na aba Vídeos. Nada aparece antes da aprovação."]],
  "team-quiz":["Team Quiz","Uma prova para descobrir o nível técnico real de cada jogador do seu time.",["O time inteiro responde ao mesmo quiz.","Você recebe a nota de cada jogador e os principais erros de cada um.","Peça o seu Team Quiz pelo formulário da página."]],
  analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o TXT do torneio na sua sala. O tutorial ensina, sala por sala.","Arraste o arquivo ou cole o texto e envie.","A equipe escolhe os melhores spots, monta um quiz e grava um vídeo comentando.","Quem tem o plano Total pode usar um dos 5 reviews do mês, com prioridade."]],
- mao:["Conte sua mão","Mostre a mão no replayer e pergunte se foi standard.",["Escolha quantos jogadores, as posições e as stacks em bb.","Coloque as suas cartas, as do vilão se souber, e o range que você deu para ele (escreva ou clique no quadro).","Coloque o flop, o turn, o river e cada ação, na ordem.","A prévia mostra a mão sendo jogada, com a equidade em cada rua. Envie e responda no Fórum RPG."]],
+ mao:["Conte sua mão","Mostre a mão no replayer e pergunte se foi standard.",["Modo Simples: escolha quantos jogadores, quantos estavam na mão, a sua posição, stack e cartas.","Para cada vilão: posição, stack e o range que você deu a ele, em % ou no seletor de mãos (como no Equilab).","Toque no que cada um fez, rua por rua. O site mostra de quem é a vez, o pote e quanto dá para aumentar.","Veja a equidade em cada rua, envie para o Fórum RPG e copie o link para os amigos.","Qualquer pessoa com conta posta. Comentar é para os planos Básico e Total."]],
  forum:["Fórum RPG","Pergunte, corrija, comente e suba de nível.",["Conte a sua mão e pergunte se foi standard.","Responda em vídeo, com link ou arquivo, e cobre em TM Money se quiser.","Vote com Gostei ou Não gostei. Cada voto sobe ou desce o nível de quem escreveu.","Cada jogador tem um nível de pensamento de 0,0 a 6,9. As respostas com mais força ficam no topo."]],
  coaches:["Coaches","Fale com coaches e peça review do seu torneio.",["Veja a foto, os resultados e o valor por review de cada coach.","Clique em um coach para ver as aulas e pedir um review.","É coach? Mostre a sua qualidade pelo formulário da página."]],
  coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça um review de torneio.","Preencha o pedido e o coach entra em contato."]],
@@ -684,7 +685,7 @@ V.inicio=()=>`
 <section class="band"><div class="wrap stack">
   <div class="hero">
     <div class="head" style="gap:18px">
-      <span class="eyebrow">ThinktoMove · Think together. Grow together.</span>
+      <span class="eyebrow">Bem-vindo ao ecossistema ThinktoMove · Think together. Grow together.</span>
       <h1>Veja a mão, pense no que deve ser feito, acerte e suba no ranking.</h1>
       <p class="sub" style="color:var(--ink);font-weight:600">Assista ao vídeo, pense na melhor jogada quando o quiz aparecer, acerte o maior número de respostas e fique no topo do ranking.</p>
       <p class="sub"><b style="color:var(--ink)">Reviews de torneios e mesas finais com quiz.</b> Analisamos o seu torneio de graça e montamos um quiz com as principais dúvidas que encontramos nele. Tem fórum de dúvidas, coaches e uma comunidade para quem quer evoluir no poker. Não tem banca para jogar? Vamos buscar investidores para te estaquear e montar um time. E você ainda pode participar das promoções dos nossos parceiros afiliados.</p>
@@ -701,18 +702,34 @@ V.inicio=()=>`
     </div>
   </div>
   ${banner("topo")}
-  <div class="head"><span class="eyebrow">Tudo em um lugar</span><h2>O que você encontra aqui</h2></div>
-  <div class="grid">
-    ${[["videos","Move do Mestre Quiz","Mesas finais comentadas com quiz, competições Move do Mestre e ranking."],
-       ["team-quiz","Team Quiz","Uma avaliação interna do seu time: descubra o nível de cada jogador e os leaks que custam caro."],
-       ["analise","Análise grátis","Mande o seu torneio. Ele pode virar o próximo vídeo."],
-       ["forum","Fórum","Pergunte sobre pré-flop, flop, turn, river, mindset e grade. Respostas em vídeo."],
-       ["coaches","Coaches","Escolha um coach, veja a biografia e o preço da análise."],
-       ["academy","Academy","Nossa comunidade no Discord. O caminho para jogar com investimento."],
-       ["investir","Shark Nest Invista","Grade de jogadores buscando investimento e investidores buscando jogadores."],
-       ["afiliados","Afiliados","Promoções das plataformas parceiras, com o seu depósito de volta."],
-       ["conta","Área de membros","Crie sua conta grátis. Quizzes e fórum a partir de R$ 20 por mês."]]
-      .map(([h,t,d])=>`<a class="panel tile" href="#${h}"><h3>${t}</h3><p class="muted small">${d}</p></a>`).join("")}
+  <div class="head"><span class="eyebrow">Bem-vindo ao ecossistema ThinktoMove</span><h2>Tudo o que você encontra aqui</h2><p class="muted" style="margin:0">Estudo, jogo, comunidade e oportunidades no poker, num lugar só. Toque em qualquer parte para conhecer.</p></div>
+  <div class="grid eco">
+    ${[["videos","🎥","Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto: o quiz aparece no vídeo, você escolhe a jogada e ganha pontos."],
+       ["analise","🔍","Análise grátis","Mande o TXT do seu torneio. A gente analisa de graça, escolhe os melhores spots e transforma em vídeo com quiz."],
+       ["team-quiz","👥","Team Quiz","Uma prova para o seu time inteiro: descubra o nível técnico real de cada jogador e os erros que custam caro."],
+       ["ranking","🏆","Ranking","Quem mais acerta nos quizzes sobe. Ranking geral e por tipo de vídeo, e prioridade na análise para os melhores."],
+       ["coaches","🎓","Coaches","Coaches com foto, resultados e preço. Veja as aulas e peça um review do seu torneio."],
+       ["mao","🃏","Conte sua mão","Monte a mão num replayer só com cliques, dê um range para cada vilão (como no Equilab), veja a equidade e compartilhe o link."],
+       ["forum","💬","Fórum RPG","Pergunte, corrija spots e responda em vídeo. Cada jogador tem um nível de 0,0 a 6,9 e as melhores respostas ficam no topo."],
+       ["review","📺","Vídeos","A biblioteca de vídeos de poker: torneios, aulas, bastidores. Mande os seus vídeos também."],
+       ["academy","🦈","Academy","A nossa comunidade no Discord, aberta até para o plano grátis: chat, revisões de mãos e quizzes."],
+       ["investir","💰","Shark Nest Invista","Invista em jogadores ou seja investido: jogadores anunciam a grade e investidores escolhem em quem apostar."],
+       ["creditos","💳","Créditos e Leilão","Compre e venda créditos das salas. O que você vende vai a leilão e você recebe o valor mais 40% do lucro."],
+       ["ferramentas","🛠️","Ferramentas","Ferramentas de poker indicadas pela equipe. Criadores de ferramentas podem se candidatar."],
+       ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro, por estado, com data, buy-in e garantido."],
+       ["afiliados","🤝","Afiliados","Jogue pelas plataformas parceiras com o nosso link e receba o valor do seu depósito de volta."],
+       ["sobre","📖","Sobre","Quem somos, quem é o Rodrigo \"Ghost\" Dropa e como tudo funciona. Fale direto com a equipe."],
+       ["conta","👤","Minha conta e planos","Crie a sua conta grátis, compre TM Money pelo PIX e assine o Básico (R$ 20) ou o Total (R$ 100)."]]
+      .map(([h,i,t,d])=>`<a class="panel tile" href="#${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="small" style="color:#c77dff;font-weight:700">Conhecer →</span></a>`).join("")}
+  </div>
+  <div class="panel" style="gap:12px">
+    <span class="eyebrow">Planos</span>
+    <div class="three">
+      <div><b>Gratuito</b><p class="muted small" style="margin:4px 0 0">Assiste aos vídeos, entra na Academy no Discord e posta as suas mãos.</p></div>
+      <div><b>Básico · R$ 20 por mês</b><p class="muted small" style="margin:4px 0 0">Quizzes, ranking, perguntas, respostas e comentários no fórum.</p></div>
+      <div><b>Total · R$ 100 por mês</b><p class="muted small" style="margin:4px 0 0">Tudo do Básico, 5 reviews dos seus torneios por mês e VIP no Discord.</p></div>
+    </div>
+    <div class="acts"><a class="btn grad" href="#conta">Criar a minha conta grátis</a></div>
   </div>
   ${banner("meio")}
 </div></section>`;
