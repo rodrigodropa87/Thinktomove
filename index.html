@@ -227,7 +227,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .sp-modo{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(10,7,16,.6);color:var(--ink);font:500 14px Barlow,system-ui,sans-serif;cursor:pointer}
 .sp-modo b{font-size:18px}.sp-modo span{color:var(--mute)}
 .sp-modo[aria-pressed=true]{border-color:#b026ff;box-shadow:0 0 16px rgba(176,38,255,.45);background:#160b22}
-.sp-sec{display:grid;gap:8px}.sp-jog{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-jog>b{font-size:15px}.sp-sec>b{font-size:17px}
+.sp-sec{display:grid;gap:8px}.sp-aum{display:grid;gap:8px;padding:12px;border:1px dashed rgba(176,38,255,.5);border-radius:12px}.sp-vez{gap:4px!important}.sp-jog{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-jog>b{font-size:15px}.sp-sec>b{font-size:17px}
 .sp-slots{display:flex;flex-wrap:wrap;gap:10px}
 .sp-slot{display:grid;gap:4px;padding:8px;border:1.5px solid var(--line);border-radius:12px}
 .sp-slot.on{border-color:#c77dff;box-shadow:0 0 12px rgba(199,125,255,.5)}
@@ -1075,6 +1075,8 @@ V.forum=()=>{
 
 
 /* --- Conte sua mão: modo simples (só cliques) --- */
+function sp_info(){const el=$("#sp-outro"),inf=$("#sp-outro-info");if(!el||!inf)return;const v=+String(el.value).replace(",",".")||0;const mb=+el.dataset.maxb,pot=+el.dataset.pot;inf.textContent=v>=+el.max?"= all-in":mb>0?`= ${String(Math.round(v/mb*10)/10).replace(".",",")}x a aposta`:`= ${Math.round(v/Math.max(pot,0.01)*100)}% do pote`;}
+document.addEventListener("input",e=>{if(e.target.id==="sp-outro")sp_info();});
 const ORD169="AA KK QQ JJ TT 99 88 AKs 77 AQs AJs AQo AKo ATs KQs AJo 66 A9s KJs ATo KTs KQo A8s A9o A7s KJo QJs K9s A8o KTo A5s A6s 55 QTs A4s A7o K8s Q9s QJo A3s A6o A2s A5o K7s K9o QTo JTs 44 A4o K6s Q8s K8o J9s K5s A3o Q9o JTo K7o K4s A2o K6o T9s Q7s J8s K3s Q8o K2s J9o Q6s 33 K5o Q5s T8s K4o J7s Q4s Q7o T9o Q3s J8o Q6o K3o J6s 98s T7s K2o 22 J5s Q2s J7o Q5o T8o 97s J4s Q4o T6s Q3o 87s 98o J3s J6o 96s T7o Q2o J2s T5s J5o T4s 86s T6o J4o 97o T3s 95s 76s J3o 87o J2o T5o 96o 85s T2s 94s 75s T4o 65s 86o 93s 84s 95o 92s 76o T3o 74s 64s 54s T2o 85o 94o 75o 83s 82s 73s 65o 93o 92o 63s 53s 84o 54o 43s 74o 64o 52s 72s 62s 83o 42s 82o 73o 53o 63o 32s 43o 72o 62o 52o 42o 32o".split(" ");
 function rangePct(pct){const alvo=pct/100*1326;const out=new Set();let n=0;for(const h of ORD169){if(n>=alvo-0.5)break;out.add(h);n+=combosOf(h).length;}return out;}
 const pctDe=set=>Math.round([...set].reduce((a,h)=>a+combosOf(h).length,0)/1326*1000)/10;
@@ -1087,17 +1089,17 @@ function estadoMao(H){const n=Math.min(9,Math.max(2,+H.n||2));const st=H.players
   const post=(i,v)=>{const a=Math.min(st[i],v);st[i]-=a;cm[i]+=a;};post(sbI,.5);post(bbI,1);
   const ordem=r=>r==="pre"?[...Array(n).keys()]:n===2?[1,0]:[sbI,bbI,...Array(n-2).keys()];
   for(const[rua]of RP_RUAS){if(rua!=="pre"){pot+=cm.reduce((a,b)=>a+b,0);cm.fill(0);}
-    const ord=ordem(rua);let maxB=Math.max(...cm);let agiu=new Set();let pi=0;
+    const ord=ordem(rua);let maxB=Math.max(...cm);let agiu=new Set();let pi=0;let inc=1;
     for(const x of H.acts?.[rua]||[]){const i=+x.p;if(!(i>=0&&i<n)||fold[i])continue;
       if(x.a==="fold")fold[i]=true;
       else if(x.a==="call"){const need=Math.min(st[i],maxB-cm[i]);st[i]-=need;cm[i]+=need;}
-      else if(x.a==="allin"){cm[i]+=st[i];st[i]=0;if(cm[i]>maxB){maxB=cm[i];agiu=new Set();}}
-      else if(x.a==="bet"||x.a==="raise"){let to=+x.v||0;if(to<=maxB)to=maxB>0?maxB*2:1;const add=Math.min(st[i],to-cm[i]);st[i]-=add;cm[i]+=add;if(cm[i]>maxB){maxB=cm[i];agiu=new Set();}}
+      else if(x.a==="allin"){cm[i]+=st[i];st[i]=0;if(cm[i]>maxB){inc=Math.max(inc,cm[i]-maxB);maxB=cm[i];agiu=new Set();}}
+      else if(x.a==="bet"||x.a==="raise"){let to=+x.v||0;if(to<=maxB)to=maxB>0?maxB*2:1;const add=Math.min(st[i],to-cm[i]);st[i]-=add;cm[i]+=add;if(cm[i]>maxB){inc=Math.max(inc,cm[i]-maxB);maxB=cm[i];agiu=new Set();}}
       agiu.add(i);pi=(ord.indexOf(i)+1)%ord.length;}
     const vivos=ord.filter(i=>!fold[i]);if(vivos.length<=1)return{fim:true,motivo:"todos desistiram",pot:pot+cm.reduce((a,b)=>a+b,0)};
     const ativos=vivos.filter(i=>st[i]>0);
     const fechou=ativos.length===0||(ativos.length===1&&cm[ativos[0]]>=maxB)||ativos.every(i=>agiu.has(i)&&cm[i]===maxB);
-    if(!fechou){let k=pi;for(let t=0;t<ord.length;t++){const i=ord[(k+t)%ord.length];if(!fold[i]&&st[i]>0&&!(agiu.has(i)&&cm[i]===maxB))return{rua,actor:i,toCall:Math.min(st[i],maxB-cm[i]),maxB,cm:cm.slice(),st:st.slice(),pot:pot+cm.reduce((a,b)=>a+b,0),n};}}}
+    if(!fechou){let k=pi;for(let t=0;t<ord.length;t++){const i=ord[(k+t)%ord.length];if(!fold[i]&&st[i]>0&&!(agiu.has(i)&&cm[i]===maxB))return{rua,actor:i,toCall:Math.min(st[i],maxB-cm[i]),maxB,minTo:Math.round((maxB+inc)*100)/100,maxTo:Math.round((st[i]+cm[i])*100)/100,cm:cm.slice(),st:st.slice(),pot:pot+cm.reduce((a,b)=>a+b,0),n};}}}
   return{fim:true,motivo:"showdown",pot};}
 function simplesAcao(a,v){const H=S.hand;const e=estadoMao(H);if(e.fim)return;H.acts[e.rua].push({p:e.actor,a,v:v||0});
   const e2=estadoMao(H);if(!e2.fim&&e2.rua!==e.rua){const need={flop:"flop",turn:"turn",river:"river"}[e2.rua];if(!parseCards(H.board[need]).length)S.pickAlvo=need;}}
@@ -1111,16 +1113,22 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
   const e=estadoMao(H);const T=linhaTempo(maoLimpa(H),v=>Number(v.toFixed(2)).toLocaleString("pt-BR")+" bb");
   let acoes="";
   if(e.fim)acoes=`<p class="small" style="margin:0"><b>Ações completas</b> (${e.motivo==="todos desistiram"?"os outros desistiram":"a mão foi até o fim"}). ${e.motivo==="showdown"&&!sl.river.length?"Falta só completar o board lá em cima, se quiser.":""}</p>`;
-  else{const P=pos[e.actor];const f=x=>Math.round(x*10)/10;const pot=e.pot;let opts=[];
-    if(e.rua==="pre"){opts=e.maxB<=1?[2,2.2,2.5,3].map(x=>[x,`${String(x).replace(".",",")} bb`]):[2.5,3,4].map(x=>[f(e.maxB*x),`${String(x).replace(".",",")}x (${String(f(e.maxB*x)).replace(".",",")} bb)`]);}
-    else opts=e.maxB===0?[[.33,"1/3 do pote"],[.5,"1/2 pote"],[.75,"3/4 do pote"],[1,"Pote"]].map(([m,l])=>[f(pot*m),`${l} (${String(f(pot*m)).replace(".",",")} bb)`]):[2.5,3].map(x=>[f(e.maxB*x),`${String(x).replace(".",",")}x (${String(f(e.maxB*x)).replace(".",",")} bb)`]);
-    opts=opts.filter(([v])=>v<e.st[e.actor]+e.cm[e.actor]);const ag=e.maxB>(e.rua==="pre"?0:0)&&e.maxB>0?"raise":"bet";
-    acoes=`<div class="sp-vez"><b>Vez de ${esc(P)}${e.actor===+H.hero?" (você)":vils.includes(e.actor)?" ("+nomeVil(H,e.actor).toLowerCase()+")":""}</b><span class="tiny">${{pre:"Pré-flop",flop:"Flop",turn:"Turn",river:"River"}[e.rua]} · pote ${String(f(e.pot)).replace(".",",")} bb${e.toCall>0?` · para pagar ${String(f(e.toCall)).replace(".",",")} bb`:""}</span></div>
-      <div class="acts"><button type="button" class="btn sm ghost" data-act="sp-ac" data-a="fold">Fold</button>
-      <button type="button" class="btn sm" data-act="sp-ac" data-a="${e.toCall>0?"call":"check"}">${e.toCall>0?`Pagar ${String(f(e.toCall)).replace(".",",")}`:"Check"}</button>
-      ${opts.map(([v,l])=>`<button type="button" class="btn sm ghost" data-act="sp-ac" data-a="${ag}" data-v="${v}">${e.maxB>0?"Aumentar":"Apostar"} ${l}</button>`).join("")}
-      <button type="button" class="btn sm grad" data-act="sp-ac" data-a="allin">All-in (${String(f(e.st[e.actor]+e.cm[e.actor])).replace(".",",")} bb)</button></div>
-      <div class="acts" style="align-items:end"><div class="fld" style="max-width:220px"><label for="sp-outro">${e.maxB>0?"Outro valor de aumento":"Outro valor de aposta"} (em bb)</label><input id="sp-outro" type="number" min="0" step="0.1" placeholder="${e.maxB>0?"Aumentar para quanto? Ex.: 7,5":"Apostar quanto? Ex.: 4"}"></div><button type="button" class="btn sm" data-act="sp-outro" data-a="${ag}">${e.maxB>0?"Aumentar para":"Apostar"} esse valor</button></div>`;}
+  else{const P=pos[e.actor];const f=x=>Math.round(x*10)/10;const bb=x=>String(f(x)).replace(".",",")+" bb";const pot=e.pot;const ag=e.maxB>0?"raise":"bet";
+    const podeAum=e.maxTo>e.maxB&&e.st[e.actor]>e.toCall;let opts=[];
+    if(e.rua==="pre"){opts=e.maxB<=1?[2,2.2,2.5,3].map(x=>[x,`${String(x).replace(".",",")}x o BB`]):[2.5,3,4].map(x=>[f(e.maxB*x),`${String(x).replace(".",",")}x a aposta`]);}
+    else opts=e.maxB===0?[[.33,"1/3 do pote"],[.5,"1/2 do pote"],[.75,"3/4 do pote"],[1,"o pote"]].map(([m,l])=>[f(pot*m),l]):[[2.5,"2,5x a aposta"],[3,"3x a aposta"],[0,"tamanho do pote"]].map(([m,l])=>[f(m?e.maxB*m:e.maxB+(pot+e.toCall)),l]);
+    opts=opts.filter(([v])=>v>=e.minTo-0.001&&v<e.maxTo);
+    const verbo=e.maxB>0?"Aumentar para":"Apostar";const sug=Math.min(e.maxTo,Math.max(e.minTo,opts[0]?.[0]||e.minTo));
+    acoes=`<div class="sp-vez"><b>Vez de ${esc(P)}${e.actor===+H.hero?" (você)":vils.includes(e.actor)?" ("+nomeVil(H,e.actor).toLowerCase()+")":""}</b>
+      <span class="small">${{pre:"Pré-flop",flop:"Flop",turn:"Turn",river:"River"}[e.rua]} · pote <b>${bb(e.pot)}</b>${e.toCall>0?` · para pagar <b>${bb(e.toCall)}</b>`:" · ninguém apostou ainda"} · stack de ${esc(P)}: <b>${bb(e.st[e.actor])}</b></span>
+      ${podeAum?`<span class="small" style="color:#e9d5ff">${e.maxB>0?"Pode aumentar":"Pode apostar"} de <b>${bb(e.minTo)}</b> até <b>${bb(e.maxTo)}</b> (all-in).</span>`:`<span class="small">Não dá para aumentar: o stack só cobre o call.</span>`}</div>
+      <div class="acts"><button type="button" class="btn sm ghost" data-act="sp-ac" data-a="fold">Fold (desistir)</button>
+      <button type="button" class="btn sm" data-act="sp-ac" data-a="${e.toCall>0?"call":"check"}">${e.toCall>0?`Pagar ${bb(e.toCall)}`:"Check (passar)"}</button>
+      <button type="button" class="btn sm grad" data-act="sp-ac" data-a="allin">All-in (${bb(e.maxTo)})</button></div>
+      ${podeAum?`<div class="sp-aum"><b class="small">${verbo}:</b><div class="acts">${opts.map(([v,l])=>`<button type="button" class="btn sm ghost" data-act="sp-ac" data-a="${ag}" data-v="${v}">${bb(v)} <span class="tiny">(${l})</span></button>`).join("")}</div>
+      <div class="acts" style="align-items:center"><span class="small">Outro valor:</span><button type="button" class="btn sm ghost" data-act="sp-mais" data-d="-0.5" aria-label="Menos meio big blind">−</button><input id="sp-outro" type="number" min="${e.minTo}" max="${e.maxTo}" step="0.1" value="${sug}" data-maxb="${e.maxB}" data-pot="${pot}" style="max-width:100px" aria-label="${verbo} quantos bb"><span class="small">bb</span><button type="button" class="btn sm ghost" data-act="sp-mais" data-d="0.5" aria-label="Mais meio big blind">+</button><button type="button" class="btn sm" data-act="sp-outro" data-a="${ag}" data-min="${e.minTo}" data-max="${e.maxTo}">${verbo} esse valor</button></div>
+      <span class="tiny" id="sp-outro-info">${e.maxB>0?`= ${String(f(sug/e.maxB)).replace(".",",")}x a aposta`:`= ${Math.round(sug/Math.max(pot,0.01)*100)}% do pote`}</span></div>`:""}`;}
+
   const log=T.steps.slice(1).filter(s=>s.rua!=="fim");
   return `<div class="panel hb" style="gap:16px;border-color:rgba(176,38,255,.55)">
     <div class="sp-sec"><b>1. A mesa</b>
@@ -1167,7 +1175,8 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act^=sp-
     if(sl[k].length>=SLOT_MAX[k]){const ord=k.startsWith("vil:")?[k]:["hero","flop","turn","river"];S.pickAlvo=ord.find(x=>sl[x].length<SLOT_MAX[x])||k;}else S.pickAlvo=k;}
   else if(a==="sp-rg"){const ra=rgAlvo(H);if(ra===undefined)return;setRange(H,ra,rangeDe(H,ra)===v?"":v);}
   else if(a==="sp-ac"){simplesAcao(b.dataset.a,+b.dataset.v||0);}
-  else if(a==="sp-outro"){const x=+$("#sp-outro")?.value;if(!(x>0))return;simplesAcao(b.dataset.a,x);}
+  else if(a==="sp-outro"){const x=+String($("#sp-outro")?.value||"").replace(",",".");const mn=+b.dataset.min,mx=+b.dataset.max;if(!(x>0))return;if(x>=mx){simplesAcao("allin",0);}else if(x<mn-0.001){toast(`O mínimo é ${String(mn).replace(".",",")} bb.`);return;}else simplesAcao(b.dataset.a,x);}
+  else if(a==="sp-mais"){const el=$("#sp-outro");if(!el)return;const v=Math.min(+el.max,Math.max(+el.min,Math.round(((+el.value||0)+ +b.dataset.d)*10)/10));el.value=v;sp_info();return;}
   else if(a==="sp-desfaz"){const env=[+H.hero,...vilsDe(H)];for(let g=0;g<60;g++){const r=["river","turn","flop","pre"].find(r=>H.acts[r].length);if(!r)break;const x=H.acts[r].pop();if(env.includes(+x.p))break;}}
   else if(a==="sp-modo"){S.maoModo=v;}
   if(S.rp.preview)S.rp.preview.i=999;render();});
