@@ -227,7 +227,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .sp-modo{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(10,7,16,.6);color:var(--ink);font:500 14px Barlow,system-ui,sans-serif;cursor:pointer}
 .sp-modo b{font-size:18px}.sp-modo span{color:var(--mute)}
 .sp-modo[aria-pressed=true]{border-color:#b026ff;box-shadow:0 0 16px rgba(176,38,255,.45);background:#160b22}
-.sp-sec{display:grid;gap:8px}.sp-cartas{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}.sp-jog,.sp-rua,.sp-aqui,.sp-aum,.sp-vez{grid-template-columns:minmax(0,1fr);min-width:0}.sp-aqui{display:grid;gap:8px;padding:10px;border-radius:12px;border:1.5px solid #c77dff;box-shadow:0 0 14px rgba(199,125,255,.35)}.sp-rua{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-aum{display:grid;gap:8px;padding:12px;border:1px dashed rgba(176,38,255,.5);border-radius:12px}.sp-vez{gap:4px!important}.sp-jog{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-jog>b{font-size:15px}.sp-sec>b{font-size:17px}
+.sp-sec{display:grid;gap:8px}.sp-jogs{display:grid;gap:10px}.sp-vezbox{border-color:#c77dff!important;box-shadow:0 0 16px rgba(199,125,255,.35)}.sp-cartas{display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}.sp-jog,.sp-rua,.sp-aqui,.sp-aum,.sp-vez{grid-template-columns:minmax(0,1fr);min-width:0}.sp-aqui{display:grid;gap:8px;padding:10px;border-radius:12px;border:1.5px solid #c77dff;box-shadow:0 0 14px rgba(199,125,255,.35)}.sp-rua{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-aum{display:grid;gap:8px;padding:12px;border:1px dashed rgba(176,38,255,.5);border-radius:12px}.sp-vez{gap:4px!important}.sp-jog{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-jog>b{font-size:15px}.sp-sec>b{font-size:17px}
 .sp-slots{display:flex;flex-wrap:wrap;gap:10px}
 .sp-slot{display:grid;gap:4px;padding:8px;border:1.5px solid var(--line);border-radius:12px}
 .sp-slot.on{border-color:#c77dff;box-shadow:0 0 12px rgba(199,125,255,.5)}
@@ -1112,7 +1112,7 @@ function estadoMao(H){const n=Math.min(9,Math.max(2,+H.n||2));const st=H.players
     const ativos=vivos.filter(i=>st[i]>0);
     const fechou=ativos.length===0||(ativos.length===1&&cm[ativos[0]]>=maxB)||ativos.every(i=>agiu.has(i)&&cm[i]===maxB);
     if(!fechou){let k=pi;for(let t=0;t<ord.length;t++){const i=ord[(k+t)%ord.length];if(!fold[i]&&st[i]>0&&!(agiu.has(i)&&cm[i]===maxB))return{rua,actor:i,toCall:Math.min(st[i],maxB-cm[i]),maxB,nr,minTo:Math.round((maxB+inc)*100)/100,maxTo:Math.round((st[i]+cm[i])*100)/100,cm:cm.slice(),st:st.slice(),pot:pot+cm.reduce((a,b)=>a+b,0),n};}}}
-  return{fim:true,motivo:"showdown",pot};}
+  return{fim:true,motivo:"showdown",pot:pot+cm.reduce((a,b)=>a+b,0)};}
 function simplesAcao(a,v){const H=S.hand;const e=estadoMao(H);if(e.fim)return;H.acts[e.rua].push({p:e.actor,a,v:v||0});
   const e2=estadoMao(H);if(!e2.fim&&e2.rua!==e.rua){const need={flop:"flop",turn:"turn",river:"river"}[e2.rua];if(!parseCards(H.board[need]).length)S.pickAlvo=need;}}
 function slotsDe(H){const o={hero:parseCards(H.players[+H.hero]?.cards).slice(0,2)};vilsDe(H).forEach(i=>o["vil:"+i]=parseCards(H.players[i]?.cards).slice(0,2));return{...o,flop:parseCards(H.board.flop).slice(0,3),turn:parseCards(H.board.turn).slice(0,1),river:parseCards(H.board.river).slice(0,1)};}
@@ -1148,20 +1148,44 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
   const NOMES={pre:"Pré-flop",flop:"Flop",turn:"Turn",river:"River"};
   const linhasDe=i=>{const L=RP_RUAS.map(([r])=>[r,T.steps.filter(x=>x.who===i&&x.rua===r).map(semPos)]).filter(([,l])=>l.length);
     return L.length?`<span class="small">${L.map(([r,l])=>`<b>${NOMES[r]}:</b> ${esc(l.join(", "))}`).join(" · ")}</span>`:`<span class="tiny">Ainda sem ação.</span>`;};
-  const ruasHTML=(()=>{let out="";const steps=T.steps;
-    const ruasVistas=RP_RUAS.map(([r])=>r).filter(r=>steps.some(x=>x.rua===r)||(!e.fim&&e.rua===r));
-    for(const r of ruasVistas){const st=steps.filter(x=>x.rua===r);const abre=r==="pre"?steps[0]:st.find(x=>x.who<0);
-      const cartasR={flop:sl.flop,turn:sl.turn,river:sl.river}[r]||[];if(!st.length&&r!=="pre"&&!cartasR.length)continue;
-      const vivos=abre?env.filter(i=>!abre.fold[i]):env;
-      const outros=st.filter(x=>x.who>=0&&!env.includes(x.who)).length;
-      const minhas=st.filter(x=>x.who>=0&&env.includes(x.who));
-      const prox0=st.length?steps[steps.indexOf(st[st.length-1])+1]:null;const prox=prox0&&(prox0.rua!=="fim"||e.fim||e.rua!==r)?prox0:null;
-      out+=`<div class="sp-rua"><div class="acts" style="align-items:center"><b>${NOMES[r]}</b>${r!=="pre"?(cartasR.length?cartasR.map((c,j)=>`<button type="button" class="sp-c" data-act="sp-tira" data-k="${r}" data-i="${j}" aria-label="Tirar ${c}" title="Toque para trocar">${cardHTML(c,"sm")}</button>`).join(""):`<span class="tiny">cartas ainda não escolhidas</span>`):""}${abre&&r!=="pre"?`<span class="tiny">pote ${bbS(abre.pot)} · ${vivos.length} na mão: ${vivos.map(i=>`${quem(i)} (${esc(pos[i])})`).join(", ")}</span>`:""}</div>
-        ${r==="pre"?`<span class="tiny">Blinds postados${outros?` · ${outros} jogador${outros>1?"es":""} fora da mão desisti${outros>1?"ram":"u"}`:""}.</span>`:outros?`<span class="tiny">${outros} desistência${outros>1?"s":""} de quem não está na mão.</span>`:""}
-        ${minhas.length?`<ol class="sp-log">${minhas.map(x=>`<li><b>${quem(x.who)} (${esc(pos[x.who])})</b> ${esc(semPos(x))}</li>`).join("")}</ol>`:""}
-        ${prox&&(prox.rua!==r)?`<span class="small" style="color:#c77dff">Fim do ${NOMES[r].toLowerCase()} · pote ${bbS(prox.pot)} · ${env.filter(i=>!prox.fold[i]).length>1?`continuam na mão: ${env.filter(i=>!prox.fold[i]).map(i=>`${quem(i)} (${esc(pos[i])})`).join(", ")}`:`só ${quem(env.find(i=>!prox.fold[i]))} ficou na mão`}</span>`:""}</div>`;}
-    if(!e.fim&&e.rua!=="pre"&&!({flop:sl.flop.length===3,turn:sl.turn.length===1,river:sl.river.length===1}[e.rua])){
-      out+=`<div class="sp-rua" style="border-color:#c77dff"><b>Que cartas bateram no ${NOMES[e.rua].toLowerCase()}?</b><span class="tiny">Toque nas cartas do baralho abaixo.</span><div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(rk=>{const c=rk+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" data-alvo="${e.rua}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div></div>`;}
+  const ruasHTML=(()=>{let out="";const steps=T.steps;const bd={flop:sl.flop,turn:sl.turn,river:sl.river};const need={flop:3,turn:1,river:1};
+    const deckRua=r=>`<div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(rk=>{const c=rk+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" data-alvo="${r}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div>`;
+    const showdown=e.fim&&e.motivo==="showdown";
+    // primeira rua sem cartas que precisa delas agora
+    const faltaRua=["flop","turn","river"].find(r=>bd[r].length<need[r]&&((!e.fim&&(e.rua===r||RP_RUAS.findIndex(x=>x[0]===e.rua)>RP_RUAS.findIndex(x=>x[0]===r)))||showdown));
+    // pré-flop: resumo
+    {const st=steps.filter(x=>x.rua==="pre");const outros=st.filter(x=>x.who>=0&&!env.includes(x.who)).length;const minhas=st.filter(x=>x.who>=0&&env.includes(x.who));
+     const fimPre=steps.find(x=>x.rua!=="pre"&&x.who<0)||(e.fim||e.rua!=="pre"?steps[steps.length-1]:null);
+     out+=`<div class="sp-rua"><b>Pré-flop</b><span class="tiny">Blinds postados${outros?` · ${outros} jogador${outros>1?"es":""} fora da mão desisti${outros>1?"ram":"u"}`:""}.</span>
+      ${minhas.length?`<ol class="sp-log">${minhas.map(x=>`<li><b>${quem(x.who)} (${esc(pos[x.who])})</b> ${esc(semPos(x))}</li>`).join("")}</ol>`:`<span class="small">Escolha a ação de cada um nas caixas lá em cima, em <b>1. A mesa</b>.</span>`}
+      ${fimPre?`<span class="small" style="color:#c77dff">Fim do pré-flop · pote ${bbS(fimPre.pot+fimPre.cm.reduce((a,b)=>a+b,0))} · ${env.filter(i=>!fimPre.fold[i]).length>1?`vão para o flop: ${env.filter(i=>!fimPre.fold[i]).map(i=>`${quem(i)} (${esc(pos[i])})`).join(", ")}`:`só ${quem(env.find(i=>!fimPre.fold[i]))} ficou na mão`}</span>`:""}</div>`;}
+    for(const r of ["flop","turn","river"]){
+      const st=steps.filter(x=>x.rua===r);const abre=st.find(x=>x.who<0);
+      const atual=!e.fim&&e.rua===r;const chegou=abre||atual||faltaRua===r;if(!chegou)continue;
+      const temCartas=bd[r].length>=need[r];
+      const vivos=abre?env.filter(i=>!abre.fold[i]):env.filter(i=>!(e.fim?steps[steps.length-1]:{fold:[]}).fold?.[i]);
+      const potIni=abre?abre.pot:e.pot;
+      const prox0=st.length?steps[steps.indexOf(st[st.length-1])+1]:null;const prox=prox0&&!atual?prox0:null;
+      let h=`<div class="sp-rua"${atual||faltaRua===r?' style="border-color:#c77dff"':""}><div class="acts" style="align-items:center"><b style="font-size:18px">${NOMES[r]}</b>${temCartas?bd[r].map((c,j)=>`<button type="button" class="sp-c" data-act="sp-tira" data-k="${r}" data-i="${j}" aria-label="Tirar ${c}" title="Toque para trocar">${cardHTML(c,"sm")}</button>`).join(""):""}<span class="tiny">pote ${bbS(potIni)} · ${vivos.length} na mão</span></div>`;
+      if(!temCartas){h+=`<b>Que carta${need[r]>1?"s":""} ${need[r]>1?"bateram":"bateu"} no ${NOMES[r].toLowerCase()}?</b><span class="tiny">Toque ${need[r]>1?`nas ${need[r]} cartas`:"na carta"} do baralho.${showdown?" A mão já foi decidida no all-in, mas o board mostra quem ganhou.":""}</span>${deckRua(r)}</div>`;out+=h;break;}
+      if(!showdown||st.some(x=>x.who>=0)){
+        h+=`<div class="sp-jogs">${vivos.map(i=>{const feitas=st.filter(x=>x.who===i).map(semPos);const stk=atual?e.st[i]:prox?prox.st[i]:(steps[steps.length-1].st[i]);const foi=prox?prox.fold[i]:(atual?false:steps[steps.length-1].fold[i]);
+          const vez=atual&&e.actor===i;
+          return `<div class="sp-jog${vez?" sp-vezbox":""}"><b>${i===+H.hero?"Você":nomeVil(H,i)} (${esc(pos[i])}) · stack ${bbS(stk)}${foi?` · <span style="color:#ff9db0">desistiu</span>`:""}</b>
+            ${feitas.length?`<span class="small"><b>${NOMES[r]}:</b> ${esc(feitas.join(", "))}</span>`:atual&&!vez?`<span class="tiny">Ainda vai agir no ${NOMES[r].toLowerCase()}.</span>`:!feitas.length&&!atual?`<span class="tiny">Sem ação nesta rua (all-in).</span>`:""}
+            ${vez?`<div class="sp-aqui"><b style="font-size:18px;color:#e9d5ff">${i===+H.hero?`O que você fez no ${NOMES[r].toLowerCase()}?`:`O que o ${nomeVil(H,i).toLowerCase()} (${esc(pos[i])}) fez no ${NOMES[r].toLowerCase()}?`}</b>${acoes}</div>`:""}</div>`;}).join("")}</div>`;}
+      if(atual)h+=`${eqDe(+H.hero)}`;
+      if(prox&&prox.rua!==r)h+=`<span class="small" style="color:#c77dff">Fim do ${NOMES[r].toLowerCase()} · pote ${bbS(prox.pot+prox.cm.reduce((a,b)=>a+b,0))} · ${env.filter(i=>!prox.fold[i]).length>1?`continuam na mão: ${env.filter(i=>!prox.fold[i]).map(i=>`${quem(i)} (${esc(pos[i])})`).join(", ")}`:`só ${quem(env.find(i=>!prox.fold[i]))} ficou na mão`}</span>`;
+      out+=h+`</div>`;}
+    // fim da mão
+    if(e.fim&&!faltaRua){const last=steps[steps.length-1];const ficaram=env.filter(i=>!last.fold[i]);
+      let res="";
+      if(ficaram.length===1)res=`<b style="font-size:18px">${quem(ficaram[0])} (${esc(pos[ficaram[0]])}) ganhou o pote de ${bbS(e.pot)}</b><span class="small">Os outros desistiram.</span>`;
+      else{const board=[...sl.flop,...sl.turn,...sl.river];const mao=i=>i===+H.hero?sl.hero:(sl["vil:"+i]||[]);const sem=ficaram.filter(i=>mao(i).length!==2);
+        if(board.length===5&&!sem.length){const sc=ficaram.map(i=>ev7([...mao(i),...board].map(cid)));const best=Math.max(...sc);const win=ficaram.filter((_,k)=>sc[k]===best);
+          res=`<b style="font-size:18px">Showdown · pote de ${bbS(e.pot)}</b><ul class="sp-log" style="list-style:none;padding:0">${ficaram.map((i,k)=>`<li><b>${quem(i)} (${esc(pos[i])})</b>: ${mao(i).map(c=>cardHTML(c,"sm")).join("")} ${CAT_NOMES[catDe(sc[k])]}${sc[k]===best?` <b style="color:#4ade80">${win.length>1?"dividiu o pote":"ganhou"}</b>`:""}</li>`).join("")}</ul>`;}
+        else res=`<b style="font-size:18px">Showdown · pote de ${bbS(e.pot)}</b><span class="small">${sem.length?`Para mostrar quem ganhou, coloque as cartas de ${sem.map(i=>quem(i)).join(" e ")} na caixa lá em cima (se você souber).`:"Complete o board para mostrar quem ganhou."}</span>`;}
+      out+=`<div class="sp-rua" style="border-color:#4ade80">${res}<span class="tiny">A mão está completa. Confira a prévia embaixo e clique em <b>Terminei a mão</b>.</span></div>`;}
     return out;})();
 
     const deckHTML=k=>`<div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(rk=>{const c=rk+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" data-alvo="${k}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div>`;
@@ -1195,7 +1219,7 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
       <span class="tiny">Quem não está na mão desiste sozinho na hora dele.</span></div>
     <div class="sp-sec"><b>2. A mão, rua por rua</b><span class="tiny">Os blinds entram sozinhos e quem não está na mão desiste sozinho. O site mostra de quem é a vez: é só tocar no que cada um fez.</span>
       ${ruasHTML}
-      ${e.fim||e.rua!=="pre"?acoes:`<p class="small" style="margin:0">Pré-flop: escolha a ação na caixa do jogador da vez, lá em cima em <b>1. A mesa</b>.</p>`}
+      
       ${Object.values(H.acts).some(l=>l.length)?`<div class="acts"><button type="button" class="btn sm ghost" data-act="sp-desfaz">↶ Desfazer a última ação</button></div>`:""}</div>
     <div class="head" style="margin-top:6px"><span class="eyebrow">Prévia</span><b>Assim a mão vai aparecer no fórum</b></div>
     ${replayerHTML("preview",maoLimpa(H))}
