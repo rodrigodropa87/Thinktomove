@@ -1122,9 +1122,9 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
     acoes=`<div class="sp-vez"><b>Vez de ${esc(P)}${e.actor===+H.hero?" (você)":vils.includes(e.actor)?" ("+nomeVil(H,e.actor).toLowerCase()+")":""}</b>
       <span class="small">${{pre:"Pré-flop",flop:"Flop",turn:"Turn",river:"River"}[e.rua]} · pote <b>${bb(e.pot)}</b>${e.toCall>0?` · para pagar <b>${bb(e.toCall)}</b>`:" · ninguém apostou ainda"} · stack de ${esc(P)}: <b>${bb(e.st[e.actor])}</b></span>
       ${podeAum?`<span class="small" style="color:#e9d5ff">${e.maxB>0?"Pode aumentar":"Pode apostar"} de <b>${bb(e.minTo)}</b> até <b>${bb(e.maxTo)}</b> (all-in).</span>`:`<span class="small">Não dá para aumentar: o stack só cobre o call.</span>`}</div>
-      <div class="acts"><button type="button" class="btn sm ghost" data-act="sp-ac" data-a="fold">Fold (desistir)</button>
-      <button type="button" class="btn sm" data-act="sp-ac" data-a="${e.toCall>0?"call":"check"}">${e.toCall>0?(e.rua==="pre"&&e.nr===0&&e.maxB<=1?`Limp (pagar ${bb(e.toCall)})`:`Pagar ${bb(e.toCall)} (call)`):"Check (passar)"}</button>
-      <button type="button" class="btn sm grad" data-act="sp-ac" data-a="allin">All-in (${bb(e.maxTo)})</button></div>
+      <div class="acts"><button type="button" class="btn sm ghost" data-act="sp-ac" data-a="fold">Fold (desistiu)</button>
+      <button type="button" class="btn sm" data-act="sp-ac" data-a="${e.toCall>0?"call":"check"}">${e.toCall>0?(e.rua==="pre"&&e.nr===0&&e.maxB<=1?`Limp (pagou ${bb(e.toCall)})`:`Call (pagou ${bb(e.toCall)})`):"Check (passou)"}</button>
+      <button type="button" class="btn sm grad" data-act="sp-ac" data-a="allin">${e.rua==="pre"?(["All-in (open shove)","3-bet all-in","4-bet all-in"][e.nr]||"All-in"):"All-in"} (${bb(e.maxTo)})</button></div>
       ${podeAum?`<div class="sp-aum"><b class="small">${verbo}:</b><div class="acts">${opts.map(([v,l])=>`<button type="button" class="btn sm ghost" data-act="sp-ac" data-a="${ag}" data-v="${v}">${bb(v)} <span class="tiny">(${l})</span></button>`).join("")}</div>
       <div class="acts" style="align-items:center"><span class="small">Outro valor:</span><button type="button" class="btn sm ghost" data-act="sp-mais" data-d="-0.5" aria-label="Menos meio big blind">−</button><input id="sp-outro" type="number" min="${e.minTo}" max="${e.maxTo}" step="0.1" value="${sug}" data-maxb="${e.maxB}" data-pot="${pot}" style="max-width:100px" aria-label="${verbo} quantos bb"><span class="small">bb</span><button type="button" class="btn sm ghost" data-act="sp-mais" data-d="0.5" aria-label="Mais meio big blind">+</button><button type="button" class="btn sm" data-act="sp-outro" data-a="${ag}" data-min="${e.minTo}" data-max="${e.maxTo}">${verbo} esse valor</button></div>
       <span class="tiny" id="sp-outro-info">${e.maxB>0?`= ${String(f(sug/e.maxB)).replace(".",",")}x a aposta`:`= ${Math.round(sug/Math.max(pot,0.01)*100)}% do pote`}</span></div>`:""}`;}
@@ -1155,7 +1155,7 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
     const deckHTML=k=>`<div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(rk=>{const c=rk+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" data-alvo="${k}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div>`;
   const cartasBox=(k,titulo,opc)=>{const cs=sl[k]||[];const aberto=(!opc&&cs.length<2)||(S.deckAberto===k&&cs.length<2);
     return `<div class="sp-cartas"><span class="tiny">${titulo}</span><div class="acts" style="align-items:center">${[0,1].map(j=>cs[j]?`<button type="button" class="sp-c" data-act="sp-tira" data-k="${k}" data-i="${j}" aria-label="Tirar ${cs[j]}">${cardHTML(cs[j])}</button>`:`<span class="cd cd-vazio"></span>`).join("")}${!aberto?`<button type="button" class="btn sm ghost" data-act="sp-deck" data-k="${k}">${cs.length?"Trocar":"Escolher"} cartas</button>`:opc?`<button type="button" class="btn sm ghost" data-act="sp-deck" data-k="">Fechar</button>`:""}</div>${aberto?deckHTML(k):""}</div>`;};
-  const preBox=(i,voce)=>{const pre=T.steps.filter(x=>x.who===i&&x.rua==="pre").map(semPos);return `${pre.length?`<span class="small"><b>Pré-flop:</b> ${esc(pre.join(", "))}</span>`:""}${!e.fim&&e.rua==="pre"?(e.actor===i?`<div class="sp-aqui"><span class="eyebrow">${voce?"É a sua vez no pré-flop: o que você fez?":"É a vez dele no pré-flop: o que ele fez?"}</span>${acoes}</div>`:!pre.length?`<span class="tiny">Ainda vai agir no pré-flop.</span>`:""):""}`;};
+  const preBox=(i,voce)=>{const pre=T.steps.filter(x=>x.who===i&&x.rua==="pre").map(semPos);return `${pre.length?`<span class="small"><b>Pré-flop:</b> ${esc(pre.join(", "))}</span>`:""}${!e.fim&&e.rua==="pre"?(e.actor===i?`<div class="sp-aqui"><b style="font-size:18px;color:#e9d5ff">${voce?"O que você fez no pré-flop?":`O que o ${nomeVil(H,i).toLowerCase()} (${esc(pos[i])}) fez no pré-flop?`}</b>${acoes}</div>`:!pre.length?`<span class="tiny">Ainda vai agir no pré-flop.</span>`:""):""}`;};
   const ult=T.steps[T.steps.length-1];
   const eqNow=(()=>{if(sl.hero.length!==2)return null;const hid=sl.hero.map(cid);const bid=[...sl.flop,...sl.turn,...sl.river].map(cid);const vivos=vils.filter(i=>!ult.fold[i]);if(!vivos.length)return null;
     const opps=vivos.map(i=>{const r=parseRangeW(rangeDe(H,i));const k2=sl["vil:"+i]||[];return{i,cards:!r.size&&k2.length===2?k2.map(cid):null,range:r.size?r:new Map(ALL169.map(h=>[h,1]))};});
@@ -1177,9 +1177,9 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.
         <div class="chips">${[5,10,15,20,25,30,40,50,75,100].map(x=>chip(Math.abs(pc-x)<1.2,`data-act="sp-pct" data-i="${vi}" data-v="${x}"`,x+"%")).join("")}</div>
         <div class="acts" style="align-items:end"><div class="fld" style="max-width:150px"><label for="sp-pc-${vi}">Outra %</label><input id="sp-pc-${vi}" type="number" min="0.5" max="100" step="0.5" placeholder="Ex.: 12"></div><button type="button" class="btn sm ghost" data-act="sp-pctx" data-i="${vi}">Usar</button><button type="button" class="btn sm grad" data-act="rg-abrir" data-v="${vi}">Abrir seletor de mãos (como no Equilab)</button></div>
         ${rangeDe(H,vi)?`<span class="tiny">Mãos: ${esc(rangeDe(H,vi).length>220?rangeDe(H,vi).slice(0,220)+"…":rangeDe(H,vi))}</span>`:""}
+        ${preBox(vi,false)}
         ${eqDe(vi)}
-        ${cartasBox("vil:"+vi,"Cartas dele (só se você souber)",true)}
-        ${preBox(vi,false)}</div>`;}).join("")}
+        ${cartasBox("vil:"+vi,"Cartas dele (só se você souber)",true)}</div>`;}).join("")}
       <span class="tiny">Quem não está na mão desiste sozinho na hora dele.</span></div>
     <div class="sp-sec"><b>2. A mão, rua por rua</b><span class="tiny">Os blinds entram sozinhos e quem não está na mão desiste sozinho. O site mostra de quem é a vez: é só tocar no que cada um fez.</span>
       ${ruasHTML}
@@ -1208,12 +1208,13 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act^=sp-
     if(sl[k].length>=SLOT_MAX[k])return;sl[k].push(b.dataset.c);slotSet(H,k,sl[k]);
     if(sl[k].length>=SLOT_MAX[k]){const ord=k.startsWith("vil:")?[k]:["hero","flop","turn","river"];S.pickAlvo=ord.find(x=>sl[x].length<SLOT_MAX[x])||k;}else S.pickAlvo=k;}
   else if(a==="sp-rg"){const ra=rgAlvo(H);if(ra===undefined)return;setRange(H,ra,rangeDe(H,ra)===v?"":v);}
-  else if(a==="sp-ac"){simplesAcao(b.dataset.a,+b.dataset.v||0);}
-  else if(a==="sp-outro"){const x=+String($("#sp-outro")?.value||"").replace(",",".");const mn=+b.dataset.min,mx=+b.dataset.max;if(!(x>0))return;if(x>=mx){simplesAcao("allin",0);}else if(x<mn-0.001){toast(`O mínimo é ${String(mn).replace(".",",")} bb.`);return;}else simplesAcao(b.dataset.a,x);}
+  else if(a==="sp-ac"){simplesAcao(b.dataset.a,+b.dataset.v||0);S.spScroll=1;}
+  else if(a==="sp-outro"){S.spScroll=1;const x=+String($("#sp-outro")?.value||"").replace(",",".");const mn=+b.dataset.min,mx=+b.dataset.max;if(!(x>0))return;if(x>=mx){simplesAcao("allin",0);}else if(x<mn-0.001){toast(`O mínimo é ${String(mn).replace(".",",")} bb.`);return;}else simplesAcao(b.dataset.a,x);}
   else if(a==="sp-mais"){const el=$("#sp-outro");if(!el)return;const v=Math.min(+el.max,Math.max(+el.min,Math.round(((+el.value||0)+ +b.dataset.d)*10)/10));el.value=v;sp_info();return;}
   else if(a==="sp-desfaz"){const env=[+H.hero,...vilsDe(H)];for(let g=0;g<60;g++){const r=["river","turn","flop","pre"].find(r=>H.acts[r].length);if(!r)break;const x=H.acts[r].pop();if(env.includes(+x.p))break;}}
   else if(a==="sp-modo"){S.maoModo=v;}
-  if(S.rp.preview)S.rp.preview.i=999;render();});
+  if(S.rp.preview)S.rp.preview.i=999;render();
+  if(S.spScroll){S.spScroll=0;setTimeout(()=>{const t=document.querySelector(".sp-aqui")||document.querySelector(".sp-rua[style*=c77dff]")||document.querySelector(".sp-vez");t?.scrollIntoView({behavior:"smooth",block:"center"});},40);}});
 
 
 /* ---------- seletor de range (estilo Equilab) ---------- */
