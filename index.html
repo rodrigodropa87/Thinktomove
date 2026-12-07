@@ -227,7 +227,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .sp-modo{display:grid;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:rgba(10,7,16,.6);color:var(--ink);font:500 14px Barlow,system-ui,sans-serif;cursor:pointer}
 .sp-modo b{font-size:18px}.sp-modo span{color:var(--mute)}
 .sp-modo[aria-pressed=true]{border-color:#b026ff;box-shadow:0 0 16px rgba(176,38,255,.45);background:#160b22}
-.sp-sec{display:grid;gap:8px}.sp-sec>b{font-size:17px}
+.sp-sec{display:grid;gap:8px}.sp-jog{display:grid;gap:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.sp-jog>b{font-size:15px}.sp-sec>b{font-size:17px}
 .sp-slots{display:flex;flex-wrap:wrap;gap:10px}
 .sp-slot{display:grid;gap:4px;padding:8px;border:1.5px solid var(--line);border-radius:12px}
 .sp-slot.on{border-color:#c77dff;box-shadow:0 0 12px rgba(199,125,255,.5)}
@@ -1055,6 +1055,10 @@ V.forum=()=>{
 
 
 /* --- Conte sua mão: modo simples (só cliques) --- */
+const ORD169="AA KK QQ JJ TT 99 88 AKs 77 AQs AJs AQo AKo ATs KQs AJo 66 A9s KJs ATo KTs KQo A8s A9o A7s KJo QJs K9s A8o KTo A5s A6s 55 QTs A4s A7o K8s Q9s QJo A3s A6o A2s A5o K7s K9o QTo JTs 44 A4o K6s Q8s K8o J9s K5s A3o Q9o JTo K7o K4s A2o K6o T9s Q7s J8s K3s Q8o K2s J9o Q6s 33 K5o Q5s T8s K4o J7s Q4s Q7o T9o Q3s J8o Q6o K3o J6s 98s T7s K2o 22 J5s Q2s J7o Q5o T8o 97s J4s Q4o T6s Q3o 87s 98o J3s J6o 96s T7o Q2o J2s T5s J5o T4s 86s T6o J4o 97o T3s 95s 76s J3o 87o J2o T5o 96o 85s T2s 94s 75s T4o 65s 86o 93s 84s 95o 92s 76o T3o 74s 64s 54s T2o 85o 94o 75o 83s 82s 73s 65o 93o 92o 63s 53s 84o 54o 43s 74o 64o 52s 72s 62s 83o 42s 82o 73o 53o 63o 32s 43o 72o 62o 52o 42o 32o".split(" ");
+function rangePct(pct){const alvo=pct/100*1326;const out=new Set();let n=0;for(const h of ORD169){if(n>=alvo-0.5)break;out.add(h);n+=combosOf(h).length;}return out;}
+const pctDe=set=>Math.round([...set].reduce((a,h)=>a+combosOf(h).length,0)/1326*1000)/10;
+function autoFold(H){const env=[+H.hero,...vilsDe(H)];for(let g=0;g<40;g++){const e=estadoMao(H);if(e.fim||env.includes(e.actor))return;H.acts[e.rua].push({p:e.actor,a:"fold",v:0});}}
 const RANGES_PRONTOS=[["Só premium","QQ+, AKs, AKo"],["Forte","TT+, AQs+, AKo"],["Médio","77+, ATs+, KQs, AJo+"],["Largo","22+, A2s+, K9s+, Q9s+, J9s+, T9s, 98s, ATo+, KJo+"],["Muito largo","22+, A2s+, K2s+, Q5s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o"]];
 function estadoMao(H){const n=Math.min(9,Math.max(2,+H.n||2));const st=H.players.slice(0,n).map(p=>Math.max(0,+p.stack||0));const cm=new Array(n).fill(0),fold=new Array(n).fill(false);let pot=0;
   const sbI=n===2?0:n-2,bbI=n-1;
@@ -1080,7 +1084,7 @@ function simplesAcao(a,v){const H=S.hand;const e=estadoMao(H);if(e.fim)return;H.
 function slotsDe(H){const o={hero:parseCards(H.players[+H.hero]?.cards).slice(0,2)};vilsDe(H).forEach(i=>o["vil:"+i]=parseCards(H.players[i]?.cards).slice(0,2));return{...o,flop:parseCards(H.board.flop).slice(0,3),turn:parseCards(H.board.turn).slice(0,1),river:parseCards(H.board.river).slice(0,1)};}
 const SLOT_MAX=new Proxy({hero:2,flop:3,turn:1,river:1},{get:(t,k)=>String(k).startsWith("vil:")?2:t[k]});
 function slotSet(H,k,arr){const t=arr.join(" ");if(k==="hero")H.players[+H.hero].cards=t;else if(k.startsWith("vil:"))H.players[+k.slice(4)].cards=t;else H.board[k]=t;}
-function maoSimples(){const H=S.hand||(S.hand=maoNova());const n=+H.n,pos=RP_POS[n];const sl=slotsDe(H);const usadas=new Set(Object.values(sl).flat());
+function maoSimples(){const H=S.hand||(S.hand=maoNova());autoFold(H);const n=+H.n,pos=RP_POS[n];const sl=slotsDe(H);const usadas=new Set(Object.values(sl).flat());
   const alvo=S.pickAlvo||"hero";const vils=vilsDe(H),ra=rgAlvo(H);const rgT=ra!==undefined?rangeDe(H,ra):"";const rg=parseRange(rgT);const stk=+H.players[0].stack;const igual=H.players.slice(0,n).every(p=>+p.stack===stk);
   const chip=(on,attrs,t)=>`<button type="button" class="chip" aria-pressed="${!!on}" ${attrs}>${t}</button>`;
   const slotH=(k,t)=>`<div class="sp-slot${alvo===k?" on":""}"><button type="button" class="sp-slot-t" data-act="sp-alvo" data-k="${k}">${t}</button><div class="sp-cs">${Array.from({length:SLOT_MAX[k]},(_,i)=>sl[k][i]?`<button type="button" class="sp-c" data-act="sp-tira" data-k="${k}" data-i="${i}" aria-label="Tirar ${sl[k][i]}">${cardHTML(sl[k][i],"sm")}</button>`:`<button type="button" class="sp-c" data-act="sp-alvo" data-k="${k}" aria-label="Escolher carta">${`<span class="cd cd-vazio sm"></span>`}</button>`).join("")}</div></div>`;
@@ -1100,15 +1104,22 @@ function maoSimples(){const H=S.hand||(S.hand=maoNova());const n=+H.n,pos=RP_POS
   const log=T.steps.slice(1).filter(s=>s.rua!=="fim");
   return `<div class="panel hb" style="gap:16px;border-color:rgba(176,38,255,.55)">
     <div class="sp-sec"><b>1. A mesa</b>
-      <span class="tiny">Quantos jogadores</span><div class="chips">${[2,3,4,5,6,7,8,9].map(k=>chip(k===n,`data-act="sp-n" data-v="${k}"`,k)).join("")}</div>
-      <span class="tiny">Stack de todo mundo (bb)${igual?"":" · hoje estão diferentes, use o modo completo para ajustar um por um"}</span><div class="chips">${[10,15,20,25,30,40,60,100].map(k=>chip(igual&&k===stk,`data-act="sp-stk" data-v="${k}"`,k)).join("")}</div>
-      <span class="tiny">Você está em</span><div class="chips">${pos.map((p,i)=>chip(i===+H.hero,`data-act="sp-hero" data-v="${i}"`,esc(p))).join("")}</div>
-      <span class="tiny">Vilões: toque em um ou mais</span><div class="chips">${pos.map((p,i)=>i===+H.hero?"":chip(vils.includes(i),`data-act="sp-vil" data-v="${i}"`,esc(p))).join("")}</div></div>
+      <span class="tiny">Quantos jogadores na mesa</span><div class="chips">${[2,3,4,5,6,7,8,9].map(k=>chip(k===n,`data-act="sp-n" data-v="${k}"`,k)).join("")}</div>
+      <span class="tiny">Quantas pessoas jogaram a mão, contando você (quem viu o flop ou entrou no pote)</span><div class="chips">${Array.from({length:Math.min(n,6)-1},(_,k)=>k+2).map(k=>chip(k===vils.length+1,`data-act="sp-qtd" data-v="${k}"`,k===2?"2 · heads-up":k+"-way")).join("")}</div>
+      <div class="sp-jog"><b>Você</b><span class="tiny">Sua posição</span><div class="chips">${pos.map((p,i)=>chip(i===+H.hero,`data-act="sp-hero" data-v="${i}"`,esc(p))).join("")}</div>
+        <div class="fld" style="max-width:200px"><label for="hb-ss-h">Seu stack (bb)</label><input id="hb-ss-h" type="number" min="0" step="0.1" data-hb="players.${+H.hero}.stack" value="${esc(H.players[+H.hero].stack)}"></div></div>
+      ${vils.map((vi,k)=>`<div class="sp-jog"><b>${nomeVil(H,vi)}</b><span class="tiny">Posição do ${nomeVil(H,vi).toLowerCase()}</span><div class="chips">${pos.map((p,i)=>i===+H.hero?"":chip(i===vi,`data-act="sp-vpos" data-k="${k}" data-v="${i}" ${vils.includes(i)&&i!==vi?"disabled":""}`,esc(p))).join("")}</div>
+        <div class="fld" style="max-width:200px"><label for="hb-ss-${vi}">Stack do ${nomeVil(H,vi).toLowerCase()} (bb)</label><input id="hb-ss-${vi}" type="number" min="0" step="0.1" data-hb="players.${vi}.stack" value="${esc(H.players[vi].stack)}"></div></div>`).join("")}
+      <span class="tiny">Quem não está na mão desiste sozinho na hora dele.</span></div>
     <div class="sp-sec"><b>2. As cartas</b><span class="tiny">Toque no espaço e depois na carta. Para tirar uma carta, toque nela.</span>
       <div class="sp-slots">${slotH("hero","Suas cartas")}${slotH("flop","Flop")}${slotH("turn","Turn")}${slotH("river","River")}${vils.map(i=>slotH("vil:"+i,`${nomeVil(H,i)} ${esc(pos[i])} (se souber)`)).join("")}</div>
       <div class="sp-deck" role="group" aria-label="Baralho">${"shdc".split("").map(su=>[..."AKQJT98765432"].map(r=>{const c=r+su;return `<button type="button" class="sp-dc" data-act="sp-carta" data-c="${c}" ${usadas.has(c)?"disabled":""} aria-label="${c}">${cardHTML(c,"sm")}</button>`;}).join("")).join("")}</div></div>
-    <div class="sp-sec"><b>3. O range que você deu ${vils.length>1?"a cada vilão":"ao vilão"}</b>${vils.length>1?`<span class="tiny">Escolha o vilão e depois o range dele.</span><div class="chips">${vils.map(i=>chip(i===ra,`data-act="hb-rgvil" data-v="${i}"`,`${nomeVil(H,i)} (${esc(pos[i])})${rangeDe(H,i)?" ✓":""}`)).join("")}</div>`:""}<div class="chips">${RANGES_PRONTOS.map(([l,r])=>chip(rgT===r,`data-act="sp-rg" data-v="${esc(r)}"`,l)).join("")}</div>
-      <details ${S.hbGrid?"open":""} data-hbgrid><summary>Ajustar no quadro${rg.size?` · ${[...rg].reduce((a,h)=>a+combosOf(h).length,0)} combinações`:""}</summary>${rangeGrid(rg)}<div class="acts" style="margin-top:8px"><button type="button" class="btn sm ghost" data-act="hb-limpar-rg">Limpar range</button></div></details></div>
+    <div class="sp-sec"><b>3. O range que você deu ${vils.length>1?"a cada vilão":"ao vilão"}</b><span class="tiny">Em porcentagem das mãos do baralho (100% = qualquer mão). Toque num valor ou digite.</span>
+      ${vils.map(vi=>{const st=parseRange(rangeDe(H,vi));const pc=st.size?pctDe(st):0;return `<div class="sp-jog"><b>${nomeVil(H,vi)} (${esc(pos[vi])})${pc?` · <span style="color:#c77dff">${String(pc).replace(".",",")}% das mãos</span>`:""}</b>
+        <div class="chips">${[5,10,15,20,25,30,40,50,75,100].map(x=>chip(Math.abs(pc-x)<1.2,`data-act="sp-pct" data-i="${vi}" data-v="${x}"`,x+"%")).join("")}</div>
+        <div class="acts" style="align-items:end"><div class="fld" style="max-width:150px"><label for="sp-pc-${vi}">Outra %</label><input id="sp-pc-${vi}" type="number" min="0.5" max="100" step="0.5" placeholder="Ex.: 12"></div><button type="button" class="btn sm ghost" data-act="sp-pctx" data-i="${vi}">Usar</button><button type="button" class="btn sm ghost" data-act="hb-rgvil" data-v="${vi}">Ajustar no quadro</button></div>
+        ${rangeDe(H,vi)?`<span class="tiny">Mãos: ${esc(rangeDe(H,vi).length>220?rangeDe(H,vi).slice(0,220)+"…":rangeDe(H,vi))}</span>`:""}</div>`;}).join("")}
+      ${vils.length?`<details ${S.hbGrid?"open":""} data-hbgrid><summary>Quadro de mãos · editando: ${nomeVil(H,ra)} (${esc(pos[ra])})${rg.size?` · ${pctDe(rg).toString().replace(".",",")}%`:""}</summary>${rangeGrid(rg)}<div class="acts" style="margin-top:8px"><button type="button" class="btn sm ghost" data-act="hb-limpar-rg">Limpar range</button></div></details>`:""}</div>
     <div class="sp-sec"><b>4. As ações</b><span class="tiny">Os blinds entram sozinhos. O site mostra de quem é a vez: é só tocar no que a pessoa fez.</span>
       ${log.length?`<ol class="sp-log">${log.map(s=>`<li${s.who<0?' class="rua"':""}>${esc(s.txt)}</li>`).join("")}</ol>`:""}
       ${acoes}
@@ -1121,7 +1132,13 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act^=sp-
   const moveCartas=(de,para)=>{if(de===para)return;const c=H.players[de].cards;H.players[de].cards=H.players[para].cards;H.players[para].cards=c;};
   if(a==="sp-n"){const nn=+v;const hc=H.players[+H.hero].cards;H.players[+H.hero].cards="";if(+H.hero>nn-1)H.hero=RP_POS[nn].findIndex(q=>q.startsWith("BTN"));H.players[+H.hero].cards=hc;hbSet("n",nn);H.acts={pre:[],flop:[],turn:[],river:[]};}
   else if(a==="sp-stk"){H.players.forEach(p=>p.stack=+v);}
-  else if(a==="sp-hero"){const i=+v;const old=+H.hero;let vs=vilsDe(H);if(vs.includes(i)){moveCartas(old,i);vs=vs.map(x=>x===i?old:x);}else moveCartas(old,i);H.hero=i;H.vils=vs.filter(x=>x!==i);if(!H.vils.length)H.vils=[i===H.n-1?0:H.n-1];syncVils(H);}
+  else if(a==="sp-qtd"){const q=+v-1;let vs=vilsDe(H);const livres=[];for(let i=+H.n-1;i>=0;i--)if(i!==+H.hero&&!vs.includes(i))livres.push(i);
+    while(vs.length<q&&livres.length)vs.push(livres.shift());vs.slice(q).forEach(i=>H.players[i].cards="");vs=vs.slice(0,q);H.vils=vs;syncVils(H);H.acts={pre:[],flop:[],turn:[],river:[]};}
+  else if(a==="sp-vpos"){const k=+b.dataset.k,i=+v;const vs=vilsDe(H);if(vs.includes(i)||i===+H.hero)return;const old=vs[k];const c=H.players[old].cards,st=H.players[old].stack;H.players[i].cards=c;H.players[old].cards="";H.players[i].stack=st;
+    if(H.ranges&&H.ranges[old]!==undefined){H.ranges[i]=H.ranges[old];delete H.ranges[old];}vs[k]=i;H.vils=vs;syncVils(H);H.acts={pre:[],flop:[],turn:[],river:[]};}
+  else if(a==="sp-pct"){const i=+b.dataset.i;setRange(H,i,rangeTxt(rangePct(+v)));}
+  else if(a==="sp-pctx"){const i=+b.dataset.i;const x=+$("#sp-pc-"+i)?.value;if(!(x>0&&x<=100))return;setRange(H,i,rangeTxt(rangePct(x)));}
+  else if(a==="sp-hero"){const i=+v;const old=+H.hero;let vs=vilsDe(H);if(vs.includes(i)){moveCartas(old,i);vs=vs.map(x=>x===i?old:x);}else moveCartas(old,i);H.hero=i;H.vils=vs.filter(x=>x!==i);if(!H.vils.length)H.vils=[i===H.n-1?0:H.n-1];syncVils(H);H.acts={pre:[],flop:[],turn:[],river:[]};}
   else if(a==="sp-vil"){const i=+v;if(i===+H.hero)return;let vs=vilsDe(H);if(vs.includes(i)){if(vs.length===1)return;vs=vs.filter(x=>x!==i);H.players[i].cards="";}else vs=[...vs,i].sort((x,y)=>x-y);H.vils=vs;syncVils(H);}
   else if(a==="sp-alvo"){S.pickAlvo=b.dataset.k;}
   else if(a==="sp-tira"){const k=b.dataset.k;const sl=slotsDe(H)[k];sl.splice(+b.dataset.i,1);slotSet(H,k,sl);S.pickAlvo=k;}
@@ -1131,7 +1148,7 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act^=sp-
   else if(a==="sp-rg"){const ra=rgAlvo(H);if(ra===undefined)return;setRange(H,ra,rangeDe(H,ra)===v?"":v);}
   else if(a==="sp-ac"){simplesAcao(b.dataset.a,+b.dataset.v||0);}
   else if(a==="sp-outro"){const x=+$("#sp-outro")?.value;if(!(x>0))return;simplesAcao(b.dataset.a,x);}
-  else if(a==="sp-desfaz"){for(const r of ["river","turn","flop","pre"])if(H.acts[r].length){H.acts[r].pop();break;}}
+  else if(a==="sp-desfaz"){const env=[+H.hero,...vilsDe(H)];for(let g=0;g<60;g++){const r=["river","turn","flop","pre"].find(r=>H.acts[r].length);if(!r)break;const x=H.acts[r].pop();if(env.includes(+x.p))break;}}
   else if(a==="sp-modo"){S.maoModo=v;}
   if(S.rp.preview)S.rp.preview.i=999;render();});
 
