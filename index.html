@@ -1424,7 +1424,7 @@ function pedidoForm(c){return `<details><summary>Pedir análise</summary><form d
 V.coaches=()=>`
 <section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Coaches e professores</span><h2>Estude com quem você escolher</h2>
-  <p class="lead">Aqui ficam os coaches e professores da ThinktoMove, com aulas gratuitas e pagas. As aulas do Rodrigo Dropa são gratuitas. Novos professores, com aulas pagas, entram em breve. Todo conteúdo é publicado pela equipe.</p></div>
+  <p class="lead">Aqui ficam os coaches e professores da ThinktoMove, com aulas gratuitas e pagas. As aulas da equipe ThinktoMove são gratuitas. Novos professores, com aulas pagas, entram em breve. Todo conteúdo é publicado pela equipe.</p></div>
   <div class="chips">${S.coaches.map(c=>`<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#coach-${esc(c.id)}">${esc(c.nome)}</a>`).join("")}</div>
   <div class="grid">${S.coaches.length?S.coaches.map(c=>{const n=S.videos.filter(v=>v.coach===c.id).length;return `<article class="panel">
     ${coachAvatar(c,80)}
