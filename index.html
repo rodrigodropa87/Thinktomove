@@ -303,7 +303,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
 <footer><div class="wrap">
   <span>© <span id="yr"></span> ThinktoMove · Think together. Grow together. · Conteúdo para maiores de 18 anos. Jogue com responsabilidade.</span>
-  <nav aria-label="Redes"><a id="ft-dc" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Discord</a> <a href="/privacidade.html">Privacidade</a> <a href="/termos.html">Termos</a><a href="https://www.youtube.com/" rel="noopener">YouTube</a><a href="https://www.instagram.com/thinktomove" rel="noopener">Instagram</a></nav>
+  <nav aria-label="Redes"><a id="ft-dc" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Discord</a> <a href="/privacidade.html">Privacidade</a> <a href="/termos.html">Termos</a> <a href="/parcerias.html">Parcerias</a> <a href="https://www.youtube.com/" rel="noopener">YouTube</a><a href="https://www.instagram.com/thinktomove" rel="noopener">Instagram</a></nav>
 </div></footer>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -1731,7 +1731,7 @@ V.mente=()=>`<section class="band"><div class="wrap stack">
   <div class="grid mente-g">${MENTE.map(([h,i,t,d])=>`<a class="panel tile" href="#${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="badge">Em breve</span></a>`).join("")}</div>
   ${menteConvite()}
 </div></section>`;
-function menteConvite(){return `<div class="panel" style="text-align:center;justify-items:center"><span class="eyebrow">Federações e clubes</span><h3>Quer fazer parte?</h3><p class="muted small" style="margin:0">Federações, clubes e professores de esportes da mente podem ter um espaço próprio na ThinktoMove, com torneios, eventos, vídeos e comunidade. Fale com a equipe.</p><div class="acts" style="justify-content:center"><a class="btn grad" href="#sobre">Falar com a equipe</a><a class="btn ghost" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Entrar na comunidade</a></div></div>`;}
+function menteConvite(){return `<div class="panel" style="text-align:center;justify-items:center"><span class="eyebrow">Federações e clubes</span><h3>Quer fazer parte?</h3><p class="muted small" style="margin:0">Federações, clubes e professores de esportes da mente podem ter um espaço próprio na ThinktoMove, com torneios, eventos, vídeos e comunidade. Fale com a equipe.</p><div class="acts" style="justify-content:center"><a class="btn grad" href="/parcerias.html">Ver como funciona a parceria</a><a class="btn ghost" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Entrar na comunidade</a></div></div>`;}
 MENTE.forEach(([h,i,t,d,l])=>{V[h]=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow"><a href="#mente" style="color:inherit">Esportes da Mente</a> · Em breve</span><h2>${i} ${t}</h2><p class="muted" style="margin:0">${d}</p></div>
   <div class="grid">
