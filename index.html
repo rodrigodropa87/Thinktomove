@@ -84,6 +84,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgb
 .flow b{display:block;font-size:18px} .flow span{color:var(--mute);font-size:15px}
 a.tile{text-decoration:none}
 a.tile:hover{border-color:rgba(255,255,255,.45)}
+/* esportes da mente */
+@media (max-width:640px){.mente-g{grid-template-columns:1fr 1fr!important;gap:10px}.mente-g .tile{padding:14px!important;gap:6px!important}.mente-g .tile p{display:none}.mente-g .eco-i{font-size:28px!important}.mente-g h3{font-size:17px!important}}
 /* pirata */
 .pirata{--ouro:#f5b82e;background:radial-gradient(60% 40% at 20% 0%,rgba(245,184,46,.18),transparent 70%),#05070f}
 .pirata .eyebrow{color:var(--ouro)}.pirata h2,.pirata h3{color:#fff}.pirata .pt{font-family:"UnifrakturCook","Pirata One",Georgia,serif;color:var(--ouro);text-shadow:0 0 24px rgba(245,184,46,.45);font-size:clamp(44px,9vw,84px);line-height:1;margin:0}
@@ -444,7 +446,7 @@ const AJUDA={
  ferramentas:["Ferramentas","Ferramentas de poker indicadas pela ThinktoMove e espaço para quem cria ferramentas.",["Jogador: veja as ferramentas aprovadas pela equipe e clique em Conhecer a ferramenta para ir ao site.","Criador de ferramenta: entre na sua conta e preencha Adicione a sua ferramenta, com o produto, o link e onde ela aparece.","Conte qual proposta de afiliado você sugere, por exemplo uma comissão por venda ou um cupom para a comunidade.","A equipe analisa, entra em contato para negociar e, quando fecha o acordo, publica a ferramenta aqui."]],
  aovivo:["Clubes ao vivo","A grade dos torneios de poker ao vivo de clubes, circuitos e home games do Brasil inteiro.",["Veja também a grade ao vivo completa no Shark Nest, no quadro do parceiro.","Cada torneio mostra a data, o horário, o clube, a cidade, o buy-in e o garantido.","Clique em Falar com o clube para se inscrever ou tirar dúvidas direto com eles.","Tem um clube, circuito ou home game e quer o seu torneio aqui? Clique em Colocar o meu clube na grade."]],
  clubesapp:["Clubes de aplicativos","Os clubes de poker online em aplicativos, como Suprema, PPPoker, X-Poker e ClubGG.",["Filtre pelo aplicativo que você joga.","Veja o ID do clube, os jogos, os horários e os benefícios.","Tem um clube? Preencha o formulário para aparecer aqui."]],
- pirata:["Elite Pirata","O home game parceiro da ThinktoMove: Poker Adventure, Ranking 2026.",["Toda quarta-feira tem Guerra: torneio free valendo pontos no ranking.","Os 6 primeiros de cada Guerra viram Sobreviventes.","Crie a sua conta no site do Elite Pirata para entrar no ranking.","Cada jogador vira um personagem, com nome e história."]],
+ pirata:["Elite Pirata","O home game parceiro da ThinktoMove: Poker Adventure, Ranking 2026.",["Toda quarta-feira tem Guerra: torneio free valendo pontos no ranking.","Os 6 primeiros de cada Guerra viram Sobreviventes.","Crie a sua conta no site da Elite Pirata para entrar no ranking.","Cada jogador vira um personagem, com nome e história."]],
  plataformas:["Plataformas internacionais","As plataformas de poker internacionais que a ThinktoMove indica.",["Veja os jogos, os depósitos e os benefícios de cada plataforma.","Crie a conta pelo link da ThinktoMove para ganhar os benefícios.","É uma plataforma? Fale com a gente em Quer se tornar um afiliado?"]],
  afiliados:["Quer se tornar um afiliado?","Jogue pelas plataformas parceiras e receba o seu depósito de volta.",["Crie a conta pelo nosso link ou QR Code.","Faça o depósito mínimo e cumpra o rollover da plataforma.","Cumpriu? A ThinktoMove devolve o valor do seu depósito."]],
  conta:["Minha conta","O seu perfil, o seu plano e a sua carteira de TM Money.",["Preencha nome, nick, Instagram, WhatsApp e a sua chave PIX.","Informe torneios e lucro para ganhar o seu nível de pensamento.","Compre TM Money pelo PIX, assine o Básico ou o Total e peça saques, pagos todo dia 25."]],
@@ -734,8 +736,8 @@ V.inicio=()=>`
       <div class="acts"><a class="btn grad" href="#conta">Criar conta grátis</a><button type="button" class="btn ghost" data-act="ir" data-alvo="eco">Conhecer as ferramentas</button></div>
     </div>
     <div class="panel" style="gap:14px">
-      <span class="eyebrow">14 ferramentas num só lugar</span>
-      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","💰 Staking"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],["afiliados","🤝 Afiliados"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
+      <span class="eyebrow">Todas as ferramentas num só lugar</span>
+      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","💰 Staking"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],["afiliados","🤝 Afiliados"],["mente","♟️ Esportes da Mente"],["pirata","🏴‍☠️ Elite Pirata"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
     </div>
   </div>
   ${banner("topo")}
@@ -1661,9 +1663,9 @@ V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
    ["Coutug.jpeg","Gustavo Couto","Admin caixa","Organização e controle. O dinheiro é o combustível do navio, e ele mantém o navio abastecido e seguro."]];
   return `<section class="band pirata"><div class="wrap stack">
   <div class="cols" style="align-items:center"><div class="stack" style="gap:14px"><span class="eyebrow">Parceiro · Home game</span><h2 class="pt">Elite Pirata</h2>
-    <p class="lead">Antes de embarcar, entenda o que torna este universo único. O Elite Pirata é mais do que um ranking: é uma jornada com história, estratégia e propósito. Aqui, cada quarta-feira é uma guerra, e cada jogador é um personagem em evolução.</p>
+    <p class="lead">Antes de embarcar, entenda o que torna este universo único. A Elite Pirata é mais do que um ranking: é uma jornada com história, estratégia e propósito. Aqui, cada quarta-feira é uma guerra, e cada jogador é um personagem em evolução.</p>
     <div class="acts"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Entrar para a tripulação</a><a class="btn ghost" href="${U}#/login" target="_blank" rel="noopener">Já tenho conta</a></div></div>
-    <div style="display:grid;place-items:center"><img class="brasao" src="${I}brasao.jpg" alt="Brasão do Elite Pirata" onerror="this.remove()"></div></div>
+    <div style="display:grid;place-items:center"><img class="brasao" src="${I}brasao.jpg" alt="Brasão da Elite Pirata" onerror="this.remove()"></div></div>
   <div class="panel"><span class="eyebrow">O que é a Elite Pirata</span><h2 style="margin:0">Um ranking de poker que vira história</h2>
     <p class="muted" style="margin:0">A Elite Pirata é um home game de poker online que junta torneio, ranking e RPG. Cada jogador vira um personagem pirata, e os resultados das mesas decidem o rumo da história da temporada, contada junto com a comunidade.</p>
     <div class="grid" style="margin-top:6px">
@@ -1691,34 +1693,34 @@ V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
     <div class="panel"><span class="eyebrow">Como tudo surgiu</span><h3>De uma planilha a um universo</h3>
       <p class="muted" style="margin:0">Tudo começou com uma ideia simples: transformar competições entre amigos em algo maior. O que antes era uma planilha hoje é um universo em expansão. Cada jogador carrega uma história, cada vitória constrói um legado, e cada quarta-feira começa uma nova guerra.</p></div>
     <div class="panel"><span class="eyebrow">O futuro do ranking</span><h3>Um ecossistema de lendas</h3>
-      <p class="muted" style="margin:0">O Elite Pirata não é apenas um ranking. É um ecossistema em que a competição encontra a narrativa, a evolução encontra a identidade e os jogadores se tornam lendas. O objetivo é expandir esse universo sem perder a essência: comunidade, criatividade e liberdade.</p></div></div>
+      <p class="muted" style="margin:0">A Elite Pirata não é apenas um ranking. É um ecossistema em que a competição encontra a narrativa, a evolução encontra a identidade e os jogadores se tornam lendas. O objetivo é expandir esse universo sem perder a essência: comunidade, criatividade e liberdade.</p></div></div>
   <div class="panel"><span class="eyebrow">Nossos valores</span><div class="grid" style="margin-top:6px">
     ${["⚖️ Justiça acima de tudo","🤝 Comunidade antes da competição","📈 Evolução constante","🗝️ Liberdade de ser quem você é"].map(v=>`<b>${v}</b>`).join("")}</div>
     <p class="small muted" style="margin:6px 0 0">Aqui não existem apenas jogadores: existem histórias sendo escritas em tempo real.</p></div>
   <div class="head"><span class="eyebrow">A tripulação</span><h2>Quem faz o Elite Pirata acontecer</h2></div>
   <div class="tm">${eq.map(([f,n,c,d])=>`<article class="panel" style="gap:8px"><img src="${I}team/${f}" alt="Foto de ${n}" loading="lazy" onerror="this.remove()"><b>${n}</b><span class="badge">${c}</span><p class="small muted" style="margin:0">${d}</p></article>`).join("")}</div>
-  <div class="panel" style="text-align:center;justify-items:center"><h3>Pronto para embarcar?</h3><p class="muted small" style="margin:0">O Elite Pirata é parceiro da ThinktoMove. Crie a sua conta no site deles e entre no ranking.</p>
+  <div class="panel" style="text-align:center;justify-items:center"><h3>Pronto para embarcar?</h3><p class="muted small" style="margin:0">A Elite Pirata é parceiro da ThinktoMove. Crie a sua conta no site deles e entre no ranking.</p>
     <div class="acts" style="justify-content:center"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Criar a minha conta</a><a class="btn ghost" href="${U}" target="_blank" rel="noopener">Visitar elitepirata.app.br</a></div></div>
 </div></section>`;};
 
 /* --- Jogos da mente --- */
 const MENTE=[["xadrez","♟️","Xadrez","Partidas comentadas que viram quiz: ache o melhor lance, como um grande mestre.","lance"],
  ["go","⚫","Go","Problemas de vida e morte, partidas comentadas e estratégia no tabuleiro 19x19.","jogada"],
- ["damas","⛀","Damas","Combinações, finais e partidas comentadas para pensar vários lances à frente.","lance"],
+ ["damas","🔴","Damas","Combinações, finais e partidas comentadas para pensar vários lances à frente.","lance"],
  ["bridge","🂡","Bridge","Leilão, carteio e defesa: mãos comentadas para jogar junto com os melhores.","jogada"],
  ["gamao","🎲","Gamão","Probabilidade, cubo e posição: decisões reais para treinar o seu jogo.","jogada"],
- ["shogi","☗","Shogi","O xadrez japonês, em que as peças capturadas voltam para o tabuleiro.","lance"],
+ ["shogi","🏯","Shogi","O xadrez japonês, em que as peças capturadas voltam para o tabuleiro.","lance"],
  ["xiangqi","🐘","Xiangqi","O xadrez chinês, com canhões, elefantes e o palácio do general.","lance"],
  ["othello","⚪","Othello","Vire as peças do adversário e domine os cantos do tabuleiro.","jogada"],
- ["domino","🁫","Dominó","Contagem de pedras, leitura do parceiro e a hora certa de fechar o jogo.","jogada"],
+ ["domino","🔲","Dominó","Contagem de pedras, leitura do parceiro e a hora certa de fechar o jogo.","jogada"],
  ["mahjong","🀄","Mahjong","Formação de mãos, descarte e leitura dos adversários.","jogada"],
  ["scrabble","🔤","Scrabble","Vocabulário e estratégia: a melhor palavra na melhor casa.","jogada"],
  ["mancala","🥣","Mancala","Um dos jogos mais antigos do mundo: semear e capturar com cálculo.","jogada"],
  ["sudoku","🔢","Sudoku e quebra-cabeças","Lógica pura, do fácil ao competitivo, para treinar a mente todo dia.","jogada"],
  ["trilha","⭕","Trilha","O clássico jogo do moinho: forme linhas de três e capture as peças do adversário.","jogada"],
  ["gomoku","✖️","Gomoku","Cinco em linha no tabuleiro de Go: ataque e defesa ao mesmo tempo.","jogada"],
- ["hex","⬡","Hex","Ligue os seus dois lados do tabuleiro antes do adversário. Pura estratégia.","jogada"],
- ["damaschinesas","✡️","Damas chinesas","Corrida de saltos pelo tabuleiro em estrela, para 2 a 6 jogadores.","jogada"],
+ ["hex","🔷","Hex","Ligue os seus dois lados do tabuleiro antes do adversário. Pura estratégia.","jogada"],
+ ["damaschinesas","⭐","Damas chinesas","Corrida de saltos pelo tabuleiro em estrela, para 2 a 6 jogadores.","jogada"],
  ["ludo","🎯","Ludo","Dado, corrida e escolhas: qual peça mexer e quando capturar.","jogada"],
  ["batalhanaval","🚢","Batalha naval","Dedução e probabilidade para achar a frota escondida do adversário.","jogada"],
  ["truco","🃏","Truco","Blefe, leitura do parceiro e a hora certa de pedir truco.","jogada"],
@@ -1726,7 +1728,7 @@ const MENTE=[["xadrez","♟️","Xadrez","Partidas comentadas que viram quiz: ac
  ["cubo","🧊","Cubo mágico","Algoritmos, memória e velocidade, do primeiro resolver ao speedcubing.","jogada"]];
 V.mente=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">ThinktoMove · Esportes da Mente</span><h2>Esportes da Mente</h2><p class="muted" style="margin:0">A ThinktoMove é principalmente poker, mas o pensamento estratégico vai além. Aqui ficam os jogos de tabuleiro e de estratégia, com vídeos, quizzes e material de estudo, em parceria com federações e clubes.</p></div>
-  <div class="grid">${MENTE.map(([h,i,t,d])=>`<a class="panel tile" href="#${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="badge">Em breve</span></a>`).join("")}</div>
+  <div class="grid mente-g">${MENTE.map(([h,i,t,d])=>`<a class="panel tile" href="#${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="badge">Em breve</span></a>`).join("")}</div>
   ${menteConvite()}
 </div></section>`;
 function menteConvite(){return `<div class="panel" style="text-align:center;justify-items:center"><span class="eyebrow">Federações e clubes</span><h3>Quer fazer parte?</h3><p class="muted small" style="margin:0">Federações, clubes e professores de esportes da mente podem ter um espaço próprio na ThinktoMove, com torneios, eventos, vídeos e comunidade. Fale com a equipe.</p><div class="acts" style="justify-content:center"><a class="btn grad" href="#sobre">Falar com a equipe</a><a class="btn ghost" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Entrar na comunidade</a></div></div>`;}
