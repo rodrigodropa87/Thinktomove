@@ -1620,7 +1620,7 @@ const UFS=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA"
 const hojeISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const diaBR=iso=>{try{const[y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});}catch{return iso;}};
 V.aovivo=()=>{const uf="";const hoje=hojeISO();
-  const L=(S.aovivo||[]).filter(t=>(t.ate||t.data)>=hoje&&(!uf||t.uf===uf)).sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")));
+  const L=(S.aovivo||[]).filter(t=>(!t.modalidade||t.modalidade==="Poker")&&(t.ate||t.data)>=hoje&&(!uf||t.uf===uf)).sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")));
   const ufs=[...new Set((S.aovivo||[]).map(t=>t.uf).filter(Boolean))].sort();
   const dias={};L.forEach(t=>{(dias[t.data]=dias[t.data]||[]).push(t);});
   const card=t=>`<article class="panel" style="gap:8px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:18px">${esc(t.torneio)}</b>${t.hora?`<span class="badge">${esc(t.hora)}</span>`:""}</div>
@@ -1731,6 +1731,26 @@ V.mente=()=>`<section class="band"><div class="wrap stack">
   <div class="grid mente-g">${MENTE.map(([h,i,t,d])=>`<a class="panel tile" href="#${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="badge">Em breve</span></a>`).join("")}</div>
   ${menteConvite()}
 </div></section>`;
+const MENTE_LINKS={Xadrez:[["Calendário da CBX","https://www.cbx.org.br/torneios"],["Torneios do Brasil no Chess-Results","https://chess-results.com/fed.aspx?lan=10&fed=BRA"]]};
+function menteGrade(t){const hoje=hojeISO();
+  const L=(S.aovivo||[]).filter(x=>x.modalidade===t&&(x.ate||x.data)>=hoje).sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")));
+  const card=x=>`<article class="panel" style="gap:8px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b style="font-size:18px">${esc(x.torneio)}</b><span class="badge">${esc(diaBR(x.data))}${x.hora?" · "+esc(x.hora):""}</span></div>
+    <span class="muted small">${esc(x.clube)} · ${esc(x.cidade||"")}${x.uf?" / "+esc(x.uf):""}${x.ate&&x.ate!==x.data?` · até ${esc(diaBR(x.ate))}`:""}</span>
+    ${x.buyin?`<span class="small">Inscrição: <b>${esc(x.buyin)}</b></span>`:""}${x.obs?`<p class="small muted" style="margin:0;white-space:pre-line">${esc(x.obs)}</p>`:""}
+    ${safeUrl(x.link)?`<div class="acts"><a class="btn sm grad" href="${esc(safeUrl(x.link))}" target="_blank" rel="noopener">Inscrição e informações</a></div>`:""}</article>`;
+  const links=(MENTE_LINKS[t]||[]).map(([n,u])=>`<a class="btn sm ghost" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
+  return `<div class="head" style="margin-top:10px"><span class="eyebrow">Grade de torneios</span><h2>Torneios de ${esc(t)} no Brasil</h2><p class="muted" style="margin:0">Todos os torneios de ${esc(t.toLowerCase()==="go"?"Go":t.toLowerCase())} do país num lugar só, enviados por federações, clubes e organizadores.</p>${links?`<div class="acts">${links}</div>`:""}</div>
+  ${L.length?`<div class="grid">${L.map(card).join("")}</div>`:`<div class="empty">A grade de ${esc(t)} começa aqui. Organiza um torneio? Mande abaixo.</div>`}
+  <form class="panel" data-form="torneio-mente"><h3>Coloque o seu torneio na grade</h3><input type="hidden" name="modalidade" value="${esc(t)}">
+    <p class="small muted" style="margin:0">Federações, clubes e organizadores: mandem o torneio. A equipe ThinktoMove confere e publica.</p>
+    <div class="two"><div class="fld"><label>Nome do torneio</label><input name="torneio" required maxlength="120"></div>
+    <div class="fld"><label>Organizador (federação, clube...)</label><input name="organizador" required maxlength="100"></div></div>
+    <div class="two"><div class="fld"><label>Cidade e estado</label><input name="cidade" required maxlength="100" placeholder="Ex.: Curitiba / PR, ou Online"></div>
+    <div class="fld"><label>Datas</label><input name="datas" required maxlength="80" placeholder="Ex.: 20 e 21/12"></div></div>
+    <div class="two"><div class="fld"><label>Inscrição e ritmo</label><input name="inscricao" maxlength="120" placeholder="Ex.: R$ 80 · rápido 15+10 · vale rating"></div>
+    <div class="fld"><label>Link de inscrição ou regulamento</label><input name="link" maxlength="300" placeholder="https://..."></div></div>
+    <div class="fld"><label>Contato (WhatsApp ou e-mail)</label><input name="contato" required maxlength="120"></div>
+    <button class="btn grad" type="submit" style="justify-self:start">Enviar para a grade</button><p class="status small muted" style="margin:0"></p></form>`;}
 function menteConvite(){return `<div class="panel" style="text-align:center;justify-items:center"><span class="eyebrow">Federações e clubes</span><h3>Quer fazer parte?</h3><p class="muted small" style="margin:0">Federações, clubes e professores de esportes da mente podem ter um espaço próprio na ThinktoMove, com torneios, eventos, vídeos e comunidade. Fale com a equipe.</p><div class="acts" style="justify-content:center"><a class="btn grad" href="/parcerias.html">Ver como funciona a parceria</a><a class="btn ghost" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Entrar na comunidade</a></div></div>`;}
 MENTE.forEach(([h,i,t,d,l])=>{V[h]=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow"><a href="#mente" style="color:inherit">Esportes da Mente</a> · Em breve</span><h2>${i} ${t}</h2><p class="muted" style="margin:0">${d}</p></div>
@@ -1739,6 +1759,7 @@ MENTE.forEach(([h,i,t,d,l])=>{V[h]=()=>`<section class="band"><div class="wrap s
     <div class="panel"><h3>🧩 Quiz</h3><p class="muted small" style="margin:0">O vídeo para, você escolhe a melhor ${l}, acerta e sobe no ranking. Como no Move do Mestre Quiz.</p></div>
     <div class="panel"><h3>📚 Estudo</h3><p class="muted small" style="margin:0">Material para evoluir: fundamentos, exercícios e conteúdo dos parceiros.</p></div>
     <div class="panel"><h3>🤝 Comunidade</h3><p class="muted small" style="margin:0">Jogadores trocando ideias, estudando juntos e divulgando torneios e eventos.</p></div></div>
+  ${menteGrade(t)}
   ${menteConvite()}
 </div></section>`;});
 
@@ -2041,7 +2062,7 @@ function meuPainel(){const c=S.conta;const pl=PLANOS[planoDe(c)];const saldo=sal
 
 /* --- Painel --- */
 const APROVA={comentario:"Aprovar comentário",resposta:"Aprovar resposta",pergunta:"Aprovar pergunta",grade:"Aprovar anúncio","grade-remover":"Remover anúncio"};
-const TIPO_INBOX={comentario:"Comentário numa mão",video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"Anúncio no Shark Nest","grade-remover":"Remover anúncio do Shark Nest",torneio:"Torneio para análise",resposta:"Resposta do fórum",team:"Team Quiz",contato:"Fale comigo (Academy)","coach-pedido":"Pedido de análise com coach","coach-candidato":"Quero ser coach",academy:"Candidatura Academy",investimento:"Quero investir",plataforma:"Proposta de plataforma","clube-aovivo":"Clube ao vivo para o Shark Nest","clube-app":"Clube de aplicativo"};
+const TIPO_INBOX={comentario:"Comentário numa mão",video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"Anúncio no Shark Nest","grade-remover":"Remover anúncio do Shark Nest",torneio:"Torneio para análise",resposta:"Resposta do fórum",team:"Team Quiz",contato:"Fale comigo (Academy)","coach-pedido":"Pedido de análise com coach","coach-candidato":"Quero ser coach",academy:"Candidatura Academy",investimento:"Quero investir",plataforma:"Proposta de plataforma","clube-aovivo":"Clube ao vivo para o Shark Nest","clube-app":"Clube de aplicativo","torneio-mente":"Torneio de esporte da mente para a grade"};
 const LABELS={linkDireto:"Link direto do clube",app:"Aplicativo",idClube:"ID do clube",liga:"Liga",jogos:"Jogos",horarios:"Horários",beneficios:"Benefícios",tipoLocal:"Tipo",cidade:"Cidade",endereco:"Endereço",dias:"Dias",horario:"Horário",torneios:"Torneios",coachAnalise:"Coach",reviewTotal:"Review do plano Total",resultados:"Resultados",qualidades:"Como agrega e ensina",foto:"Foto",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
 V.painel=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
@@ -2120,6 +2141,7 @@ V.painel=()=>{
         <div class="acts">${l.status==="pago"?`<button class="btn sm" type="button" data-leilao-adm="entregue" data-id="${esc(l.id)}">Já depositei</button>`:""}${l.status==="aguardando_pagamento"&&new Date(l.pagar_ate)<new Date()?`<button class="btn sm ghost" type="button" data-leilao-adm="reabrir" data-id="${esc(l.id)}">Prazo acabou: reabrir lote</button>`:""}${["aberto","aguardando_pagamento","pago"].includes(l.status)?`<button class="btn sm danger" type="button" data-leilao-adm="cancelar" data-id="${esc(l.id)}">Cancelar${l.status==="pago"?" e devolver":""}</button>`:""}</div></div>`).join("")}</div>`;
   } else if(S.painelTab==="aovivo"){const T=(S.aovivo||[]).slice().sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")));
     body=`<form class="panel" data-form="adm-aov"><h3>Adicionar torneio à grade ao vivo</h3>
+      <div class="fld"><label for="av-m">Modalidade</label><select id="av-m" name="modalidade">${["Poker",...MENTE.map(m=>m[2])].map(m=>`<option>${m}</option>`).join("")}</select></div>
       <div class="two"><div class="fld"><label for="av-c">Clube ou circuito</label><input id="av-c" name="clube" required maxlength="80" placeholder="H2 Club"></div>
       <div class="fld"><label for="av-t">Nome do torneio</label><input id="av-t" name="torneio" required maxlength="120" placeholder="Main Event 200K GTD"></div></div>
       <div class="two"><div class="fld"><label for="av-ci">Cidade</label><input id="av-ci" name="cidade" required maxlength="60"></div>
@@ -2132,7 +2154,7 @@ V.painel=()=>{
       <div class="fld"><label for="av-l">Link para falar com o clube</label><input id="av-l" name="link" type="url" placeholder="https://wa.me/55... ou Instagram"></div></div>
       <div class="fld"><label for="av-o">Observações</label><textarea id="av-o" name="obs" maxlength="800" placeholder="Rebuy, add-on, satélites, endereço..."></textarea></div>
       <button class="btn" type="submit" style="justify-self:start">Adicionar à grade</button><p class="status"></p></form>
-      <div class="stack" style="gap:10px">${T.map(t=>`<div class="li"><b>${esc(t.data)} ${esc(t.hora||"")} · ${esc(t.torneio)}</b><span class="tiny">${esc(t.clube)} · ${esc(t.cidade)}/${esc(t.uf)} · ${esc(t.buyin||"")} · ${esc(t.garantido||"")}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="aovivo" data-id="${esc(t.id)}">Apagar</button></div></div>`).join("")||'<p class="muted small" style="margin:0">Nenhum torneio na grade ainda.</p>'}</div>`;
+      <div class="stack" style="gap:10px">${T.map(t=>`<div class="li"><b>${esc(t.data)} ${esc(t.hora||"")} · ${t.modalidade&&t.modalidade!=="Poker"?esc(t.modalidade)+" · ":""}${esc(t.torneio)}</b><span class="tiny">${esc(t.clube)} · ${esc(t.cidade)}/${esc(t.uf)} · ${esc(t.buyin||"")} · ${esc(t.garantido||"")}</span><div class="acts"><button class="btn sm danger" data-act="adm-del" data-col="aovivo" data-id="${esc(t.id)}">Apagar</button></div></div>`).join("")||'<p class="muted small" style="margin:0">Nenhum torneio na grade ainda.</p>'}</div>`;
   } else if(S.painelTab==="plataformasint"){
     body=`<form class="panel" data-form="adm-pint"><h3>Adicionar plataforma internacional</h3>
       <div class="two"><div class="fld"><label for="pi-n">Nome da plataforma</label><input id="pi-n" name="nome" required maxlength="80"></div>
@@ -2378,9 +2400,9 @@ document.addEventListener("submit",async e=>{
         d.instagram="@"+String(d.instagram||"").replace(/^@+/,"");
         await sendInbox("torneio",{...d,texto:txt.slice(0,LIM),cortado,arquivos});S.txtFiles=[];live().reset();const fn=$("#t-fname");if(fn)fn.textContent=txtLabel();
         say("Recebemos o seu torneio. Quando o vídeo sair, a gente te avisa.");break;}
-      case "contato": case "team": case "academy": case "plataforma": case "coach-candidato": case "clube-aovivo": case "clube-app":
+      case "contato": case "team": case "academy": case "plataforma": case "coach-candidato": case "clube-aovivo": case "clube-app": case "torneio-mente":
         if(kind==="coach-candidato"){const fe=f.querySelector("input[type=file]");if(fe?.files?.[0]&&S.assets){try{d.foto=(await S.assets.upload(fe.files[0])).url;}catch{}}}
-        await sendInbox(kind,d);live().reset();say({team:"Pedido recebido. A equipe vai falar com você.",plataforma:"Proposta recebida. Respondemos em breve.",academy:"Candidatura recebida. Nos vemos no Discord.","clube-aovivo":"Recebemos! A equipe confere e manda para o Shark Nest colocar na grade.","clube-app":"Recebemos! A equipe confere e coloca o seu clube na página."}[kind]||"Mensagem enviada.");break;
+        await sendInbox(kind,d);live().reset();say({team:"Pedido recebido. A equipe vai falar com você.",plataforma:"Proposta recebida. Respondemos em breve.",academy:"Candidatura recebida. Nos vemos no Discord.","clube-aovivo":"Recebemos! A equipe confere e manda para o Shark Nest colocar na grade.","clube-app":"Recebemos! A equipe confere e coloca o seu clube na página.","torneio-mente":"Recebemos! A equipe confere e coloca o seu torneio na grade."}[kind]||"Mensagem enviada.");break;
       case "coach-pedido": await sendInbox(kind,{...d,coach:f.dataset.coach});live().reset();say("Pedido enviado. A equipe faz a ponte com o coach.");break;
       case "resposta": { if(!podeQuiz()){say(semPlanoForum);break;} const q=S.perguntas.find(x=>x.id===f.dataset.id);
         { const fe=f.querySelector("input[type=file]");const file=fe?.files?.[0];
