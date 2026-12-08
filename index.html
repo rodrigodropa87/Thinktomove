@@ -286,6 +286,8 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#academy">Academy</a>
     <a href="#investir">Shark Nest</a>
     <a href="#pirata">Elite Pirata</a>
+    <a href="#mente">Jogos da mente</a>
+    <a href="#xadrez">Xadrez</a>
     <a href="#creditos">Créditos e Leilão</a>
     <a href="#ferramentas">Ferramentas</a>
     <a href="#aovivo">Clubes ao vivo</a>
@@ -401,6 +403,12 @@ async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({emai
 /* ---------- ajuda: "Clique aqui para entender esta aba" ---------- */
 const AJUDA={
  inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove: principalmente poker, com jogos da mente e parcerias com os esportes da mente.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Embaixo tem um quadro para cada parte do site, com um resumo. Toque para conhecer.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
+ mente:["Jogos da mente","Os esportes da mente na ThinktoMove: xadrez, Go, damas, bridge e gamão.",["Escolha uma modalidade para ver o que vem por aí.","Cada uma vai ter vídeos, quizzes de lances, material de estudo e comunidade.","Federações e clubes podem pedir para fazer parte."]],
+ xadrez:["Xadrez","O espaço do xadrez na ThinktoMove.",["Em breve: partidas comentadas que viram quiz, aulas e estudo.","Ache o melhor lance, acerte e suba no ranking.","Federações e clubes de xadrez podem pedir para fazer parte."]],
+ go:["Go","O espaço do Go na ThinktoMove.",["Em breve: vídeos, problemas para resolver e estudo.","Federações e clubes de Go podem pedir para fazer parte."]],
+ damas:["Damas","O espaço das damas na ThinktoMove.",["Em breve: vídeos, quizzes de lances e estudo.","Federações e clubes de damas podem pedir para fazer parte."]],
+ bridge:["Bridge","O espaço do bridge na ThinktoMove.",["Em breve: vídeos, quizzes de mãos e estudo.","Federações e clubes de bridge podem pedir para fazer parte."]],
+ gamao:["Gamão","O espaço do gamão na ThinktoMove.",["Em breve: vídeos, quizzes de jogadas e estudo.","Federações e clubes de gamão podem pedir para fazer parte."]],
  sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça a equipe e a proposta da ThinktoMove.","Entenda como funcionam as reviews, os coaches, a Academy e os investimentos.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
  videos:["Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.","Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada spot.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
@@ -732,6 +740,7 @@ V.inicio=()=>`
        ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro: clubes, circuitos e home games, com data, buy-in e garantido."],
        ["clubesapp","📱","Clubes de aplicativos","Os clubes de poker em aplicativos como Suprema, PPPoker, X-Poker e ClubGG, com ID, jogos, horários e benefícios."],
        ["pirata","🏴‍☠️","Elite Pirata","Poker Adventure · Ranking 2026: uma Guerra toda quarta-feira."],
+       ["mente","🧠","Jogos da mente","Xadrez, Go, damas, bridge e gamão: vídeos, quizzes e estudo dos esportes da mente. Em breve."],
        ["plataformas","🌎","Plataformas internacionais","As plataformas de poker internacionais indicadas pela ThinktoMove, com jogos, depósitos e benefícios."],
        ["afiliados","🤝","Quer se tornar um afiliado?","Jogue pelas plataformas parceiras com o nosso link e receba o valor do seu depósito de volta."],
        ["sobre","📖","Sobre","Quem somos e como tudo funciona. Fale direto com a equipe."],
@@ -1675,6 +1684,28 @@ V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
   <div class="panel" style="text-align:center;justify-items:center"><h3>Pronto para embarcar?</h3><p class="muted small" style="margin:0">O Elite Pirata é parceiro da ThinktoMove. Crie a sua conta no site deles e entre no ranking.</p>
     <div class="acts" style="justify-content:center"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Criar a minha conta</a><a class="btn ghost" href="${U}" target="_blank" rel="noopener">Visitar elitepirata.app.br</a></div></div>
 </div></section>`;};
+
+/* --- Jogos da mente --- */
+const MENTE=[["xadrez","♟️","Xadrez","Partidas comentadas que viram quiz: ache o melhor lance, como um grande mestre.","lance"],
+ ["go","⚫","Go","Problemas de vida e morte, partidas comentadas e estratégia no tabuleiro 19x19.","jogada"],
+ ["damas","⛀","Damas","Combinações, finais e partidas comentadas para pensar vários lances à frente.","lance"],
+ ["bridge","🂡","Bridge","Leilão, carteio e defesa: mãos comentadas para jogar junto com os melhores.","jogada"],
+ ["gamao","🎲","Gamão","Probabilidade, cubo e posição: decisões reais para treinar o seu jogo.","jogada"]];
+V.mente=()=>`<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">ThinktoMove · Jogos da mente</span><h2>Os esportes da mente</h2><p class="muted" style="margin:0">A ThinktoMove é principalmente poker, mas o pensamento estratégico vai além. Aqui vão ficar os outros esportes da mente, com vídeos, quizzes e material de estudo, em parceria com federações e clubes.</p></div>
+  <div class="grid">${MENTE.map(([h,i,t,d])=>`<a class="panel tile" href="#${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="badge">Em breve</span></a>`).join("")}</div>
+  ${menteConvite()}
+</div></section>`;
+function menteConvite(){return `<div class="panel" style="text-align:center;justify-items:center"><span class="eyebrow">Federações e clubes</span><h3>Quer fazer parte?</h3><p class="muted small" style="margin:0">Federações, clubes e professores de esportes da mente podem ter um espaço próprio na ThinktoMove, com torneios, eventos, vídeos e comunidade. Fale com a equipe.</p><div class="acts" style="justify-content:center"><a class="btn grad" href="#sobre">Falar com a equipe</a><a class="btn ghost" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Entrar na comunidade</a></div></div>`;}
+MENTE.forEach(([h,i,t,d,l])=>{V[h]=()=>`<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow"><a href="#mente" style="color:inherit">Jogos da mente</a> · Em breve</span><h2>${i} ${t}</h2><p class="muted" style="margin:0">${d}</p></div>
+  <div class="grid">
+    <div class="panel"><h3>🎥 Vídeos e aulas</h3><p class="muted small" style="margin:0">Partidas comentadas, aulas e análises para estudar ${t.toLowerCase()==="go"?"Go":t.toLowerCase()}.</p></div>
+    <div class="panel"><h3>🧩 Quiz</h3><p class="muted small" style="margin:0">O vídeo para, você escolhe a melhor ${l}, acerta e sobe no ranking. Como no Move do Mestre Quiz.</p></div>
+    <div class="panel"><h3>📚 Estudo</h3><p class="muted small" style="margin:0">Material para evoluir: fundamentos, exercícios e conteúdo dos parceiros.</p></div>
+    <div class="panel"><h3>🤝 Comunidade</h3><p class="muted small" style="margin:0">Jogadores trocando ideias, estudando juntos e divulgando torneios e eventos.</p></div></div>
+  ${menteConvite()}
+</div></section>`;});
 
 /* --- Plataformas internacionais --- */
 V.plataformas=()=>{const L=(S.plataformasint||[]).slice().sort((a,b)=>(+b.destaque||0)-(+a.destaque||0)||String(a.nome).localeCompare(String(b.nome)));
