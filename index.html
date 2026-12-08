@@ -391,7 +391,7 @@ async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({emai
 /* ---------- ajuda: "Clique aqui para entender esta aba" ---------- */
 const AJUDA={
  inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Embaixo tem um quadro para cada parte do site, com um resumo. Toque para conhecer.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
- sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça o Rodrigo Dropa e a proposta da ThinktoMove.","Entenda como funcionam as reviews, os coaches, a Academy e os investimentos.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
+ sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça a equipe e a proposta da ThinktoMove.","Entenda como funcionam as reviews, os coaches, a Academy e os investimentos.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
  videos:["Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.","Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada spot.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
  ranking:["Ranking","A classificação de quem mais acerta nos quizzes.",["Os pontos vêm dos quizzes do Move do Mestre Quiz.","Dá para ver o ranking geral e por tipo de vídeo.","Só entra no ranking quem tem o plano Básico ou Total."]],
@@ -1978,7 +1978,7 @@ V.painel=()=>{
     <p class="note">Nesta prévia, os valores são lançados à mão pela equipe. No site publicado, as vendas de respostas, análises e comissões de afiliado entram no saldo sozinhas, e os pagamentos podem sair por PIX automático.</p>`;
   } else if(S.painelTab==="equipe"){
     body=`<div class="cols"><div class="panel"><h3>Quem pode fazer o quê</h3>
-      <div class="li"><b>Dono</b><span class="small muted">Você, Rodrigo Dropa. Faz tudo e decide quem é administrador.</span></div>
+      <div class="li"><b>Dono</b><span class="small muted">Você. Faz tudo e decide quem é administrador.</span></div>
       <div class="li"><b>Administradores</b><span class="small muted">Pessoas que você autorizar. Publicam vídeos, aulas, coaches, promoções e banners, e aprovam o que os membros enviam.</span></div>
       <div class="li"><b>Membros</b><span class="small muted">Todo mundo que cria conta. Fazem os quizzes e entram no ranking. Perguntas, respostas do fórum e anúncios no Shark Nest só aparecem depois da aprovação de um administrador.</span></div>
       <p class="small">Você está entrando como <b>${S.owner?"Dono":"Administrador"}</b>.</p></div>
