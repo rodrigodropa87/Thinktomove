@@ -400,7 +400,7 @@ async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({emai
 
 /* ---------- ajuda: "Clique aqui para entender esta aba" ---------- */
 const AJUDA={
- inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Embaixo tem um quadro para cada parte do site, com um resumo. Toque para conhecer.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
+ inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove: principalmente poker, com jogos da mente e parcerias com os esportes da mente.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Embaixo tem um quadro para cada parte do site, com um resumo. Toque para conhecer.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
  sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça a equipe e a proposta da ThinktoMove.","Entenda como funcionam as reviews, os coaches, a Academy e os investimentos.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
  videos:["Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.","Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada spot.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
@@ -703,9 +703,9 @@ V.inicio=()=>`
 <section class="band"><div class="wrap stack">
   <div class="hero">
     <div class="head" style="gap:18px">
-      <span class="eyebrow">ThinktoMove · Ecossistema de poker</span>
-      <h1>Um ecossistema de poker com várias ferramentas para você evoluir.</h1>
-      <p class="sub" style="color:var(--ink);font-weight:600">Estudo, jogo, comunidade e oportunidades num lugar só.</p>
+      <span class="eyebrow">ThinktoMove · Ecossistema de poker e jogos da mente</span>
+      <h1>Um ecossistema principalmente de poker, com jogos da mente também.</h1>
+      <p class="sub" style="color:var(--ink);font-weight:600">Estudo, jogo, comunidade e oportunidades num lugar só, com parcerias com os esportes da mente.</p>
       <p class="sub">Veja a mão, pense no move, acerte e suba no ranking. <b style="color:var(--ink)">Think together. Grow together.</b></p>
       <div class="acts"><a class="btn grad" href="#conta">Criar conta grátis</a><button type="button" class="btn ghost" data-act="ir" data-alvo="eco">Conhecer as ferramentas</button></div>
     </div>
@@ -715,7 +715,7 @@ V.inicio=()=>`
     </div>
   </div>
   ${banner("topo")}
-  <div class="head" id="eco" style="scroll-margin-top:90px"><span class="eyebrow">Bem-vindo ao ecossistema ThinktoMove</span><h2>Tudo o que você encontra aqui</h2><p class="muted" style="margin:0">Estudo, jogo, comunidade e oportunidades no poker, num lugar só. Toque em qualquer parte para conhecer.</p></div>
+  <div class="head" id="eco" style="scroll-margin-top:90px"><span class="eyebrow">Bem-vindo ao ecossistema ThinktoMove</span><h2>Tudo o que você encontra aqui</h2><p class="muted" style="margin:0">Estudo, jogo, comunidade e oportunidades no poker e nos jogos da mente, num lugar só. Toque em qualquer parte para conhecer.</p></div>
   <div class="grid eco">
     ${[["videos","🎥","Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto: o quiz aparece no vídeo, você escolhe a jogada e ganha pontos."],
        ["analise","🔍","Análise grátis","Mande o TXT do seu torneio. A gente analisa de graça, escolhe os melhores spots e transforma em vídeo com quiz."],
@@ -1639,6 +1639,14 @@ V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
     <p class="lead">Antes de embarcar, entenda o que torna este universo único. O Elite Pirata é mais do que um ranking: é uma jornada com história, estratégia e propósito. Aqui, cada quarta-feira é uma guerra, e cada jogador é um personagem em evolução.</p>
     <div class="acts"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Entrar para a tripulação</a><a class="btn ghost" href="${U}#/login" target="_blank" rel="noopener">Já tenho conta</a></div></div>
     <div style="display:grid;place-items:center"><img class="brasao" src="${I}brasao.jpg" alt="Brasão do Elite Pirata" onerror="this.remove()"></div></div>
+  <div class="panel"><span class="eyebrow">O que é a Elite Pirata</span><h2 style="margin:0">Um ranking de poker que vira história</h2>
+    <p class="muted" style="margin:0">A Elite Pirata é um home game de poker online que junta torneio, ranking e RPG. Cada jogador vira um personagem pirata, e os resultados das mesas decidem o rumo da história da temporada, contada junto com a comunidade.</p>
+    <div class="grid" style="margin-top:6px">
+      <div class="panel"><h3>🃏 O jogo</h3><p class="muted small" style="margin:0">Torneio free toda quarta-feira, num home game no PokerStars. Cada colocação vale pontos no ranking da temporada.</p></div>
+      <div class="panel"><h3>🎭 O personagem</h3><p class="muted small" style="margin:0">Você entra na tripulação com o seu pirata, que ganha títulos, história e fama conforme os resultados.</p></div>
+      <div class="panel"><h3>📜 A narrativa</h3><p class="muted small" style="margin:0">Guerras, naufrágios, a Caverna dos Dragões e as expedições: o que acontece nas mesas vira capítulo da aventura.</p></div>
+      <div class="panel"><h3>💰 Os tesouros</h3><p class="muted small" style="margin:0">As expedições de fim de semana buscam patrocínios, que viram prêmios e recursos para a tripulação.</p></div></div>
+    <p class="small muted" style="margin:0"><b>Quem pode jogar:</b> qualquer pessoa. É só criar a conta no site da Elite Pirata, entrar no home game com o ID e a senha abaixo e jogar a Guerra de quarta. <b>Custo:</b> a Guerra é free.</p></div>
   <div class="panel" style="border-color:rgba(245,184,46,.6)"><span class="eyebrow">Temporada ativa</span><h2 style="margin:0">Poker Adventure ⚔️ Ranking 2026 🏆</h2>
     <p class="muted" style="margin:0">O Ranking 2026 é o começo de uma (antiga) nova história. Cada conquista dá mais vida a cada etapa e a cada personagem. Os resultados de toda a temporada mudam a história que a tripulação escreve junta.</p>
     <div class="grid" style="margin-top:6px">
