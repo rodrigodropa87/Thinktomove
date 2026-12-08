@@ -1640,7 +1640,8 @@ V.clubesapp=()=>{const f=S.appF||"";const L=(S.clubesapp||[]).filter(c=>!f||c.ap
     ${c.jogos?`<span class="small muted">Jogos: ${esc(c.jogos)}</span>`:""}${c.horarios?`<span class="small muted">Horários: ${esc(c.horarios)}</span>`:""}
     ${c.beneficios?`<p class="small" style="margin:0;white-space:pre-line"><b>Benefícios:</b> ${esc(c.beneficios)}</p>`:""}
     ${c.obs?`<p class="small muted" style="margin:0;white-space:pre-line">${esc(c.obs)}</p>`:""}
-    ${safeUrl(c.link)?`<div class="acts"><a class="btn sm grad" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">Falar com o clube</a></div>`:""}</article>`;
+    ${safeUrl(c.linkDireto)?`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${qr(safeUrl(c.linkDireto))}<div class="stack" style="gap:6px"><span class="small"><b>Entre direto no clube</b><br><span class="muted">Aponte a câmera do celular ou toque no botão.</span></span><a class="btn sm grad" href="${esc(safeUrl(c.linkDireto))}" target="_blank" rel="noopener">Entrar no clube</a></div></div>`:""}
+    ${safeUrl(c.link)?`<div class="acts"><a class="btn sm ${safeUrl(c.linkDireto)?"ghost":"grad"}" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">Falar com o clube</a></div>`:""}</article>`;
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Clubes de aplicativos</span><h2>Clubes de poker nos aplicativos</h2>
   <p class="lead">Os clubes de poker online em aplicativos, como Suprema, PPPoker, X-Poker e ClubGG. Veja o ID, os jogos, os horários e os benefícios de cada clube.</p></div>
@@ -1654,15 +1655,16 @@ V.clubesapp=()=>{const f=S.appF||"";const L=(S.clubesapp||[]).filter(c=>!f||c.ap
     <div class="fld"><label for="ca-l">Liga ou união (se tiver)</label><input id="ca-l" name="liga" maxlength="80"></div></div>
     <div class="two"><div class="fld"><label for="ca-j">Jogos</label><input id="ca-j" name="jogos" maxlength="150" placeholder="Hold'em, Omaha, torneios, cash..."></div>
     <div class="fld"><label for="ca-h">Horários</label><input id="ca-h" name="horarios" maxlength="150" placeholder="Ex.: torneios todo dia às 21h"></div></div>
+    <div class="fld"><label for="ca-ld">Link direto do clube (convite do aplicativo)</label><input id="ca-ld" name="linkDireto" type="url" maxlength="400" placeholder="https://... o link que leva o jogador direto para o seu clube"><span class="tiny muted">A gente cria um QR Code com o seu link.</span></div>
     <div class="fld"><label for="ca-b">Benefícios para os jogadores</label><textarea id="ca-b" name="beneficios" maxlength="1000" placeholder="Rakeback, bônus, garantidos, ranking..."></textarea></div>
     <div class="two"><div class="fld"><label for="ca-c">Contato (WhatsApp)</label><input id="ca-c" name="contato" required maxlength="100"></div>
     <div class="fld"><label for="ca-g">Instagram ou link</label><input id="ca-g" name="instagram" maxlength="200" placeholder="@seuclube"></div></div>
     <div class="fld"><label for="ca-o">Observações</label><textarea id="ca-o" name="obs" maxlength="1000"></textarea></div>
     <button class="btn grad" type="submit" style="justify-self:start">Enviar o meu clube</button><p class="status small muted" style="margin:0"></p></form>
   <div class="panel"><h3>Como funciona</h3><ol class="flow">
-    <li><span class="n">1</span><div><b>Você preenche</b><span>Aplicativo, nome e ID do clube, jogos, horários e benefícios.</span></div></li>
+    <li><span class="n">1</span><div><b>Você preenche</b><span>Aplicativo, nome e ID do clube, link direto, jogos, horários e benefícios.</span></div></li>
     <li><span class="n">2</span><div><b>A ThinktoMove confere</b><span>A equipe revisa os dados e fala com você se faltar algo.</span></div></li>
-    <li><span class="n">3</span><div><b>O clube aparece aqui</b><span>O seu clube entra nesta página para toda a comunidade.</span></div></li></ol></div></div>
+    <li><span class="n">3</span><div><b>O clube aparece aqui</b><span>O seu clube entra nesta página com o QR Code do seu link, para o jogador entrar direto.</span></div></li></ol></div></div>
 </div></section>`;};
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=app-f]");if(!b)return;S.appF=b.dataset.app;render();});
 
@@ -1914,7 +1916,7 @@ function meuPainel(){const c=S.conta;const pl=PLANOS[planoDe(c)];const saldo=sal
 /* --- Painel --- */
 const APROVA={comentario:"Aprovar comentário",resposta:"Aprovar resposta",pergunta:"Aprovar pergunta",grade:"Aprovar anúncio","grade-remover":"Remover anúncio"};
 const TIPO_INBOX={comentario:"Comentário numa mão",video:"Vídeo enviado",pergunta:"Pergunta do fórum",grade:"Anúncio no Shark Nest","grade-remover":"Remover anúncio do Shark Nest",torneio:"Torneio para análise",resposta:"Resposta do fórum",team:"Team Quiz",contato:"Fale comigo (Academy)","coach-pedido":"Pedido de análise com coach","coach-candidato":"Quero ser coach",academy:"Candidatura Academy",investimento:"Quero investir",plataforma:"Proposta de plataforma","clube-aovivo":"Clube ao vivo para o Shark Nest","clube-app":"Clube de aplicativo"};
-const LABELS={app:"Aplicativo",idClube:"ID do clube",liga:"Liga",jogos:"Jogos",horarios:"Horários",beneficios:"Benefícios",tipoLocal:"Tipo",cidade:"Cidade",endereco:"Endereço",dias:"Dias",horario:"Horário",torneios:"Torneios",coachAnalise:"Coach",reviewTotal:"Review do plano Total",resultados:"Resultados",qualidades:"Como agrega e ensina",foto:"Foto",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
+const LABELS={linkDireto:"Link direto do clube",app:"Aplicativo",idClube:"ID do clube",liga:"Liga",jogos:"Jogos",horarios:"Horários",beneficios:"Benefícios",tipoLocal:"Tipo",cidade:"Cidade",endereco:"Endereço",dias:"Dias",horario:"Horário",torneios:"Torneios",coachAnalise:"Coach",reviewTotal:"Review do plano Total",resultados:"Resultados",qualidades:"Como agrega e ensina",foto:"Foto",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
 V.painel=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
   const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["creditos","Créditos online"],["leilao","Leilão"],["ferramentas","Ferramentas"],["plataformasint","Plataformas internacionais"],["clubesapp","Clubes de apps"],["aovivo","Clubes ao vivo"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
@@ -2025,6 +2027,7 @@ V.painel=()=>{
       <div class="two"><div class="fld"><label for="pc-j">Jogos</label><input id="pc-j" name="jogos" maxlength="150"></div>
       <div class="fld"><label for="pc-h">Horários</label><input id="pc-h" name="horarios" maxlength="150"></div></div>
       <div class="fld"><label for="pc-b">Benefícios</label><textarea id="pc-b" name="beneficios" maxlength="1000"></textarea></div>
+      <div class="fld"><label for="pc-ld">Link direto do clube (vira QR Code)</label><input id="pc-ld" name="linkDireto" type="url" placeholder="https://"></div>
       <div class="fld"><label for="pc-k">Link para falar com o clube</label><input id="pc-k" name="link" type="url" placeholder="https://wa.me/55... ou Instagram"></div>
       <div class="fld"><label for="pc-o">Observações</label><textarea id="pc-o" name="obs" maxlength="800"></textarea></div>
       <label class="small"><input type="checkbox" name="destaque" value="1"> Parceiro em destaque (aparece primeiro)</label>
@@ -2305,7 +2308,7 @@ document.addEventListener("submit",async e=>{
         await S.db.doc(col+"/"+newId()).set(data);live().reset();say("Adicionado.");break;}
       case "adm-promo": await S.db.doc("promos/"+newId()).set(d);live().reset();say("Promoção publicada.");break;
       case "adm-pint": if(d.link&&!safeUrl(d.link)){say("O link precisa começar com https://");break;} await S.db.doc("plataformasint/"+newId()).set(d);live().reset();say("Plataforma adicionada.");break;
-      case "adm-capp": if(d.link&&!safeUrl(d.link)){say("O link precisa começar com https://");break;} await S.db.doc("clubesapp/"+newId()).set(d);live().reset();say("Clube adicionado.");break;
+      case "adm-capp": if((d.link&&!safeUrl(d.link))||(d.linkDireto&&!safeUrl(d.linkDireto))){say("O link precisa começar com https://");break;} await S.db.doc("clubesapp/"+newId()).set(d);live().reset();say("Clube adicionado.");break;
       case "adm-aov": if(d.link&&!safeUrl(d.link)){say("O link precisa começar com https://");break;} if(d.ate&&d.ate<d.data)d.ate=""; await S.db.doc("aovivo/"+newId()).set(d);live().reset();say("Torneio adicionado à grade.");break;
       case "adm-ferr": if(!safeUrl(d.link)){say("O link precisa começar com https://");break;} if(d.imagem&&!safeUrl(d.imagem))d.imagem=""; await S.db.doc("ferramentas/"+newId()).set(d);S.prefillFerr=null;live().reset();say("Ferramenta publicada.");break;
       case "adm-credito": if(!safeUrl(d.link)){say("O link precisa começar com https://");break;} await S.db.doc("creditos/"+newId()).set(d);live().reset();say("Parceiro publicado.");break;
