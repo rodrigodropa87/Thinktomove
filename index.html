@@ -416,6 +416,15 @@ const AJUDA={
  scrabble:["Scrabble","O espaço de Scrabble dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
  mancala:["Mancala","O espaço de Mancala dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
  sudoku:["Sudoku e quebra-cabeças","O espaço de Sudoku e quebra-cabeças dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ trilha:["Trilha","O espaço de Trilha dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ gomoku:["Gomoku","O espaço de Gomoku dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ hex:["Hex","O espaço de Hex dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ damaschinesas:["Damas chinesas","O espaço de Damas chinesas dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ ludo:["Ludo","O espaço de Ludo dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ batalhanaval:["Batalha naval","O espaço de Batalha naval dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ truco:["Truco","O espaço de Truco dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ buraco:["Buraco e canastra","O espaço de Buraco e canastra dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
+ cubo:["Cubo mágico","O espaço de Cubo mágico dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
  sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça a equipe e a proposta da ThinktoMove.","Entenda como funcionam as reviews, os coaches, a Academy e os investimentos.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
  videos:["Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.","Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada spot.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
@@ -747,7 +756,7 @@ V.inicio=()=>`
        ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro: clubes, circuitos e home games, com data, buy-in e garantido."],
        ["clubesapp","📱","Clubes de aplicativos","Os clubes de poker em aplicativos como Suprema, PPPoker, X-Poker e ClubGG, com ID, jogos, horários e benefícios."],
        ["pirata","🏴‍☠️","Elite Pirata","Poker Adventure · Ranking 2026: uma Guerra toda quarta-feira."],
-       ["mente","🧠","Esportes da Mente","Xadrez, damas, Go, bridge, gamão e outros jogos de tabuleiro: vídeos, quizzes e estudo. Em breve."],
+       ["mente","🧠","Esportes da Mente","Xadrez, damas, Go, bridge, dominó, truco e mais de 20 jogos de tabuleiro e estratégia. Em breve."],
        ["plataformas","🌎","Plataformas internacionais","As plataformas de poker internacionais indicadas pela ThinktoMove, com jogos, depósitos e benefícios."],
        ["afiliados","🤝","Quer se tornar um afiliado?","Jogue pelas plataformas parceiras com o nosso link e receba o valor do seu depósito de volta."],
        ["sobre","📖","Sobre","Quem somos e como tudo funciona. Fale direto com a equipe."],
@@ -1705,7 +1714,16 @@ const MENTE=[["xadrez","♟️","Xadrez","Partidas comentadas que viram quiz: ac
  ["mahjong","🀄","Mahjong","Formação de mãos, descarte e leitura dos adversários.","jogada"],
  ["scrabble","🔤","Scrabble","Vocabulário e estratégia: a melhor palavra na melhor casa.","jogada"],
  ["mancala","🥣","Mancala","Um dos jogos mais antigos do mundo: semear e capturar com cálculo.","jogada"],
- ["sudoku","🔢","Sudoku e quebra-cabeças","Lógica pura, do fácil ao competitivo, para treinar a mente todo dia.","jogada"]];
+ ["sudoku","🔢","Sudoku e quebra-cabeças","Lógica pura, do fácil ao competitivo, para treinar a mente todo dia.","jogada"],
+ ["trilha","⭕","Trilha","O clássico jogo do moinho: forme linhas de três e capture as peças do adversário.","jogada"],
+ ["gomoku","✖️","Gomoku","Cinco em linha no tabuleiro de Go: ataque e defesa ao mesmo tempo.","jogada"],
+ ["hex","⬡","Hex","Ligue os seus dois lados do tabuleiro antes do adversário. Pura estratégia.","jogada"],
+ ["damaschinesas","✡️","Damas chinesas","Corrida de saltos pelo tabuleiro em estrela, para 2 a 6 jogadores.","jogada"],
+ ["ludo","🎯","Ludo","Dado, corrida e escolhas: qual peça mexer e quando capturar.","jogada"],
+ ["batalhanaval","🚢","Batalha naval","Dedução e probabilidade para achar a frota escondida do adversário.","jogada"],
+ ["truco","🃏","Truco","Blefe, leitura do parceiro e a hora certa de pedir truco.","jogada"],
+ ["buraco","♣️","Buraco e canastra","Contagem de cartas, descarte e jogo em dupla.","jogada"],
+ ["cubo","🧊","Cubo mágico","Algoritmos, memória e velocidade, do primeiro resolver ao speedcubing.","jogada"]];
 V.mente=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">ThinktoMove · Esportes da Mente</span><h2>Esportes da Mente</h2><p class="muted" style="margin:0">A ThinktoMove é principalmente poker, mas o pensamento estratégico vai além. Aqui ficam os jogos de tabuleiro e de estratégia, com vídeos, quizzes e material de estudo, em parceria com federações e clubes.</p></div>
   <div class="grid">${MENTE.map(([h,i,t,d])=>`<a class="panel tile" href="#${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="badge">Em breve</span></a>`).join("")}</div>
