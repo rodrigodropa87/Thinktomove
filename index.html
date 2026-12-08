@@ -4,7 +4,7 @@
 <meta name="description" content="Vídeos com quiz, análise grátis de torneios, fórum, coaches, Academy, Shark Nest e afiliados.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <style>
 /* Single dark look by choice: black and white UI with neon purple accents over a black ground, faint neural network on a canvas behind.
    Layout: sticky nav with tabs (hash routes), one view at a time, max 1200px column. */
@@ -84,6 +84,13 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgb
 .flow b{display:block;font-size:18px} .flow span{color:var(--mute);font-size:15px}
 a.tile{text-decoration:none}
 a.tile:hover{border-color:rgba(255,255,255,.45)}
+/* pirata */
+.pirata{--ouro:#f5b82e;background:radial-gradient(60% 40% at 20% 0%,rgba(245,184,46,.18),transparent 70%),#05070f}
+.pirata .eyebrow{color:var(--ouro)}.pirata h2,.pirata h3{color:#fff}.pirata .pt{font-family:"UnifrakturCook","Pirata One",Georgia,serif;color:var(--ouro);text-shadow:0 0 24px rgba(245,184,46,.45);font-size:clamp(44px,9vw,84px);line-height:1;margin:0}
+.pirata .panel{border-color:rgba(245,184,46,.3)}.pirata .btn.ouro{background:var(--ouro);color:#1a1200;border:0}
+.pirata .brasao{width:min(320px,100%);border-radius:24px;border:2px solid rgba(245,184,46,.5);box-shadow:0 0 50px rgba(245,184,46,.25)}
+.pirata .tm{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.pirata .tm img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:#111}
 /* chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px Barlow;cursor:pointer}
@@ -278,6 +285,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#review">Vídeos</a>
     <a href="#academy">Academy</a>
     <a href="#investir">Shark Nest</a>
+    <a href="#pirata">Pirata de Elite</a>
     <a href="#creditos">Créditos e Leilão</a>
     <a href="#ferramentas">Ferramentas</a>
     <a href="#aovivo">Clubes ao vivo</a>
@@ -412,6 +420,7 @@ const AJUDA={
  ferramentas:["Ferramentas","Ferramentas de poker indicadas pela ThinktoMove e espaço para quem cria ferramentas.",["Jogador: veja as ferramentas aprovadas pela equipe e clique em Conhecer a ferramenta para ir ao site.","Criador de ferramenta: entre na sua conta e preencha Adicione a sua ferramenta, com o produto, o link e onde ela aparece.","Conte qual proposta de afiliado você sugere, por exemplo uma comissão por venda ou um cupom para a comunidade.","A equipe analisa, entra em contato para negociar e, quando fecha o acordo, publica a ferramenta aqui."]],
  aovivo:["Clubes ao vivo","A grade dos torneios de poker ao vivo de clubes, circuitos e home games do Brasil inteiro.",["Veja também a grade ao vivo completa no Shark Nest, no quadro do parceiro.","Cada torneio mostra a data, o horário, o clube, a cidade, o buy-in e o garantido.","Clique em Falar com o clube para se inscrever ou tirar dúvidas direto com eles.","Tem um clube, circuito ou home game e quer o seu torneio aqui? Clique em Colocar o meu clube na grade."]],
  clubesapp:["Clubes de aplicativos","Os clubes de poker online em aplicativos, como Suprema, PPPoker, X-Poker e ClubGG.",["Filtre pelo aplicativo que você joga.","Veja o ID do clube, os jogos, os horários e os benefícios.","Tem um clube? Preencha o formulário para aparecer aqui."]],
+ pirata:["Pirata de Elite","O home game parceiro da ThinktoMove: ranking, temporadas e comunidade.",["Toda quarta-feira tem guerra: o torneio do Pirata de Elite.","Crie a sua conta no site do Pirata de Elite para entrar no ranking.","Cada jogador vira um personagem, com nome e história."]],
  plataformas:["Plataformas internacionais","As plataformas de poker internacionais que a ThinktoMove indica.",["Veja os jogos, os depósitos e os benefícios de cada plataforma.","Crie a conta pelo link da ThinktoMove para ganhar os benefícios.","É uma plataforma? Fale com a gente em Quer se tornar um afiliado?"]],
  afiliados:["Quer se tornar um afiliado?","Jogue pelas plataformas parceiras e receba o seu depósito de volta.",["Crie a conta pelo nosso link ou QR Code.","Faça o depósito mínimo e cumpra o rollover da plataforma.","Cumpriu? A ThinktoMove devolve o valor do seu depósito."]],
  conta:["Minha conta","O seu perfil, o seu plano e a sua carteira de TM Money.",["Preencha nome, nick, Instagram, WhatsApp e a sua chave PIX.","Informe torneios e lucro para ganhar o seu nível de pensamento.","Compre TM Money pelo PIX, assine o Básico ou o Total e peça saques, pagos todo dia 25."]],
@@ -722,6 +731,7 @@ V.inicio=()=>`
        ["ferramentas","🛠️","Ferramentas","Ferramentas de poker indicadas pela equipe. Criadores de ferramentas podem se candidatar."],
        ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro: clubes, circuitos e home games, com data, buy-in e garantido."],
        ["clubesapp","📱","Clubes de aplicativos","Os clubes de poker em aplicativos como Suprema, PPPoker, X-Poker e ClubGG, com ID, jogos, horários e benefícios."],
+       ["pirata","🏴‍☠️","Pirata de Elite","O home game parceiro: ranking, temporadas e uma guerra toda quarta-feira."],
        ["plataformas","🌎","Plataformas internacionais","As plataformas de poker internacionais indicadas pela ThinktoMove, com jogos, depósitos e benefícios."],
        ["afiliados","🤝","Quer se tornar um afiliado?","Jogue pelas plataformas parceiras com o nosso link e receba o valor do seu depósito de volta."],
        ["sobre","📖","Sobre","Quem somos e como tudo funciona. Fale direto com a equipe."],
@@ -1615,6 +1625,37 @@ V.aovivo=()=>{const uf="";const hoje=hojeISO();
     <li><span class="n">3</span><div><b>Entra no Shark Nest</b><span>Enviamos para o Shark Nest colocar o seu torneio na grade de poker ao vivo.</span></div></li></ol></div></div>
 </div></section>`;};
 document.addEventListener("change",e=>{if(e.target.id==="aov-uf"){S.aovUF=e.target.value;render();}});
+
+/* --- Pirata de Elite --- */
+V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
+  const eq=[["Dennys.jpeg","Dennys Gil","Fundador e linha de frente","Fundador da Elite Pirata e comandante da linha de frente. Não apenas joga o jogo: criou o mar onde todos navegam."],
+   ["chronochip.png","Angelo Servo","Desenvolvedor de sistemas","A mente por trás dos sistemas e guardião dos números. Onde há caos, ele encontra padrão."],
+   ["Ricardo2.jpeg","Ricardo de Santo Nascimento","Admin caixa","Novo nas águas, mas com sede de batalha. Todo grande pirata já foi iniciado, mas poucos evoluíram tão rápido."],
+   ["Guilherme.jpeg","Guilherme Padovani Ré","Admin caixa","Estratégico e persistente, encontrou o seu caminho na Elite. Quando joga, não é sorte: é construção."],
+   ["Vanessa.jpeg","Vanessa G. Silva","Admin caixa","Força, inteligência e presença. No jogo e na vida, transforma cada mão em aprendizado."],
+   ["Coutug.jpeg","Gustavo Couto","Admin caixa","Organização e controle. O dinheiro é o combustível do navio, e ele mantém o navio abastecido e seguro."]];
+  return `<section class="band pirata"><div class="wrap stack">
+  <div class="cols" style="align-items:center"><div class="stack" style="gap:14px"><span class="eyebrow">Parceiro · Home game</span><h2 class="pt">Pirata de Elite</h2>
+    <p class="lead">Antes de embarcar, entenda o que torna este universo único. O Pirata de Elite é mais do que um ranking: é uma jornada com história, estratégia e propósito. Aqui, cada quarta-feira é uma guerra, e cada jogador é um personagem em evolução.</p>
+    <div class="acts"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Entrar para a tripulação</a><a class="btn ghost" href="${U}#/login" target="_blank" rel="noopener">Já tenho conta</a></div></div>
+    <div style="display:grid;place-items:center"><img class="brasao" src="${I}brasao.jpg" alt="Brasão do Pirata de Elite" onerror="this.remove()"></div></div>
+  <div class="grid">
+    <div class="panel"><h3>🛡️ Projeto com identidade</h3><p class="muted small" style="margin:0">Cada jogador tem nome, história e propósito. Não é só competir: é fazer parte de algo maior.</p></div>
+    <div class="panel"><h3>📅 Experiência recorrente</h3><p class="muted small" style="margin:0">Temporadas, episódios e narrativas contínuas. Um universo vivo, em que cada torneio deixa a sua marca.</p></div>
+    <div class="panel"><h3>🏴‍☠️ Comunidade viva</h3><p class="muted small" style="margin:0">Mais que jogadores, uma tripulação. Conexões, rivalidades e alianças que evoluem a cada batalha.</p></div></div>
+  <div class="cols">
+    <div class="panel"><span class="eyebrow">Como tudo surgiu</span><h3>De uma planilha a um universo</h3>
+      <p class="muted" style="margin:0">Tudo começou com uma ideia simples: transformar competições entre amigos em algo maior. O que antes era uma planilha hoje é um universo em expansão. Cada jogador carrega uma história, cada vitória constrói um legado, e cada quarta-feira começa uma nova guerra.</p></div>
+    <div class="panel"><span class="eyebrow">O futuro do ranking</span><h3>Um ecossistema de lendas</h3>
+      <p class="muted" style="margin:0">O Pirata de Elite não é apenas um ranking. É um ecossistema em que a competição encontra a narrativa, a evolução encontra a identidade e os jogadores se tornam lendas. O objetivo é expandir esse universo sem perder a essência: comunidade, criatividade e liberdade.</p></div></div>
+  <div class="panel"><span class="eyebrow">Nossos valores</span><div class="grid" style="margin-top:6px">
+    ${["⚖️ Justiça acima de tudo","🤝 Comunidade antes da competição","📈 Evolução constante","🗝️ Liberdade de ser quem você é"].map(v=>`<b>${v}</b>`).join("")}</div>
+    <p class="small muted" style="margin:6px 0 0">Aqui não existem apenas jogadores: existem histórias sendo escritas em tempo real.</p></div>
+  <div class="head"><span class="eyebrow">A tripulação</span><h2>Quem faz o Pirata de Elite acontecer</h2></div>
+  <div class="tm">${eq.map(([f,n,c,d])=>`<article class="panel" style="gap:8px"><img src="${I}team/${f}" alt="Foto de ${n}" loading="lazy" onerror="this.remove()"><b>${n}</b><span class="badge">${c}</span><p class="small muted" style="margin:0">${d}</p></article>`).join("")}</div>
+  <div class="panel" style="text-align:center;justify-items:center"><h3>Pronto para embarcar?</h3><p class="muted small" style="margin:0">O Pirata de Elite é parceiro da ThinktoMove. Crie a sua conta no site deles e entre no ranking.</p>
+    <div class="acts" style="justify-content:center"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Criar a minha conta</a><a class="btn ghost" href="${U}" target="_blank" rel="noopener">Visitar elitepirata.app.br</a></div></div>
+</div></section>`;};
 
 /* --- Plataformas internacionais --- */
 V.plataformas=()=>{const L=(S.plataformasint||[]).slice().sort((a,b)=>(+b.destaque||0)-(+a.destaque||0)||String(a.nome).localeCompare(String(b.nome)));
