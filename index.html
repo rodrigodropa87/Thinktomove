@@ -404,7 +404,7 @@ const AJUDA={
  creditos:["Créditos e Leilão","Compre, venda e leiloe créditos das salas de poker.",["Para comprar, fale com um dos nossos parceiros.","Para vender, anuncie em Quero vender e transfira para o nick da ThinktoMove. O valor fica travado na sua carteira.","Os créditos vendidos vão para o leilão, na mesma página. Quando o lote é vendido, você recebe o valor de compra mais 40% do lucro.","Leilão: sessões das 15h às 16h e das 20h às 21h. Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos."]],
  leilao:["Leilão","Lotes de créditos online pelo melhor preço.",["As sessões são todos os dias, das 15h às 16h e das 20h às 21h.","Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos.","Se ninguém der outro lance, ganha quem deu o último.","Para dar lance, você precisa ter TM Money para pagar o lote. Quem ganha paga em até 2 minutos."]],
  ferramentas:["Ferramentas","Ferramentas de poker indicadas pela ThinktoMove e espaço para quem cria ferramentas.",["Jogador: veja as ferramentas aprovadas pela equipe e clique em Conhecer a ferramenta para ir ao site.","Criador de ferramenta: entre na sua conta e preencha Adicione a sua ferramenta, com o produto, o link e onde ela aparece.","Conte qual proposta de afiliado você sugere, por exemplo uma comissão por venda ou um cupom para a comunidade.","A equipe analisa, entra em contato para negociar e, quando fecha o acordo, publica a ferramenta aqui."]],
- aovivo:["Clubes ao vivo","A grade dos torneios de poker ao vivo de clubes e circuitos do Brasil inteiro.",["Escolha o estado para ver só os torneios perto de você.","Cada torneio mostra a data, o horário, o clube, a cidade, o buy-in e o garantido.","Clique em Falar com o clube para se inscrever ou tirar dúvidas direto com eles.","Tem um clube e quer o seu torneio aqui? Clique em Colocar o meu clube na grade."]],
+ aovivo:["Clubes ao vivo","A grade dos torneios de poker ao vivo de clubes, circuitos e home games do Brasil inteiro.",["Veja também a grade ao vivo completa no Shark Nest, no quadro do parceiro.","Cada torneio mostra a data, o horário, o clube, a cidade, o buy-in e o garantido.","Clique em Falar com o clube para se inscrever ou tirar dúvidas direto com eles.","Tem um clube, circuito ou home game e quer o seu torneio aqui? Clique em Colocar o meu clube na grade."]],
  afiliados:["Afiliados","Jogue pelas plataformas parceiras e receba o seu depósito de volta.",["Crie a conta pelo nosso link ou QR Code.","Faça o depósito mínimo e cumpra o rollover da plataforma.","Cumpriu? A ThinktoMove devolve o valor do seu depósito."]],
  conta:["Minha conta","O seu perfil, o seu plano e a sua carteira de TM Money.",["Preencha nome, nick, Instagram, WhatsApp e a sua chave PIX.","Informe torneios e lucro para ganhar o seu nível de pensamento.","Compre TM Money pelo PIX, assine o Básico ou o Total e peça saques, pagos todo dia 25."]],
  painel:["Painel","A área da equipe.",["Aprove vídeos, perguntas, respostas e pedidos.","Cuide dos membros, planos, níveis, saques, coaches, parceiros e do leilão.","Só a equipe vê esta página."]],
@@ -712,7 +712,7 @@ V.inicio=()=>`
        ["investir","🦈","Shark Nest","Plataforma parceira com ferramentas de dados, bankroll, estudo e a grade ao vivo de Curitiba. E a área de investimento."],
        ["creditos","💳","Créditos e Leilão","Compre e venda créditos das salas. O que você vende vai a leilão e você recebe o valor mais 40% do lucro."],
        ["ferramentas","🛠️","Ferramentas","Ferramentas de poker indicadas pela equipe. Criadores de ferramentas podem se candidatar."],
-       ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro, por estado, com data, buy-in e garantido."],
+       ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro: clubes, circuitos e home games, com data, buy-in e garantido."],
        ["afiliados","🤝","Afiliados","Jogue pelas plataformas parceiras com o nosso link e receba o valor do seu depósito de volta."],
        ["sobre","📖","Sobre","Quem somos, quem é o Rodrigo \"Ghost\" Dropa e como tudo funciona. Fale direto com a equipe."],
        ["conta","👤","Minha conta e planos","Crie a sua conta grátis, compre TM Money pelo PIX e assine o Básico (R$ 20) ou o Total (R$ 100)."]]
@@ -1571,7 +1571,7 @@ V.investir=()=>{
 const UFS=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
 const hojeISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
 const diaBR=iso=>{try{const[y,m,d]=iso.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});}catch{return iso;}};
-V.aovivo=()=>{const uf=S.aovUF||"";const hoje=hojeISO();
+V.aovivo=()=>{const uf="";const hoje=hojeISO();
   const L=(S.aovivo||[]).filter(t=>(t.ate||t.data)>=hoje&&(!uf||t.uf===uf)).sort((a,b)=>(a.data+(a.hora||"")).localeCompare(b.data+(b.hora||"")));
   const ufs=[...new Set((S.aovivo||[]).map(t=>t.uf).filter(Boolean))].sort();
   const dias={};L.forEach(t=>{(dias[t.data]=dias[t.data]||[]).push(t);});
@@ -1582,11 +1582,10 @@ V.aovivo=()=>{const uf=S.aovUF||"";const hoje=hojeISO();
     ${safeUrl(t.link)?`<div class="acts"><a class="btn sm grad" href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Falar com o clube</a></div>`:""}</article>`;
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Clubes ao vivo</span><h2>Grade de torneios ao vivo</h2>
-  <p class="lead">Os torneios de poker ao vivo dos clubes e circuitos do Brasil inteiro, num lugar só. Escolha o seu estado e veja onde jogar.</p></div>
+  <p class="lead">Os torneios de poker ao vivo dos clubes, circuitos e home games do Brasil inteiro, num lugar só.</p></div>
   <div class="panel" style="gap:10px;border-color:rgba(176,38,255,.55)"><span class="eyebrow">Parceiro · Shark Nest</span><h3 style="margin:0">Conheça o Shark Nest</h3><p class="muted small" style="margin:0">Veja todos os torneios de poker ao vivo do Brasil inteiro, inclusive o que rola em Curitiba. Lá você monta a sua grade, vende ações dos torneios que vai jogar e acompanha tudo lançando os recibos.</p><div class="acts"><a class="btn grad" href="https://sharknest.poker/ferramentas?tab=series" target="_blank" rel="noopener">Ver a grade ao vivo no Shark Nest</a></div></div>
-  <div class="fld" style="max-width:280px"><label for="aov-uf">Estado</label><select id="aov-uf"><option value="">Todo o Brasil</option>${ufs.map(u=>`<option ${u===uf?"selected":""}>${u}</option>`).join("")}</select></div>
-  ${L.length?Object.keys(dias).map(d=>`<div class="stack" style="gap:10px"><h3 style="margin:8px 0 0;text-transform:capitalize">${esc(diaBR(d))}</h3><div class="grid">${dias[d].map(card).join("")}</div></div>`).join(""):`<div class="empty">${S.ready?(uf?"Nenhum torneio neste estado por enquanto.":"A grade de torneios ao vivo entra aqui em breve."):LOAD+"Carregando…"}</div>`}
-  <div class="panel"><h3>Tem um clube ou circuito?</h3><p class="small muted" style="margin:0">Coloque os seus torneios na grade da ThinktoMove e apareça para toda a comunidade. Você também pode anunciar o seu clube da Suprema na aba Afiliados ou com um banner no site.</p>
+  ${L.length?Object.keys(dias).map(d=>`<div class="stack" style="gap:10px"><h3 style="margin:8px 0 0;text-transform:capitalize">${esc(diaBR(d))}</h3><div class="grid">${dias[d].map(card).join("")}</div></div>`).join(""):`<div class="empty">${S.ready?"A grade de torneios ao vivo entra aqui em breve.":LOAD+"Carregando…"}</div>`}
+  <div class="panel"><h3>Tem um clube, circuito ou home game?</h3><p class="small muted" style="margin:0">Coloque os seus torneios ou o seu home game na grade da ThinktoMove e apareça para toda a comunidade. Você também pode anunciar o seu clube da Suprema na aba Afiliados ou com um banner no site.</p>
   <div class="acts"><a class="btn" href="${esc(safeUrl(S.config.contatoClubes)||"#afiliados")}" ${safeUrl(S.config.contatoClubes)?'target="_blank" rel="noopener"':""}>Colocar o meu clube na grade</a></div></div>
 </div></section>`;};
 document.addEventListener("change",e=>{if(e.target.id==="aov-uf"){S.aovUF=e.target.value;render();}});
