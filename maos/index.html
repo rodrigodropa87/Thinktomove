@@ -15,4 +15,4 @@ fetch("lista.json?v="+Date.now()).then(r=>r.json()).then(L=>{const n=Math.floor(
  h+=L.slice().reverse().map((m,i)=>`<a class="i" href="mao.html?m=${encodeURIComponent(m.id)}"><b>#${L.length-i} · ${esc(m.titulo)}</b><span>${esc(m.pergunta)}</span></a>`).join("");
  if(L.length%10)h=`<p style="margin:0">Faltam ${10-L.length%10} mãos para a próxima prova.</p>`+h;
  document.getElementById("l").innerHTML=h;});
-</script></body></html>
+</script><script src="/fb.js" defer></script></body></html>

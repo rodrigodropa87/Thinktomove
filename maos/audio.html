@@ -138,4 +138,4 @@ $("env").onclick=async()=>{if(!sb){msg("e5","Sem conexão agora. Tente de novo e
  const tr=["pf","fa","ta","ra","sdc","duv"].map(i=>i+": "+$(i).value).join("\n");
  const{error}=await sb.from("tm_maos_audio").insert({dados:MAO,transcricao:tr.slice(0,8000),email:session.user.email||null});
  msg("e5",error?"Não deu para enviar. Tente de novo.":"Mão enviada! A equipe ThinktoMove confere, faz o quiz e publica em Mãos comentadas.",!error);if(!error)$("env").disabled=true;};
-</script></body></html>
+</script><script src="/fb.js" defer></script></body></html>

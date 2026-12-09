@@ -33,4 +33,4 @@ async function fim(){if(Object.keys(ans).length<M.length){alert("Responda as 10 
  if(session)$("env").onclick=async()=>{const nome=$("nm").value.trim();if(!nome)return;const{error}=await sb.from("tm_provas").insert({prova:P,nome,pontos:pts,maximo:max});
   $("st").textContent=error?(String(error.message).includes("duplicate")?"Você já enviou um resultado nesta prova.":"Não deu para enviar. Tente de novo."):"Resultado enviado! Boa sorte no campeonato.";if(!error)ranking();};}
 init();
-</script></body></html>
+</script><script src="/fb.js" defer></script></body></html>
