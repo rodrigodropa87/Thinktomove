@@ -103,6 +103,12 @@ a.tile{text-decoration:none}
 a.tile:hover{border-color:rgba(255,255,255,.45)}
 /* esportes da mente */
 @media (max-width:640px){.mente-g{grid-template-columns:1fr 1fr!important;gap:10px}.mente-g .tile{padding:14px!important;gap:6px!important}.mente-g .tile p{display:none}.mente-g .eco-i{font-size:28px!important}.mente-g h3{font-size:17px!important}}
+/* maxx */
+.maxx{background:radial-gradient(60% 40% at 80% 0%,rgba(56,189,248,.22),transparent 70%),radial-gradient(50% 35% at 0% 30%,rgba(176,38,255,.25),transparent 70%),#04060d}
+.maxx .eyebrow{color:#38bdf8}.maxx .mx{font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#38bdf8,#c77dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.maxx .panel{border-color:rgba(56,189,248,.35)}.maxx .btn.az{background:linear-gradient(90deg,#0ea5e9,#b026ff);color:#fff;border:0}
+.maxx .shot{width:100%;border-radius:14px;border:1px solid rgba(56,189,248,.35);background:#0b1020;display:block}
+.maxx .planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.maxx .plano{text-align:center}.maxx .plano .v{font-size:30px;font-weight:900;margin:4px 0}.maxx .plano.top{border-color:#c77dff;box-shadow:0 0 30px rgba(176,38,255,.3)}
 /* pirata */
 .pirata{--ouro:#f5b82e;background:radial-gradient(60% 40% at 20% 0%,rgba(245,184,46,.18),transparent 70%),#05070f}
 .pirata .eyebrow{color:var(--ouro)}.pirata h2,.pirata h3{color:#fff}.pirata .pt{font-family:"UnifrakturCook","Pirata One",Georgia,serif;color:var(--ouro);text-shadow:0 0 24px rgba(245,184,46,.45);font-size:clamp(44px,9vw,84px);line-height:1;margin:0}
@@ -307,6 +313,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#pirata">Elite Pirata</a>
     <a href="#mente">Esportes da Mente</a>
     <a href="#creditos">Créditos e Leilão</a>
+    <a href="#maxx">MAXX</a>
     <a href="#ferramentas">Ferramentas</a>
     <a href="#aovivo">Clubes ao vivo</a>
     <a href="#clubesapp">Clubes de aplicativos</a>
@@ -460,6 +467,7 @@ const AJUDA={
  investir:["Shark Nest","A plataforma parceira com ferramentas de poker, e a área de investimento.",["Conheça as ferramentas do Shark Nest: dados, bankroll, grade, replayer, ranges e estudo.","Ao vivo: veja todos os torneios do Brasil, monte a sua grade, venda ações e acompanhe com os recibos.","Investimento: jogadores anunciam a grade e quanto buscam, e investidores escolhem em quem apostar."]],
  creditos:["Créditos e Leilão","Compre, venda e leiloe créditos das salas de poker.",["Para comprar, fale com um dos nossos parceiros.","Para vender, anuncie em Quero vender e transfira para o nick da ThinktoMove. O valor fica travado na sua carteira.","Os créditos vendidos vão para o leilão, na mesma página. Quando o lote é vendido, você recebe o valor de compra mais 40% do lucro.","Leilão: sessões das 15h às 16h e das 20h às 21h. Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos."]],
  leilao:["Leilão","Lotes de créditos online pelo melhor preço.",["As sessões são todos os dias, das 15h às 16h e das 20h às 21h.","Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos.","Se ninguém der outro lance, ganha quem deu o último.","Para dar lance, você precisa ter TM Money para pagar o lote. Quem ganha paga em até 2 minutos."]],
+ maxx:["MAXX","O programa MAXX, com a ThinktoMove como vendedora oficial.",["Baixe o teste grátis de 7 dias, sem cartão.","Veja o que o programa faz em cada parte da página.","Gostou? Escolha o plano e pague com segurança pela Kiwify.","Dúvidas: chame o suporte no WhatsApp."]],
  ferramentas:["Ferramentas","Ferramentas de poker indicadas pela ThinktoMove e espaço para quem cria ferramentas.",["Jogador: veja as ferramentas aprovadas pela equipe e clique em Conhecer a ferramenta para ir ao site.","Criador de ferramenta: entre na sua conta e preencha Adicione a sua ferramenta, com o produto, o link e onde ela aparece.","Conte qual proposta de afiliado você sugere, por exemplo uma comissão por venda ou um cupom para a comunidade.","A equipe analisa, entra em contato para negociar e, quando fecha o acordo, publica a ferramenta aqui."]],
  aovivo:["Clubes ao vivo","A grade dos torneios de poker ao vivo de clubes, circuitos e home games do Brasil inteiro.",["Veja também a grade ao vivo completa no Shark Nest, no quadro do parceiro.","Cada torneio mostra a data, o horário, o clube, a cidade, o buy-in e o garantido.","Clique em Falar com o clube para se inscrever ou tirar dúvidas direto com eles.","Tem um clube, circuito ou home game e quer o seu torneio aqui? Clique em Colocar o meu clube na grade."]],
  clubesapp:["Clubes de aplicativos","Os clubes de poker online em aplicativos, como Suprema, PPPoker, X-Poker e ClubGG.",["Filtre pelo aplicativo que você joga.","Veja o ID do clube, os jogos, os horários e os benefícios.","Tem um clube? Preencha o formulário para aparecer aqui."]],
@@ -772,6 +780,7 @@ V.inicio=()=>`
        ["academy","🦈","Academy","A nossa comunidade no Discord, aberta até para o plano grátis: chat, revisões de mãos e quizzes."],
        ["investir","🦈","Shark Nest","Plataforma parceira com ferramentas de dados, bankroll, estudo e a grade ao vivo de Curitiba. E a área de investimento."],
        ["creditos","💳","Créditos e Leilão","Compre e venda créditos das salas. O que você vende vai a leilão e você recebe o valor mais 40% do lucro."],
+       ["maxx","⏰","MAXX","Nunca mais perca um torneio: alarmes de late register, dashboard de ROI e organização das mesas. Vendedor oficial."],
        ["ferramentas","🛠️","Ferramentas","Ferramentas de poker indicadas pela equipe. Criadores de ferramentas podem se candidatar."],
        ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro: clubes, circuitos e home games, com data, buy-in e garantido."],
        ["clubesapp","📱","Clubes de aplicativos","Os clubes de poker em aplicativos como Suprema, PPPoker, X-Poker e ClubGG, com ID, jogos, horários e benefícios."],
@@ -1682,6 +1691,33 @@ V.aovivo=()=>{const uf="";const hoje=hojeISO();
 document.addEventListener("change",e=>{if(e.target.id==="aov-uf"){S.aovUF=e.target.value;render();}});
 
 /* --- Elite Pirata --- */
+V.maxx=()=>{const IMG="https://maxxcontrol.pages.dev/",DL="https://drive.google.com/drive/folders/1298VM7GKy-xifbHeCGrGHfTjGjvdq8K4?usp=drive_link",WA="https://wa.me/5511920009850?text="+encodeURIComponent("Olá! Vim pela ThinktoMove e quero saber mais do MAXX.");
+ const F=[["⏰","Fim do late register perdido","Cadastre os horários dos seus torneios. Na hora certa, aparece um pop-up com alarme sonoro, então você não perde mais nenhuma inscrição."],["📈","Dashboard de análise","O programa guarda os dados do seu grind sozinho e mostra ROI, drawdown e lucro líquido em gráficos."],["🌎","Vários sites e moedas","Funciona com as salas que você joga e converte dólar e euro na hora."],["🎯","Foco total nas mesas","Chega de bloco de notas e de alarme no celular. Você só pensa nas decisões."],["🗂️","Mesas organizadas","Escolha o monitor e o tamanho das mesas, e traga qualquer mesa para a frente com dois cliques."],["🖱️","Check/Fold no botão direito","Na sua vez, o botão direito dá Check quando dá, ou Fold, conforme os botões da mesa."],["🎨","Stacks em big blinds","Os stacks aparecem em BB, com cores por faixa que você personaliza."],["🔄","Sempre atualizado","Quando sai versão nova, um clique no próprio programa já baixa a mais recente."]];
+ const P=[["Mensal","R$ 19,99","30 dias","","https://pay.kiwify.com.br/Ki1LE16"],["Trimestral","R$ 49,99","90 dias","Economize 17%","https://pay.kiwify.com.br/5DtZiPG"],["Anual","R$ 169,99","365 dias","Economize 29% · o mais escolhido","https://pay.kiwify.com.br/1FR4ejS"]];
+ const shots=[["tela-dashboard.jpg","Dashboard de desempenho"],["tela-grade.jpg","Grade de torneios"],["popup-pppoker.jpg","Pop-up de inscrição"],["popup-wpt.jpg","Pop-up de inscrição"],["popup-ignition.jpg","Pop-up de inscrição"]];
+ return `<section class="band maxx"><div class="wrap stack">
+  <div class="cols" style="align-items:center"><div class="stack" style="gap:12px">
+   <span class="eyebrow">Vendedor oficial ThinktoMove</span>
+   <h2 style="font-size:clamp(34px,7vw,56px);line-height:1.02;margin:0"><span class="mx">[MAXX]</span><br>Nunca mais perca um torneio.</h2>
+   <p class="lead" style="margin:0">Controla o seu grind, evita inscrições perdidas e mostra os seus resultados de verdade. Feito para quem joga MTT com frequência.</p>
+   <span class="badge">🎁 Teste grátis por 7 dias · sem cartão</span>
+   <div class="acts"><a class="btn az" href="${DL}" target="_blank" rel="noopener">⬇️ Baixar o teste grátis</a><button type="button" class="btn ghost" onclick="document.getElementById('maxx-planos').scrollIntoView({behavior:'smooth'})">Ver planos</button></div>
+   <p class="small muted" style="margin:0">✓ Alertas com som e na tela · ✓ Zero inscrição perdida · ✓ Windows 10 ou 11</p></div>
+   <img class="shot" src="${IMG}mockup.png" alt="O programa MAXX aberto no computador" loading="lazy" onerror="this.remove()"></div>
+  <div class="head"><span class="eyebrow">Por que os regulares usam</span><h2>Tudo o que o MAXX faz</h2></div>
+  <div class="grid">${F.map(([i,t,d])=>`<div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">${i} ${t}</h3><p class="small muted" style="margin:0">${d}</p></div>`).join("")}</div>
+  <div class="stack" style="gap:14px"><div class="head"><span class="eyebrow">Por dentro do programa</span><h2>Veja as telas</h2></div>
+  <div class="grid">${shots.map(([f,t])=>`<figure class="panel" style="margin:0;gap:8px"><img class="shot" src="${IMG+f}" alt="${t}" loading="lazy" onerror="const g=this.closest('.grid');this.closest('figure').remove();if(!g.children.length)g.parentElement.remove()"><figcaption class="small muted">${t}</figcaption></figure>`).join("")}</div></div>
+  <div class="head"><span class="eyebrow">Como começar</span><h2>3 passos</h2></div>
+  <ol class="flow"><li><span class="n">1</span><div><b>Baixe e abra</b><span>Baixe o arquivo, extraia a pasta e abra o programa.</span></div></li>
+   <li><span class="n">2</span><div><b>Use 7 dias de graça</b><span>Com tudo liberado, sem cadastrar cartão.</span></div></li>
+   <li><span class="n">3</span><div><b>Gostou? Escolha um plano</b><span>No 8º dia o programa pausa. A licença reativa na hora, e renovar é opcional.</span></div></li></ol>
+  <div class="head" id="maxx-planos"><span class="eyebrow">Planos</span><h2>Escolha o seu</h2><p class="lead">Pagamento seguro pela Kiwify. Sem fidelidade.</p></div>
+  <div class="planos">${P.map(([n,v,d,e,u],k)=>`<div class="panel plano ${k===2?"top":""}" style="gap:6px"><b>${k===2?"⭐ ":""}${n}</b><div class="v">${v}</div><p class="small muted" style="margin:0">${d}${e?" · "+e:""}</p><a class="btn ${k===2?"az":"ghost"}" href="${u}" target="_blank" rel="noopener">Assinar ${n.toLowerCase()}</a></div>`).join("")}</div>
+  <div class="panel" style="gap:8px"><h3 style="margin:0">Precisa de ajuda?</h3><p class="small muted" style="margin:0">Fale com o suporte do MAXX pelo WhatsApp ou siga o Instagram para ver as novidades.</p>
+   <div class="acts"><a class="btn az" href="${WA}" target="_blank" rel="noopener">WhatsApp do suporte</a><a class="btn ghost" href="https://www.instagram.com/maxxcontrolpoker" target="_blank" rel="noopener">@maxxcontrolpoker</a></div></div>
+  <p class="tiny muted" style="margin:0">O MAXX é criado por um parceiro independente. A ThinktoMove é a vendedora oficial. Imagens: MAXX.</p>
+ </div></section>`;};
 V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
   const eq=[["Dennys.jpeg","Dennys Gil","Fundador e linha de frente","Fundador da Elite Pirata e comandante da linha de frente. Não apenas joga o jogo: criou o mar onde todos navegam."],
    ["chronochip.png","Angelo Servo","Desenvolvedor de sistemas","A mente por trás dos sistemas e guardião dos números. Onde há caos, ele encontra padrão."],
@@ -1850,23 +1886,9 @@ V.ferramentas=()=>{const L=S.ferramentas||[];if(sb&&S.uid&&S.propostas===undefin
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Ferramentas</span><h2>Ferramentas de poker</h2>
   <p class="lead">Programas, calculadoras, trackers e solvers que a ThinktoMove indica para a sua evolução no jogo.</p></div>
-  <article class="panel" style="border-color:rgba(176,38,255,.6);gap:10px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">MAXX Poker Support</h3><span class="badge">Parceiro · Windows</span></div>
-    <p class="muted" style="margin:0">Organize as suas mesas e acompanhe as suas sessões num painel só.</p>
-    <div class="grid" style="gap:10px">
-      <div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">🗂️ Organização automática das mesas</h3><p class="small muted" style="margin:0">Você escolhe o monitor, ajusta o tamanho das mesas compatíveis e navega entre páginas. O painel mostra todas as mesas detectadas e traz qualquer uma para a frente com dois cliques.</p></div>
-      <div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">🖱️ Check/Fold no botão direito</h3><p class="small muted" style="margin:0">Quando chega a sua vez, o botão direito do mouse dá Check quando ele está disponível, ou Fold, conforme os botões da mesa.</p></div>
-      <div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">↩️ Volta do sitting out</h3><p class="small muted" style="margin:0">O app identifica o botão de retorno nas mesas compatíveis e tenta te colocar de volta no jogo.</p></div>
-      <div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">🎯 Mouse na ação</h3><p class="small muted" style="margin:0">Opção que leva o cursor até a mesa que está pedindo a sua ação, sem clicar nada.</p></div>
-      <div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">🎨 Stacks coloridos em BB</h3><p class="small muted" style="margin:0">Os stacks aparecem em big blinds, com cores por faixa. Você personaliza as faixas, a fonte, o fundo e o tamanho dos marcadores em cada site.</p></div>
-      <div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">📊 Controle de sessões</h3><p class="small muted" style="margin:0">Registre o saldo no início e no fim de cada sessão, acompanhe os resultados por site, clube e moeda, veja o histórico no dashboard ou exporte para o Excel.</p></div>
-      <div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">⌨️ Atalhos e configurações</h3><p class="small muted" style="margin:0">Ligue e desligue as funções principais pelo teclado, escolha quais sites ficam habilitados e procure atualizações pelo próprio app.</p></div>
-      <div class="panel" style="gap:6px"><h3 style="font-size:18px;margin:0">🔄 Sempre atualizado</h3><p class="small muted" style="margin:0">Quando sai versão nova, basta clicar no botão do próprio aplicativo, que ele baixa a mais recente. Vem aí: suporte ao GGPoker.</p></div></div>
-    <p class="small muted" style="margin:0"><b>Como começar:</b> chame no WhatsApp, receba o instalador (.exe, já com tudo o que precisa), instale e use 7 dias de graça.</p>
-    <p class="small" style="margin:0"><b>Salas:</b> Suprema, PPPoker, Champion e Ignition (os recursos variam por sala). <b>Requisitos:</b> Windows 10 ou 11, 64 bits.</p>
-    <p class="small" style="margin:0"><b>Teste grátis de 7 dias.</b> Licença: R$ 15 por 30 dias.</p>
-    <div class="acts"><a class="btn grad" href="https://wa.me/5511920009850?text=${encodeURIComponent("Olá! Vim pela ThinktoMove e quero testar o MAXX Poker Support.")}" target="_blank" rel="noopener">Testar grátis no WhatsApp</a>
-      <a class="btn ghost" href="https://bit.ly/maxx-poker" target="_blank" rel="noopener">Conhecer o MAXX</a>
-      <a class="btn ghost" href="https://www.instagram.com/maxxcontrolpoker" target="_blank" rel="noopener">@maxxcontrolpoker</a></div></article>
+  <article class="panel" style="border-color:rgba(56,189,248,.6);gap:8px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">⏰ MAXX</h3><span class="badge">Vendedor oficial</span></div>
+    <p class="muted" style="margin:0">Alarmes de late register, dashboard de ROI e mesas organizadas. Teste grátis de 7 dias.</p>
+    <div class="acts"><a class="btn grad" href="#maxx">Conhecer o MAXX</a></div></article>
   <div class="grid">${L.length?L.map(t=>`<article class="panel">${safeUrl(t.imagem)?`<img src="${esc(safeUrl(t.imagem))}" alt="" style="width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover">`:""}<h3>${esc(t.nome)}</h3>${t.categoria?`<span class="badge">${esc(t.categoria)}</span>`:""}${t.descricao?`<p class="muted small" style="white-space:pre-line">${esc(t.descricao)}</p>`:""}${t.cupom?`<p class="small"><b>Cupom da comunidade:</b> ${esc(t.cupom)}</p>`:""}${safeUrl(t.link)?`<div class="acts"><a class="btn grad" href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Conhecer a ferramenta</a></div>`:""}</article>`).join(""):`<div class="empty">${S.ready?"As primeiras ferramentas entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
   <div class="cols"><form class="panel" id="ferr-form"><h3>Adicione a sua ferramenta</h3>
     <p class="small muted" style="margin:0">Você criou ou vende uma ferramenta de poker? Mostre o seu produto para a comunidade. Conte o que ele faz, onde encontrar e qual proposta de afiliado você sugere. A equipe analisa e entra em contato para negociar.</p>
