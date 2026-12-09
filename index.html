@@ -1,7 +1,22 @@
 <title>ThinktoMove</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%230a0710%22%20stroke%3D%22%23b026ff%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2212%2025.7%22/%3E%3Cpath%20d%3D%22M42%2050%20L60%2040%20L78%2052%20L68%2074%20L50%2072%20Z%22%20stroke%3D%22%23c77dff%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2210%22%20fill%3D%22%23b026ff%22/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Vídeos com quiz, análise grátis de torneios, fórum, coaches, Academy, Shark Nest e afiliados.">
+<meta name="description" content="Ecossistema de poker e jogos da mente: quiz em vídeo, análise grátis de torneios, Fórum RPG, replayer de mãos, coaches, grade de clubes e Esportes da Mente.">
+<meta name="theme-color" content="#0a0710">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://thinktomove.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ThinktoMove">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://thinktomove.com.br/">
+<meta property="og:title" content="ThinktoMove: veja a mão, pense no move, acerte e suba no ranking">
+<meta property="og:description" content="Ecossistema de poker e jogos da mente: quiz em vídeo, análise grátis de torneios, Fórum RPG, replayer de mãos, grade de clubes e Esportes da Mente.">
+<meta property="og:image" content="https://thinktomove.com.br/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://thinktomove.com.br/og.jpg">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
@@ -17,6 +32,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+.cols>*,.grid>*,.two>*{min-width:0}
 html{scroll-padding-top:76px}
 body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;
   background:
@@ -725,6 +741,7 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act]");i
 
 /* ---------- views ---------- */
 const V={};
+const DISCORD_DEF="https://discord.gg/2CEZ9VpdXn";
 V.inicio=()=>`
 <section class="band"><div class="wrap stack">
   <div class="hero">
@@ -789,7 +806,7 @@ V.sobre=()=>`
       <p class="muted">Joga poker ao vivo? Conheça o <a href="#investir">Shark Nest</a>, um aplicativo parceiro e amigo da ThinktoMove, focado no poker ao vivo: lá você vê a grade de torneios do Brasil, monta a sua e pode vender ações dos torneios ao vivo que vai jogar.</p>
       <p class="muted">Em <a href="#afiliados">Quer se tornar um afiliado?</a> ficam as promoções das plataformas parceiras: clubes com rakeback acessível, taxas menores e o custo zero de derrota. Se você depositar numa parceira e perder, a gente devolve o valor, desde que cumpra as regras da promoção.</p>
       <p class="muted">Quer fazer parte da Academy? Preencha o Fale comigo ao lado.</p>
-      <div class="acts">${safeUrl(S.config.discord)?`<a class="btn grad" href="${esc(safeUrl(S.config.discord))}" target="_blank" rel="noopener">Entrar na Academy no Discord</a>`:`<span class="btn grad" aria-disabled="true" style="opacity:.5">Entrar na Academy no Discord (link em breve)</span>`}</div>
+      <div class="acts">${(safeUrl(S.config.discord)||DISCORD_DEF)?`<a class="btn grad" href="${esc(safeUrl(S.config.discord)||DISCORD_DEF)}" target="_blank" rel="noopener">Entrar na Academy no Discord</a>`:`<span class="btn grad" aria-disabled="true" style="opacity:.5">Entrar na Academy no Discord (link em breve)</span>`}</div>
     </div>
     <form class="panel" data-form="contato">
       <span class="eyebrow">Quero fazer parte da Academy</span>
@@ -1552,7 +1569,7 @@ V.aprovar=()=>{
 </div></section>`;};
 
 /* --- Academy --- */
-V.academy=()=>{const dc=safeUrl(S.config.discord);return `
+V.academy=()=>{const dc=safeUrl(S.config.discord)||DISCORD_DEF;return `
 <section class="band"><div class="wrap stack">
   <div class="hero">
     <div class="head" style="gap:16px"><span class="eyebrow">THINKtoMOVE Academy</span><h2>A comunidade de quem joga sério</h2>
@@ -1743,13 +1760,13 @@ function menteGrade(t){const hoje=hojeISO();
   ${L.length?`<div class="grid">${L.map(card).join("")}</div>`:`<div class="empty">A grade de ${esc(t)} começa aqui. Organiza um torneio? Mande abaixo.</div>`}
   <form class="panel" data-form="torneio-mente"><h3>Coloque o seu torneio na grade</h3><input type="hidden" name="modalidade" value="${esc(t)}">
     <p class="small muted" style="margin:0">Federações, clubes e organizadores: mandem o torneio. A equipe ThinktoMove confere e publica.</p>
-    <div class="two"><div class="fld"><label>Nome do torneio</label><input name="torneio" required maxlength="120"></div>
-    <div class="fld"><label>Organizador (federação, clube...)</label><input name="organizador" required maxlength="100"></div></div>
-    <div class="two"><div class="fld"><label>Cidade e estado</label><input name="cidade" required maxlength="100" placeholder="Ex.: Curitiba / PR, ou Online"></div>
-    <div class="fld"><label>Datas</label><input name="datas" required maxlength="80" placeholder="Ex.: 20 e 21/12"></div></div>
-    <div class="two"><div class="fld"><label>Inscrição e ritmo</label><input name="inscricao" maxlength="120" placeholder="Ex.: R$ 80 · rápido 15+10 · vale rating"></div>
-    <div class="fld"><label>Link de inscrição ou regulamento</label><input name="link" maxlength="300" placeholder="https://..."></div></div>
-    <div class="fld"><label>Contato (WhatsApp ou e-mail)</label><input name="contato" required maxlength="120"></div>
+    <div class="two"><div class="fld"><label for="mt-1">Nome do torneio</label><input id="mt-1" name="torneio" required maxlength="120"></div>
+    <div class="fld"><label for="mt-2">Organizador (federação, clube...)</label><input id="mt-2" name="organizador" required maxlength="100"></div></div>
+    <div class="two"><div class="fld"><label for="mt-3">Cidade e estado</label><input id="mt-3" name="cidade" required maxlength="100" placeholder="Ex.: Curitiba / PR, ou Online"></div>
+    <div class="fld"><label for="mt-4">Datas</label><input id="mt-4" name="datas" required maxlength="80" placeholder="Ex.: 20 e 21/12"></div></div>
+    <div class="two"><div class="fld"><label for="mt-5">Inscrição e ritmo</label><input id="mt-5" name="inscricao" maxlength="120" placeholder="Ex.: R$ 80 · rápido 15+10 · vale rating"></div>
+    <div class="fld"><label for="mt-6">Link de inscrição ou regulamento</label><input id="mt-6" name="link" maxlength="300" placeholder="https://..."></div></div>
+    <div class="fld"><label for="mt-7">Contato (WhatsApp ou e-mail)</label><input id="mt-7" name="contato" required maxlength="120"></div>
     <button class="btn grad" type="submit" style="justify-self:start">Enviar para a grade</button><p class="status small muted" style="margin:0"></p></form>`;}
 function menteConvite(){return `<div class="panel" style="text-align:center;justify-items:center"><span class="eyebrow">Federações e clubes</span><h3>Quer fazer parte?</h3><p class="muted small" style="margin:0">Federações, clubes e professores de esportes da mente podem ter um espaço próprio na ThinktoMove, com torneios, eventos, vídeos e comunidade. Fale com a equipe.</p><div class="acts" style="justify-content:center"><a class="btn grad" href="/parcerias.html">Ver como funciona a parceria</a><a class="btn ghost" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Entrar na comunidade</a></div></div>`;}
 MENTE.forEach(([h,i,t,d,l])=>{V[h]=()=>`<section class="band"><div class="wrap stack">
