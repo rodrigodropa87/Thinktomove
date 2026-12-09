@@ -72,6 +72,8 @@ Use sempre a ferramenta montar_mao. Regras:
 - No pré-flop, liste em ordem a ação de cada jogador desde o UTG, com fold de quem não entrou, até a ação fechar. Nas outras ruas, a ordem começa no SB.
 - raise e bet: v é o total que o jogador colocou na rua (raise para 6 bb => v=6).
 - Cartas: rank A K Q J T 9..2 + naipe s h d c. "Dez" é T. Não repita carta. Se faltar naipe, escolha naipes coerentes com o que foi dito (ex.: "suited" = mesmo naipe).
+- Se disser o nome, sobrenome ou nick do vilão, coloque em "nicks" na posição dele (até 30 letras). A leitura do vilão vai em "leitura".
+- Se contar as cartas que o vilão mostrou no showdown, coloque em "cartas_viloes".
 - Não invente ações que não aconteceram. Se faltar informação, suponha o mais comum e diga em "faltou".`;
 
 function cartas(s: unknown, max: number) {

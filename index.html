@@ -625,7 +625,7 @@ function maoLimpa(H){const n=Math.min(9,Math.max(2,+H.n||6));return{n,bbFichas:+
   players:H.players.slice(0,n).map(p=>({nick:String(p.nick||"").slice(0,30),stack:Math.max(0,+p.stack||0),cards:parseCards(p.cards).slice(0,2).join("")})),
   hero:Math.min(n-1,+H.hero||0),...(()=>{const v=vilsDe({...H,n}).slice(0,8);return{vils:v,vil:v.length?v[0]:-1,ranges:Object.fromEntries(v.map(i=>[i,String(rangeDe(H,i)).slice(0,1500)])),range:v.length?String(rangeDe(H,v[0])).slice(0,1500):""};})(),
   board:{flop:parseCards(H.board.flop).slice(0,3).join(" "),turn:parseCards(H.board.turn).slice(0,1).join(""),river:parseCards(H.board.river).slice(0,1).join("")},
-  acts:Object.fromEntries(RP_RUAS.map(([k])=>[k,(H.acts[k]||[]).filter(x=>+x.p<n&&RP_ACTS[x.a]).slice(0,40).map(x=>({p:+x.p,a:x.a,v:+x.v||0}))]))};}
+  acts:Object.fromEntries(RP_RUAS.map(([k])=>[k,(H.acts[k]||[]).filter(x=>+x.p<n&&RP_ACTS[x.a]).slice(0,40).map(x=>({p:+x.p,a:x.a,v:+x.v||0}))])),...(H.sdQuiz?{sdQuiz:true}:{})};}
 function linhaTempo(H,fmt){const n=Math.min(9,Math.max(2,+H.n||2)),pos=RP_POS[n];const st=H.players.slice(0,n).map(p=>Math.max(0,+p.stack||0));const cm=new Array(n).fill(0),fold=new Array(n).fill(false);let pot=0;const steps=[];
   const sbI=n===2?0:n-2,bbI=n-1;const board=[...parseCards(H.board?.flop).slice(0,3),...parseCards(H.board?.turn).slice(0,1),...parseCards(H.board?.river).slice(0,1)];
   let anteTxt="";
@@ -656,7 +656,7 @@ function replayerHTML(id,H,tit){if(!H||!H.players)return "";(S.rpH||(S.rpH={}))[
   const T=linhaTempo(H,fmt);const N=T.steps.length;R.i=Math.min(Math.max(0,R.i),N-1);const s=T.steps[R.i];
   const n=T.n,hero=Math.min(n-1,+H.hero||0),vils=vilsDe(H);
   const hc=parseCards(H.players[hero]?.cards).slice(0,2);const vc={};vils.forEach(i=>{const c=parseCards(H.players[i]?.cards).slice(0,2);if(c.length===2)vc[i]=c;});const temVc=Object.keys(vc).length>0;
-  const mostrarVil=R.vil||s.rua==="fim";
+  const mostrarVil=R.vil||(s.rua==="fim"&&!H.sdQuiz);
   const seats=T.pos.map((P,k)=>{const ang=(90+(k-hero)*360/n)*Math.PI/180;const x=50+43*Math.cos(ang),y=50+38*Math.sin(ang),bx=50+27*Math.cos(ang),by=50+22*Math.sin(ang);
     const isV=vils.includes(k);const cards=k===hero?hc:isV&&mostrarVil&&vc[k]?vc[k]:[];const ativo=s.who===k;
     const cs=s.fold[k]?"":k===hero||isV?`<span class="rp-cards">${(cards.length===2?cards:[null,null]).map(c=>cardHTML(c,"sm")).join("")}</span>`:`<span class="rp-cards">${cardHTML(null,"sm")}${cardHTML(null,"sm")}</span>`;
@@ -682,7 +682,7 @@ function replayerHTML(id,H,tit){if(!H||!H.players)return "";(S.rpH||(S.rpH={}))[
     <div class="rp-mesa"><div class="rp-feltro"><div class="rp-board">${boardH}</div><div class="rp-pote">Pote: <b>${fmt(s.pot+s.cm.reduce((a,c)=>a+c,0))}</b></div></div>${seats}</div>
     <p class="rp-log"><span class="badge">${R.i+1}/${N}</span> ${esc(s.txt)}</p>
     <div class="acts rp-ctl">${b("first","⏮","Início",R.i===0)}${b("prev","◀ Voltar","Ação anterior",R.i===0)}${b("play",S.rpPlay===id?"⏸ Pausar":"▶ Tocar",S.rpPlay===id?"Pausar":"Tocar a mão")}${b("next","Avançar ▶","Próxima ação",R.i>=N-1)}${b("last","⏭","Fim",R.i>=N-1)}
-      ${bbF?b("unit",emF?"Ver em bb":"Ver em fichas","Trocar unidade"):""}<button class="btn sm grad" type="button" data-act="rp-video" data-id="${esc(id)}" data-t="${esc(tit||"")}">🎬 Baixar vídeo da mão</button>${temVc&&s.rua!=="fim"?b("vil",R.vil?"Esconder cartas dos vilões":"Mostrar cartas dos vilões","Cartas dos vilões"):""}</div>
+      ${bbF?b("unit",emF?"Ver em bb":"Ver em fichas","Trocar unidade"):""}<button class="btn sm grad" type="button" data-act="rp-video" data-id="${esc(id)}" data-t="${esc(tit||"")}">🎬 Baixar vídeo da mão</button>${temVc&&(s.rua!=="fim"||H.sdQuiz)?b("vil",R.vil?"Esconder cartas dos vilões":H.sdQuiz&&s.rua==="fim"?"🎯 Revelar o showdown":"Mostrar cartas dos vilões","Cartas dos vilões"):""}</div>
     <div class="rp-eqbox"><b class="small">Equidade agora (${esc({pre:"pré-flop",flop:"flop",turn:"turn",river:"river",fim:bd.length===5?"river":bd.length>=3?"mesa até aqui":"pré-flop"}[s.rua])})</b>${eqH}</div>
     ${vils.filter(i=>rangeDe(H,i)).map(i=>`<p class="tiny" style="margin:0">Range que você deu ao ${nomeVil(H,i).toLowerCase()} (${esc(T.pos[i])}): ${esc(rangeDe(H,i))}</p>`).join("")}
   </div>`;}
@@ -744,7 +744,7 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act]");i
     if(!Object.values(M.acts).some(l=>l.length)){if(st)st.textContent="Coloque pelo menos uma ação da mão.";return;}
     S.maoPronta=true;S.rp.preview={i:0,un:"bb",vil:false};render();setTimeout(()=>$("#mao-form")?.scrollIntoView({behavior:"smooth",block:"start"}),30);return;}
   if(a==="mao-editar"){S.maoPronta=false;render();return;}
-  if(a==="mao-nova"){S.maoEnviada=null;S.maoPronta=false;S.hand=null;S.miaInfo=null;S.miaTxt="";S.miaMsg="";render();return;}
+  if(a==="mao-nova"){S.maoEnviada=null;S.maoPronta=false;S.hand=null;S.miaInfo=null;S.mia=null;S.miaMsg="";render();return;}
   if(a==="hb-reset"){if(b.dataset.armed!=="1"){b.dataset.armed="1";b.textContent="Confirmar: apagar a mão";return;}S.hand=maoNova();S.maoPronta=false;S.rp.preview={i:0,un:"bb",vil:false};render();return;}
 });
 
@@ -1428,7 +1428,7 @@ async function gravarVideoMao(H,titulo,btn){
     txt("Pote: "+fmt(s.pot+s.cm.reduce((a,c)=>a+c,0)),cx,cy+60,"700 40px Montserrat, Arial, sans-serif","#e9d5ff");
     T.pos.forEach((P,k2)=>{const a=(90+(k2-hero)*360/n)*Math.PI/180;const x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);const bx=cx+(rx-170)*Math.cos(a),by=cy+(ry-200)*Math.sin(a);
       const isV=vils.includes(k2),isH=k2===hero,on=s.who===k2,off=s.fold[k2];g.globalAlpha=off?.35:1;
-      const cards=isH?hc:isV&&fim&&vc[k2]?vc[k2]:[];if(!off&&(isH||isV)){const cw=66;carta(cards[0]||null,x-cw-4,y-150,cw);carta(cards[1]||null,x+4,y-150,cw);}
+      const cards=isH?hc:isV&&fim&&!H.sdQuiz&&vc[k2]?vc[k2]:[];if(!off&&(isH||isV)){const cw=66;carta(cards[0]||null,x-cw-4,y-150,cw);carta(cards[1]||null,x+4,y-150,cw);}
       g.save();if(on){g.shadowColor="#c77dff";g.shadowBlur=30;}RR(x-110,y-58,220,120,18);g.fillStyle="#0a0710";g.fill();g.lineWidth=on?6:3;g.strokeStyle=on?"#c77dff":isH?"#fff":"rgba(255,255,255,.25)";g.stroke();g.restore();
       const nk=String(H.players[k2]?.nick||"").trim();const rot=isH?"Você":isV?nomeVil(H,k2):"";
       txt(P+(rot?" · "+rot:""),x,y-28,"700 26px Montserrat, Arial, sans-serif","#fff");
@@ -1472,13 +1472,7 @@ V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.per
   ${S.maoEnviada?`<div class="panel" style="border-color:rgba(176,38,255,.6);gap:10px"><h3 style="margin:0">Mão enviada para o Fórum RPG ✓</h3><p class="muted small" style="margin:0">Ela aparece depois que a equipe aprovar. Já pode copiar o link e mandar para os seus amigos: eles entram pelo link e comentam embaixo da mão (comentar é para membros do plano Básico, de R$ 20 por mês, ou Total).</p>
     <input readonly value="${esc(linkMao(S.maoEnviada))}" aria-label="Link da mão" onclick="this.select()">
     <div class="acts">${btnLink(S.maoEnviada)}<button type="button" class="btn sm ghost" data-act="mao-nova">Contar outra mão</button></div></div>`:""}
-  ${!S.maoEnviada&&!S.maoPronta?`<div class="panel" id="mao-ia" style="gap:10px;border-color:rgba(176,38,255,.6)">
-    <h3 style="margin:0">🎙️ Conte falando e a mesa se monta sozinha</h3>
-    <p class="small muted" style="margin:0">Toque no microfone e conte a mão do seu jeito: quantos na mesa, sua posição e cartas, os stacks, quem fez o quê em cada rua e o board. Se preferir, escreva tudo aqui. Depois confira e corrija a mesa embaixo.</p>
-    <div style="display:flex;gap:8px;align-items:flex-start"><textarea id="mia-txt" rows="5" maxlength="4000" style="flex:1" placeholder="Ex.: Mesa de 9, todo mundo com uns 25 blinds. Eu no UTG com Ás de espadas e dama de ouros, aumento para 2. Botão paga, o big blind vai all-in. Eu pago e o botão larga. Flop K 7 2 sem naipe igual... Minha dúvida: o call foi certo?">${esc(S.miaTxt||"")}</textarea>
-    <button type="button" class="btn grad" data-act="mia-mic" aria-label="Falar a mão" style="flex:none;width:54px;height:54px;padding:0;border-radius:50%;font-size:22px">${S.miaRec?"⏹️":"🎙️"}</button></div>
-    <div class="acts"><button type="button" class="btn grad" data-act="mia-montar" ${S.miaLoad?"disabled":""}>${S.miaLoad?"Montando a mesa…":"Montar a mão"}</button></div>
-    ${S.miaMsg?`<p class="small" style="margin:0">${S.miaMsg}</p>`:""}</div>`:""}
+  ${!S.maoEnviada&&!S.maoPronta?miaPainel():""}
   <form class="panel" data-form="pergunta" id="mao-form" style="gap:14px" ${S.maoEnviada?"hidden":""}>
     <input type="hidden" name="tipoPost" value="mao">
     ${!S.maoPronta?`
@@ -1502,28 +1496,76 @@ V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.per
 
 
 /* --- Conte sua mão falando (IA) --- */
+const MIA_TIPOS=["Vanilla","KO","Mystery KO","Turbo","Hyper","Satélite","Spin & Go","Deepstack","Outro"];
+const MIA_PASSOS=[
+  {k:"mesa",t:"A mesa",d:"Obrigatório. Escolha nos botões e fale os stacks.",ph:"Ex.: todo mundo com uns 25 blinds, o big blind com 40 e o botão com 12. Blinds 500/1000 com ante."},
+  {k:"vilao",t:"O vilão",d:"Opcional. Nome e sobrenome ou nick de quem jogou contra você, e a sua leitura dele.",ph:"Ex.: João Silva, nick joaosilva22. Regular agressivo, 3-beta muito.",opc:1},
+  {k:"pre",t:"Pré-flop",d:"Sua posição, suas cartas e o que cada um fez.",ph:"Ex.: eu no UTG com Ás de espadas e dama de ouros, aumento para 2. Botão paga, o big vai all-in, eu pago e o botão larga."},
+  {k:"flop",t:"Flop",d:"As 3 cartas e a ação.",ph:"Ex.: flop rei de copas, 7 de paus, 2 de ouros. Big blind aposta 3, eu pago.",fim:1},
+  {k:"turn",t:"Turn",d:"A carta e a ação.",ph:"Ex.: turn 10 de espadas. Ele dá check, eu aposto 6, ele paga.",fim:1},
+  {k:"river",t:"River",d:"A carta e a ação.",ph:"Ex.: river 4 de copas. Ele vai all-in, eu penso e pago.",fim:1},
+  {k:"sd",t:"Showdown",d:"Mostre as cartas do vilão e a sua dúvida, ou deixe a comunidade adivinhar o showdown.",ph:"Ex.: ele mostrou rei e valete de paus. Minha dúvida: o call no river foi certo?"}];
+function miaSt(){return S.mia||(S.mia={p:0,jog:"9",tipo:"",icm:"",sd:"mostrar",t:{}});}
+function miaPainel(){const M=miaSt(),P=MIA_PASSOS[M.p],ult=M.p===MIA_PASSOS.length-1;
+  const chip=(on,act,v,t)=>`<button type="button" class="chip" aria-pressed="${!!on}" data-act="${act}" data-v="${esc(v)}">${t}</button>`;
+  const prog=MIA_PASSOS.map((x,k)=>`<span class="tiny" style="padding:3px 8px;border-radius:999px;border:1px solid ${k===M.p?"#c77dff":"rgba(255,255,255,.2)"};${k<M.p?"opacity:.6":""}">${k+1}. ${x.t}</span>`).join("");
+  let extra="";
+  if(P.k==="mesa")extra=`<div class="lbl small"><b>Jogadores na mesa</b></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${[2,3,4,5,6,7,8,9].map(n=>chip(M.jog==n,"mia-jog",n,n)).join("")}</div>
+    <div class="lbl small"><b>Tipo de torneio</b></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${MIA_TIPOS.map(x=>chip(M.tipo===x,"mia-tipo",x,x)).join("")}</div>
+    <div class="lbl small"><b>Situação</b></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${["ICM","ChipEV"].map(x=>chip(M.icm===x,"mia-icm",x,x)).join("")}</div>
+    <div class="lbl small"><b>Stacks</b></div>`;
+  if(P.k==="sd")extra=`<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${chip(M.sd==="mostrar","mia-sd","mostrar","Mostrar o showdown")}${chip(M.sd==="quiz","mia-sd","quiz","🎯 A comunidade adivinha")}</div>
+    ${M.sd==="quiz"?`<p class="tiny muted" style="margin:0">Conte as cartas do vilão mesmo assim: elas ficam escondidas até a pessoa tocar em "Revelar o showdown".</p>`:""}`;
+  return `<div class="panel" id="mao-ia" style="gap:10px;border-color:rgba(176,38,255,.6)">
+    <h3 style="margin:0">🎙️ Conte falando e a mesa se monta sozinha</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${prog}</div>
+    <div class="head" style="gap:2px"><b>${M.p+1}. ${P.t}</b><p class="small muted" style="margin:0">${P.d} Toque no microfone e fale, ou escreva.</p></div>
+    ${extra}
+    <div style="display:flex;gap:8px;align-items:flex-start"><textarea id="mia-txt" rows="4" maxlength="1500" style="flex:1" placeholder="${esc(P.ph)}">${esc(M.t[P.k]||"")}</textarea>
+    <button type="button" class="btn grad" data-act="mia-mic" aria-label="Falar" style="flex:none;width:54px;height:54px;padding:0;border-radius:50%;font-size:22px">${S.miaRec?"⏹️":"🎙️"}</button></div>
+    <div class="acts">${M.p>0?`<button type="button" class="btn sm ghost" data-act="mia-voltar">Voltar</button>`:""}
+      ${ult?`<button type="button" class="btn grad" data-act="mia-montar" ${S.miaLoad?"disabled":""}>${S.miaLoad?"Montando a mesa…":"Montar a mão"}</button>`
+        :`<button type="button" class="btn grad" data-act="mia-prox">${P.opc?"Próximo (pode pular)":"Próximo"}</button>`}
+      ${P.fim?`<button type="button" class="btn sm ghost" data-act="mia-acabou">A mão acabou aqui</button>`:""}</div>
+    ${S.miaMsg?`<p class="small" style="margin:0">${S.miaMsg}</p>`:""}</div>`;}
 let miaRec=null;
-document.addEventListener("input",e=>{if(e.target.id==="mia-txt")S.miaTxt=e.target.value;});
-document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act=mia-mic],[data-act=mia-montar]");if(!b)return;e.preventDefault();
-  if(b.dataset.act==="mia-mic"){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){toast("Este navegador não ouve áudio. Use o Chrome ou escreva a mão.");return;}
+function miaRender(){render();const M=miaSt(),x=$("#mia-txt");if(x&&!miaRec)x.value=M.t[MIA_PASSOS[M.p].k]||"";}
+function miaGuarda(){const M=miaSt(),x=$("#mia-txt");if(x)M.t[MIA_PASSOS[M.p].k]=x.value;}
+document.addEventListener("input",e=>{if(e.target.id==="mia-txt")miaGuarda();});
+document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act^=mia-]");if(!b)return;e.preventDefault();const a=b.dataset.act,M=miaSt();
+  if(a==="mia-mic"){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(!SR){toast("Este navegador não ouve áudio. Use o Chrome ou escreva.");return;}
     if(miaRec){miaRec.stop();return;}
-    const el=$("#mia-txt");const base=el&&el.value.trim()?el.value.trim()+" ":"";miaRec=new SR();miaRec.lang="pt-BR";miaRec.interimResults=true;miaRec.continuous=true;
-    miaRec.onresult=ev=>{let t="";for(const r of ev.results)t+=r[0].transcript;S.miaTxt=base+t;const x=$("#mia-txt");if(x)x.value=S.miaTxt;};
-    const fim=()=>{miaRec=null;S.miaRec=false;render();};miaRec.onend=fim;miaRec.onerror=fim;
-    try{miaRec.start();S.miaRec=true;render();}catch{fim();}return;}
-  if(miaRec)miaRec.stop();
-  const txt=String(S.miaTxt||$("#mia-txt")?.value||"").trim();
-  if(txt.length<15){S.miaMsg="Conte um pouco mais da mão: posição, cartas e o que cada um fez.";render();return;}
-  if(!S.uid){S.miaMsg=`Entre na sua conta para montar a mão. <a href="#conta">Entrar</a>`;render();return;}
-  S.miaLoad=true;S.miaMsg="";render();
-  try{const{data,error}=await sb.functions.invoke("tm-mao-ia",{body:{texto:txt}});
+    const k=MIA_PASSOS[M.p].k,base=String(M.t[k]||"").trim()?String(M.t[k]).trim()+" ":"";miaRec=new SR();miaRec.lang="pt-BR";miaRec.interimResults=true;miaRec.continuous=true;
+    miaRec.onresult=ev=>{let t="";for(const r of ev.results)t+=r[0].transcript;M.t[k]=base+t;const x=$("#mia-txt");if(x)x.value=M.t[k];};
+    const fim=()=>{miaRec=null;S.miaRec=false;miaRender();};miaRec.onend=fim;miaRec.onerror=fim;
+    try{miaRec.start();S.miaRec=true;miaRender();}catch{fim();}return;}
+  if(miaRec)miaRec.stop();miaGuarda();
+  if(a==="mia-jog"){M.jog=b.dataset.v;miaRender();return;}
+  if(a==="mia-tipo"){M.tipo=b.dataset.v;miaRender();return;}
+  if(a==="mia-icm"){M.icm=b.dataset.v;miaRender();return;}
+  if(a==="mia-sd"){M.sd=b.dataset.v;miaRender();return;}
+  if(a==="mia-voltar"){M.p=Math.max(0,M.p-1);S.miaMsg="";miaRender();return;}
+  if(a==="mia-prox"||a==="mia-acabou"){const k=MIA_PASSOS[M.p].k,txt=String(M.t[k]||"").trim();
+    if(k==="mesa"){const f=[];if(!M.tipo)f.push("o tipo de torneio");if(!M.icm)f.push("ICM ou ChipEV");if(txt.length<3)f.push("os stacks");if(f.length){S.miaMsg="Falta: "+f.join(", ")+".";miaRender();return;}}
+    if(k==="pre"&&txt.length<10){S.miaMsg="Conte o pré-flop: sua posição, suas cartas e o que cada um fez.";miaRender();return;}
+    if(a==="mia-acabou"){for(let q=M.p+1;q<MIA_PASSOS.length-1;q++)M.t[MIA_PASSOS[q].k]="";M.p=MIA_PASSOS.length-1;}else M.p++;
+    S.miaMsg="";miaRender();setTimeout(()=>$("#mao-ia")?.scrollIntoView({behavior:"smooth",block:"start"}),20);return;}
+  if(a!=="mia-montar")return;
+  if(!S.uid){S.miaMsg=`Entre na sua conta para montar a mão. <a href="#conta">Entrar</a>`;miaRender();return;}
+  const T=M.t,lin=[`Jogadores na mesa: ${M.jog}. Torneio: ${M.tipo}. Situação: ${M.icm}.`,`Stacks: ${T.mesa||""}`];
+  if(T.vilao)lin.push(`Vilão (nome/nick e leitura): ${T.vilao}`);
+  lin.push(`Pré-flop: ${T.pre||""}`);for(const[k,n]of[["flop","Flop"],["turn","Turn"],["river","River"]])if(String(T[k]||"").trim())lin.push(`${n}: ${T[k]}`);
+  if(String(T.sd||"").trim())lin.push(`Showdown e dúvida: ${T.sd}`);
+  S.miaLoad=true;S.miaMsg="";miaRender();
+  try{const{data,error}=await sb.functions.invoke("tm-mao-ia",{body:{texto:lin.join("\n")}});
     let erro=data?.erro;if(error){try{erro=(await error.context?.json())?.erro;}catch{} erro=erro||"falha";}
     if(erro){S.miaMsg={login:`Entre na sua conta para montar a mão. <a href="#conta">Entrar</a>`,limite:"Você chegou ao limite de mãos montadas hoje. Amanhã libera de novo, ou monte na mesa embaixo.",curto:"Conte um pouco mais da mão.",sem_chave:"A montagem automática ainda está sendo ligada. Por enquanto, monte na mesa embaixo."}[erro]||"Não consegui montar agora. Tente de novo ou monte na mesa embaixo.";}
-    else{S.hand=data.mao;S.miaInfo={titulo:data.titulo,duvida:data.duvida,leitura:data.leitura,torneio:data.torneio};S.rp.preview={i:0,un:"bb",vil:false};
+    else{const H=data.mao;if(M.sd==="quiz")H.sdQuiz=true;S.hand=H;
+      S.miaInfo={titulo:(M.sd==="quiz"?"🎯 Adivinhe o showdown: ":"")+(data.titulo||""),duvida:data.duvida,leitura:data.leitura,torneio:[M.tipo,M.icm,data.torneio].filter(Boolean).join(" · ")};S.rp.preview={i:0,un:"bb",vil:false};
       S.miaMsg="✓ Mesa montada! Confira embaixo e corrija o que precisar."+(data.faltou?.length?`<br><span class="muted">Supus: ${data.faltou.map(esc).join("; ")}.</span>`:"");}
   }catch{S.miaMsg="Não consegui montar agora. Tente de novo ou monte na mesa embaixo.";}
-  S.miaLoad=false;render();});
+  S.miaLoad=false;miaRender();});
 /* --- Coaches --- */
 const coachPreco=c=>c.gratuito?"Gratuito":(+c.preco?brl(c.preco)+'<span class="tiny"> por review de torneio</span>':"Sob consulta");
 function coachAvatar(c,size){const f=blobUrl(c.foto);return f?`<img src="${esc(f)}" alt="${esc(c.nome)}" style="width:${size}px;height:${size}px;object-fit:cover;border-radius:50%">`:`<div class="n" style="width:${size}px;height:${size}px;font-size:${Math.round(size/2.4)}px">${esc((c.nome||"?")[0])}</div>`;}
