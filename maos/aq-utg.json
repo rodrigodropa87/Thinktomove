@@ -1,0 +1,32 @@
+{
+ "id":"aq-utg",
+ "titulo":"AQ de UTG contra o all-in do BB",
+ "data":"2026-12-09",
+ "mesa":"Mesa de 9 · Todos com 25 blinds · Blinds 0,5/1",
+ "jogadores":9,
+ "stacks":{"*":25},
+ "blinds":[0.5,1],
+ "hero":"UTG",
+ "cartas":["A♠","Q♦"],
+ "acoes":[
+  {"p":"UTG","a":"raise","to":2},
+  {"p":"UTG+1","a":"fold"},{"p":"MP","a":"fold"},{"p":"LJ","a":"fold"},{"p":"HJ","a":"fold"},{"p":"CO","a":"fold"},
+  {"p":"BTN","a":"call","to":2},
+  {"p":"SB","a":"fold"},
+  {"p":"BB","a":"allin"},
+  {"p":"UTG","a":"pensa"},
+  {"p":"UTG","a":"call"},
+  {"p":"BTN","a":"fold"}
+ ],
+ "board":[],
+ "pergunta":"Qual é o range do big blind?",
+ "opcoes":[
+  ["Pares de 88 para cima, AK, AQ, AJ suited, KQ suited e alguns blefes, como A5 suited",10,"É o range mais provável. Um all-in de 25 bb em cima de um raise de UTG e de um call do botão é forte, mas ainda tem mãos médias e alguns blefes com Ás suited."],
+  ["Pares de 77 para cima, AJ ou melhor, KQ e Ases suited como blefe",8,"Quase lá. É um pouco mais largo que o ideal, mas tem a mesma ideia: valor forte com alguns blefes."],
+  ["Só QQ, KK, AA e AK",6,"Apertado demais. Assim o call com AQ seria um erro, mas jogadores dão esse all-in com mais mãos do que só as premium."],
+  ["Só AA e KK",2,"Apertado demais. Com AA e KK, muita gente prefere dar um 3-bet menor para ser paga."],
+  ["Qualquer par e qualquer Ás",3,"Largo demais. Contra um raise de UTG e um call, quase ninguém vai all-in com A2 offsuit ou 22."],
+  ["Qualquer duas cartas: ele está só roubando",0,"Não. Roubar contra um raise de UTG e um call do botão é caro e arriscado demais."]
+ ],
+ "comentario":"Contra esse range, AQ tem perto de 45% de equidade. Com o pote final de 52,5 bb e você pagando 23 bb, precisa de uns 44%: o call é apertado, mas certo. Com ante na mesa, fica ainda melhor."
+}

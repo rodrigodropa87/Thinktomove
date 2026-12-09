@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mãos comentadas · ThinktoMove</title><meta property="og:title" content="Mãos comentadas · ThinktoMove"><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 80% 0%,rgba(176,38,255,.35),transparent 70%),#05030a;color:#fff;font-family:Inter,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 60px}.top{font-weight:800;font-size:22px;color:#fff;text-decoration:none}.top span{color:#c77dff}
+h1{font-size:30px;margin:18px 0 6px}p{color:rgba(255,255,255,.75)}.l{display:grid;gap:10px;margin-top:18px}
+.i{display:block;text-decoration:none;color:#fff;border:2px solid rgba(176,38,255,.5);background:rgba(176,38,255,.08);border-radius:14px;padding:14px}.i b{display:block;font-size:17px}.i span{color:#c77dff;font-size:14px}
+.prova{border-color:#4ade80;background:rgba(74,222,128,.1)}</style></head><body><main>
+<a class="top" href="/">Thinkto<span>Move</span></a><h1>Mãos comentadas</h1>
+<p>Veja a mão, escolha a sua resposta e compare com o comentário da ThinktoMove. A cada 10 mãos sai uma prova valendo pontos.</p>
+<div class="l" id="l">Carregando...</div></main>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("lista.json?v="+Date.now()).then(r=>r.json()).then(L=>{const n=Math.floor(L.length/10);let h="";
+ for(let k=n;k>=1;k--)h+=`<a class="i prova" href="prova.html?p=${k}"><b>🏆 Prova ${k}: mãos ${(k-1)*10+1} a ${k*10}</b><span>10 perguntas valendo pontos</span></a>`;
+ h+=L.slice().reverse().map((m,i)=>`<a class="i" href="mao.html?m=${encodeURIComponent(m.id)}"><b>#${L.length-i} · ${esc(m.titulo)}</b><span>${esc(m.pergunta)}</span></a>`).join("");
+ if(L.length%10)h=`<p style="margin:0">Faltam ${10-L.length%10} mãos para a próxima prova.</p>`+h;
+ document.getElementById("l").innerHTML=h;});
+</script></body></html>

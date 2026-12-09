@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prova · ThinktoMove</title><meta property="og:title" content="Prova de mãos · ThinktoMove"><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 80% 0%,rgba(176,38,255,.35),transparent 70%),#05030a;color:#fff;font-family:Inter,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:24px 16px 60px}.top{font-weight:800;font-size:22px;color:#fff;text-decoration:none}.top span{color:#c77dff}a{color:#c77dff}
+h1{font-size:28px;margin:16px 0 4px}p{color:rgba(255,255,255,.78)}.card{border:2px solid rgba(176,38,255,.5);background:rgba(176,38,255,.08);border-radius:14px;padding:14px;margin:12px 0}
+.op{display:block;width:100%;text-align:left;border:2px solid rgba(176,38,255,.5);background:rgba(176,38,255,.08);color:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.op.pick{outline:3px solid #fff}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer;display:inline-block}
+input{width:100%;padding:12px;border-radius:10px;border:2px solid rgba(176,38,255,.5);background:#0c0814;color:#fff;font-size:16px;margin:8px 0}
+table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid rgba(255,255,255,.12)}td:last-child{text-align:right;font-weight:800}</style></head><body><main>
+<a class="top" href="/">Thinkto<span>Move</span></a><h1 id="h">Prova</h1><p id="d">Carregando...</p><div id="box"></div>
+<h2 style="margin-top:28px">🏆 Ranking do campeonato</h2><div id="rk">Carregando...</div></main>
+<script>
+const sb=supabase.createClient("https://yvffwarzvxiniwtbqkiv.supabase.co","sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx");
+const P=Math.max(1,parseInt(new URLSearchParams(location.search).get("p"))||1);const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=i=>document.getElementById(i);let M=[],ans={};
+async function ranking(){const{data}=await sb.from("tm_provas").select("nome,pontos,maximo").eq("prova",P).order("pontos",{ascending:false}).order("created_at").limit(50);
+ $("rk").innerHTML=data&&data.length?`<table>${data.map((r,i)=>`<tr><td>${i<3?["🥇","🥈","🥉"][i]:i+1+"º"} ${esc(r.nome)}</td><td>${r.pontos}/${r.maximo}</td></tr>`).join("")}</table>`:"<p>Ninguém fez esta prova ainda. Seja o primeiro!</p>";}
+async function init(){const L=await (await fetch("lista.json?v="+Date.now())).json();const ids=L.slice((P-1)*10,P*10);
+ $("h").textContent=`🏆 Prova ${P}`;
+ if(ids.length<10){$("d").textContent=`A Prova ${P} abre quando tivermos 10 mãos. Faltam ${10-ids.length}.`;ranking();return;}
+ M=await Promise.all(ids.map(m=>fetch(m.id+".json?v="+Date.now()).then(r=>r.json())));
+ $("d").innerHTML=`10 mãos, uma pergunta cada. Reveja a mão se quiser e escolha a sua resposta. No fim, envie o seu resultado para o ranking (precisa estar logado no site).`;
+ $("box").innerHTML=M.map((h,k)=>`<div class="card"><b>${k+1}. ${esc(h.titulo)}</b> · <a href="mao.html?m=${encodeURIComponent(h.id)}" target="_blank">ver a mão</a><p style="margin:6px 0">${esc(h.pergunta)}</p>
+  ${h.opcoes.map((o,i)=>[o,i]).sort(()=>Math.random()-.5).map(([o,i])=>`<button class="op" data-k="${k}" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>`).join("")+`<button class="btn" id="fim">Ver o meu resultado</button><div id="out"></div>`;
+ document.querySelectorAll(".op").forEach(b=>b.onclick=()=>{const k=b.dataset.k;document.querySelectorAll(`.op[data-k="${k}"]`).forEach(x=>x.classList.remove("pick"));b.classList.add("pick");ans[k]=+b.dataset.i});
+ $("fim").onclick=fim;ranking();}
+async function fim(){if(Object.keys(ans).length<M.length){alert("Responda as 10 perguntas.");return;}
+ let pts=0,max=0;M.forEach((h,k)=>{const b=Math.max(...h.opcoes.map(o=>o[1]));max+=b;pts+=h.opcoes[ans[k]][1]});
+ document.querySelectorAll(".op").forEach(x=>x.disabled=true);
+ const{data:{session}}=await sb.auth.getSession();
+ $("out").innerHTML=`<div class="card"><h2 style="margin:0">Você fez ${pts} de ${max} pontos</h2>${session?`<p>Escolha o nome que vai aparecer no ranking:</p><input id="nm" maxlength="40" placeholder="Seu nick"><button class="btn" id="env">Enviar para o ranking</button><p id="st"></p>`:`<p>Para entrar no ranking, <a href="/#conta">entre na sua conta</a> e faça a prova de novo.</p>`}</div>`;
+ if(session)$("env").onclick=async()=>{const nome=$("nm").value.trim();if(!nome)return;const{error}=await sb.from("tm_provas").insert({prova:P,nome,pontos:pts,maximo:max});
+  $("st").textContent=error?(String(error.message).includes("duplicate")?"Você já enviou um resultado nesta prova.":"Não deu para enviar. Tente de novo."):"Resultado enviado! Boa sorte no campeonato.";if(!error)ranking();};}
+init();
+</script></body></html>

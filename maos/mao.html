@@ -1,0 +1,94 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conte sua mão · ThinktoMove</title>
+<meta property="og:title" content="Conte sua mão · ThinktoMove"><meta property="og:description" content="Veja a mão, responda o quiz e compare com o comentário da ThinktoMove."><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 80% 0%,rgba(176,38,255,.35),transparent 70%),#05030a;color:#fff;font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center}
+a{color:#c77dff}.top{display:flex;align-items:center;font-weight:800;font-size:22px;margin:22px 0 4px;text-decoration:none;color:#fff}.top span{color:#c77dff}
+h1{font-size:24px;margin:6px 16px 2px;text-align:center}.sub{color:rgba(255,255,255,.7);margin:0 16px 10px;text-align:center;font-size:15px}
+.table{position:relative;width:min(92vw,420px);aspect-ratio:3/4.2;margin:6px auto}
+.felt{position:absolute;inset:12% 14%;border-radius:999px;background:radial-gradient(circle at 50% 40%,#2a0f45,#12061f 70%);border:6px solid #b026ff;box-shadow:0 0 40px rgba(176,38,255,.45)}
+.pot{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;font-weight:800;font-size:18px}.pot small{display:block;color:#c77dff;font-size:12px;letter-spacing:.1em}
+.board{position:absolute;left:50%;top:53%;transform:translateX(-50%);display:flex;gap:4px}
+.seat{position:absolute;transform:translate(-50%,-50%);width:84px;text-align:center;transition:opacity .4s}
+.seat .box{background:#0c0814;border:2px solid rgba(255,255,255,.25);border-radius:12px;padding:5px 4px;font-size:13px}
+.seat.hero .box{border-color:#c77dff;box-shadow:0 0 14px rgba(199,125,255,.6)}.seat.act .box{border-color:#4ade80;box-shadow:0 0 14px rgba(74,222,128,.6)}
+.seat.out{opacity:.35}.seat b{display:block;font-size:13px}.seat .st{color:#d8a6ff;font-weight:700}
+.cards{display:flex;justify-content:center;gap:3px;margin-bottom:4px;min-height:44px}
+.card{width:32px;height:44px;border-radius:5px;background:#fff;color:#111;font-weight:900;font-size:15px;display:grid;place-items:center;line-height:1}.card.r{color:#d11}.card.back{background:linear-gradient(135deg,#b026ff,#5b1a99);border:2px solid #fff}
+.bet{position:absolute;transform:translate(-50%,-50%);background:#b026ff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800;white-space:nowrap}
+.log{width:min(92vw,420px);min-height:56px;background:rgba(176,38,255,.12);border:2px solid rgba(176,38,255,.5);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:600;text-align:center}
+.q{width:min(92vw,420px);margin:12px 0 6px;font-size:20px;font-weight:900;text-align:center;opacity:0;transition:opacity .6s}.q.on{opacity:1}
+.quiz{width:min(92vw,420px);display:grid;gap:8px;margin:4px 0 6px;opacity:0;transition:opacity .6s}.quiz.on{opacity:1}
+.op{text-align:left;border:2px solid rgba(176,38,255,.5);background:rgba(176,38,255,.08);color:#fff;border-radius:12px;padding:10px 12px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.op b{color:#c77dff;margin-right:6px}.op.best{border-color:#4ade80;background:rgba(74,222,128,.15)}.op.pick{outline:3px solid #fff}.op[disabled]{cursor:default}.op .pt{float:right;font-weight:800}
+.res{width:min(92vw,420px);font-size:15px;line-height:1.45;background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;display:none}.res.on{display:block}
+.acts{display:flex;gap:10px;margin:12px 0 24px;flex-wrap:wrap;justify-content:center}.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer}.btn.g{background:transparent;border:2px solid rgba(255,255,255,.4)}
+.foot{color:#c77dff;font-weight:700;margin-bottom:24px}
+body.video .acts,body.video .quiz,body.video .res{display:none!important}
+</style></head><body>
+<a class="top" href="/">Thinkto<span>Move</span></a>
+<h1 id="h1">Conte sua mão</h1><p class="sub" id="sub"></p>
+<div class="table" id="t"><div class="felt"></div><div class="pot"><small>POTE</small><span id="pot"></span></div><div class="board" id="board"></div></div>
+<div class="log" id="log">Carregando a mão...</div>
+<div class="q" id="q"></div>
+<div class="quiz" id="quiz"></div><div class="res" id="res"></div>
+<div class="acts"><button class="btn" id="re">▶ Ver de novo</button><a class="btn g" href="/maos/">Mais mãos</a><a class="btn g" href="/#forum">Fórum RPG</a></div>
+<div class="foot">thinktomove.com.br · @thinktomove</div>
+<script>
+const POS={2:["SB","BB"],3:["BTN","SB","BB"],4:["CO","BTN","SB","BB"],5:["HJ","CO","BTN","SB","BB"],6:["LJ","HJ","CO","BTN","SB","BB"],7:["MP","LJ","HJ","CO","BTN","SB","BB"],8:["UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"],9:["UTG","UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"]};
+const prm=new URLSearchParams(location.search);const ID=(prm.get("m")||"").replace(/[^a-z0-9-]/gi,"");if(prm.has("video"))document.body.classList.add("video");
+const $=i=>document.getElementById(i),t=$("t");
+const f=n=>String(+(+n).toFixed(1)).replace(".",",");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function card(c){if(!c)return '<div class="card back"></div>';const red=/[♥♦]/.test(c);return `<div class="card${red?" r":""}">${esc(c.slice(0,-1))}<br>${c.slice(-1)}</div>`}
+let H,seats,st,inv,potv,timers=[];
+function layout(){const n=H.jogadores,L=POS[n];const hi=L.indexOf(H.hero);seats={};
+ L.forEach((p,i)=>{const k=(i-hi+n)%n;const ang=Math.PI*0.5+k*2*Math.PI/n;const x=50+42*Math.cos(ang),y=50+42*Math.sin(ang);
+  seats[p]={x,y,bx:50+(x-50)*0.55,by:50+(y-50)*0.55};});}
+function build(){t.querySelectorAll(".seat,.bet").forEach(e=>e.remove());$("board").innerHTML="";st={};inv={};potv=0;
+ POS[H.jogadores].forEach(p=>{const s=seats[p];const d=document.createElement("div");d.className="seat"+(p===H.hero?" hero":"");d.dataset.p=p;d.style.left=s.x+"%";d.style.top=s.y+"%";
+  const cs=p===H.hero?H.cartas.map(card).join(""):card()+card();
+  st[p]=(H.stacks&&(H.stacks[p]??H.stacks["*"]))||25;inv[p]=0;
+  d.innerHTML=`<div class="cards">${cs}</div><div class="box"><b>${p===H.hero?"Hero ("+p+")":p}</b><span class="st"></span></div>`;t.appendChild(d);});
+ POS[H.jogadores].forEach(p=>show(p));}
+const seatEl=p=>t.querySelector(`.seat[data-p="${p}"]`);
+function show(p){seatEl(p).querySelector(".st").textContent=st[p]<=0?"all-in":f(st[p])+" bb"}
+function put(p,to){const add=Math.min(to-inv[p],st[p]);inv[p]+=add;st[p]-=add;potv+=add;show(p);
+ let b=t.querySelector(`.bet[data-p="${p}"]`);if(!b){b=document.createElement("div");b.className="bet";b.dataset.p=p;b.style.left=seats[p].bx+"%";b.style.top=seats[p].by+"%";t.appendChild(b);}
+ b.textContent=(st[p]<=0?"ALL-IN ":"")+f(inv[p])+" bb";$("pot").textContent=f(potv)+" bb";}
+function act(p){t.querySelectorAll(".seat").forEach(s=>s.classList.remove("act"));if(p)seatEl(p).classList.add("act")}
+const log=m=>$("log").innerHTML=m;
+const nome=p=>p===H.hero?"Hero":p;
+function newStreet(){t.querySelectorAll(".bet").forEach(b=>b.remove());Object.keys(inv).forEach(p=>inv[p]=0);}
+function steps(){const S=[];let maxTo=H.blinds[1];
+ S.push([1200,()=>{log(`Hero ${H.hero} com ${H.cartas.join(" ")}`)}]);
+ for(const a of H.acoes){
+  if(a.rua){S.push([1300,()=>{newStreet();maxTo=0;const cs=a.cartas||[];cs.forEach(c=>$("board").insertAdjacentHTML("beforeend",card(c)));act();log(`${a.rua}: ${cs.join(" ")}`)}]);continue;}
+  const p=a.p;
+  if(a.a==="fold"){S.push([700,()=>{act(p);log(`${nome(p)} folda`)}],[500,()=>{const s=seatEl(p);s.classList.add("out");s.querySelector(".cards").innerHTML=""}]);}
+  else if(a.a==="check")S.push([900,()=>{act(p);log(`${nome(p)} dá check`)}]);
+  else if(a.a==="pensa")S.push([1300,()=>{act(p);log(`${nome(p)} pensa bastante... 🤔`)}]);
+  else if(a.a==="mostra")S.push([1400,()=>{act(p);seatEl(p).querySelector(".cards").innerHTML=a.cartas.map(card).join("");log(`${nome(p)} mostra ${a.cartas.join(" ")}`)}]);
+  else S.push([1300,()=>{act(p);let to;if(a.a==="allin")to=inv[p]+st[p];else if(a.a==="call")to=Math.min(maxTo,inv[p]+st[p]);else to=a.to;
+   if(a.a!=="call")maxTo=Math.max(maxTo,to);put(p,to);
+   const txt=a.a==="allin"||st[p]<=0?(a.a==="call"?"paga o all-in":"vai ALL-IN: "+f(inv[p])+" bb!"):a.a==="call"?"paga "+f(to)+" bb":a.a==="bet"?"aposta "+f(to)+" bb":"aumenta para "+f(to)+" bb";
+   log(`${nome(p)} ${txt}`)}]);
+ }
+ S.push([1100,()=>{act();log(`Pote: ${f(potv)} bb`+(H.fim?` · ${esc(H.fim)}`:""))}]);
+ S.push([1100,()=>{$("q").classList.add("on");quiz()}]);return S;}
+function quiz(){const q=$("quiz"),r=$("res");r.classList.remove("on");const O=H.opcoes||[];if(!O.length)return;
+ const best=Math.max(...O.map(o=>o[1]));const ord=O.map((o,i)=>i).sort(()=>Math.random()-.5);
+ q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEFGH"[k]}</b>${esc(O[i][0])}<span class="pt"></span></button>`).join("");
+ q.querySelectorAll(".op").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;q.querySelectorAll(".op").forEach(x=>{x.disabled=true;const o=O[+x.dataset.i];x.querySelector(".pt").textContent=o[1]+" pts";if(o[1]===best)x.classList.add("best")});b.classList.add("pick");
+  const bi=O.findIndex(o=>o[1]===best);
+  r.innerHTML=`<b>Você fez ${O[i][1]} de ${best} pontos.</b> ${esc(O[i][2]||"")}<br><br><b style="color:#c77dff">💬 Comentário da ThinktoMove</b><br>A nossa resposta: <b>${esc(O[bi][0])}</b>. ${esc(O[bi][2]||"")} ${esc(H.comentario||"")}`;r.classList.add("on")});
+ q.classList.add("on");}
+function play(){timers.forEach(clearTimeout);timers=[];["q","quiz","res"].forEach(i=>$(i).classList.remove("on"));build();
+ const [sb,bb]=H.blinds,L=POS[H.jogadores];put("SB",sb);put("BB",bb);if(H.jogadores===2){}
+ if(H.ante){L.forEach(p=>{st[p]-=H.ante;potv+=H.ante;show(p)});$("pot").textContent=f(potv)+" bb";}
+ let tt=0;steps().forEach(([d,fn])=>{tt+=d;timers.push(setTimeout(fn,tt))});}
+$("re").onclick=play;
+fetch(ID+".json?v="+Date.now()).then(r=>r.json()).then(h=>{H=h;document.title=h.titulo+" · ThinktoMove";$("h1").textContent=h.titulo;$("sub").textContent=h.mesa||"";$("q").innerHTML=`${esc(h.pergunta)} 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":"Escolha uma resposta e veja quantos pontos fez"}</span>`;layout();play();})
+ .catch(()=>log('Mão não encontrada. <a href="/maos/">Ver todas as mãos</a>'));
+</script></body></html>
