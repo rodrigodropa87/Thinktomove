@@ -1444,6 +1444,7 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=rp-v
 V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.perguntas.filter(q=>q.tipoPost==="mao"&&(!bq||(q.mao?.players||[]).some(p=>String(p.nick||"").toLowerCase().includes(bq))||String(q.titulo||"").toLowerCase().includes(bq))).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Conte sua mão</span><h2>Foi standard? Mostre a mão e a comunidade analisa</h2>
+  <div class="acts"><a class="btn grad" href="/maos/">🎥 Mãos comentadas e provas</a></div>
   <p class="lead">Qualquer pessoa com conta, até no plano grátis, pode postar a sua mão. Comentar é para membros do plano Básico (R$ 20 por mês) ou Total. Monte a mão no replayer: as posições, as stacks, as suas cartas, o range que você deu ao vilão e cada ação. Todo mundo vê a mão sendo jogada, com a equidade em cada rua, e responde no Fórum RPG. A equipe aprova antes de aparecer.</p></div>
   <ol class="flow" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px">
     <li><span class="n">1</span><div><b>Monte a mão</b><span>Mesa, stacks, cartas, range e cada ação. Confira na prévia se ficou clara.</span></div></li>
