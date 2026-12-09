@@ -1839,6 +1839,20 @@ V.ferramentas=()=>{const L=S.ferramentas||[];if(sb&&S.uid&&S.propostas===undefin
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Ferramentas</span><h2>Ferramentas de poker</h2>
   <p class="lead">Programas, calculadoras, trackers e solvers que a ThinktoMove indica para a sua evolução no jogo.</p></div>
+  <article class="panel" style="border-color:rgba(176,38,255,.6);gap:10px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">MAXX Poker Support</h3><span class="badge">Parceiro · Windows</span></div>
+    <p class="muted" style="margin:0">Organize as suas mesas e acompanhe as suas sessões num painel só.</p>
+    <ul class="small" style="margin:0;padding-left:18px;display:grid;gap:4px">
+      <li><b>Mesas organizadas sozinhas:</b> escolha o monitor, ajuste o tamanho e traga uma mesa para frente com dois cliques.</li>
+      <li><b>Check/Fold no botão direito</b> do mouse, quando chega a sua vez.</li>
+      <li><b>Volta do sitting out</b> e <b>mouse na mesa que pede ação</b>.</li>
+      <li><b>Stacks coloridos em BB</b>, com faixas, fonte e cores do seu jeito.</li>
+      <li><b>Controle de sessões:</b> saldos por site, clube e moeda, histórico no dashboard e exportação para Excel.</li>
+      <li><b>Atualização pelo próprio app.</b></li></ul>
+    <p class="small" style="margin:0"><b>Salas:</b> Suprema, PPPoker, Champion e Ignition (os recursos variam por sala). <b>Requisitos:</b> Windows 10 ou 11, 64 bits.</p>
+    <p class="small" style="margin:0"><b>Teste grátis de 7 dias.</b> Licença: R$ 15 por 30 dias.</p>
+    <div class="acts"><a class="btn grad" href="https://wa.me/5511920009850?text=${encodeURIComponent("Olá! Vim pela ThinktoMove e quero testar o MAXX Poker Support.")}" target="_blank" rel="noopener">Testar grátis no WhatsApp</a>
+      <a class="btn ghost" href="https://bit.ly/maxx-poker" target="_blank" rel="noopener">Conhecer o MAXX</a>
+      <a class="btn ghost" href="https://www.instagram.com/maxxcontrolpoker" target="_blank" rel="noopener">@maxxcontrolpoker</a></div></article>
   <div class="grid">${L.length?L.map(t=>`<article class="panel">${safeUrl(t.imagem)?`<img src="${esc(safeUrl(t.imagem))}" alt="" style="width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover">`:""}<h3>${esc(t.nome)}</h3>${t.categoria?`<span class="badge">${esc(t.categoria)}</span>`:""}${t.descricao?`<p class="muted small" style="white-space:pre-line">${esc(t.descricao)}</p>`:""}${t.cupom?`<p class="small"><b>Cupom da comunidade:</b> ${esc(t.cupom)}</p>`:""}${safeUrl(t.link)?`<div class="acts"><a class="btn grad" href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Conhecer a ferramenta</a></div>`:""}</article>`).join(""):`<div class="empty">${S.ready?"As primeiras ferramentas entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
   <div class="cols"><form class="panel" id="ferr-form"><h3>Adicione a sua ferramenta</h3>
     <p class="small muted" style="margin:0">Você criou ou vende uma ferramenta de poker? Mostre o seu produto para a comunidade. Conte o que ele faz, onde encontrar e qual proposta de afiliado você sugere. A equipe analisa e entra em contato para negociar.</p>
