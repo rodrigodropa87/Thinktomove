@@ -20,12 +20,17 @@ h1{font-size:26px;margin:6px 16px 2px;text-align:center}.sub{color:rgba(255,255,
 .q{width:min(92vw,420px);margin:12px 0;font-size:20px;font-weight:900;text-align:center;opacity:0;transition:opacity .6s}.q.on{opacity:1}
 .acts{display:flex;gap:10px;margin:10px 0 30px;flex-wrap:wrap;justify-content:center}.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer}.btn.g{background:transparent;border:2px solid rgba(255,255,255,.4)}
 .foot{color:#c77dff;font-weight:700;margin-bottom:24px}
+.quiz{width:min(92vw,420px);display:grid;gap:8px;margin:4px 0 6px;opacity:0;transition:opacity .6s}.quiz.on{opacity:1}
+.op{text-align:left;border:2px solid rgba(176,38,255,.5);background:rgba(176,38,255,.08);color:#fff;border-radius:12px;padding:10px 12px;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.op b{color:#c77dff;margin-right:6px}.op.best{border-color:#4ade80;background:rgba(74,222,128,.15)}.op.pick{outline:3px solid #fff}.op[disabled]{cursor:default}.op .pt{float:right;font-weight:800}
+.res{width:min(92vw,420px);font-size:15px;line-height:1.45;background:rgba(255,255,255,.06);border-radius:12px;padding:12px 14px;display:none}.res.on{display:block}
 </style></head><body>
 <div class="top">Thinkto<span>Move</span></div>
 <h1>Conte sua mão</h1><p class="sub">Mesa de 9 · Todos com 25 blinds · Blinds 0,5/1</p>
 <div class="table" id="t"><div class="felt"></div><div class="pot"><small>POTE</small><span id="pot">1,5 bb</span></div><div class="board" id="board"></div></div>
 <div class="log" id="log">Hero de UTG com A♠ Q♦</div>
-<div class="q" id="q">Qual é o range do big blind? 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">Responda no Fórum RPG da ThinktoMove</span></div>
+<div class="q" id="q">Qual é o range do big blind? 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">Escolha uma resposta e veja quantos pontos fez</span></div>
+<div class="quiz" id="quiz"></div><div class="res" id="res"></div>
 <div class="acts"><button class="btn" id="re">▶ Ver de novo</button><a class="btn g" href="https://thinktomove.com.br/#forum">Responder no fórum</a></div>
 <div class="foot">thinktomove.com.br · @thinktomove</div>
 <script>
@@ -47,7 +52,7 @@ function act(p,on){document.querySelectorAll(".seat").forEach(s=>s.classList.rem
 function fold(p){const s=document.querySelector(`.seat[data-p="${p}"]`);s.classList.add("out");s.querySelector(".cards").innerHTML=""}
 const log=m=>document.getElementById("log").innerHTML=m,pot=v=>document.getElementById("pot").textContent=f(v)+" bb";
 let timers=[];
-function play(){timers.forEach(clearTimeout);timers=[];build();document.getElementById("q").classList.remove("on");
+function play(){timers.forEach(clearTimeout);timers=[];build();document.getElementById("q").classList.remove("on");document.getElementById("quiz").classList.remove("on");document.getElementById("res").classList.remove("on");
  setSt("SB",24.5);bet("SB",0.5);setSt("BB",24);bet("BB",1);pot(1.5);log("Hero de UTG com A♠ Q♦");
  const F=p=>[[700,()=>{act(p,1);log(p+" folda")}],[600,()=>{fold(p)}]];
  const S=[[1400,()=>{act("UTG",1);log("Hero aumenta para 2 bb");setSt("UTG",23);bet("UTG",2);pot(3.5)}],
@@ -58,7 +63,21 @@ function play(){timers.forEach(clearTimeout);timers=[];build();document.getEleme
  [1800,()=>{act("UTG",1);log("Hero pensa bastante... 🤔")}],
  [1800,()=>{log("Hero paga o all-in");setSt("UTG",0);bet("UTG",25);pot(52.5)}],
  [1500,()=>{act("BTN",1);log("BTN folda")}],[800,()=>{fold("BTN");act("",0);log("Pote: 52,5 bb · Hero A♠ Q♦ contra o all-in do BB")}],
- [1200,()=>{document.getElementById("q").classList.add("on")}]];
+ [1200,()=>{document.getElementById("q").classList.add("on");quiz()}]];
  let tt=0;S.forEach(([d,fn])=>{tt+=d;timers.push(setTimeout(fn,tt))});}
+
+const OPS=[
+ ["Pares de 88 para cima, AK, AQ, AJ suited, KQ suited e alguns blefes, como A5 suited",10,"É o range mais provável. Um all-in de 25 bb em cima de um raise de UTG e de um call do botão é forte, mas ainda tem mãos médias e alguns blefes com Ás suited."],
+ ["Pares de 77 para cima, AJ ou melhor, KQ e Ases suited como blefe",8,"Quase lá. É um pouco mais largo que o ideal, mas tem a mesma ideia: valor forte com alguns blefes."],
+ ["Só QQ, KK, AA e AK",6,"Apertado demais. Assim o call com AQ seria um erro, mas jogadores dão esse all-in com mais mãos do que só as premium."],
+ ["Só AA e KK",2,"Apertado demais. Com AA e KK, muita gente prefere dar um 3-bet menor para ser paga."],
+ ["Qualquer par e qualquer Ás",3,"Largo demais. Contra um raise de UTG e um call, quase ninguém vai all-in com A2 offsuit ou 22."],
+ ["Qualquer duas cartas: ele está só roubando",0,"Não. Roubar contra um raise de UTG e um call do botão é caro e arriscado demais."]];
+function quiz(){const q=document.getElementById("quiz"),r=document.getElementById("res");r.classList.remove("on");
+ const ord=OPS.map((o,i)=>i).sort(()=>Math.random()-.5);
+ q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEF"[k]}</b>${OPS[i][0]}<span class="pt"></span></button>`).join("");
+ q.querySelectorAll(".op").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;q.querySelectorAll(".op").forEach(x=>{x.disabled=true;const o=OPS[+x.dataset.i];x.querySelector(".pt").textContent=o[1]+" pts";if(o[1]===10)x.classList.add("best")});b.classList.add("pick");
+  r.innerHTML=`<b>Você fez ${OPS[i][1]} de 10 pontos.</b> ${OPS[i][2]}<br><br><b style="color:#c77dff">💬 Comentário da ThinktoMove</b><br>A nossa resposta: <b>${OPS[0][0]}</b>. ${OPS[0][2]} Contra esse range, AQ tem perto de 45% de equidade. Com o pote dando 52,5 bb e você pagando 23 bb, precisa de uns 44%: o call é apertado, mas certo. Com ante na mesa, fica ainda melhor.`;r.classList.add("on")});
+ q.classList.add("on");}
 document.getElementById("re").onclick=play;play();
 </script></body></html>
