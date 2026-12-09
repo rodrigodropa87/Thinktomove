@@ -26,7 +26,7 @@ h1{font-size:24px;margin:6px 16px 2px;text-align:center}.sub{color:rgba(255,255,
 .acts{display:flex;gap:10px;margin:12px 0 24px;flex-wrap:wrap;justify-content:center}.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer}.btn.g{background:transparent;border:2px solid rgba(255,255,255,.4)}
 .foot{color:#c77dff;font-weight:700;margin-bottom:24px}
 body.video .acts,body.video .quiz,body.video .res{display:none!important}
-</style></head><body>
+.prova .top,.prova #h1,.prova #q,.prova #quiz,.prova #res,.prova .foot,.prova .acts a{display:none!important}.prova main,.prova body{padding-top:0}</style></head><body>
 <a class="top" href="/">Thinkto<span>Move</span></a>
 <h1 id="h1">Conte sua mão</h1><p class="sub" id="sub"></p>
 <div class="table" id="t"><div class="felt"></div><div class="pot"><small>POTE</small><span id="pot"></span></div><div class="board" id="board"></div></div>
@@ -37,7 +37,7 @@ body.video .acts,body.video .quiz,body.video .res{display:none!important}
 <div class="foot">thinktomove.com.br · @thinktomove</div>
 <script>
 const POS={2:["SB","BB"],3:["BTN","SB","BB"],4:["CO","BTN","SB","BB"],5:["HJ","CO","BTN","SB","BB"],6:["LJ","HJ","CO","BTN","SB","BB"],7:["MP","LJ","HJ","CO","BTN","SB","BB"],8:["UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"],9:["UTG","UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"]};
-const prm=new URLSearchParams(location.search);const ID=(prm.get("m")||"").replace(/[^a-z0-9-]/gi,"");if(prm.has("video"))document.body.classList.add("video");
+const prm=new URLSearchParams(location.search);const ID=(prm.get("m")||"").replace(/[^a-z0-9-]/gi,"");if(prm.has("video"))document.body.classList.add("video");if(prm.has("prova"))document.body.classList.add("prova");
 const $=i=>document.getElementById(i),t=$("t");
 const f=n=>String(+(+n).toFixed(1)).replace(".",",");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

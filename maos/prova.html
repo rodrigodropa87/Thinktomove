@@ -16,21 +16,33 @@ const P=Math.max(1,parseInt(new URLSearchParams(location.search).get("p"))||1);c
 const $=i=>document.getElementById(i);let M=[],ans={};
 async function ranking(){const{data}=await sb.from("tm_provas").select("nome,pontos,maximo").eq("prova",P).order("pontos",{ascending:false}).order("created_at").limit(50);
  $("rk").innerHTML=data&&data.length?`<table>${data.map((r,i)=>`<tr><td>${i<3?["🥇","🥈","🥉"][i]:i+1+"º"} ${esc(r.nome)}</td><td>${r.pontos}/${r.maximo}</td></tr>`).join("")}</table>`:"<p>Ninguém fez esta prova ainda. Seja o primeiro!</p>";}
+let atual=0;
 async function init(){const L=await (await fetch("lista.json?v="+Date.now())).json();const ids=L.slice((P-1)*10,P*10);
  $("h").textContent=`🏆 Prova ${P}`;
  if(ids.length<10){$("d").textContent=`A Prova ${P} abre quando tivermos 10 mãos. Faltam ${10-ids.length}.`;ranking();return;}
  M=await Promise.all(ids.map(m=>fetch(m.id+".json?v="+Date.now()).then(r=>r.json())));
- $("d").innerHTML=`10 mãos, uma pergunta cada. Reveja a mão se quiser e escolha a sua resposta. No fim, envie o seu resultado para o ranking (precisa estar logado no site).`;
- $("box").innerHTML=M.map((h,k)=>`<div class="card"><b>${k+1}. ${esc(h.titulo)}</b> · <a href="mao.html?m=${encodeURIComponent(h.id)}" target="_blank">ver a mão</a><p style="margin:6px 0">${esc(h.pergunta)}</p>
-  ${h.opcoes.map((o,i)=>[o,i]).sort(()=>Math.random()-.5).map(([o,i])=>`<button class="op" data-k="${k}" data-i="${i}">${esc(o[0])}</button>`).join("")}</div>`).join("")+`<button class="btn" id="fim">Ver o meu resultado</button><div id="out"></div>`;
- document.querySelectorAll(".op").forEach(b=>b.onclick=()=>{const k=b.dataset.k;document.querySelectorAll(`.op[data-k="${k}"]`).forEach(x=>x.classList.remove("pick"));b.classList.add("pick");ans[k]=+b.dataset.i});
- $("fim").onclick=fim;ranking();}
-async function fim(){if(Object.keys(ans).length<M.length){alert("Responda as 10 perguntas.");return;}
+ $("d").textContent="";mostra();ranking();}
+function mostra(){const h=M[atual],k=atual;
+ $("box").innerHTML=`<div class="card"><b>Pergunta ${k+1} de ${M.length}</b>
+ <iframe src="mao.html?m=${encodeURIComponent(h.id)}&prova=1" title="A mão" style="width:100%;height:660px;border:0;border-radius:12px;margin:8px 0;background:#05030a"></iframe>
+ <p style="margin:6px 0">${esc(h.pergunta)}</p>
+ ${h.opcoes.map((o,i)=>[o,i]).sort(()=>Math.random()-.5).map(([o,i])=>`<button class="op" data-i="${i}">${esc(o[0])}</button>`).join("")}
+ <button class="btn" id="prox" style="margin-top:10px" disabled>${k<M.length-1?`Ir para a pergunta ${k+2} →`:"Ver o meu resultado →"}</button></div>`;
+ document.querySelectorAll(".op").forEach(b=>b.onclick=()=>{document.querySelectorAll(".op").forEach(x=>x.classList.remove("pick"));b.classList.add("pick");ans[k]=+b.dataset.i;$("prox").disabled=false;});
+ $("prox").onclick=()=>{if(ans[k]===undefined)return;if(atual<M.length-1){atual++;mostra();scrollTo({top:0,behavior:"smooth"});}else fim();};}
+async function fim(){
  let pts=0,max=0;M.forEach((h,k)=>{const b=Math.max(...h.opcoes.map(o=>o[1]));max+=b;pts+=h.opcoes[ans[k]][1]});
- document.querySelectorAll(".op").forEach(x=>x.disabled=true);
+ const erros=M.map((h,k)=>[h,k]).filter(([h,k])=>h.opcoes[ans[k]][1]<Math.max(...h.opcoes.map(o=>o[1])));
  const{data:{session}}=await sb.auth.getSession();
- $("out").innerHTML=`<div class="card"><h2 style="margin:0">Você fez ${pts} de ${max} pontos</h2>${session?`<p>Escolha o nome que vai aparecer no ranking:</p><input id="nm" maxlength="40" placeholder="Seu nick"><button class="btn" id="env">Enviar para o ranking</button><p id="st"></p>`:`<p>Para entrar no ranking, <a href="/#conta">entre na sua conta</a> e faça a prova de novo.</p>`}</div>`;
+ $("box").innerHTML=`<div class="card"><h2 style="margin:0">Você fez ${pts} de ${max} pontos</h2>${session?`<p>Escolha o nome que vai aparecer no ranking:</p>
+<input id="nm" maxlength="40" placeholder="Seu nick"><button class="btn" id="env">Enviar para o ranking</button><p id="st"></p>`:`<p>Para entrar no ranking, <a href="/#conta">entre na sua conta</a> e faça a prova de novo.</p>`}</div>
+ <h2 style="margin-top:24px">📝 Revisão${erros.length?` · ${erros.length} para rever`:""}</h2>
+ ${erros.length?erros.map(([h,k])=>{const best=Math.max(...h.opcoes.map(o=>o[1]));return `<div class="card"><b>Pergunta ${k+1}: ${esc(h.titulo)}</b> · <a href="mao.html?m=${encodeURIComponent(h.id)}" target="_blank">ver a mão de novo</a>
+ <p style="margin:6px 0">${esc(h.pergunta)}</p>
+ ${h.opcoes.map((o,i)=>`<div style="border-left:4px solid ${o[1]===best?"#3ddc84":i===ans[k]?"#ff4d6d":"rgba(255,255,255,.2)"};padding:6px 10px;margin:8px 0"><b>${o[1]===best?"✅ Correta: ":i===ans[k]?"❌ A sua: ":""}${esc(o[0])}</b> <span style="opacity:.7">(${o[1]} pts)</span><br><span style="color:rgba(255,255,255,.8)">${esc(o[2]||"")}</span></div>`).join("")}
+ ${h.comentario?`<p><b style="color:#c77dff">💬 Comentário da ThinktoMove:</b> ${esc(h.comentario)}</p>`:""}</div>`;}).join(""):`<p>Você acertou todas! 🏆</p>`}`;
  if(session)$("env").onclick=async()=>{const nome=$("nm").value.trim();if(!nome)return;const{error}=await sb.from("tm_provas").insert({prova:P,nome,pontos:pts,maximo:max});
-  $("st").textContent=error?(String(error.message).includes("duplicate")?"Você já enviou um resultado nesta prova.":"Não deu para enviar. Tente de novo."):"Resultado enviado! Boa sorte no campeonato.";if(!error)ranking();};}
+  $("st").textContent=error?(String(error.message).includes("duplicate")?"Você já enviou um resultado nesta prova.":"Não deu para enviar. Tente de novo."):"Resultado enviado! Boa sorte no campeonato.";if(!error)ranking();};
+ scrollTo({top:0,behavior:"smooth"});}
 init();
 </script><script src="/fb.js" defer></script></body></html>
