@@ -28,7 +28,7 @@
   --ink:#ffffff; --mute:rgba(255,255,255,.72); --faint:rgba(255,255,255,.5); --line:rgba(255,255,255,.16);
   --black:#0a0710; --panel:rgba(8,6,12,.62); --panel-2:rgba(255,255,255,.06);
   --violet:#b026ff; --orange:#c77dff; --amber:#d8a6ff; --ok:#4ade80; --bad:#f87171;
-  --grad:linear-gradient(90deg,#9d00ff,#c77dff 60%,#f3e8ff);
+  --grad:linear-gradient(90deg,#8a00ff,#b026ff 55%,#d946ef);
 }
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
@@ -75,7 +75,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgb
 .btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.5);color:var(--ink)}
 .btn.ghost:hover{background:var(--panel-2)}
 .btn.sm{min-height:36px;padding:0 14px;font-size:14px}
-.btn.grad{background:var(--grad);color:#fff}
+.btn.grad{background:var(--grad);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);box-shadow:0 0 18px rgba(176,38,255,.55),inset 0 0 0 1px rgba(255,255,255,.25)}.btn.grad:hover{filter:brightness(1.12)}
 .btn.danger{background:transparent;border:1.5px solid var(--bad);color:var(--bad)}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
@@ -1637,6 +1637,7 @@ function miaPainel(){const M=miaSt();
   const chipQ=(on,v,t)=>`<button type="button" class="chip" aria-pressed="${!!on}" data-act="mia-sd" data-v="${v}">${t}</button>`;
   const espera=S.miaLoad?`<div style="display:flex;align-items:center;gap:12px;padding:6px 0">${LOAD.replace('class="spin"','class="spin" style="width:46px;height:46px;margin:0;flex:none"')}<div><b>Desculpe a demora, a sua mão está sendo criada à mão.</b><p class="tiny muted" style="margin:0">A ficha para de girar quando a mesa estiver pronta.</p></div></div>`:"";
   if(M.modo!=="guiado")return `<div class="panel" id="mao-ia" style="gap:10px;border-color:rgba(176,38,255,.6)">
+    <div style="padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(138,0,255,.35),rgba(217,70,239,.25));border:1px solid #d946ef;box-shadow:0 0 18px rgba(176,38,255,.45)"><b>⚡ Exclusivo ThinktoMove: você fala, a mesa se monta sozinha</b><p class="small" style="margin:4px 0 0">Em outros lugares você perde minutos clicando em cada posição, carta e aposta. Aqui você conta a mão em 1 minuto, como contaria para um amigo, e o replay fica pronto para a comunidade analisar. Só a ThinktoMove faz isso.</p></div>
     <h3 style="margin:0">🎙️ Conte a mão completa aqui</h3>
     <p class="tiny muted" style="margin:0">A 1ª mão é grátis. Depois, R$ 0,30 em TM Money por mão. No plano Total, conte à vontade.</p>
     <button type="button" class="btn grad" data-act="mia-mic" style="width:100%;min-height:68px;font-size:19px;border-radius:16px">${S.miaRec?"⏹️ Parar de gravar":"🎙️ Toque e conte a mão"}</button>
