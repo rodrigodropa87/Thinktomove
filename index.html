@@ -1497,7 +1497,7 @@ V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.per
 /* --- Conte sua mão falando (IA) --- */
 const MIA_TIPOS=["Vanilla","KO","Mystery KO","Turbo","Hyper","Satélite","Spin & Go","Deepstack","Outro"];
 const MIA_PASSOS=[
-  {k:"mesa",t:"A mesa",d:"Escolha nos botões e fale o seu stack e o do vilão (ou dos vilões).",ph:"Ex.: eu tenho 19 blinds e o vilão tem 25."},
+  {k:"mesa",t:"A mesa",d:"Escolha nos botões e fale o seu stack e o do vilão (ou dos vilões).",ph:"Ex.: eu tenho 19 blinds, o vilão do BTN tem 25 e o do BB tem 30."},
   {k:"vilao",t:"O vilão",d:"Opcional. Nome e sobrenome ou nick de quem jogou contra você, e a sua leitura dele.",ph:"Ex.: João Silva, nick joaosilva22. Regular agressivo, 3-beta muito.",opc:1},
   {k:"pre",t:"Pré-flop",d:"Sua posição, suas cartas e o que cada um fez.",ph:"Ex.: eu no UTG com Ás de espadas e dama de ouros, aumento para 2. Botão paga, o big vai all-in, eu pago e o botão larga."},
   {k:"flop",t:"Flop",d:"As 3 cartas e a ação.",ph:"Ex.: flop rei de copas, 7 de paus, 2 de ouros. Big blind aposta 3, eu pago.",fim:1},
@@ -1510,12 +1510,13 @@ function miaPainel(){const M=miaSt(),P=MIA_PASSOS[M.p],ult=M.p===MIA_PASSOS.leng
   const prog=MIA_PASSOS.map((x,k)=>`<span class="tiny" style="padding:3px 8px;border-radius:999px;border:1px solid ${k===M.p?"#c77dff":"rgba(255,255,255,.2)"};${k<M.p?"opacity:.6":""}">${k+1}. ${x.t}</span>`).join("");
   let extra="";
   if(P.k==="mesa")extra=`<div class="lbl small"><b>Jogadores na mesa</b></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${[2,3,4,5,6,7,8,9].map(n=>chip(M.jog==n,"mia-jog",n,n)).join("")}</div>
+    <div class="lbl small"><b>Jogadores envolvidos na mão</b> <span class="tiny muted">(contando você)</span></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${Array.from({length:Math.max(1,+M.jog-1)},(_,i)=>i+2).map(n=>chip((M.env||2)==n,"mia-env",n,n)).join("")}</div>
     <div class="lbl small"><b>Tipo de torneio</b></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${MIA_TIPOS.map(x=>chip(M.tipo===x,"mia-tipo",x,x)).join("")}</div>
     <div class="lbl small"><b>Situação</b></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${["ICM","ChipEV"].map(x=>chip(M.icm===x,"mia-icm",x,x)).join("")}</div>
     <div class="two"><div class="fld"><label for="mia-plat">Plataforma (opcional)</label><input id="mia-plat" maxlength="60" value="${esc(M.plat||"")}" placeholder="Ex.: GGPoker, PokerStars, Suprema"></div>
     <div class="fld"><label for="mia-bi">Valor da inscrição (opcional)</label><input id="mia-bi" maxlength="40" value="${esc(M.bi||"")}" placeholder="Ex.: US$ 22 ou R$ 50"></div></div>
     <div class="fld"><label for="mia-tor">Nome do torneio e momento (opcional)</label><input id="mia-tor" maxlength="100" value="${esc(M.tor||"")}" placeholder="Ex.: Bounty Hunters, perto da bolha"></div>
-    <div class="lbl small"><b>Stacks: o seu e o do vilão</b></div>`;
+    <div class="lbl small"><b>Stacks: o seu e o de cada vilão na mão</b></div>`;
   if(P.k==="sd")extra=`<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${chip(M.sd==="mostrar","mia-sd","mostrar","Mostrar o showdown")}${chip(M.sd==="quiz","mia-sd","quiz","🎯 A comunidade adivinha")}</div>
     ${M.sd==="quiz"?`<p class="tiny muted" style="margin:0">A mão vai para o Move do Mestre Quiz. Conte as cartas do vilão mesmo assim: elas ficam escondidas até a pessoa tocar em "Revelar o showdown".</p>`:`<p class="tiny muted" style="margin:0">A mão vai para o Fórum RPG.</p>`}`;
   return `<div class="panel" id="mao-ia" style="gap:10px;border-color:rgba(176,38,255,.6)">
@@ -1545,19 +1546,20 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
     const fim=()=>{miaRec=null;S.miaRec=false;miaRender();};miaRec.onend=fim;miaRec.onerror=fim;
     try{miaRec.start();S.miaRec=true;miaRender();}catch{fim();}return;}
   if(miaRec)miaRec.stop();miaGuarda();
-  if(a==="mia-jog"){M.jog=b.dataset.v;miaRender();return;}
+  if(a==="mia-jog"){M.jog=b.dataset.v;if((M.env||2)>+M.jog)M.env=+M.jog;miaRender();return;}
+  if(a==="mia-env"){M.env=+b.dataset.v;miaRender();return;}
   if(a==="mia-tipo"){M.tipo=b.dataset.v;miaRender();return;}
   if(a==="mia-icm"){M.icm=b.dataset.v;miaRender();return;}
   if(a==="mia-sd"){M.sd=b.dataset.v;miaRender();return;}
   if(a==="mia-voltar"){M.p=Math.max(0,M.p-1);S.miaMsg="";miaRender();return;}
   if(a==="mia-prox"||a==="mia-acabou"){const k=MIA_PASSOS[M.p].k,txt=String(M.t[k]||"").trim();
-    if(k==="mesa"){const f=[];if(!M.tipo)f.push("o tipo de torneio");if(!M.icm)f.push("ICM ou ChipEV");if(txt.length<3)f.push("o seu stack e o do vilão");if(f.length){S.miaMsg="Falta: "+f.join(", ")+".";miaRender();return;}}
+    if(k==="mesa"){const f=[];if(!M.tipo)f.push("o tipo de torneio");if(!M.icm)f.push("ICM ou ChipEV");if(txt.length<3)f.push("o seu stack e o dos vilões");if(f.length){S.miaMsg="Falta: "+f.join(", ")+".";miaRender();return;}}
     if(k==="pre"&&txt.length<10){S.miaMsg="Conte o pré-flop: sua posição, suas cartas e o que cada um fez.";miaRender();return;}
     if(a==="mia-acabou"){for(let q=M.p+1;q<MIA_PASSOS.length-1;q++)M.t[MIA_PASSOS[q].k]="";M.p=MIA_PASSOS.length-1;}else M.p++;
     S.miaMsg="";miaRender();setTimeout(()=>$("#mao-ia")?.scrollIntoView({behavior:"smooth",block:"start"}),20);return;}
   if(a!=="mia-montar")return;
   if(!S.uid){S.miaMsg=`Entre na sua conta para montar a mão. <a href="#conta">Entrar</a>`;miaRender();return;}
-  const T=M.t,lin=[`Jogadores na mesa: ${M.jog}. Torneio: ${M.tipo}. Situação: ${M.icm}. Plataforma: ${M.plat||""}. Inscrição: ${M.bi||""}.${M.tor?" Torneio/momento: "+M.tor+".":""}`,`Stacks: ${T.mesa||""}`];
+  const T=M.t,lin=[`Jogadores na mesa: ${M.jog}. Jogadores envolvidos na mão (contando o hero): ${M.env||2}. Torneio: ${M.tipo}. Situação: ${M.icm}. Plataforma: ${M.plat||""}. Inscrição: ${M.bi||""}.${M.tor?" Torneio/momento: "+M.tor+".":""}`,`Stacks: ${T.mesa||""}`];
   if(T.vilao)lin.push(`Vilão (nome/nick e leitura): ${T.vilao}`);
   lin.push(`Pré-flop: ${T.pre||""}`);for(const[k,n]of[["flop","Flop"],["turn","Turn"],["river","River"]])if(String(T[k]||"").trim())lin.push(`${n}: ${T[k]}`);
   if(String(T.sd||"").trim())lin.push(`Showdown e dúvida: ${T.sd}`);
