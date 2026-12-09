@@ -459,7 +459,7 @@ const AJUDA={
  enviar:["Enviar vídeo","Mande qualquer vídeo de poker para o arsenal.",["Arraste o vídeo (até 50 MB) ou cole o link do YouTube, Drive ou Vimeo.","Coach: escolha Sou coach e mande um torneio seu analisado por você.","A equipe assiste, aprova e publica na aba Vídeos. Nada aparece antes da aprovação."]],
  "team-quiz":["Team Quiz","Uma prova para descobrir o nível técnico real de cada jogador do seu time.",["O time inteiro responde ao mesmo quiz.","Você recebe a nota de cada jogador e os principais erros de cada um.","Peça o seu Team Quiz pelo formulário da página."]],
  analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o TXT do torneio na sua sala. O tutorial ensina, sala por sala.","Arraste o arquivo ou cole o texto e envie.","A equipe escolhe os melhores spots, monta um quiz e grava um vídeo comentando.","Quem tem o plano Total pode usar um dos 5 reviews do mês, com prioridade."]],
- mao:["Conte sua mão","Mostre a mão no replayer e pergunte se foi standard.",["Escolha quantos jogadores, quantos estavam na mão, a sua posição, stack e cartas.","Para cada vilão: posição, stack e o range que você deu a ele, em % ou no seletor de mãos (como no Equilab).","Toque no que cada um fez, rua por rua. O site mostra de quem é a vez, o pote e quanto dá para aumentar.","Veja a equidade em cada rua, envie para o Fórum RPG e copie o link para os amigos.","Qualquer pessoa com conta posta. Comentar é para os planos Básico e Total."]],
+ mao:["Conte sua mão","Conte a mão falando e o replay se monta sozinho.",["1. A mesa: escolha nos botões quantos jogadores, quantos na mão, o tipo de torneio, ICM ou ChipEV, e fale o seu stack e o de cada vilão.","2. O vilão (opcional): nome, nick e a sua leitura.","3. A mão: toque no microfone e conte o pré-flop, o flop, o turn e o river. Se a mão acabou antes, é só falar.","Escolha: mostrar o showdown (vai para o Fórum RPG) ou deixar a comunidade adivinhar a mão do adversário (vai para o Move do Mestre Quiz).","Toque em Montar a mão, confira a mesa e envie. A 1ª mão é grátis; depois, R$ 0,30 em TM Money."]],
  forum:["Fórum RPG","Pergunte, corrija, comente e suba de nível.",["Conte a sua mão e pergunte se foi standard.","Responda em vídeo, com link ou arquivo, e cobre em TM Money se quiser.","Vote com Gostei ou Não gostei. Cada voto sobe ou desce o nível de quem escreveu.","Cada jogador tem um nível de pensamento de 0,0 a 6,9. As respostas com mais força ficam no topo."]],
  coaches:["Coaches","Fale com coaches e peça review do seu torneio.",["Veja a foto, os resultados e o valor por review de cada coach.","Clique em um coach para ver as aulas e pedir um review.","É coach? Mostre a sua qualidade pelo formulário da página."]],
  coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça um review de torneio.","Preencha o pedido e o coach entra em contato."]],
@@ -2410,6 +2410,10 @@ async function loadInbox(){
 
 /* ---------- router ---------- */
 let cur="inicio",cdTimer=null;
+function comoFunciona(html){const k=ajudaKey(),a=AJUDA[k];if(!a)return html;let fechado=false;try{fechado=localStorage.getItem("cf-"+k)==="0";}catch{}
+  const box=`<details class="panel comofaz" data-cf="${k}" ${fechado?"":"open"} style="gap:8px;padding:12px 16px;border-color:rgba(176,38,255,.45);background:rgba(176,38,255,.08)"><summary style="cursor:pointer;font-weight:700">💡 Como funciona: ${esc(a[0])}</summary><p class="small" style="margin:6px 0 0">${esc(a[1])}</p><ol class="small" style="margin:6px 0 0;padding-left:20px;display:grid;gap:4px">${a[2].map(x=>`<li>${esc(x.replace(/^\d+\. /,""))}</li>`).join("")}</ol></details>`;
+  const m='<div class="wrap stack">';return html.includes(m)?html.replace(m,m+box):`<div class="wrap" style="padding-top:16px">${box}</div>`+html;}
+document.addEventListener("toggle",e=>{const d=e.target;if(d?.dataset?.cf){try{localStorage.setItem("cf-"+d.dataset.cf,d.open?"1":"0");}catch{}}},true);
 function render(){
   const h=(location.hash||"#inicio").slice(1);
   let html;
@@ -2417,6 +2421,7 @@ function render(){
   else if(h.startsWith("coach-")) html=V.coach(h.slice(6));
   else if(h.startsWith("mao-")) html=V.maoUma(h.slice(4));
   else html=(V[h]||V.inicio)();
+  html=comoFunciona(html);
   // keep form values typed so far across live re-renders
   const app=$("#app");const keep={};app.querySelectorAll("input[id],textarea[id],select[id]").forEach(el=>{if(el.id.startsWith("hb-")||el.name==="tipoPost"||el.name==="quem")return;if(el.type!=="file"&&el.type!=="radio"){if(el.tagName==="SELECT"||el.value!==el.defaultValue)keep[el.id]=el.value;}else if(el.type==="radio"&&el.checked)keep["r:"+el.name+":"+el.value]=1;});
   const focusId=document.activeElement?.id;const sameView=app.dataset.view===h;
