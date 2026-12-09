@@ -288,7 +288,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 .sharkbg::before{content:"";position:absolute;right:-6%;top:60px;width:min(900px,95vw);aspect-ratio:2/1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 300'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23c77dff'/%3E%3Cstop offset='1' stop-color='%23b026ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='none' stroke='url%28%23g%29' stroke-width='6' stroke-linejoin='round' stroke-linecap='round' d='M40 160 C 110 120, 200 108, 270 112 L 300 40 C 312 70, 322 95, 340 116 C 410 122, 470 132, 510 145 L 575 80 C 560 125, 556 160, 580 215 L 512 170 C 470 190, 410 200, 350 200 L 330 240 L 305 202 C 230 205, 150 200, 95 188 C 70 182, 50 172, 40 160 Z'/%3E%3Cpath fill='none' stroke='%23c77dff' stroke-width='4' stroke-linecap='round' d='M60 165 C 90 172, 120 174, 150 172 M175 140 l -6 26 M190 138 l -6 28 M205 137 l -6 29'/%3E%3Ccircle cx='95' cy='148' r='7' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.22;transform:rotate(-6deg);filter:drop-shadow(0 0 18px rgba(176,38,255,.9));pointer-events:none;z-index:0}
 .sharkbg::after{content:"";position:absolute;left:-8%;bottom:8%;width:min(520px,70vw);aspect-ratio:1;background:url("https://sharknest.poker/icon-512.png") center/contain no-repeat;opacity:.07;transform:rotate(8deg);pointer-events:none;z-index:0}
 .snlogo{width:64px;height:64px;border-radius:16px;object-fit:cover;box-shadow:0 0 20px rgba(176,38,255,.6);background:#0a0710}
-</style>
+.glos{text-decoration:underline dotted rgba(199,125,255,.9);text-underline-offset:3px;cursor:help;border:0}#glos-pop{position:fixed;z-index:9999;background:#14091f;border:1px solid #b026ff;border-radius:12px;padding:12px 14px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.6);font-size:14px;line-height:1.4}</style>
 
 <div id="loader" role="status" aria-label="Carregando"><div class="chip"><svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg></div><p>Carregando</p></div>
 <canvas id="neural" aria-hidden="true"></canvas>
@@ -476,6 +476,7 @@ const AJUDA={
  afiliados:["Quer se tornar um afiliado?","Jogue US$ 250 em torneios e ganhe US$ 50.",["Crie a conta pelo nosso link ou QR Code.","Faça o depósito e jogue US$ 250 em torneios.","Completou? Você ganha US$ 50 da ThinktoMove."]],
  conta:["Minha conta","O seu perfil, o seu plano e a sua carteira de TM Money.",["Preencha nome, nick, Instagram, WhatsApp e a sua chave PIX.","Informe torneios e lucro para ganhar o seu nível de pensamento.","Compre TM Money pelo PIX, assine o Básico ou o Total e peça saques, pagos todo dia 25."]],
  painel:["Painel","A área da equipe.",["Aprove vídeos, perguntas, respostas e pedidos.","Cuide dos membros, planos, níveis, saques, coaches, parceiros e do leilão.","Só a equipe vê esta página."]],
+ dicionario:["Dicionário do poker","As palavras do poker explicadas de um jeito simples.",["Procure a palavra na lista.","Em qualquer página do site, as palavras com sublinhado pontilhado têm explicação: toque nelas."]],
  aprovar:["Vídeos para aprovar","Os envios que esperam a sua aprovação.",["Assista e confira cada envio.","Aprove para publicar ou recuse.","Nada aparece para o público antes da aprovação."]]};
 function ajudaKey(){const h=(location.hash||"#inicio").slice(1);if(h.startsWith("video-"))return "video";if(h.startsWith("mao-"))return "mao";if(h.startsWith("coach-"))return "coach";return AJUDA[h]?h:"inicio";}
 document.addEventListener("click",e=>{
@@ -529,7 +530,7 @@ async function sendInbox(tipo,dados){
 /* ---------- banners ---------- */
 function banner(pos){
   const b=S.banners.filter(x=>x.posicao===pos||x.posicao==="todas");
-  if(!b.length) return `<a class="ad" href="#afiliados" aria-label="Espaço para patrocinador">Espaço para patrocinador · Anuncie na ThinktoMove</a>`;
+  if(!b.length) return `<a class="ad" href="${S.editor?"#afiliados":"#sobre"}" aria-label="Espaço para patrocinador">Espaço para patrocinador · Anuncie na ThinktoMove</a>`;
   const x=b[Math.floor(Date.now()/60000)%b.length];const link=safeUrl(x.link);const img=blobUrl(x.imagem);
   return `<a class="ad real" ${link?`href="${esc(link)}" target="_blank" rel="noopener sponsored"`:""}>${img?`<img src="${esc(img)}" alt="${esc(x.texto||"Patrocinador")}">`:""}${x.texto?`<span>${esc(x.texto)}</span>`:""}</a>`;
 }
@@ -764,7 +765,7 @@ V.inicio=()=>`
     </div>
     <div class="panel" style="gap:14px">
       <span class="eyebrow">Todas as ferramentas num só lugar</span>
-      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","💰 Investir em jogadores"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],["afiliados","🤝 Afiliados"],["mente","♟️ Esportes da Mente"],["pirata","🏴‍☠️ Elite Pirata"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
+      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","💰 Investir em jogadores"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],...(S.editor?[["afiliados","🤝 Afiliados"]]:[]),["mente","♟️ Esportes da Mente"],["pirata","🏴‍☠️ Elite Pirata"],["dicionario","📖 Dicionário do poker"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
     </div>
   </div>
   ${banner("topo")}
@@ -1119,10 +1120,10 @@ V.forum=()=>{
   const membro=!!S.membro;
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Fórum RPG</span><h2>Pergunte, corrija, comente e suba de nível</h2>
-  <p class="lead">Pergunte qualquer coisa de poker, de MTT a Omaha 6. Viu um erro num spot que a gente postou? Mande a sua correção: a gente também erra, e corrigir junto deixa todo mundo melhor. Qualquer jogador pode responder em vídeo e definir um valor para assistir. A equipe aprova tudo antes de aparecer aqui.</p></div>
+  <p class="lead">Pergunte qualquer coisa de poker, de MTT a Omaha 6. Viu um erro numa jogada que a gente postou? Mande a sua correção: a gente também erra, e corrigir junto deixa todo mundo melhor. Qualquer jogador pode responder em vídeo e definir um valor para assistir. A equipe aprova tudo antes de aparecer aqui.</p></div>
   <div class="cols">
     <div class="panel" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-color:rgba(176,38,255,.55)">
-      <div style="display:grid;gap:4px;flex:1 1 320px"><b style="font-size:20px">Conte sua mão e vamos analisar se foi standard</b><span class="muted small">Ficou na dúvida se jogou certo? Descreva a mão e a comunidade e a equipe dizem se foi a jogada padrão, ou o que seria melhor.</span></div>
+      <div style="display:grid;gap:4px;flex:1 1 320px"><b style="font-size:20px">Conte sua mão e vamos ver se você jogou certo</b><span class="muted small">Ficou na dúvida se jogou certo? Descreva a mão e a comunidade e a equipe dizem se foi a jogada padrão, ou o que seria melhor.</span></div>
       <a class="btn grad" href="#mao">Contar minha mão</a>
     </div>
     <div class="panel" style="grid-column:1/-1;display:grid;gap:12px">
@@ -1494,6 +1495,67 @@ V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.per
 </div></section>`;};
 
 
+/* --- Dicionário do poker --- */
+const GLOS=[
+ ["Stack","stacks?","Quantas fichas você tem na mesa."],
+ ["Blinds","blinds?","As apostas obrigatórias que dois jogadores colocam antes das cartas. Elas fazem o jogo andar."],
+ ["Big blind (BB)","big blind|BB","O blind maior. No site, muita coisa é contada em blinds: 20 blinds = 20 vezes o big blind."],
+ ["Small blind (SB)","small blind|SB","O blind menor, que fica à esquerda do botão."],
+ ["Botão (BTN)","BTN","O jogador que fala por último depois do flop. É a melhor posição da mesa."],
+ ["UTG","UTG(?:\\+1)?","O primeiro a falar antes do flop. É a posição mais difícil."],
+ ["CO, HJ, LJ, MP","CO|HJ|LJ|MP","Nomes das posições antes do botão: CO fica logo antes do botão, depois HJ, LJ e MP."],
+ ["Ante","ante","Uma pequena aposta que todos (ou só o big blind) colocam antes da mão, para o pote começar maior."],
+ ["Range","ranges?","O grupo de mãos que um jogador pode ter naquela situação. Ex.: 'o range dele é pares e Ás alto'."],
+ ["Pré-flop","pré-flop","A primeira parte da mão: você só tem as suas 2 cartas, sem cartas na mesa."],
+ ["Flop","flop","As 3 primeiras cartas que abrem na mesa, juntas."],
+ ["Turn","turn","A 4ª carta que abre na mesa."],
+ ["River","river","A 5ª e última carta que abre na mesa."],
+ ["Showdown","showdown","O fim da mão, quando os jogadores mostram as cartas para ver quem ganhou."],
+ ["All-in","all-in","Apostar todas as suas fichas de uma vez."],
+ ["Fold","folda[rs]?|fold","Desistir da mão e jogar as cartas fora."],
+ ["Call","call","Pagar a aposta de outro jogador, colocando o mesmo valor."],
+ ["Check","check","Passar a vez sem apostar, quando ninguém apostou ainda."],
+ ["Raise","raise","Aumentar a aposta de outro jogador."],
+ ["3-bet","3-bet(?:ar|ou|a)?","Aumentar de novo depois que alguém já aumentou."],
+ ["Limp","limp","Só pagar o big blind no pré-flop, sem aumentar."],
+ ["Multiway","multiway","Uma mão com 3 ou mais jogadores."],
+ ["Suited","suited","Duas cartas do mesmo naipe. Ex.: Ás e 10 de copas."],
+ ["Equidade","equidade","A sua chance de ganhar o pote, em %."],
+ ["ICM","ICM","Quando o dinheiro do prêmio pesa mais que as fichas: perto da premiação, perder fichas dói mais do que ganhar ajuda."],
+ ["ChipEV","ChipEV","Decidir pensando só em ganhar o máximo de fichas, sem pensar nos prêmios."],
+ ["KO (bounty)","KO|bounty|bounties","Torneio em que você ganha um prêmio extra cada vez que elimina alguém."],
+ ["Mystery KO","Mystery KO","Torneio KO em que o prêmio de cada eliminação é surpresa."],
+ ["Vanilla","Vanilla","Torneio normal, sem prêmio por eliminação."],
+ ["Turbo e Hyper","Turbo|Hyper","Torneios em que os blinds sobem mais rápido. O Hyper é o mais rápido."],
+ ["MTT","MTT","Torneio com muitas mesas e muitos jogadores."],
+ ["Home game","home games?","Um torneio fechado de um grupo ou comunidade, jogado no app ou ao vivo."],
+ ["Rake","rake","A taxa que a sala de poker cobra em cada mão ou torneio."],
+ ["Replayer","replayer","A mão repetida em animação, ação por ação, como num vídeo."],
+ ["Nick","nicks?","O apelido do jogador na sala de poker."],
+ ["Inscrição (buy-in)","buy-in","Quanto custa para entrar no torneio."],
+ ["TM Money","TM Money","O dinheiro do site. 1 TM Money = R$ 1,00. Serve para comprar respostas, montar mãos e assinar planos."]];
+const GLOS_RE=GLOS.map(([t,r,d],i)=>[new RegExp(`(^|[^\\p{L}\\d+-])(${r})(?![\\p{L}\\d+-])`,"iu"),i]);
+const GLOS_CASE=new Set(["Big blind (BB)","Small blind (SB)","Botão (BTN)","UTG","CO, HJ, LJ, MP","ICM","KO (bounty)","MTT"]);
+function glosMarcar(){if(S.miaRec)return;const app=$("#app");if(!app||app.dataset.view==="dicionario")return;const usado=new Set();
+  const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;if(!p||!n.nodeValue.trim())return NodeFilter.FILTER_REJECT;
+    if(p.closest("button,a,input,textarea,select,label,summary,script,style,.chip,.glos,.seat,.card,code,option,svg,#mao-ia,.no-glos"))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+  const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+  for(const n of nodes){let txt=n.nodeValue;for(const[re0,i]of GLOS_RE){if(usado.has(i))continue;const re=GLOS_CASE.has(GLOS[i][0])?new RegExp(re0.source,"u"):re0;const m=re.exec(txt);if(!m)continue;
+      usado.add(i);const ini=m.index+m[1].length,fim=ini+m[2].length;const span=document.createElement("abbr");span.className="glos";span.tabIndex=0;span.dataset.g=i;span.textContent=txt.slice(ini,fim);
+      const depois=document.createTextNode(txt.slice(fim));n.nodeValue=txt.slice(0,ini);n.after(span,depois);break;}}}
+function glosFechar(){$("#glos-pop")?.remove();}
+document.addEventListener("click",e=>{const g=e.target.closest?.(".glos");if(!g){if(!e.target.closest?.("#glos-pop"))glosFechar();return;}e.preventDefault();e.stopPropagation();glosFechar();
+  const[t,,d]=GLOS[+g.dataset.g];const pop=document.createElement("div");pop.id="glos-pop";pop.setAttribute("role","dialog");
+  pop.innerHTML=`<b>${esc(t)}</b><p style="margin:4px 0 6px">${esc(d)}</p><a href="#dicionario" style="font-size:13px">Ver o Dicionário do poker</a>`;
+  document.body.appendChild(pop);const r=g.getBoundingClientRect();const pw=Math.min(300,innerWidth-24);pop.style.width=pw+"px";
+  pop.style.left=Math.max(12,Math.min(innerWidth-pw-12,r.left))+"px";pop.style.top=(r.bottom+8+pop.offsetHeight>innerHeight?r.top-pop.offsetHeight-8:r.bottom+8)+"px";},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")glosFechar();else if(e.key==="Enter"&&e.target.classList?.contains("glos"))e.target.click();});
+addEventListener("scroll",glosFechar,{passive:true});
+V.dicionario=()=>`<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Dicionário do poker</span><h2>As palavras do poker, explicadas de um jeito simples</h2>
+  <p class="lead">No site, as palavras com um sublinhado pontilhado têm explicação: é só tocar nelas.</p></div>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px">${GLOS.map(([t,,d])=>`<div class="panel" style="gap:4px;padding:14px"><b>${esc(t)}</b><p class="small muted" style="margin:0">${esc(d)}</p></div>`).join("")}</div>
+</div></section>`;
 /* --- Conte sua mão falando (IA) --- */
 const MIA_TIPOS=["Vanilla","KO","Mystery KO","Turbo","Hyper","Satélite","Spin & Go","Deepstack","Outro"];
 const MIA_PASSOS=[
@@ -2073,7 +2135,8 @@ function leilaoSecao(){leilaoWatch();const L=S.lotes||[];const abertos=L.filter(
   ${fechados.length?`<div class="head"><h3>Últimos lotes</h3></div><div class="stack" style="gap:8px">${fechados.map(l=>`<div class="li"><b>US$ ${Number(l.valor_usd).toLocaleString("pt-BR")} na ${esc(l.sala)}</b><span class="tiny">${fmtR(l.preco_atual)} por US$ 1 · ${l.lider_nick?"ganhou "+esc(l.lider_nick):"sem lances"}</span></div>`).join("")}</div>`:""}
 </div>`;}
 V.leilao=()=>{setTimeout(()=>{const el=document.getElementById("leilao-sec");if(el&&!S.leilaoScroll){S.leilaoScroll=1;el.scrollIntoView({block:"start"});}},60);return V.creditos();};
-V.afiliados=()=>`
+V.afiliados=()=>!S.editor?`<section class="band"><div class="wrap"><div class="note">Esta página ainda não está aberta. Volte em breve.</div></div></section>`:`
+<section class="band"><div class="wrap"><div class="note" style="border-color:#c77dff">👻 Página fantasma: só você (equipe) vê. Ela ainda não aparece para o público.</div></div></section>
 <section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Quer se tornar um afiliado?</span><h2>Jogue US$ 250 em torneios e ganhe US$ 50</h2>
   <p class="lead">Crie a sua conta pelo link da ThinktoMove em uma plataforma parceira, faça um depósito e jogue US$ 250 em torneios. Quando completar, a ThinktoMove te dá US$ 50.</p></div>
@@ -2429,7 +2492,7 @@ async function loadInbox(){
 
 /* ---------- router ---------- */
 let cur="inicio",cdTimer=null;
-function comoFunciona(html){const k=ajudaKey(),a=AJUDA[k];if(!a)return html;let fechado=false;try{fechado=localStorage.getItem("cf-"+k)==="0";}catch{}
+function comoFunciona(html){const k=ajudaKey(),a=AJUDA[k];if(!a||(k==="afiliados"&&!S.editor))return html;let fechado=false;try{fechado=localStorage.getItem("cf-"+k)==="0";}catch{}
   const box=`<details class="panel comofaz" data-cf="${k}" ${fechado?"":"open"} style="gap:8px;padding:12px 16px;border-color:rgba(176,38,255,.45);background:rgba(176,38,255,.08)"><summary style="cursor:pointer;font-weight:700">💡 Como funciona: ${esc(a[0])}</summary><p class="small" style="margin:6px 0 0">${esc(a[1])}</p><ol class="small" style="margin:6px 0 0;padding-left:20px;display:grid;gap:4px">${a[2].map(x=>`<li>${esc(x.replace(/^\d+\. /,""))}</li>`).join("")}</ol></details>`;
   const m='<div class="wrap stack">';return html.includes(m)?html.replace(m,m+box):`<div class="wrap" style="padding-top:16px">${box}</div>`+html;}
 document.addEventListener("toggle",e=>{const d=e.target;if(d?.dataset?.cf){try{localStorage.setItem("cf-"+d.dataset.cf,d.open?"1":"0");}catch{}}},true);
@@ -2451,6 +2514,8 @@ function render(){
     if(focusId){const f=document.getElementById(focusId);if(f)f.focus({preventScroll:true});}}
   document.querySelectorAll("#mainnav a").forEach(a=>{if(a.getAttribute("href")==="#"+h||(h==="enviar"&&a.getAttribute("href")==="#review")||(h.startsWith("coach-")&&a.getAttribute("href")==="#coaches")||(h.startsWith("mao-")&&a.getAttribute("href")==="#mao"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   bibFilter();
+  try{glosMarcar();}catch{}
+  document.querySelectorAll('a[href="#afiliados"]').forEach(x=>{if(!x.classList.contains("ad"))x.style.display=S.editor?"":"none";});
   clearInterval(cdTimer);const cd=$("#cd");
   if(cd){const tick=()=>{const ms=+cd.dataset.t-Date.now();if(ms<=0){clearInterval(cdTimer);render();return;}const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);cd.textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");};tick();cdTimer=setInterval(tick,1000);}
 }
