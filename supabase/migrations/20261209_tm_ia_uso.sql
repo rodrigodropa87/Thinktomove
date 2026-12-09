@@ -9,3 +9,5 @@ create table if not exists public.tm_ia_uso (
 create index if not exists tm_ia_uso_user_data on public.tm_ia_uso (user_id, criado_em desc);
 alter table public.tm_ia_uso enable row level security;
 -- sem políticas: só a função do servidor (service role) lê e grava
+
+-- Cobrança: 1ª mão grátis, plano Total/super à vontade, depois R$ 0,30 em TM Money (aplicada como tm_mao_ia_cobranca)

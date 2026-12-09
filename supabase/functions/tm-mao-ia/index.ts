@@ -4,7 +4,6 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 
 const SITE = ["https://thinktomove.com.br", "https://www.thinktomove.com.br"];
 const MODELO = Deno.env.get("TM_IA_MODELO") || "claude-haiku-5-5";
-const LIMITE_DIA = Number(Deno.env.get("TM_IA_LIMITE_DIA") || 10);
 const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 
 const POS: Record<number, string[]> = {
@@ -141,9 +140,9 @@ Deno.serve(async (req) => {
     const chave = Deno.env.get("ANTHROPIC_API_KEY");
     if (!chave) return json(req, { erro: "sem_chave" }, 503);
 
-    const desde = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
-    const { count } = await admin.from("tm_ia_uso").select("id", { count: "exact", head: true }).eq("user_id", user.id).gte("criado_em", desde);
-    if ((count || 0) >= LIMITE_DIA) return json(req, { erro: "limite", limite: LIMITE_DIA }, 429);
+    // 1ª mão grátis, plano Total à vontade, depois R$ 0,30 em TM Money por mão
+    const { data: sit } = await admin.rpc("tm_mao_ia_situacao", { p_user: user.id });
+    if (sit?.modo === "pago" && Number(sit.saldo) < Number(sit.preco)) return json(req, { erro: "saldo", preco: sit.preco, saldo: sit.saldo }, 402);
 
     const r = await fetch("https://api.anthropic.com/v1/messages", {
       method: "POST",
@@ -159,11 +158,13 @@ Deno.serve(async (req) => {
     });
     const data = await r.json().catch(() => ({}));
     if (!r.ok) { console.error("anthropic", r.status, JSON.stringify(data).slice(0, 500)); return json(req, { erro: "ia" }, 502); }
-    const uso = data.usage || {};
-    await admin.from("tm_ia_uso").insert({ user_id: user.id, tokens_in: uso.input_tokens || 0, tokens_out: uso.output_tokens || 0 });
     const tool = (data.content || []).find((c: any) => c.type === "tool_use");
     if (!tool) return json(req, { erro: "ia" }, 502);
-    return json(req, converter(tool.input));
+    const { data: cobranca, error: errCob } = await admin.rpc("tm_mao_ia_cobrar", { p_user: user.id, p_ref: crypto.randomUUID() });
+    if (errCob) return json(req, { erro: "saldo" }, 402);
+    const uso = data.usage || {};
+    await admin.from("tm_ia_uso").insert({ user_id: user.id, tokens_in: uso.input_tokens || 0, tokens_out: uso.output_tokens || 0 });
+    return json(req, { ...converter(tool.input), cobranca });
   } catch (e) {
     console.error(e);
     return json(req, { erro: "falha" }, 500);
