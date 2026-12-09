@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conte sua mão por áudio · ThinktoMove</title>
+<meta property="og:title" content="Conte sua mão por áudio · ThinktoMove"><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 80% 0%,rgba(176,38,255,.35),transparent 70%),#05030a;color:#fff;font-family:Inter,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 80px}.top{font-weight:800;font-size:22px;color:#fff;text-decoration:none}.top span{color:#c77dff}a{color:#c77dff}
+h1{font-size:27px;margin:14px 0 4px}p{color:rgba(255,255,255,.78);line-height:1.45}
+.step{border:2px solid rgba(176,38,255,.45);background:rgba(176,38,255,.07);border-radius:16px;padding:14px;margin:14px 0;display:grid;gap:10px}
+.step h2{margin:0;font-size:19px}.step.off{opacity:.45;pointer-events:none}.lbl{font-size:13px;color:#d8a6ff;font-weight:700;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:8px 12px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}.chip.on{background:#fff;color:#111;border-color:#fff}
+input,textarea{width:100%;padding:11px;border-radius:10px;border:2px solid rgba(176,38,255,.5);background:#0c0814;color:#fff;font-size:16px;font-family:inherit}textarea{min-height:78px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}.mic{flex:none;width:54px;height:54px;border-radius:50%;border:0;background:linear-gradient(135deg,#b026ff,#c77dff);color:#fff;font-size:24px;cursor:pointer}.mic.rec{background:#e11d48;animation:p 1s infinite}@keyframes p{50%{transform:scale(1.08)}}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer;display:inline-block}.btn.g{background:transparent;border:2px solid rgba(255,255,255,.4)}
+.ok{font-size:14px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.5);border-radius:10px;padding:8px 10px}.err{font-size:14px;background:rgba(225,29,72,.14);border:1px solid rgba(225,29,72,.6);border-radius:10px;padding:8px 10px}
+.tiny{font-size:12px;color:rgba(255,255,255,.6)}iframe{width:100%;height:1000px;border:0;border-radius:14px;background:#05030a}
+</style></head><body><main>
+<a class="top" href="/">Thinkto<span>Move</span></a>
+<h1>🎙️ Conte sua mão por áudio</h1>
+<p>Responda o básico com toques, depois fale a mão rua por rua. O site monta o replay sozinho. Toque no microfone, fale e toque de novo para parar. Se preferir, digite.</p>
+
+<section class="step" id="s1"><h2>1. O torneio e a mesa</h2>
+ <div class="lbl">Quantos jogadores na mesa *</div><div class="chips" data-k="jogadores">2 3 4 5 6 7 8 9</div>
+ <div class="lbl">Stack de todos, em big blinds *</div><input id="stack" inputmode="decimal" placeholder="Ex.: 25">
+ <div class="lbl">ICM ou ChipEV *</div><div class="chips" data-k="icm">ICM|ChipEV</div>
+ <div class="lbl">Tipo de torneio *</div><div class="chips" data-k="tipo">Vanilla|KO|Mystery</div>
+ <div class="lbl">Local *</div><div class="chips" data-k="local">Online|Ao vivo</div>
+ <div class="lbl">Plataforma ou clube *</div><input id="plat" maxlength="60" placeholder="Ex.: GGPoker, Suprema, clube tal">
+ <div class="lbl">Valor do buy-in *</div><input id="valor" maxlength="30" placeholder="Ex.: R$ 50 ou $11">
+ <div class="lbl">Ante?</div><div class="chips" data-k="ante">Sem ante|Com ante</div>
+ <div class="lbl">Sua posição *</div><div class="chips" data-k="hero" id="heroChips"></div>
+ <div class="lbl">Suas cartas * (fale "ás de espadas e dama de ouros" ou digite AsQd)</div>
+ <div class="row"><button class="mic" data-for="cartas">🎙️</button><input id="cartas" placeholder="Ex.: ás de espadas e dama de ouros"></div>
+ <div id="e1"></div><button class="btn" id="b1">Continuar</button></section>
+
+<section class="step off" id="s2"><h2>2. Pré-flop</h2>
+ <p class="tiny" style="margin:0">Fale só quem agiu. Ex.: "eu aumento para 2, o botão paga, o small folda, o big vai all-in, eu penso e pago, o botão folda". Quem você não citar antes de alguém agir, conta como fold.</p>
+ <div class="row"><button class="mic" data-for="pf">🎙️</button><textarea id="pf"></textarea></div><div id="e2"></div>
+ <div class="chips"><button class="btn" id="b2">Entender o pré-flop</button></div></section>
+
+<section class="step off" id="s3"><h2>3. Flop, turn e river</h2>
+ <div class="lbl">Cartas do flop (deixe vazio se a mão acabou no pré-flop)</div>
+ <div class="row"><button class="mic" data-for="fc">🎙️</button><input id="fc" placeholder="Ex.: rei de copas, sete de paus, dois de ouros"></div>
+ <div class="lbl">Ações no flop</div><div class="row"><button class="mic" data-for="fa">🎙️</button><textarea id="fa" placeholder="Ex.: o big dá check, eu aposto 3, ele paga"></textarea></div>
+ <div class="lbl">Carta do turn</div><div class="row"><button class="mic" data-for="tc">🎙️</button><input id="tc"></div>
+ <div class="lbl">Ações no turn</div><div class="row"><button class="mic" data-for="ta">🎙️</button><textarea id="ta"></textarea></div>
+ <div class="lbl">Carta do river</div><div class="row"><button class="mic" data-for="rc">🎙️</button><input id="rc"></div>
+ <div class="lbl">Ações no river</div><div class="row"><button class="mic" data-for="ra">🎙️</button><textarea id="ra"></textarea></div>
+ <div id="e3"></div><button class="btn" id="b3">Continuar</button></section>
+
+<section class="step off" id="s4"><h2>4. Showdown</h2>
+ <div class="chips" data-k="sd">Mostrar a mão do vilão|Deixar a comunidade adivinhar</div>
+ <div id="sdBox" hidden><div class="lbl">Quem mostrou e quais cartas</div><div class="row"><button class="mic" data-for="sdc">🎙️</button><input id="sdc" placeholder="Ex.: o big mostrou rei e rei"></div></div>
+ <div class="lbl">A sua dúvida para a comunidade *</div><div class="row"><button class="mic" data-for="duv">🎙️</button><textarea id="duv" placeholder="Ex.: qual é o range do big blind?"></textarea></div>
+ <div id="e4"></div><button class="btn" id="b4">Ver o replay</button></section>
+
+<section class="step off" id="s5"><h2>5. Confira e envie</h2>
+ <iframe id="prev" title="Prévia do replay"></iframe>
+ <div class="chips"><button class="btn" id="env">Enviar para a ThinktoMove</button><button class="btn g" id="edit">Voltar e corrigir</button></div><div id="e5"></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const POS={2:["SB","BB"],3:["BTN","SB","BB"],4:["CO","BTN","SB","BB"],5:["HJ","CO","BTN","SB","BB"],6:["LJ","HJ","CO","BTN","SB","BB"],7:["MP","LJ","HJ","CO","BTN","SB","BB"],8:["UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"],9:["UTG","UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"]};
+const V={jogadores:"9",ante:"Sem ante"};
+document.querySelectorAll(".chips[data-k]").forEach(c=>{if(c.id==="heroChips")return;const k=c.dataset.k;c.innerHTML=(c.textContent.includes("|")?c.textContent.trim().split("|"):c.textContent.trim().split(/\s+/)).map(x=>`<button class="chip" data-v="${x}">${x}</button>`).join("");});
+function heroChips(){$("heroChips").innerHTML=POS[V.jogadores].map(p=>`<button class="chip${V.hero===p?" on":""}" data-v="${p}">${p}</button>`).join("");}
+function mark(){document.querySelectorAll(".chips[data-k]").forEach(c=>c.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",V[c.dataset.k]===b.dataset.v)));}
+document.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;const k=b.parentElement.dataset.k;V[k]=b.dataset.v;if(k==="jogadores"){if(!POS[V.jogadores].includes(V.hero))delete V.hero;heroChips();}if(k==="sd")$("sdBox").hidden=V.sd!=="Mostrar a mão do vilão";mark();});
+heroChips();mark();
+/* microfone */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,recBtn=null;
+document.querySelectorAll(".mic").forEach(m=>m.onclick=()=>{if(!SR){alert("O seu navegador não ouve áudio. Use o Chrome no celular ou digite.");return;}
+ if(rec){rec.stop();return;}const el=$(m.dataset.for);const base=el.value?el.value+" ":"";rec=new SR();rec.lang="pt-BR";rec.interimResults=true;rec.continuous=true;recBtn=m;m.classList.add("rec");
+ rec.onresult=ev=>{let t="";for(const r of ev.results)t+=r[0].transcript;el.value=base+t;};rec.onend=()=>{m.classList.remove("rec");rec=null;};rec.onerror=()=>{m.classList.remove("rec");rec=null;};rec.start();});
+/* entender o texto */
+const norm=s=>" "+s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[.;!?]/g," , ")+" ";
+const NUM={zero:0,um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,seis:6,sete:7,oito:8,nove:9,dez:10,onze:11,doze:12,treze:13,quatorze:14,catorze:14,quinze:15,dezesseis:16,dezessete:17,dezoito:18,dezenove:19,vinte:20,trinta:30,quarenta:40,cinquenta:50,cem:100};
+function numero(s){s=s.replace(/(\d),(\d)/g,"$1.$2");let m=s.match(/(\d+(?:\.\d+)?)/);if(m){let v=+m[1];if(/\bmeio\b/.test(s.slice(s.indexOf(m[1]))))v+=.5;return v;}
+ let tot=0,ok=false;for(const w of s.split(/\s+/)){if(w in NUM){tot+=NUM[w];ok=true;}else if(ok&&w==="e")continue;else if(ok&&w==="meio"){tot+=.5;}else if(ok)break;}return ok?tot:null;}
+const RANK=[["as",'A'],["a","A"],["rei","K"],["k","K"],["dama","Q"],["q","Q"],["valete","J"],["j","J"],["dez","T"],["10","T"],["t","T"],["nove","9"],["oito","8"],["sete","7"],["seis","6"],["cinco","5"],["quatro","4"],["tres","3"],["dois","2"],["9","9"],["8","8"],["7","7"],["6","6"],["5","5"],["4","4"],["3","3"],["2","2"]];
+const SUIT={espada:"♠",espadas:"♠",copa:"♥",copas:"♥",ouro:"♦",ouros:"♦",pau:"♣",paus:"♣",s:"♠",h:"♥",d:"♦",c:"♣"};
+function cartas(txt){const out=[];const t=txt.trim();const compact=t.replace(/\s|,/g,"");
+ if(/^([2-9tjqka][shdc])+$/i.test(compact)){for(let i=0;i<compact.length;i+=2)out.push((compact[i].toUpperCase()==="T"?"10":compact[i].toUpperCase())+SUIT[compact[i+1].toLowerCase()]);return out;}
+ const w=norm(t).replace(/,/g," ").split(/\s+/).filter(Boolean);
+ for(let i=0;i<w.length;i++){const r=RANK.find(x=>x[0]===w[i]);if(!r)continue;let su=null;for(let j=i+1;j<Math.min(i+4,w.length);j++){if(SUIT[w[j]]&&w[j].length>1){su=SUIT[w[j]];i=j;break;}if(RANK.find(x=>x[0]===w[j]&&x[0].length>1))break;}
+  out.push((r[1]==="T"?"10":r[1])+(su||"♠"));}
+ return out;}
+const PW=[["utg mais um","UTG+1"],["utg + 1","UTG+1"],["utg+1","UTG+1"],["utg1","UTG+1"],["under the gun","UTG"],["utg","UTG"],["middle","MP"],["mp","MP"],["lojack","LJ"],["low jack","LJ"],["lj","LJ"],["hijack","HJ"],["hi jack","HJ"],["hj","HJ"],["cutoff","CO"],["cut off","CO"],["co","CO"],["botao","BTN"],["button","BTN"],["btn","BTN"],["small blind","SB"],["small","SB"],["sb","SB"],["big blind","BB"],["big","BB"],["bb","BB"]];
+const VB=[["allin",/\b(all.?in|allin|shove|vai de tudo|empurra|todas as fichas|da win|win)\b/],["fold",/\b(folda|foldou|fold|foldar|larga|largou|desiste|desistiu|joga fora)\b/],["check",/\b(check|checa|checou|passa|passou|bate|bateu)\b/],["raise",/\b(aumenta|aumentou|aumento|raise|sobe|subiu|3.?bet|4.?bet|tres bet|quatro bet|reaumenta|re.?raise|isola|abre|abri|abriu)\b/],["bet",/\b(aposta|apostou|aposto|bet|beta|betou|apostei)\b/],["call",/\b(paga|pagou|pago|paguei|call|completa|completou|completo|chama)\b/],["pensa",/\b(penso|pensa|pensei|pensou|tanko|tankei)\b/]];
+function frases(txt){return norm(txt).split(/,| e depois | depois | ai | entao | e o | e a | e eu |\be\b(?= (o|a|eu|ele|utg|mp|lj|hj|co|botao|small|big|sb|bb|button|cutoff|hijack)\b)/).filter(x=>x&&x.trim().length>1);}
+function entender(txt,ctx){const acts=[],erros=[];let last=ctx.lastP||null;
+ for(const f of frases(txt)){const s=" "+f.trim()+" ";let p=null;
+  if(/\b(eu|hero|minha vez|meu)\b/.test(s))p=V.hero;
+  if(!p){let best=1e9;for(const [k,v] of PW){const i=s.indexOf(" "+k+" ");if(i>=0&&i<best&&POS[V.jogadores].includes(v)){best=i;p=v;}}}
+  if(!p&&/\b(ele|vilao|o cara|adversario)\b/.test(s))p=ctx.vilao||null;
+  if(!p)p=last;const vb=VB.find(([,r])=>r.test(s));if(!vb){continue;}
+  if(!p){erros.push(`Não entendi quem fez: "${f.trim()}"`);continue;}
+  const a={p,a:vb[0]};if(a.a==="raise"||a.a==="bet"){const n=numero(s.slice(s.search(vb[1])));if(n==null){erros.push(`Faltou o valor em: "${f.trim()}"`);continue;}a.to=n;}
+  if(p!==V.hero)ctx.vilao=p;acts.push(a);last=p;}
+ ctx.lastP=last;return{acts,erros};}
+/* completa folds/checks de quem não foi citado */
+function completar(rua,acts,ativos){const ordem=rua==="pf"?POS[V.jogadores]:["SB","BB",...POS[V.jogadores].filter(p=>p!=="SB"&&p!=="BB")].filter(p=>POS[V.jogadores].includes(p));
+ const out=[];const vivo=ativos;let idx=-1;let aposta=rua==="pf";
+ for(const a of acts){const k=ordem.indexOf(a.p);let i=(idx+1)%ordem.length;let guard=0;
+  while(ordem[i]!==a.p&&guard++<20){const q=ordem[i];if(vivo.has(q)&&!(rua==="pf"&&idx<0&&false)){if(aposta){out.push({p:q,a:"fold"});vivo.delete(q);}else out.push({p:q,a:"check"});}i=(i+1)%ordem.length;}
+  if(a.a==="bet"&&aposta)a.a="raise";if(a.a==="raise"||a.a==="bet"||a.a==="allin")aposta=true;if(a.a==="fold")vivo.delete(a.p);out.push(a);if(a.a!=="pensa")idx=k;}
+ return out;}
+function msg(id,html,ok){$(id).innerHTML=html?`<div class="${ok?"ok":"err"}">${html}</div>`:"";}
+let ctx={},PF=[],ativos;
+$("b1").onclick=()=>{const falta=[];if(!V.jogadores)falta.push("jogadores");if(!(+$("stack").value.replace(",",".")>0))falta.push("stack");["icm","tipo","local","hero"].forEach(k=>{if(!V[k])falta.push({icm:"ICM ou ChipEV",tipo:"tipo de torneio",local:"local",hero:"sua posição"}[k])});
+ if(!$("plat").value.trim())falta.push("plataforma");if(!$("valor").value.trim())falta.push("buy-in");const cs=cartas($("cartas").value);if(cs.length!==2)falta.push("suas 2 cartas");
+ if(falta.length){msg("e1","Falta: "+falta.join(", "));return;}V.cartas=cs;msg("e1",`Entendi: ${V.jogadores} jogadores, ${$("stack").value} bb, você de ${V.hero} com ${cs.join(" ")}.`,1);$("s2").classList.remove("off");$("s2").scrollIntoView({behavior:"smooth"});};
+const nomeAc=a=>`${a.p===V.hero?"Você":a.p} ${{fold:"folda",check:"dá check",call:"paga",raise:"aumenta para "+a.to,bet:"aposta "+a.to,allin:"vai all-in",pensa:"pensa",mostra:"mostra"}[a.a]}`;
+$("b2").onclick=()=>{ctx={};const r=entender($("pf").value,ctx);if(!r.acts.length){msg("e2","Não entendi nenhuma ação. Fale quem fez o quê, por exemplo: \"eu aumento para 2, o botão paga\".");return;}
+ ativos=new Set(POS[V.jogadores]);PF=completar("pf",r.acts,ativos);
+ msg("e2",(r.erros.length?r.erros.join("<br>")+"<br><br>":"")+"<b>Entendi assim:</b> "+PF.filter(a=>!(a.a==="fold"&&!r.acts.includes(a))).map(nomeAc).join(" → ")+". Se estiver errado, corrija o texto e toque de novo.",!r.erros.length);
+ $("s3").classList.remove("off");};
+let RUAS=[];
+$("b3").onclick=()=>{RUAS=[];const vivos=new Set(ativos);const errs=[];
+ for(const [c,a,nome,n] of [["fc","fa","Flop",3],["tc","ta","Turn",1],["rc","ra","River",1]]){const cs=cartas($(c).value);if(!cs.length)break;if(cs.length!==n){errs.push(`${nome}: esperava ${n} carta(s), entendi ${cs.join(" ")||"nenhuma"}.`);break;}
+  const r=entender($(a).value,ctx);errs.push(...r.erros);RUAS.push({rua:nome,cartas:cs,acts:completar("pos",r.acts,vivos)});}
+ msg("e3",errs.length?errs.join("<br>"):(RUAS.length?"<b>Entendi:</b> "+RUAS.map(r=>`${r.rua} ${r.cartas.join(" ")}: ${r.acts.map(nomeAc).join(" → ")||"sem ações"}`).join("<br>"):"A mão acabou no pré-flop."),!errs.length);
+ if(!errs.length){$("s4").classList.remove("off");$("s4").scrollIntoView({behavior:"smooth"});}};
+let MAO=null;
+$("b4").onclick=()=>{if(!V.sd){msg("e4","Escolha mostrar a mão do vilão ou deixar a comunidade adivinhar.");return;}if(!$("duv").value.trim()){msg("e4","Escreva ou fale a sua dúvida.");return;}
+ const acoes=[...PF];RUAS.forEach(r=>{acoes.push({rua:r.rua,cartas:r.cartas});acoes.push(...r.acts)});
+ if(V.sd==="Mostrar a mão do vilão"&&$("sdc").value.trim()){const c2=cartas($("sdc").value);const r=entender($("sdc").value+" mostra",{});const p=(r.acts[0]&&r.acts[0].p!==V.hero?r.acts[0].p:null)||ctx.vilao;if(p&&c2.length===2)acoes.push({p,a:"mostra",cartas:c2});}
+ const st=+$("stack").value.replace(",",".");
+ MAO={titulo:`${V.cartas.join(" ")} de ${V.hero}`,mesa:`Mesa de ${V.jogadores} · ${st} bb · ${V.tipo} · ${V.icm} · ${V.local}: ${$("plat").value.trim()} · Buy-in ${$("valor").value.trim()}`,
+  jogadores:+V.jogadores,stacks:{"*":st},blinds:[0.5,1],ante:V.ante==="Com ante"?0.1:0,hero:V.hero,cartas:V.cartas,acoes,board:[],
+  pergunta:V.sd==="Deixar a comunidade adivinhar"?$("duv").value.trim()+" E qual era a mão do vilão?":$("duv").value.trim(),opcoes:[],comentario:"",
+  info:{tipo:V.tipo,icm:V.icm,local:V.local,plataforma:$("plat").value.trim(),buyin:$("valor").value.trim(),showdown:V.sd}};
+ try{localStorage.setItem("tm_mao_preview",JSON.stringify(MAO));}catch{}
+ $("prev").src="mao.html?local=1&t="+Date.now();$("s5").classList.remove("off");$("s5").scrollIntoView({behavior:"smooth"});msg("e4","");};
+$("edit").onclick=()=>$("s2").scrollIntoView({behavior:"smooth"});
+const sb=window.supabase?supabase.createClient("https://yvffwarzvxiniwtbqkiv.supabase.co","sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx"):null;
+$("env").onclick=async()=>{if(!sb){msg("e5","Sem conexão agora. Tente de novo em instantes.");return;}const{data:{session}}=await sb.auth.getSession();if(!session){msg("e5",'Para enviar, <a href="/#conta">entre na sua conta</a> e volte para esta página. O que você preencheu fica salvo enquanto a página estiver aberta.');return;}
+ const tr=["pf","fa","ta","ra","sdc","duv"].map(i=>i+": "+$(i).value).join("\n");
+ const{error}=await sb.from("tm_maos_audio").insert({dados:MAO,transcricao:tr.slice(0,8000),email:session.user.email||null});
+ msg("e5",error?"Não deu para enviar. Tente de novo.":"Mão enviada! A equipe ThinktoMove confere, faz o quiz e publica em Mãos comentadas.",!error);if(!error)$("env").disabled=true;};
+</script></body></html>

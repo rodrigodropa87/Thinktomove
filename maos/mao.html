@@ -89,6 +89,6 @@ function play(){timers.forEach(clearTimeout);timers=[];["q","quiz","res"].forEac
  if(H.ante){L.forEach(p=>{st[p]-=H.ante;potv+=H.ante;show(p)});$("pot").textContent=f(potv)+" bb";}
  let tt=0;steps().forEach(([d,fn])=>{tt+=d;timers.push(setTimeout(fn,tt))});}
 $("re").onclick=play;
-fetch(ID+".json?v="+Date.now()).then(r=>r.json()).then(h=>{H=h;document.title=h.titulo+" · ThinktoMove";$("h1").textContent=h.titulo;$("sub").textContent=h.mesa||"";$("q").innerHTML=`${esc(h.pergunta)} 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":"Escolha uma resposta e veja quantos pontos fez"}</span>`;layout();play();})
+(prm.has("local")?Promise.resolve(JSON.parse(localStorage.getItem("tm_mao_preview")||"null")):fetch(ID+".json?v="+Date.now()).then(r=>r.json())).then(h=>{if(!h)throw 0;H=h;document.title=h.titulo+" · ThinktoMove";$("h1").textContent=h.titulo;$("sub").textContent=h.mesa||"";$("q").innerHTML=`${esc(h.pergunta)} 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":"Escolha uma resposta e veja quantos pontos fez"}</span>`;layout();play();})
  .catch(()=>log('Mão não encontrada. <a href="/maos/">Ver todas as mãos</a>'));
 </script></body></html>
