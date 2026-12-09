@@ -1530,6 +1530,7 @@ function miaPainel(){const M=miaSt(),P=MIA_PASSOS[M.p],ult=M.p===MIA_PASSOS.leng
       ${ult?`<button type="button" class="btn grad" data-act="mia-montar" ${S.miaLoad?"disabled":""}>${S.miaLoad?"Montando a mesa…":"Montar a mão"}</button>`
         :`<button type="button" class="btn grad" data-act="mia-prox">${P.opc?"Próximo (pode pular)":"Próximo"}</button>`}
       ${P.fim?`<button type="button" class="btn sm ghost" data-act="mia-acabou">A mão acabou aqui</button>`:""}</div>
+    ${S.miaLoad?`<div style="display:flex;align-items:center;gap:12px;padding:6px 0">${LOAD.replace('class="spin"','class="spin" style="width:46px;height:46px;margin:0;flex:none"')}<div><b>Desculpe a demora, a sua mão está sendo criada à mão.</b><p class="tiny muted" style="margin:0">A ficha para de girar quando a mesa estiver pronta.</p></div></div>`:""}
     ${S.miaMsg?`<p class="small" style="margin:0">${S.miaMsg}</p>`:""}</div>`;}
 let miaRec=null;
 function miaRender(){render();const M=miaSt(),x=$("#mia-txt");if(x&&!miaRec)x.value=M.t[MIA_PASSOS[M.p].k]||"";}
