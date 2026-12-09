@@ -1499,16 +1499,12 @@ const MIA_TIPOS=["Vanilla","KO","Mystery KO","Turbo","Hyper","Satélite","Spin &
 const MIA_PASSOS=[
   {k:"mesa",t:"A mesa",d:"Escolha nos botões e fale o seu stack e o do vilão (ou dos vilões).",ph:"Ex.: eu tenho 19 blinds, o vilão do BTN tem 25 e o do BB tem 30."},
   {k:"vilao",t:"O vilão",d:"Nome e sobrenome ou nick de quem jogou contra você, e a sua leitura dele.",ph:"Ex.: João Silva, nick joaosilva22. Regular agressivo, 3-beta muito.",opc:1},
-  {k:"pre",t:"Pré-flop",d:"Sua posição, suas cartas e o que cada um fez.",ph:"Ex.: eu no UTG com Ás de espadas e dama de ouros, aumento para 2. Botão paga, o big vai all-in, eu pago e o botão larga."},
-  {k:"flop",t:"Flop",d:"As 3 cartas e a ação.",ph:"Ex.: flop rei de copas, 7 de paus, 2 de ouros. Big blind aposta 3, eu pago.",fim:1},
-  {k:"turn",t:"Turn",d:"A carta e a ação.",ph:"Ex.: turn 10 de espadas. Ele dá check, eu aposto 6, ele paga.",fim:1},
-  {k:"river",t:"River",d:"A carta e a ação.",ph:"Ex.: river 4 de copas. Ele vai all-in, eu penso e pago.",fim:1},
-  {k:"sd",t:"Showdown",d:"Mostre as cartas do vilão e a sua dúvida, ou deixe a comunidade adivinhar o showdown.",ph:"Ex.: ele mostrou rei e valete de paus. Minha dúvida: o call no river foi certo?"}];
+  {k:"mao",t:"A mão",d:"",ph:"Ex.: eu no UTG com Ás e 10 de copas, abro para 2. O Carlos do botão dá 3-bet para 5 e eu pago. Flop 10, 6, 2: eu dou check e ele vai all-in. Quero que a comunidade adivinhe o range dele."}];
 function miaSt(){return S.mia||(S.mia={p:0,jog:"9",tipo:"",icm:"",sd:"mostrar",t:{}});}
 function miaPainel(){const M=miaSt(),P=MIA_PASSOS[M.p],ult=M.p===MIA_PASSOS.length-1;
   const chip=(on,act,v,t)=>`<button type="button" class="chip" aria-pressed="${!!on}" data-act="${act}" data-v="${esc(v)}">${t}</button>`;
   const prog=MIA_PASSOS.map((x,k)=>`<span class="tiny" style="padding:3px 8px;border-radius:999px;border:1px solid ${k===M.p?"#c77dff":"rgba(255,255,255,.2)"};${k<M.p?"opacity:.6":""}">${k+1}. ${x.t}</span>`).join("");
-  let extra="";
+  let extra="",extra2="";
   if(P.k==="mesa")extra=`<div class="lbl small"><b>Jogadores na mesa <span style="color:#ff4d6d" aria-label="obrigatório">*</span></b></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${[2,3,4,5,6,7,8,9].map(n=>chip(M.jog==n,"mia-jog",n,n)).join("")}</div>
     <div class="lbl small"><b>Jogadores envolvidos na mão <span style="color:#ff4d6d" aria-label="obrigatório">*</span></b> <span class="tiny muted">(contando você)</span></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${Array.from({length:Math.max(1,+M.jog-1)},(_,i)=>i+2).map(n=>chip((M.env||2)==n,"mia-env",n,n)).join("")}</div>
     <div class="lbl small"><b>Tipo de torneio <span style="color:#ff4d6d" aria-label="obrigatório">*</span></b></div><div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${MIA_TIPOS.map(x=>chip(M.tipo===x,"mia-tipo",x,x)).join("")}</div>
@@ -1517,21 +1513,24 @@ function miaPainel(){const M=miaSt(),P=MIA_PASSOS[M.p],ult=M.p===MIA_PASSOS.leng
     <div class="fld"><label for="mia-bi">Valor da inscrição<span class="tiny" style="border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:1px 6px;margin-left:6px;color:#cdb8e6;font-weight:400">opcional</span></label><input id="mia-bi" maxlength="40" value="${esc(M.bi||"")}" placeholder="Ex.: US$ 22 ou R$ 50"></div></div>
     <div class="fld"><label for="mia-tor">Nome do torneio e momento<span class="tiny" style="border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:1px 6px;margin-left:6px;color:#cdb8e6;font-weight:400">opcional</span></label><input id="mia-tor" maxlength="100" value="${esc(M.tor||"")}" placeholder="Ex.: Bounty Hunters, perto da bolha"></div>
     <div class="lbl small"><b>Stacks: o seu e o de cada vilão na mão <span style="color:#ff4d6d" aria-label="obrigatório">*</span></b></div>`;
-  if(P.k==="sd")extra=`<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${chip(M.sd==="mostrar","mia-sd","mostrar","Mostrar o showdown")}${chip(M.sd==="quiz","mia-sd","quiz","🎯 A comunidade adivinha")}</div>
-    ${M.sd==="quiz"?`<p class="tiny muted" style="margin:0">A mão vai para o Move do Mestre Quiz. Conte as cartas do vilão mesmo assim: elas ficam escondidas até a pessoa tocar em "Revelar o showdown".</p>`:`<p class="tiny muted" style="margin:0">A mão vai para o Fórum RPG.</p>`}`;
+  if(P.k==="mao")extra=`<button type="button" class="btn grad" data-act="mia-mic" style="width:100%;min-height:64px;font-size:18px;border-radius:16px">${S.miaRec?"⏹️ Parar de gravar":"🎙️ Toque e conte a mão"}</button>
+    <div style="padding:10px 12px;border-radius:12px;background:rgba(176,38,255,.12);border:1px solid rgba(176,38,255,.35)"><b class="small">Fale, nesta ordem:</b><ol class="small" style="margin:6px 0 0;padding-left:20px;display:grid;gap:3px"><li>Qual foi a ação no pré-flop?</li><li>O que aconteceu no flop?</li><li>E no turn?</li><li>E no river?</li><li>Se a mão acabou antes, é só falar.</li><li>Quer que as pessoas adivinhem a mão ou o range do adversário? Diga, e escolha abaixo.</li></ol></div>
+    <div class="lbl small"><b>Ou escreva aqui</b></div>`;
+  if(P.k==="mao")extra2=`<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${chip(M.sd==="mostrar","mia-sd","mostrar","Mostrar o showdown")}${chip(M.sd==="quiz","mia-sd","quiz","🎯 A comunidade adivinha")}</div>
+    ${M.sd==="quiz"?`<p class="tiny muted" style="margin:0">A mão vai para o Move do Mestre Quiz e a dúvida fica: qual é a mão ou o range do adversário? Se souber as cartas dele, conte mesmo assim: elas ficam escondidas até alguém tocar em "Revelar o showdown".</p>`:`<p class="tiny muted" style="margin:0">A mão vai para o Fórum RPG.</p>`}`;
   return `<div class="panel" id="mao-ia" style="gap:10px;border-color:rgba(176,38,255,.6)">
     <h3 style="margin:0">🎙️ Conte falando e a mesa se monta sozinha</h3>
     <p class="tiny muted" style="margin:0">A 1ª mão é grátis. Depois, R$ 0,30 em TM Money por mão. No plano Total, conte à vontade.</p>
     <div style="display:flex;flex-wrap:wrap;gap:6px">${prog}</div>
-    <div class="head" style="gap:2px"><b>${M.p+1}. ${P.t}${P.k==='mesa'||P.k==='pre'?' <span style=\"color:#ff4d6d\" aria-label=\"obrigatório\">*</span>':' <span class=\"tiny\" style=\"border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:1px 6px;margin-left:6px;color:#cdb8e6;font-weight:400\">opcional</span>'}</b><p class="small muted" style="margin:0">${P.d} Toque no microfone e fale, ou escreva.</p></div>
+    <div class="head" style="gap:2px"><b>${M.p+1}. ${P.t}${P.k==='mesa'||P.k==='mao'?' <span style=\"color:#ff4d6d\" aria-label=\"obrigatório\">*</span>':' <span class=\"tiny\" style=\"border:1px solid rgba(255,255,255,.3);border-radius:6px;padding:1px 6px;margin-left:6px;color:#cdb8e6;font-weight:400\">opcional</span>'}</b><p class="small muted" style="margin:0">${P.d} Toque no microfone e fale, ou escreva.</p></div>
     ${extra}
-    <div style="display:flex;gap:8px;align-items:flex-start"><textarea id="mia-txt" rows="4" maxlength="1500" style="flex:1" placeholder="${esc(P.ph)}">${esc(M.t[P.k]||"")}</textarea>
-    <button type="button" class="btn grad" data-act="mia-mic" aria-label="Falar" style="flex:none;width:54px;height:54px;padding:0;border-radius:50%;font-size:22px">${S.miaRec?"⏹️":"🎙️"}</button></div>
-    <p class="tiny" style="margin:0;padding:8px 10px;border-radius:10px;background:rgba(176,38,255,.12);border:1px solid rgba(176,38,255,.35)">💡 <b>Como fazer:</b> toque no 🎙️, fale normalmente e toque de novo para parar. ${esc(P.ph.replace(/^Ex\.: /,"Exemplo: "))}</p>
+    <div style="display:flex;gap:8px;align-items:flex-start"><textarea id="mia-txt" rows="4" maxlength="2500" style="flex:1" placeholder="${esc(P.ph)}">${esc(M.t[P.k]||"")}</textarea>
+    ${P.k==="mao"?"":`<button type="button" class="btn grad" data-act="mia-mic" aria-label="Falar" style="flex:none;width:54px;height:54px;padding:0;border-radius:50%;font-size:22px">${S.miaRec?"⏹️":"🎙️"}</button>`}</div>
+    ${extra2}
     <div class="acts">${M.p>0?`<button type="button" class="btn sm ghost" data-act="mia-voltar">Voltar</button>`:""}
       ${ult?`<button type="button" class="btn grad" data-act="mia-montar" ${S.miaLoad?"disabled":""}>${S.miaLoad?"Montando a mesa…":"Montar a mão"}</button>`
         :`<button type="button" class="btn grad" data-act="mia-prox">${P.opc?"Próximo (pode pular)":"Próximo"}</button>`}
-      ${P.fim?`<button type="button" class="btn sm ghost" data-act="mia-acabou">A mão acabou aqui</button>`:""}</div>
+</div>
     ${S.miaLoad?`<div style="display:flex;align-items:center;gap:12px;padding:6px 0">${LOAD.replace('class="spin"','class="spin" style="width:46px;height:46px;margin:0;flex:none"')}<div><b>Desculpe a demora, a sua mão está sendo criada à mão.</b><p class="tiny muted" style="margin:0">A ficha para de girar quando a mesa estiver pronta.</p></div></div>`:""}
     ${S.miaMsg?`<p class="small" style="margin:0">${S.miaMsg}</p>`:""}</div>`;}
 let miaRec=null;
@@ -1555,21 +1554,21 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
   if(a==="mia-voltar"){M.p=Math.max(0,M.p-1);S.miaMsg="";miaRender();return;}
   if(a==="mia-prox"||a==="mia-acabou"){const k=MIA_PASSOS[M.p].k,txt=String(M.t[k]||"").trim();
     if(k==="mesa"){const f=[];if(!M.tipo)f.push("o tipo de torneio");if(!M.icm)f.push("ICM ou ChipEV");if(txt.length<3)f.push("o seu stack e o dos vilões");if(f.length){S.miaMsg="Falta: "+f.join(", ")+".";miaRender();return;}}
-    if(k==="pre"&&txt.length<10){S.miaMsg="Conte o pré-flop: sua posição, suas cartas e o que cada um fez.";miaRender();return;}
+    if(k==="mao"&&txt.length<10){S.miaMsg="Conte a mão: sua posição, suas cartas e o que cada um fez.";miaRender();return;}
     if(a==="mia-acabou"){for(let q=M.p+1;q<MIA_PASSOS.length-1;q++)M.t[MIA_PASSOS[q].k]="";M.p=MIA_PASSOS.length-1;}else M.p++;
     S.miaMsg="";miaRender();setTimeout(()=>$("#mao-ia")?.scrollIntoView({behavior:"smooth",block:"start"}),20);return;}
   if(a!=="mia-montar")return;
+  if(String(M.t.mao||"").trim().length<10){S.miaMsg="Conte a mão: sua posição, suas cartas e o que cada um fez.";miaRender();return;}
   if(!S.uid){S.miaMsg=`Entre na sua conta para montar a mão. <a href="#conta">Entrar</a>`;miaRender();return;}
   const T=M.t,lin=[`Jogadores na mesa: ${M.jog}. Jogadores envolvidos na mão (contando o hero): ${M.env||2}. Torneio: ${M.tipo}. Situação: ${M.icm}. Plataforma: ${M.plat||""}. Inscrição: ${M.bi||""}.${M.tor?" Torneio/momento: "+M.tor+".":""}`,`Stacks: ${T.mesa||""}`];
   if(T.vilao)lin.push(`Vilão (nome/nick e leitura): ${T.vilao}`);
-  lin.push(`Pré-flop: ${T.pre||""}`);for(const[k,n]of[["flop","Flop"],["turn","Turn"],["river","River"]])if(String(T[k]||"").trim())lin.push(`${n}: ${T[k]}`);
-  if(String(T.sd||"").trim())lin.push(`Showdown e dúvida: ${T.sd}`);
+  lin.push(`A mão (pré-flop, flop, turn, river, showdown e dúvida): ${T.mao||""}`);if(M.sd==="quiz")lin.push("O jogador quer que a comunidade adivinhe a mão/range do vilão.");
   S.miaLoad=true;S.miaMsg="";miaRender();
   try{const{data,error}=await sb.functions.invoke("tm-mao-ia",{body:{texto:lin.join("\n")}});
     let erro=data?.erro;if(error){try{erro=(await error.context?.json())?.erro;}catch{} erro=erro||"falha";}
     if(erro){S.miaMsg={login:`Entre na sua conta para montar a mão. <a href="#conta">Entrar</a>`,saldo:`Cada mão montada custa R$ 0,30 em TM Money e o seu saldo acabou. <a href="#conta">Comprar TM Money</a> (a partir de 2 TM) ou assine o plano Total para contar à vontade.`,curto:"Conte um pouco mais da mão.",sem_chave:"A montagem automática ainda está sendo ligada. Por enquanto, monte na mesa embaixo."}[erro]||"Não consegui montar agora. Tente de novo ou monte na mesa embaixo.";}
     else{const H=data.mao;if(M.sd==="quiz")H.sdQuiz=true;S.hand=H;
-      S.miaInfo={titulo:(M.sd==="quiz"?"🎯 Adivinhe o showdown: ":"")+(data.titulo||""),duvida:data.duvida,leitura:data.leitura,torneio:[M.plat,M.bi,M.tipo,M.icm,M.tor].filter(Boolean).join(" · ").slice(0,120)};S.maoManual=true;S.rp.preview={i:0,un:"bb",vil:false};
+      S.miaInfo={titulo:(M.sd==="quiz"?"🎯 Adivinhe o showdown: ":"")+(data.titulo||""),duvida:data.duvida||(M.sd==="quiz"?"Qual é a mão ou o range do adversário? Dê o seu palpite!":""),leitura:data.leitura,torneio:[M.plat,M.bi,M.tipo,M.icm,M.tor].filter(Boolean).join(" · ").slice(0,120)};S.maoManual=true;S.rp.preview={i:0,un:"bb",vil:false};
       S.miaMsg="✓ Mesa montada! Confira embaixo e corrija o que precisar."+(data.faltou?.length?`<br><span class="muted">Supus: ${data.faltou.map(esc).join("; ")}.</span>`:"");}
   }catch{S.miaMsg="Não consegui montar agora. Tente de novo ou monte na mesa embaixo.";}
   S.miaLoad=false;miaRender();});
