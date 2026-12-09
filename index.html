@@ -372,7 +372,7 @@ const PLANO_GRATIS_ATE="2027-02-03";
 const PLANOS={
  gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Move do Mestre Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
  basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
- total:{nome:"Total",preco:100,itens:["Tudo do Básico","Membro VIP no Discord","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
+ total:{nome:"Total",preco:100,itens:["Tudo do Básico","Aprenda a jogar poker: o curso completo do zero, com quiz em cada etapa","Conte sua mão sem limite","Membro VIP no Discord","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
 const planoDe=c=>{if(PLANOS[c?.plano]&&!(c?.plano_ate&&new Date(c.plano_ate)<new Date()))return c.plano;return PLANOS[c?.vitalicio]?c.vitalicio:"gratuito";};
 const podeQuiz=()=>S.editor||planoDe(S.conta)!=="gratuito";
 const semPlanoForum=`Para perguntar e comentar no fórum, assine o plano Básico ou Total. <a href="#conta">Ver planos</a>`;
@@ -476,6 +476,7 @@ const AJUDA={
  afiliados:["Quer se tornar um afiliado?","Jogue US$ 250 em torneios e ganhe US$ 50.",["Crie a conta pelo nosso link ou QR Code.","Faça o depósito e jogue US$ 250 em torneios.","Completou? Você ganha US$ 50 da ThinktoMove."]],
  conta:["Minha conta","O seu perfil, o seu plano e a sua carteira de TM Money.",["Preencha nome, nick, Instagram, WhatsApp e a sua chave PIX.","Informe torneios e lucro para ganhar o seu nível de pensamento.","Compre TM Money pelo PIX, assine o Básico ou o Total e peça saques, pagos todo dia 25."]],
  painel:["Painel","A área da equipe.",["Aprove vídeos, perguntas, respostas e pedidos.","Cuide dos membros, planos, níveis, saques, coaches, parceiros e do leilão.","Só a equipe vê esta página."]],
+ aprenda:["Aprenda a jogar poker","O curso do zero do plano Total, em etapas.",["Escolha a etapa na lista. A primeira é grátis para todos.","Leia as aulas curtas, em ordem.","Responda o quiz no fim. Acertou tudo? A etapa fica com ✅.","As outras etapas são do plano Total."]],
  dicionario:["Dicionário do poker","As palavras do poker explicadas de um jeito simples.",["Procure a palavra na lista.","Em qualquer página do site, as palavras com sublinhado pontilhado têm explicação: toque nelas."]],
  aprovar:["Vídeos para aprovar","Os envios que esperam a sua aprovação.",["Assista e confira cada envio.","Aprove para publicar ou recuse.","Nada aparece para o público antes da aprovação."]]};
 function ajudaKey(){const h=(location.hash||"#inicio").slice(1);if(h.startsWith("video-"))return "video";if(h.startsWith("mao-"))return "mao";if(h.startsWith("coach-"))return "coach";return AJUDA[h]?h:"inicio";}
@@ -765,7 +766,7 @@ V.inicio=()=>`
     </div>
     <div class="panel" style="gap:14px">
       <span class="eyebrow">Todas as ferramentas num só lugar</span>
-      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","💰 Investir em jogadores"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],...(S.editor?[["afiliados","🤝 Afiliados"]]:[]),["mente","♟️ Esportes da Mente"],["pirata","🏴‍☠️ Elite Pirata"],["dicionario","📖 Dicionário do poker"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
+      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","💰 Investir em jogadores"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],...(S.editor?[["afiliados","🤝 Afiliados"]]:[]),["mente","♟️ Esportes da Mente"],["pirata","🏴‍☠️ Elite Pirata"],["aprenda","🎓 Aprenda a jogar poker"],["dicionario","📖 Dicionário do poker"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
     </div>
   </div>
   ${banner("topo")}
@@ -1495,6 +1496,75 @@ V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.per
 </div></section>`;};
 
 
+/* --- Aprenda a jogar poker (trilha do plano Total) --- */
+const TRILHA=[
+ {t:"As regras do jogo",livre:1,aulas:[
+  ["O objetivo","No poker (Texas Hold'em) cada jogador recebe 2 cartas fechadas. Depois, 5 cartas abrem na mesa para todos. Ganha quem fizer o melhor jogo de 5 cartas, juntando as suas com as da mesa, ou quem fizer todos os outros desistirem."],
+  ["Como uma mão anda","1) Dois jogadores colocam os blinds, as apostas obrigatórias. 2) Pré-flop: cada um vê as suas 2 cartas e decide. 3) Flop: abrem 3 cartas. 4) Turn: abre a 4ª. 5) River: abre a 5ª. Em cada parte tem uma rodada de apostas. 6) Showdown: quem sobrou mostra as cartas."],
+  ["O que você pode fazer","Fold: desistir. Check: passar sem apostar (só se ninguém apostou). Call: pagar a aposta. Bet: fazer a primeira aposta. Raise: aumentar a aposta de alguém. All-in: apostar todas as fichas."],
+  ["Os jogos, do mais forte ao mais fraco","Royal flush, straight flush (sequência do mesmo naipe), quadra, full house (trinca + par), flush (5 do mesmo naipe), sequência, trinca, dois pares, um par e carta alta."]],
+  quiz:[["O que vence: um flush ou uma sequência?",["Flush","Sequência","Empatam"],0,"O flush (5 cartas do mesmo naipe) é mais raro, por isso vale mais que a sequência."],
+        ["Quando você pode dar check?",["Sempre que quiser","Só quando ninguém apostou antes de você naquela rodada","Só no river"],1,"Se alguém já apostou, você precisa pagar, aumentar ou desistir."],
+        ["Quantas cartas abrem no flop?",["1","3","5"],1,"O flop são as 3 primeiras cartas da mesa. Depois vêm o turn e o river, uma de cada vez."]]},
+ {t:"Quais mãos jogar",aulas:[
+  ["Menos é mais","Quem está começando perde mais por jogar mãos demais. A maioria das mãos deve ir fora (fold) antes do flop."],
+  ["Mãos fortes para começar","Pares altos (AA, KK, QQ, JJ, TT), Ás com carta alta (AK, AQ, AJ) e cartas altas do mesmo naipe (KQ suited). Com essas, entre aumentando, não só pagando."],
+  ["Por que evitar mãos 'bonitinhas'","Mãos como 7 e 2, ou Ás com carta baixa de naipes diferentes, parecem jogáveis mas fazem você perder fichas quando acerta só um pouco."]],
+  quiz:[["Qual é o erro mais comum de quem começa?",["Jogar mãos demais","Largar AA","Apostar pouco no river"],0,"Jogar mãos fracas demais é o que mais tira fichas de quem está começando."],
+        ["Com AK no pré-flop, sem ninguém ter entrado, o melhor costuma ser:",["Só pagar o big blind","Aumentar","Desistir"],1,"Mãos fortes entram aumentando: você ganha os blinds ou joga um pote maior com vantagem."],
+        ["Qual dessas mãos é mais forte para começar?",["7 e 2 de naipes diferentes","QQ","J e 4 do mesmo naipe"],1,"Um par de damas é uma das mãos mais fortes para começar."]]},
+ {t:"A posição na mesa",aulas:[
+  ["Quem fala por último leva vantagem","Depois do flop, quem age por último já viu o que os outros fizeram. Essa informação vale muito."],
+  ["Os nomes das posições","Numa mesa cheia, o primeiro a falar no pré-flop é o UTG. Depois vêm MP, LJ, HJ, CO e o Botão (BTN). Os blinds são o SB e o BB."],
+  ["Como usar","Das primeiras posições, jogue só mãos fortes. Do CO e do Botão, você pode abrir mais mãos, porque vai jogar o resto da mão com vantagem."]],
+  quiz:[["Qual é a melhor posição da mesa depois do flop?",["UTG","Botão (BTN)","Small blind"],1,"O botão fala por último depois do flop, então decide sabendo o que todos fizeram."],
+        ["Do UTG você deve jogar:",["Mais mãos","Menos mãos, só as fortes","Qualquer par"],1,"Do UTG ainda faltam muitos jogadores para falar depois de você, então só as mãos fortes."],
+        ["Por que falar por último ajuda?",["Você vê as cartas dos outros","Você decide sabendo o que os outros fizeram","Você paga menos blinds"],1,"Você não vê as cartas, mas vê as ações, e isso é informação."]]},
+ {t:"Quanto apostar",aulas:[
+  ["Abrindo o pote","Para entrar numa mão no pré-flop, um aumento de 2 a 2,5 big blinds é o tamanho mais usado em torneio."],
+  ["Apostando depois do flop","Apostar de um terço até metade do pote costuma ser suficiente. Apostas grandes servem para mãos muito fortes ou para quando você quer tirar o adversário da mão."],
+  ["Seja coerente","Use tamanhos parecidos com mãos fortes e com blefes. Se você aposta grande só quando tem jogo, os outros percebem."]],
+  quiz:[["Um tamanho comum para abrir o pote num torneio é:",["2 a 2,5 big blinds","10 big blinds","Só pagar o big blind"],0,"Abrir com 2 a 2,5 blinds é o padrão em torneio."],
+        ["O pote tem 10 fichas. Uma aposta de um terço do pote é de mais ou menos:",["3 fichas","10 fichas","30 fichas"],0,"Um terço de 10 é cerca de 3."],
+        ["Por que usar o mesmo tamanho com mão forte e com blefe?",["Para ninguém descobrir a sua mão pelo tamanho","Porque é obrigatório","Para gastar menos fichas"],0,"Se o tamanho entrega a sua mão, os outros jogam melhor contra você."]]},
+ {t:"Contas simples que ganham fichas",aulas:[
+  ["A chance de ganhar (equidade)","Equidade é a sua chance de ganhar o pote se as cartas forem até o fim. Ex.: com um projeto de flush no flop, você tem cerca de 35% de chance de completar até o river."],
+  ["Quanto o pote pede","Divida o que você paga pelo tamanho final do pote. Ex.: pagar 7 para um pote final de 16,4 = 42%. Você precisa ganhar pelo menos 42% das vezes."],
+  ["A regra para decidir","Se a sua chance de ganhar for maior que o que o pote pede, pagar dá lucro com o tempo. Se for menor, largue."],
+  ["Atalho: regra do 2 e do 4","Conte as cartas que completam o seu jogo (outs). No flop, outs × 4 dá a chance até o river. No turn, outs × 2 dá a chance no river."]],
+  quiz:[["Você paga 5 para um pote final de 20. O pote pede:",["25%","50%","5%"],0,"5 dividido por 20 = 25%."],
+        ["Sua chance de ganhar é 38% e o pote pede 42%. O certo é:",["Pagar","Largar"],1,"38% é menor que 42%: pagar perde fichas com o tempo."],
+        ["No flop você tem 9 outs. Pela regra do 4, sua chance até o river é de cerca de:",["9%","36%","90%"],1,"9 × 4 = 36%."]]},
+ {t:"Jogando torneios",aulas:[
+  ["Os blinds sobem","Em torneio, os blinds aumentam de tempos em tempos. Por isso, conte o seu stack em blinds: 20 blinds é diferente de 20 mil fichas."],
+  ["Com poucas fichas: all-in ou fold","Com menos de 10 a 12 blinds, em vez de aumentar pouco, o mais comum é ir all-in ou desistir. Isso evita gastar fichas sem chance de reagir."],
+  ["Perto do prêmio (ICM)","Perto da premiação, cair do torneio custa caro. Por isso, pague all-ins com mais cuidado do que no começo."],
+  ["Torneio KO","No KO você ganha um prêmio extra por eliminar alguém. Isso faz valer a pena pagar all-ins com mãos um pouco piores, principalmente contra quem tem menos fichas."]],
+  quiz:[["Por que contar o stack em blinds?",["Porque os blinds sobem e é isso que mostra se o stack é grande ou pequeno","Porque é mais bonito","Porque o site pede"],0,"O que importa é quantas rodadas de blinds você aguenta."],
+        ["Com 8 blinds, o mais comum é:",["Aumentar para 2 blinds e largar se alguém voltar","Ir all-in ou desistir","Só pagar o big blind"],1,"Com stack curto, all-in ou fold é o mais simples e costuma ser o melhor."],
+        ["Perto da premiação, pagar all-ins deve ser:",["Mais cuidadoso","Mais solto","Igual ao começo"],0,"Cair perto do prêmio custa caro: é o efeito do ICM."]]}];
+function aprFeitos(){try{return JSON.parse(localStorage.getItem("apr-feitos")||"[]");}catch{return [];}}
+function aprMarca(i){try{const f=new Set(aprFeitos());f.add(i);localStorage.setItem("apr-feitos",JSON.stringify([...f]));}catch{}}
+const aprPode=m=>m.livre||S.editor||planoDe(S.conta)==="total";
+V.aprenda=()=>{const feitos=new Set(aprFeitos()),A=S.apr||(S.apr={m:0,resp:{}});const m=TRILHA[A.m],pode=aprPode(m);
+ const lista=TRILHA.map((x,i)=>`<button type="button" class="chip" data-act="apr-mod" data-i="${i}" aria-pressed="${i===A.m}" style="justify-content:flex-start;text-align:left;white-space:normal">${feitos.has(i)?"✅":aprPode(x)?"▶️":"🔒"} ${i+1}. ${esc(x.t)}</button>`).join("");
+ let corpo;
+ if(!pode)corpo=`<div class="note">🔒 Esta etapa é do plano Total. <a href="#conta">Ver planos</a></div>`;
+ else{const r=A.resp[A.m]||{};const tudo=m.quiz.every((_,k)=>r[k]!==undefined);const acertos=m.quiz.filter((q,k)=>r[k]===q[2]).length;
+  corpo=m.aulas.map(([t,x],k)=>`<div class="panel" style="gap:6px;padding:16px"><b>Aula ${k+1}: ${esc(t)}</b><p class="small" style="margin:0">${esc(x)}</p></div>`).join("")+
+  `<div class="panel" style="gap:10px;padding:16px;border-color:rgba(176,38,255,.6)"><b>🧠 Quiz da etapa ${A.m+1}</b>${m.quiz.map((q,k)=>`<div style="display:grid;gap:6px"><span class="small"><b>${k+1}.</b> ${esc(q[0])}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${q[1].map((o,j)=>`<button type="button" class="chip" data-act="apr-r" data-k="${k}" data-j="${j}" aria-pressed="${r[k]===j}" ${r[k]!==undefined?"disabled":""}>${r[k]!==undefined&&j===q[2]?"✅ ":r[k]===j?"❌ ":""}${esc(o)}</button>`).join("")}</div>${r[k]!==undefined?`<p class="tiny" style="margin:0">${esc(q[3])}</p>`:""}</div>`).join("")}
+  ${tudo?`<p style="margin:0"><b>Você acertou ${acertos} de ${m.quiz.length}.</b> ${acertos===m.quiz.length?"Etapa concluída! 🏆":"Releia as aulas e tente de novo."}</p><div class="acts">${acertos<m.quiz.length?`<button type="button" class="btn sm ghost" data-act="apr-refaz">Refazer o quiz</button>`:""}${A.m<TRILHA.length-1?`<button type="button" class="btn grad" data-act="apr-mod" data-i="${A.m+1}">Próxima etapa →</button>`:""}</div>`:""}</div>`;}
+ return `<section class="band"><div class="wrap stack">
+  <div class="head"><span class="eyebrow">Plano Total</span><h2>Aprenda a jogar poker, do zero</h2>
+  <p class="lead">Um curso em ${TRILHA.length} etapas, em ordem, com aulas curtas e um quiz no fim de cada uma. A primeira etapa é grátis para todos.</p>
+  <p class="small muted" style="margin:0">Você concluiu ${feitos.size} de ${TRILHA.length} etapas.</p></div>
+  <div class="cols" style="align-items:start"><div class="stack" style="gap:8px">${lista}</div>
+  <div class="stack" style="gap:12px"><h3 style="margin:0">Etapa ${A.m+1}: ${esc(m.t)}</h3>${corpo}</div></div>
+ </div></section>`;};
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act^=apr-]");if(!b)return;e.preventDefault();const A=S.apr||(S.apr={m:0,resp:{}}),a=b.dataset.act;
+ if(a==="apr-mod"){A.m=+b.dataset.i;render();scrollTo({top:0,behavior:"smooth"});return;}
+ if(a==="apr-refaz"){delete A.resp[A.m];render();return;}
+ if(a==="apr-r"){const r=A.resp[A.m]||(A.resp[A.m]={});r[+b.dataset.k]=+b.dataset.j;const m=TRILHA[A.m];if(m.quiz.every((q,k)=>r[k]===q[2]))aprMarca(A.m);render();}});
 /* --- Dicionário do poker --- */
 const GLOS=[
  ["Stack","stacks?","Quantas fichas você tem na mesa."],
