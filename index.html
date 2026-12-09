@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>ThinktoMove</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%230a0710%22%20stroke%3D%22%23b026ff%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2212%2025.7%22/%3E%3Cpath%20d%3D%22M42%2050%20L60%2040%20L78%2052%20L68%2074%20L50%2072%20Z%22%20stroke%3D%22%23c77dff%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2210%22%20fill%3D%22%23b026ff%22/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -829,8 +830,8 @@ const BIB=["Torneio completo","Bastidores","Estudo","Entretenimento","Outros"];
 const TIPOS=[...TIPOS_QUIZ,...BIB.map(t=>"Biblioteca: "+t)];
 const isBib=v=>String(v.tipo||"").startsWith("Biblioteca: ");
 const bibCat=v=>String(v.tipo||"").replace("Biblioteca: ","");
-const DURS=["10 minutos","20 minutos","60 minutos"];
-const DURS_ALL=[...DURS,"Mais de 1 hora"];
+const DURS=["10 minutos","20 minutos"];
+const DURS_ALL=[...DURS];
 const L7="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 function normQ(q){const o=(q.o||[]).map((x,k)=>x&&typeof x==="object"?{t:String(x.t||""),p:+x.p||0}:{t:String(x),p:k===+q.a?(+q.pts||0):0});return {min:q.min||"",q:q.q||"",o,exp:q.exp||""};}
 const qsOf=v=>(v.perguntas||[]).map(normQ);
@@ -838,7 +839,7 @@ const maxPts=q=>Math.max(0,...q.o.map(x=>x.p));
 function minToSec(m){const p=String(m||"").trim().split(":").map(Number);if(!p.length||p.some(isNaN))return 0;return p.reduce((s,x)=>s*60+x,0);}
 function linkAt(url,min){const u=safeUrl(url);if(!u)return "";try{const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,"");const sec=minToSec(min);if(sec&&(h==="youtube.com"||h==="youtu.be"))x.searchParams.set("t",sec+"s");return x.href;}catch{return u;}}
 function videoScore(v,pv){const qs=qsOf(v);const resp=pv?.resp||{};let pts=0,n=0;qs.forEach((q,i)=>{const k=resp[i];if(k!==undefined&&k!==null&&q.o[k]){pts+=q.o[k].p;n++;}});return {pts,n,total:qs.length,done:qs.length>0&&n===qs.length,max:qs.reduce((s,q)=>s+maxPts(q),0)};}
-const PESO={"10 minutos":1,"20 minutos":2,"60 minutos":3};
+const PESO={"10 minutos":1,"20 minutos":2};
 const durOf=v=>DURS.includes(v.duracao)?v.duracao:"10 minutos";
 function rankOf(p,dur){const done=Object.keys(p.porVideo||{}).map(id=>S.videos.find(v=>v.id===id)).filter(v=>v&&v.tipo!=="Team Quiz"&&!isBib(v)&&(!dur||durOf(v)===dur)).map(v=>videoScore(v,p.porVideo[v.id])).filter(x=>x.done);
   const pts=done.reduce((s,x)=>s+x.pts,0),max=done.reduce((s,x)=>s+x.max,0);
@@ -867,6 +868,10 @@ function rankingTable(){
     :`<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Vídeos</th><th class="num">Média</th><th class="num">% do perfeito</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===S.uid?"me":""}"><td class="pos">${i+1}</td><td>${esc(r.nome||"Jogador")}</td><td class="num">${r.videos}</td><td class="num">${fmt1(r.media)}</td><td class="num">${Math.round(r.pct)}%</td></tr>`).join("")}</tbody></table>`;
   return `<div class="stack" style="gap:12px">${tabs}<div class="tblw">${tbl}</div></div>`;
 }
+function mmProvas(){const el=document.getElementById("mmProvas");if(!el)return;
+ const pr=L=>{const n=Math.floor(L.length/10);let h="";for(let k=n;k>=1;k--)h+=`<a class="panel" style="display:block;text-decoration:none;color:inherit" href="/maos/prova.html?p=${k}"><b>🏆 Prova ${k}</b><p class="muted small" style="margin:4px 0 0">Mãos ${(k-1)*10+1} a ${k*10} · 10 perguntas valendo pontos</p></a>`;
+  const r=L.length%10;el.innerHTML=(h||`<div class="empty">A primeira prova sai com 10 mãos.</div>`)+(r?`<p class="muted small" style="grid-column:1/-1;margin:0">Faltam ${10-r} mãos para a próxima prova.</p>`:"");};
+ if(window.__mmL)return pr(window.__mmL);fetch("/maos/lista.json?v="+Date.now()).then(r=>r.json()).then(L=>{window.__mmL=L;pr(L);}).catch(()=>{el.innerHTML=`<div class="empty">Não deu para carregar agora. <a href="/maos/">Abrir as mãos</a></div>`;});}
 V.videos=()=>{
   const ex=[["Fold",0],["Limp",0],["Raise para 2,2x",10],["Raise para 3x",7],["All-in",6]];
   const list=S.videos.filter(v=>v.tipo!=="Team Quiz"&&v.tipo!=="Aula"&&!isBib(v)&&(S.flt.videos==="Todos"||v.duracao===S.flt.videos)).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
@@ -874,6 +879,11 @@ V.videos=()=>{
   <div class="head"><span class="eyebrow" style="font-size:16px">Move do Mestre Quiz</span><h2>Não é só assistir. É jogar junto.</h2>
     <p class="lead">Cada vídeo traz a análise de uma mesa final ou o review completo de um torneio no PokerTracker 4, com perguntas ao longo dele. Em minutos marcados, a gente para e mostra as alternativas, como numa prova. Cada alternativa tem um peso diferente, porque no poker existem jogadas ótimas, boas e ruins. Os seus pontos e o seu percentual aparecem no fim do vídeo.</p>
     <p class="note"><b>Responda enquanto assiste.</b> Só a primeira vez que você assiste conta para o ranking. Se assistir de novo, não pontua mais.</p></div>
+  <div class="panel"><div class="head" style="margin:0"><span class="badge">Novo</span><h3 style="margin:8px 0 4px">Provas e mãos com quiz</h3>
+    <p class="muted small" style="margin:0">Veja a mão no replayer, escolha a jogada e confira os pontos. A cada 10 mãos sai uma prova. Tem nível fácil, médio e difícil, e mãos novas todo dia.</p></div>
+    <div class="grid" id="mmProvas" style="margin-top:12px"><div class="empty">${LOAD}Carregando provas…</div></div>
+    <div class="acts"><a class="btn grad" href="/maos/">Ver todas as mãos</a> <a class="btn ghost" href="/maos/audio.html">🎙️ Contar a minha mão</a></div></div>
+  ${(setTimeout(mmProvas,0),"")}
   <div class="chips">${["Todos",...DURS].map(t=>`<button class="chip" aria-pressed="${t===S.flt.videos}" data-flt="videos" data-v="${t}">${t==="Todos"?"Todos os vídeos":"Vídeos de "+t}</button>`).join("")}</div>
   <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">${S.ready?"Nenhum vídeo publicado ainda. Os vídeos cadastrados no Painel aparecem aqui.":LOAD+"Carregando vídeos…"}</div>`}</div>
   <details class="panel"><summary><b>Como um review de torneio vira quiz</b></summary>
@@ -904,8 +914,8 @@ V.ranking=()=>`<section class="band"><div class="wrap stack">
       <li>Em minutos marcados do vídeo, aparece uma pergunta com alternativas. Cada alternativa vale um peso de pontos diferente, porque no poker existem jogadas ótimas, boas e ruins.</li>
       <li>Os pontos não aparecem na hora. No fim do vídeo você vê quanto fez e o seu percentual em relação ao perfeito (100%).</li>
       <li>Só a primeira vez que você assiste conta. Assistir de novo não pontua mais, então fique atento.</li>
-      <li>Há um ranking para os vídeos de 10, 20 e 60 minutos. Em cada um, a sua nota é a média dos vídeos daquela duração que você completou.</li>
-      <li>No ranking geral, cada média é multiplicada pelo peso: <b style="color:#fff">60 minutos vale peso 3</b>, 20 minutos peso 2 e 10 minutos peso 1, pelo tempo e pelo esforço de assistir. A nota geral é a soma das três.</li>
+      <li>Há um ranking para os vídeos de 10 e de 20 minutos. Em cada um, a sua nota é a média dos vídeos daquela duração que você completou.</li>
+      <li>No ranking geral, cada média é multiplicada pelo peso: <b style="color:#fff">20 minutos vale peso 2</b> e 10 minutos peso 1, pelo tempo e pelo esforço de assistir. A nota geral é a soma das duas.</li>
       <li>Os mais bem colocados têm prioridade na análise dos seus torneios.</li>
       <li>O ranking zera a cada temporada.</li></ul></div>
   </div>
