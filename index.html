@@ -889,6 +889,7 @@ V.videos=()=>{
   <div class="head"><span class="eyebrow" style="font-size:16px">Move do Mestre Quiz</span><h2>Não é só assistir. É jogar junto.</h2>
     <p class="lead">Cada vídeo traz a análise de uma mesa final ou o review completo de um torneio no PokerTracker 4, com perguntas ao longo dele. Em minutos marcados, a gente para e mostra as alternativas, como numa prova. Cada alternativa tem um peso diferente, porque no poker existem jogadas ótimas, boas e ruins. Os seus pontos e o seu percentual aparecem no fim do vídeo.</p>
     <p class="note"><b>Responda enquanto assiste.</b> Só a primeira vez que você assiste conta para o ranking. Se assistir de novo, não pontua mais.</p></div>
+  ${(()=>{const qz=S.perguntas.filter(q=>q.mao?.sdQuiz).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm))).slice(0,12);return qz.length?`<div class="head"><span class="eyebrow">🎯 Adivinhe o showdown</span><h3 style="margin:0">Mãos da comunidade: qual era a mão do vilão?</h3><p class="small muted" style="margin:0">Veja a mão até o fim, dê o seu palpite nos comentários e toque em "Revelar o showdown".</p></div><div class="stack" style="gap:14px">${qz.map(q=>maoCard(q)).join("")}</div>`:"";})()}
   <div class="panel"><div class="head" style="margin:0"><span class="badge">Novo</span><h3 style="margin:8px 0 4px">Provas e mãos com quiz</h3>
     <p class="muted small" style="margin:0">Veja a mão no replayer, escolha a jogada e confira os pontos. A cada 10 mãos sai uma prova. Tem nível fácil, médio e difícil, e mãos novas todo dia.</p></div>
     <div class="grid" id="mmProvas" style="margin-top:12px"><div class="empty">${LOAD}Carregando provas…</div></div>
@@ -1114,7 +1115,7 @@ const CATS=CAT_GROUPS.flatMap(g=>g[1]);
 const FTIPOS={pergunta:"Pergunta",mao:"Conte sua mão: foi standard?",correcao:"Correção de spot",observacao:"Observação"};
 const catSelect=(id,name,sel,all)=>`<select id="${id}" ${name?`name="${name}"`:""}>${all?`<option value="Todas" ${sel==="Todas"?"selected":""}>Todos os temas</option>`:""}${CAT_GROUPS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(c=>`<option ${c===sel?"selected":""}>${esc(c)}</option>`).join("")}</optgroup>`).join("")}</select>`;
 V.forum=()=>{
-  const qs=S.perguntas.filter(q=>(S.flt.forum==="Todas"||q.categoria===S.flt.forum)&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
+  const qs=S.perguntas.filter(q=>!q.mao?.sdQuiz&&(S.flt.forum==="Todas"||q.categoria===S.flt.forum)&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
   const membro=!!S.membro;
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Fórum RPG</span><h2>Pergunte, corrija, comente e suba de nível</h2>
@@ -1461,7 +1462,7 @@ async function gravarVideoMao(H,titulo,btn){
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=rp-video]");if(!b)return;e.preventDefault();const id=b.dataset.id;const H=S.rpH?.[id];if(!H)return;gravarVideoMao(H,b.dataset.t||"",b);});
 
 /* --- Conte sua mão --- */
-V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.perguntas.filter(q=>q.tipoPost==="mao"&&(!bq||(q.mao?.players||[]).some(p=>String(p.nick||"").toLowerCase().includes(bq))||String(q.titulo||"").toLowerCase().includes(bq))).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
+V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.perguntas.filter(q=>q.tipoPost==="mao"&&!q.mao?.sdQuiz&&(!bq||(q.mao?.players||[]).some(p=>String(p.nick||"").toLowerCase().includes(bq))||String(q.titulo||"").toLowerCase().includes(bq))).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Conte sua mão</span><h2>Foi standard? Mostre a mão e a comunidade analisa</h2>
   <div class="acts"><button type="button" class="btn grad" onclick="document.getElementById('mao-ia').scrollIntoView({behavior:'smooth'})">🎙️ Contar falando</button> <a class="btn ghost" href="/maos/">🎥 Mãos comentadas e provas</a></div>
@@ -1516,7 +1517,7 @@ function miaPainel(){const M=miaSt(),P=MIA_PASSOS[M.p],ult=M.p===MIA_PASSOS.leng
     <div class="fld"><label for="mia-tor">Nome do torneio e momento (opcional)</label><input id="mia-tor" maxlength="100" value="${esc(M.tor||"")}" placeholder="Ex.: Bounty Hunters, perto da bolha"></div>
     <div class="lbl small"><b>Stacks</b></div>`;
   if(P.k==="sd")extra=`<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${chip(M.sd==="mostrar","mia-sd","mostrar","Mostrar o showdown")}${chip(M.sd==="quiz","mia-sd","quiz","🎯 A comunidade adivinha")}</div>
-    ${M.sd==="quiz"?`<p class="tiny muted" style="margin:0">Conte as cartas do vilão mesmo assim: elas ficam escondidas até a pessoa tocar em "Revelar o showdown".</p>`:""}`;
+    ${M.sd==="quiz"?`<p class="tiny muted" style="margin:0">A mão vai para o Move do Mestre Quiz. Conte as cartas do vilão mesmo assim: elas ficam escondidas até a pessoa tocar em "Revelar o showdown".</p>`:`<p class="tiny muted" style="margin:0">A mão vai para o Fórum RPG.</p>`}`;
   return `<div class="panel" id="mao-ia" style="gap:10px;border-color:rgba(176,38,255,.6)">
     <h3 style="margin:0">🎙️ Conte falando e a mesa se monta sozinha</h3>
     <p class="tiny muted" style="margin:0">A 1ª mão é grátis. Depois, R$ 0,30 em TM Money por mão. No plano Total, conte à vontade.</p>
