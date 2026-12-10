@@ -1,0 +1,187 @@
+{
+ "id": "av03-ato-river-bloqueio",
+ "titulo": "AT no BB contra aposta de pote no river (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-10",
+ "mesa": "Cash · 100 bb · botão contra big blind · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♥",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♠",
+    "9♦",
+    "4♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 22.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero folda",
+ "pergunta": "Top pair contra aposta de pote: conte os blefes e veja o seu bloqueio.",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O botão aposta o tamanho do pote (22,5 bb). Quanto de equidade você precisa para pagar?",
+   "opcoes": [
+    [
+     "Cerca de 33%",
+     10,
+     "Certo: 22,5 ÷ 67,5 = 33%. Aposta de pote sempre pede 1 em 3."
+    ],
+    [
+     "Cerca de 25%",
+     0,
+     "Isso é para aposta de meio pote."
+    ],
+    [
+     "Cerca de 50%",
+     0,
+     "Alto demais: você não precisa ganhar metade das vezes."
+    ]
+   ],
+   "comentario": "Decore: meio pote = 25%, 2/3 = 29%, pote = 33%."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O botão chega aqui com valor (AK, AQ, AJ, A9, 98, 99, 88, 44) e com projetos que erraram (JT, T7s, 76s, 65s). Contando as suas cartas, quantas combinações de blefe ele tem?",
+   "opcoes": [
+    [
+     "23",
+     10,
+     "Certo: o seu 10 de paus tira 5 combinações de JT e T7s. Sobram 23 blefes contra 48 de valor."
+    ],
+    [
+     "28",
+     0,
+     "Esse é o número sem contar as suas cartas. O seu 10 bloqueia blefes."
+    ],
+    [
+     "12",
+     0,
+     "Faltou contar 76s e 65s, que também erraram."
+    ]
+   ],
+   "comentario": "Cartas na sua mão mudam o range do vilão. Aqui o seu 10 atrapalha você."
+  },
+  {
+   "rua": "River",
+   "pergunta": "São 23 blefes em 71 mãos: você ganha 32% das vezes e precisa de 33%. Paga ou folda?",
+   "opcoes": [
+    [
+     "Foldar: 32% fica abaixo dos 33%",
+     10,
+     "Certo, por pouco. Top pair parece forte, mas aqui não paga."
+    ],
+    [
+     "Pagar: top pair é forte demais para foldar",
+     0,
+     "A força da mão importa menos que a conta contra o range dele."
+    ]
+   ],
+   "comentario": "Fold de limite. Com 9 em vez de 10 de kicker, você não bloquearia os blefes e seria call."
+  }
+ ]
+}

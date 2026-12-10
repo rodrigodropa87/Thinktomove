@@ -1,0 +1,148 @@
+{
+ "id": "av04-jth-turn-shove",
+ "titulo": "J10 de copas com projeto gigante contra all-in no turn",
+ "nivel": "Avançado",
+ "data": "2026-12-10",
+ "mesa": "Torneio · 30 bb · pote com 3 jogadores no flop · ChipEV · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "J♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "8♥",
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero folda",
+ "pergunta": "Projeto enorme contra all-in no turn: a conta fecha?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O botão aposta 2 bb num pote de 6. Para pagar, quanto de equidade você precisa?",
+   "opcoes": [
+    [
+     "20%",
+     10,
+     "Certo: 2 ÷ 10 = 20%. Com o seu projeto, é call fácil."
+    ],
+    [
+     "25%",
+     0,
+     "Faltou somar a aposta dele e o seu call ao pote: 2 ÷ (6 + 2 + 2)."
+    ],
+    [
+     "33%",
+     0,
+     "Isso seria contra aposta do tamanho do pote."
+    ]
+   ],
+   "comentario": "Aposta de 1/3 do pote pede só 20%."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Turn 3♦. O botão vai all-in com 26 bb num pote de 10. O range dele: AA a 88, 22, A9, K9s, Q9s, 98s, J9s, T9s e alguns AK/AQ/AJ/A5/A4 de copas. Você tem cerca de 37% e precisa de 42%. Paga ou folda?",
+   "opcoes": [
+    [
+     "Foldar: 37% não chega nos 42%",
+     10,
+     "Certo. Muitos outs ficam sujos: contra trincas, o par da mesa dá full house para ele, e o flush dele ganha do seu."
+    ],
+    [
+     "Pagar: 15 outs é sempre call",
+     0,
+     "15 outs com uma carta só são cerca de 34%. E aqui alguns outs nem ganham."
+    ]
+   ],
+   "comentario": "Projeto grande no flop não é call automático no turn: sem a próxima carta grátis, a conta muda."
+  }
+ ]
+}
