@@ -18,9 +18,9 @@ const NVS={F:["Fácil","🟢",100],M:["Médio","🟡",200],D:["Difícil","🔴",
 async function ranking(){const{data}=await sb.from("tm_provas").select("nome,pontos,maximo").eq("prova",PID).order("pontos",{ascending:false}).order("created_at").limit(50);
  $("rk").innerHTML=data&&data.length?`<table>${data.map((r,i)=>`<tr><td>${i<3?["🥇","🥈","🥉"][i]:i+1+"º"} ${esc(r.nome)}</td><td>${r.pontos}/${r.maximo}</td></tr>`).join("")}</table>`:"<p>Ninguém fez esta prova ainda. Seja o primeiro!</p>";}
 let atual=0;
-async function init(){const L=await (await fetch("lista.json?v="+Date.now())).json();const LN=NV?L.filter(m=>m.nivel===NV[0]):L,ids=LN.slice((P-1)*10,P*10);
+async function init(){const L=await (await fetch("lista.json?v="+Date.now())).json();const LN=NV?L.filter(m=>m.nivel===NV[0]):L,TAM=NK==="F"?5:10,ids=LN.slice((P-1)*TAM,P*TAM);
  $("h").textContent=`🏆 ${PNOME}`;document.title=PNOME+" · ThinktoMove";
- if(ids.length<10){$("d").textContent=`A ${PNOME} abre quando tivermos 10 mãos${NV?" desse nível":""}. Faltam ${10-ids.length}.`;ranking();return;}
+ if(ids.length<TAM){$("d").textContent=`A ${PNOME} abre quando tivermos ${TAM} mãos${NV?" desse nível":""}. Faltam ${TAM-ids.length}.`;ranking();return;}
  M=await Promise.all(ids.map(m=>fetch(m.id+".json?v="+Date.now()).then(r=>r.json())));
  $("d").textContent="";mostra();ranking();}
 function mostra(){const h=M[atual],k=atual;

@@ -1,4 +1,4 @@
-import eq, json, random, sys, os
+import eq, json, random, sys, os, opcoes
 random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 7)
 ORDER = json.load(open("" + __import__("os").path.join(__import__("os").path.dirname(__file__), "order.json") + ""))
 W = {h: (6 if len(h) == 2 else 4 if h[2] == "s" else 12) for h in ORDER}
@@ -66,7 +66,7 @@ def spot():
 
 
 def nivel(m):
-    if m >= 0.08: return "Fácil"
+    if 0.07 <= m < 0.13: return "Fácil"  # nada de mão óbvia demais
     if 0.03 <= m < 0.07: return "Médio"
     if 0.01 <= m < 0.025: return "Difícil"
     return None
@@ -88,20 +88,7 @@ def faz(s, idx):
     nums = f"Você tem cerca de {E}% de equidade contra esse range e precisa de {N}% (paga {str(round(s['call'],1)).replace('.',',')} bb para um pote final de {str(round(s['pot'],1)).replace('.',',')} bb)."
     nums = nums.replace(".", ",").replace(",)", ".)").replace("bb,", "bb.") if False else nums
     dif = nv == "Difícil"
-    certo_call = ("Pagar: contra esse range, a sua equidade passa do que o pote exige", 10 if pagar else 0,
-                  (("Certo. " if pagar else "Não desta vez. ") + nums))
-    certo_fold = ("Foldar: contra esse range, a sua equidade não chega ao que o pote exige", 10 if not pagar else 0,
-                  (("Certo. " if not pagar else "Não desta vez. ") + nums))
-    if pagar:
-        extras = [("Pagar, porque já tem 1 bb seu no pote", 4, "A decisão está certa, mas o motivo não. O blind que você já pôs ajuda nas odds, só que o que decide é a equidade contra o range."),
-                  ("Foldar: é melhor esperar um spot melhor", 5 if dif else 2, "Esperar custa caro: quando a conta dá call, foldar joga fichas fora no longo prazo."),
-                  ("Foldar: contra all-in, só se paga com par alto ou AK", 0, "Isso é apertado demais. Contra quem vai all-in com muitas mãos, o call fica bem mais largo.")]
-    else:
-        extras = [("Foldar só porque nunca vale arriscar o torneio", 4, "A decisão está certa, mas o motivo não. Às vezes arriscar é o certo; aqui a conta é que não fecha."),
-                  ("Pagar: a mão é boa demais para foldar com esse stack", 5 if dif else 2, "A mão parece boa, mas contra esse range ela não tem equidade suficiente."),
-                  ("Pagar: o big blind precisa defender sempre", 0, "Não existe defender sempre. Contra um all-in, o que decide é a equidade contra o range e as odds do pote.")]
-    ops = [certo_call, certo_fold] + extras
-    ops = [list(o) for o in ops]
+    ops = opcoes.montar(random.Random(f"{s['hand']}-{vil}-{s['st']}-{n}"), s["hand"], NOME[vil], s["pct"], s["st"], E, N, pagar, nv, s["call"], s["pot"])
     nome = NOME[vil]
     tit = f"{s['hand']} no BB contra o all-in do {nome} ({s['st']} bb)"
     rtxt = resumo(s["rng"])

@@ -49,29 +49,34 @@
  "pergunta": "O botão vai all-in com cerca de 53% das mãos (pares 22+, A2s+, A2o+, K2s+, K2o+, Q2s+, Q3o+, J5s+, J7o+, T6s+, T8o+, 97s+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar: contra esse range, a sua equidade passa do que o pote exige",
-   0,
-   "Não desta vez. Você tem cerca de 38% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,9 bb)."
-  ],
-  [
-   "Foldar: contra esse range, a sua equidade não chega ao que o pote exige",
+   "Foldar: contra os 53% do botão, Q4o não tem equidade suficiente para esse preço",
    10,
    "Certo. Você tem cerca de 38% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,9 bb)."
   ],
   [
-   "Foldar só porque nunca vale arriscar o torneio",
-   4,
-   "A decisão está certa, mas o motivo não. Às vezes arriscar é o certo; aqui a conta é que não fecha."
-  ],
-  [
-   "Pagar: a mão é boa demais para foldar com esse stack",
+   "Foldar: perder aqui deixa você com muito pouco",
    5,
-   "A mão parece boa, mas contra esse range ela não tem equidade suficiente."
+   "A decisão é foldar, mas esse motivo é só meia-verdade. O que decide é a equidade contra o range e o preço do pote. Você tem cerca de 38% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,9 bb)."
   ],
   [
-   "Pagar: o big blind precisa defender sempre",
+   "Foldar só porque nunca vale arriscar o torneio",
+   3,
+   "A decisão é foldar, mas pelo motivo errado. Você tem cerca de 38% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,9 bb)."
+  ],
+  [
+   "Pagar: o range do botão é largo o bastante para Q4o ir bem contra ele",
+   4,
+   "Parece técnico, mas a conta diz foldar. Você tem cerca de 38% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,9 bb)."
+  ],
+  [
+   "Pagar, porque já tem 1 bb seu no pote",
    0,
-   "Não existe defender sempre. Contra um all-in, o que decide é a equidade contra o range e as odds do pote."
+   "Esse raciocínio não ajuda: o certo aqui é foldar. Você tem cerca de 38% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,9 bb)."
+  ],
+  [
+   "Pagar: Q4o é uma mão bonita demais para foldar",
+   0,
+   "Esse raciocínio não ajuda: o certo aqui é foldar. Você tem cerca de 38% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,9 bb)."
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (38%) contra o preço do pote (40%). É bem no limite: se o vilão for mais solto do que isso, o call passa a ser bom. Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",

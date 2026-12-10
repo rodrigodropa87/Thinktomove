@@ -61,29 +61,34 @@
  "pergunta": "O cutoff vai all-in com cerca de 27% das mãos (pares 44+, A2s+, A4o+, K6s+, K8o+, Q8s+, QTo+, JTs+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar: contra esse range, a sua equidade passa do que o pote exige",
+   "Pagar: o pote já paga boa parte do risco, e A4o não fica tão atrás desse range",
    10,
    "Certo. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
   ],
   [
-   "Foldar: contra esse range, a sua equidade não chega ao que o pote exige",
-   0,
-   "Não desta vez. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
-  ],
-  [
-   "Pagar, porque já tem 1 bb seu no pote",
-   4,
-   "A decisão está certa, mas o motivo não. O blind que você já pôs ajuda nas odds, só que o que decide é a equidade contra o range."
-  ],
-  [
-   "Foldar: é melhor esperar um spot melhor",
+   "Pagar: o cutoff está roubando os blinds, então A4o deve estar na frente",
    5,
-   "Esperar custa caro: quando a conta dá call, foldar joga fichas fora no longo prazo."
+   "A decisão é pagar, mas esse motivo é só meia-verdade. O que decide é a equidade contra o range e o preço do pote. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
+  ],
+  [
+   "Pagar: dobrar agora é a única forma de chegar à premiação",
+   3,
+   "A decisão é pagar, mas pelo motivo errado. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
+  ],
+  [
+   "Foldar: mesmo com o desconto do blind, o preço não compensa contra esse range",
+   4,
+   "Parece técnico, mas a conta diz pagar. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
   ],
   [
    "Foldar: contra all-in, só se paga com par alto ou AK",
    0,
-   "Isso é apertado demais. Contra quem vai all-in com muitas mãos, o call fica bem mais largo."
+   "Esse raciocínio não ajuda: o certo aqui é pagar. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
+  ],
+  [
+   "Foldar só porque nunca vale arriscar o torneio",
+   0,
+   "Esse raciocínio não ajuda: o certo aqui é pagar. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (43%) contra o preço do pote (41%). Atenção: perto da premiação (ICM), você precisaria de bem mais equidade, e este call viraria fold. Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece."

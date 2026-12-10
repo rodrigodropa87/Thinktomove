@@ -881,10 +881,10 @@ function rankingTable(){
   return `<div class="stack" style="gap:12px">${tabs}<div class="tblw">${tbl}</div></div>`;
 }
 function mmProvas(){const el=document.getElementById("mmProvas");if(!el)return;
- const pr=L=>{let h="",f="";[["F","Fácil","🟢","fáceis"],["M","Médio","🟡","médias"],["D","Difícil","🔴","difíceis"]].forEach(([k,n,e,pl])=>{const c=L.filter(m=>m.nivel===n).length,q=Math.floor(c/10);
-  for(let p=q;p>=1;p--)h+=`<a class="panel" style="display:block;text-decoration:none;color:inherit" href="/maos/prova.html?n=${k}&p=${p}"><b>🏆 Prova ${e} ${n} ${p}</b><p class="muted small" style="margin:4px 0 0">10 perguntas ${pl} valendo pontos</p></a>`;
-  if(c%10)f+=`${e} ${n}: faltam ${10-c%10} mãos para a próxima prova. `;});
-  el.innerHTML=(h||`<div class="empty">A primeira prova sai com 10 mãos do mesmo nível.</div>`)+(f?`<p class="muted small" style="grid-column:1/-1;margin:0">${f.trim()}</p>`:"");};
+ const pr=L=>{let h="",f="";[["F","Fácil","🟢","fáceis"],["M","Médio","🟡","médias"],["D","Difícil","🔴","difíceis"]].forEach(([k,n,e,pl])=>{const c=L.filter(m=>m.nivel===n).length,T=k==="F"?5:10,q=Math.floor(c/T);
+  for(let p=q;p>=1;p--)h+=`<a class="panel" style="display:block;text-decoration:none;color:inherit" href="/maos/prova.html?n=${k}&p=${p}"><b>🏆 Prova ${e} ${n} ${p}</b><p class="muted small" style="margin:4px 0 0">${T} perguntas ${pl} valendo pontos</p></a>`;
+  if(c%T)f+=`${e} ${n}: faltam ${T-c%T} mãos para a próxima prova. `;});
+  el.innerHTML=(h||`<div class="empty">A primeira prova sai com 5 mãos fáceis ou 10 mãos médias ou difíceis.</div>`)+(f?`<p class="muted small" style="grid-column:1/-1;margin:0">${f.trim()}</p>`:"");};
  if(window.__mmL)return pr(window.__mmL);fetch("/maos/lista.json?v="+Date.now()).then(r=>r.json()).then(L=>{window.__mmL=L;pr(L);}).catch(()=>{el.innerHTML=`<div class="empty">Não deu para carregar agora. <a href="/maos/">Abrir as mãos</a></div>`;});}
 V.videos=()=>{
   const ex=[["Fold",0],["Limp",0],["Raise para 2,2x",10],["Raise para 3x",7],["All-in",6]];

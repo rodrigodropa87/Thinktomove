@@ -61,29 +61,34 @@
  "pergunta": "O small blind vai all-in com cerca de 55% das mãos (pares 22+, A2s+, A2o+, K2s+, K2o+, Q2s+, Q3o+, J4s+, J7o+, T6s+, T7o+, 97s+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar: contra esse range, a sua equidade passa do que o pote exige",
-   0,
-   "Não desta vez. Você tem cerca de 40% de equidade contra esse range e precisa de 42% (paga 7,9 bb para um pote final de 18,7 bb)."
-  ],
-  [
-   "Foldar: contra esse range, a sua equidade não chega ao que o pote exige",
+   "Foldar: mesmo com o desconto do blind, o preço não compensa contra esse range",
    10,
    "Certo. Você tem cerca de 40% de equidade contra esse range e precisa de 42% (paga 7,9 bb para um pote final de 18,7 bb)."
   ],
   [
-   "Foldar só porque nunca vale arriscar o torneio",
-   4,
-   "A decisão está certa, mas o motivo não. Às vezes arriscar é o certo; aqui a conta é que não fecha."
+   "Foldar: é melhor esperar um spot melhor",
+   5,
+   "A decisão é foldar, mas esse motivo é só meia-verdade. O que decide é a equidade contra o range e o preço do pote. Você tem cerca de 40% de equidade contra esse range e precisa de 42% (paga 7,9 bb para um pote final de 18,7 bb)."
   ],
   [
-   "Pagar: a mão é boa demais para foldar com esse stack",
-   5,
-   "A mão parece boa, mas contra esse range ela não tem equidade suficiente."
+   "Foldar: contra all-in, só se paga com par alto ou AK",
+   3,
+   "A decisão é foldar, mas pelo motivo errado. Você tem cerca de 40% de equidade contra esse range e precisa de 42% (paga 7,9 bb para um pote final de 18,7 bb)."
+  ],
+  [
+   "Pagar: o pote já paga boa parte do risco, e J8o não fica tão atrás desse range",
+   4,
+   "Parece técnico, mas a conta diz foldar. Você tem cerca de 40% de equidade contra esse range e precisa de 42% (paga 7,9 bb para um pote final de 18,7 bb)."
+  ],
+  [
+   "Pagar, porque já tem 1 bb seu no pote",
+   0,
+   "Esse raciocínio não ajuda: o certo aqui é foldar. Você tem cerca de 40% de equidade contra esse range e precisa de 42% (paga 7,9 bb para um pote final de 18,7 bb)."
   ],
   [
    "Pagar: o big blind precisa defender sempre",
    0,
-   "Não existe defender sempre. Contra um all-in, o que decide é a equidade contra o range e as odds do pote."
+   "Esse raciocínio não ajuda: o certo aqui é foldar. Você tem cerca de 40% de equidade contra esse range e precisa de 42% (paga 7,9 bb para um pote final de 18,7 bb)."
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (40%) contra o preço do pote (42%). É bem no limite: se o vilão for mais solto do que isso, o call passa a ser bom. Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
