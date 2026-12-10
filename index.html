@@ -897,7 +897,7 @@ V.videos=()=>{
   <div class="panel"><div class="head" style="margin:0"><span class="badge">Novo</span><h3 style="margin:8px 0 4px">Provas e mãos com quiz</h3>
     <p class="muted small" style="margin:0">Veja a mão no replayer, escolha a jogada e confira os pontos. As mãos são separadas em fácil, médio e difícil. A cada 10 mãos do mesmo nível sai uma prova daquele nível, e tem mãos novas todo dia.</p></div>
     <div class="grid" id="mmProvas" style="margin-top:12px"><div class="empty">${LOAD}Carregando provas…</div></div>
-    <div class="acts"><a class="btn grad" href="/maos/">Ver todas as mãos</a> <a class="btn ghost" href="/maos/audio.html">🎙️ Contar a minha mão</a></div></div>
+    <div class="acts"><a class="btn grad" href="/maos/">Ver todas as mãos</a> <a class="btn ghost" href="/maos/contar.html">🃏 Contar a minha mão</a></div></div>
   ${(setTimeout(mmProvas,0),"")}
   <div class="chips">${["Todos",...DURS].map(t=>`<button class="chip" aria-pressed="${t===S.flt.videos}" data-flt="videos" data-v="${t}">${t==="Todos"?"Todos os vídeos":"Vídeos de "+t}</button>`).join("")}</div>
   <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">${S.ready?"Nenhum vídeo publicado ainda. Os vídeos cadastrados no Painel aparecem aqui.":LOAD+"Carregando vídeos…"}</div>`}</div>

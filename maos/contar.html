@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conte sua mão · ThinktoMove</title>
+<meta property="og:title" content="Conte sua mão · ThinktoMove"><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 80% 0%,rgba(176,38,255,.35),transparent 70%),#05030a;color:#fff;font-family:Inter,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:22px 16px 90px}.top{font-weight:800;font-size:22px;color:#fff;text-decoration:none}.top span{color:#c77dff}a{color:#c77dff}
+h1{font-size:27px;margin:14px 0 4px}p{color:rgba(255,255,255,.78);line-height:1.45}
+.step{border:2px solid rgba(176,38,255,.45);background:rgba(176,38,255,.07);border-radius:16px;padding:14px;margin:14px 0;display:grid;gap:10px}
+.step h2{margin:0;font-size:19px}.step.off{display:none}.lbl{font-size:13px;color:#d8a6ff;font-weight:700;margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:2px solid rgba(255,255,255,.3);background:transparent;color:#fff;border-radius:999px;padding:9px 13px;font:700 14px Inter,system-ui,sans-serif;cursor:pointer}.chip.on{background:#fff;color:#111;border-color:#fff}.chip:disabled{opacity:.3}
+input,textarea{width:100%;padding:11px;border-radius:10px;border:2px solid rgba(176,38,255,.5);background:#0c0814;color:#fff;font-size:16px;font-family:inherit}textarea{min-height:78px;resize:vertical}
+.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer;display:inline-block}.btn.g{background:transparent;border:2px solid rgba(255,255,255,.4)}
+.ok{font-size:14px;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.5);border-radius:10px;padding:8px 10px}.err{font-size:14px;background:rgba(225,29,72,.14);border:1px solid rgba(225,29,72,.6);border-radius:10px;padding:8px 10px}
+.tiny{font-size:12px;color:rgba(255,255,255,.6)}iframe{width:100%;height:1000px;border:0;border-radius:14px;background:#05030a}
+.deck{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}.cd{border:1px solid rgba(255,255,255,.25);background:#f8f8f8;color:#111;border-radius:5px;padding:9px 0;font:800 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:center}.cd.r{color:#d11}.cd.on{outline:3px solid #c77dff;background:#ead7ff}.cd:disabled{opacity:.18}
+.mesa{display:grid;gap:8px}.vez{font-size:20px;font-weight:900}.vez small{font-size:13px;font-weight:600;color:rgba(255,255,255,.65)}.info{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:rgba(255,255,255,.75)}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ac{border:0;border-radius:12px;padding:14px 6px;font:900 15px Inter,system-ui,sans-serif;color:#fff;cursor:pointer}.ac.f{background:#3f3f46}.ac.c{background:#0e7490}.ac.r{background:#7e22ce}.ac.a{background:#be123c}
+.hist{font-size:13px;color:rgba(255,255,255,.8);background:rgba(0,0,0,.3);border-radius:10px;padding:8px 10px;min-height:20px}.mini{display:inline-block;background:#fff;color:#111;border-radius:4px;padding:1px 4px;font-weight:800;margin:0 1px}.mini.r{color:#d11}
+</style></head><body><main>
+<a class="top" href="/">Thinkto<span>Move</span></a>
+<h1>🃏 Conte sua mão</h1>
+<p>Monte a mão com toques, jogada por jogada. O site mostra de quem é a vez e você só toca no que aconteceu. No fim sai o replay, pronto para a comunidade comentar.</p>
+
+<section class="step" id="s1"><h2>1. O torneio e a mesa</h2>
+ <div class="lbl">Jogadores na mesa</div><div class="chips" data-k="jogadores">2 3 4 5 6 7 8 9</div>
+ <div class="lbl">Stack de todos, em big blinds</div><div class="chips" data-k="stk">10 15 20 25 30 40 50 75 100</div><input id="stack" inputmode="decimal" placeholder="Outro valor (ex.: 18)">
+ <div class="lbl">ICM ou ChipEV</div><div class="chips" data-k="icm">ICM|ChipEV</div>
+ <div class="lbl">Tipo de torneio</div><div class="chips" data-k="tipo">Vanilla|KO|Mystery|Cash game</div>
+ <div class="lbl">Local</div><div class="chips" data-k="local">Online|Ao vivo</div>
+ <div class="lbl">Plataforma ou clube</div><div class="chips" data-k="platc">GGPoker|Suprema|PPPoker|WPT Global|ACR|888poker</div><input id="plat" maxlength="60" placeholder="Outro (ex.: nome do clube)">
+ <div class="lbl">Buy-in (opcional)</div><input id="valor" maxlength="30" placeholder="Ex.: R$ 50 ou $11">
+ <div class="lbl">Ante</div><div class="chips" data-k="ante">Sem ante|Com ante</div>
+ <div class="lbl">Sua posição</div><div class="chips" data-k="hero" id="heroChips"></div>
+ <div class="lbl">Suas duas cartas</div><div class="deck" id="deckHero"></div><div class="tiny" id="heroSel">Toque em 2 cartas.</div>
+ <div id="e1"></div><button class="btn" id="b1">Começar a mão</button></section>
+
+<section class="step off" id="s2"><h2 id="ruaT">2. Pré-flop</h2>
+ <div class="mesa">
+  <div class="info" id="info"></div>
+  <div id="board"></div>
+  <div class="vez" id="vez"></div>
+  <div class="acts" id="acts"></div>
+  <div id="sizes" class="chips"></div>
+  <div class="row" id="custom" style="display:flex;gap:8px"><input id="cval" inputmode="decimal" placeholder="Outro valor em bb (total)"><button class="chip" id="cbtn">OK</button></div>
+  <div class="lbl">Pular jogadores (quem estiver no meio dá fold, ou check se ninguém apostou)</div><div class="chips" id="skip"></div>
+  <div class="hist" id="hist"></div>
+  <div class="chips"><button class="chip" id="undo">↩️ Desfazer</button><button class="chip" id="reset">Recomeçar a mão</button></div>
+ </div>
+ <div id="cardsBox" class="step off" style="margin:0"><b id="cardsT"></b><div class="deck" id="deckBoard"></div><div class="tiny" id="boardSel"></div><button class="btn" id="cardsOk">Confirmar cartas</button></div>
+ <div id="e2"></div></section>
+
+<section class="step off" id="s4"><h2>3. Fim da mão</h2>
+ <div id="fimTxt" class="ok"></div>
+ <div class="lbl">Showdown</div><div class="chips" data-k="sd">Mostrar a mão do vilão|Deixar a comunidade adivinhar|Ninguém mostrou</div>
+ <div id="sdBox" hidden><div class="lbl">Cartas do vilão</div><div class="chips" id="vilChips"></div><div class="deck" id="deckVil"></div></div>
+ <div class="lbl">A sua dúvida para a comunidade</div>
+ <div style="display:flex;gap:8px;align-items:center"><button class="chip" id="micDuv" type="button">🎙️ Falar</button><span class="tiny">ou digite abaixo</span></div>
+ <textarea id="duv" maxlength="600" placeholder="Ex.: o meu call no river foi bom?"></textarea>
+ <div id="e4"></div><button class="btn" id="b4">Ver o replay</button></section>
+
+<section class="step off" id="s5"><h2>4. Confira e envie</h2>
+ <iframe id="prev" title="Prévia do replay"></iframe>
+ <div class="chips"><button class="btn" id="env">Enviar para a ThinktoMove</button><button class="btn g" id="edit">Voltar e corrigir</button></div><div id="e5"></div></section>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const POS={2:["SB","BB"],3:["BTN","SB","BB"],4:["CO","BTN","SB","BB"],5:["HJ","CO","BTN","SB","BB"],6:["LJ","HJ","CO","BTN","SB","BB"],7:["MP","LJ","HJ","CO","BTN","SB","BB"],8:["UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"],9:["UTG","UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"]};
+const NOME={UTG:"UTG","UTG+1":"UTG+1",MP:"MP",LJ:"LJ",HJ:"HJ",CO:"CO",BTN:"Botão",SB:"Small",BB:"Big"};
+const V={jogadores:"9",ante:"Sem ante",stk:"25"};
+const f=x=>String(Math.round(x*100)/100).replace(".",",");
+document.querySelectorAll(".chips[data-k]").forEach(c=>{if(c.id==="heroChips")return;const t=c.textContent.trim();c.innerHTML=(t.includes("|")?t.split("|"):t.split(/\s+/)).map(x=>`<button class="chip" data-v="${x}">${x}</button>`).join("");});
+function heroChips(){$("heroChips").innerHTML=POS[V.jogadores].map(p=>`<button class="chip${V.hero===p?" on":""}" data-v="${p}">${p}</button>`).join("");}
+function mark(){document.querySelectorAll(".chips[data-k]").forEach(c=>c.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",V[c.dataset.k]===b.dataset.v)));}
+document.addEventListener("click",e=>{const b=e.target.closest(".chips[data-k] .chip");if(!b)return;const k=b.parentElement.dataset.k;V[k]=b.dataset.v;
+ if(k==="jogadores"){if(!POS[V.jogadores].includes(V.hero))delete V.hero;heroChips();}if(k==="stk")$("stack").value="";if(k==="platc")$("plat").value="";
+ if(k==="sd")$("sdBox").hidden=V.sd!=="Mostrar a mão do vilão";mark();});
+$("stack").oninput=()=>{delete V.stk;mark();};$("plat").oninput=()=>{delete V.platc;mark();};
+heroChips();mark();
+/* baralho */
+const RK="AKQJT98765432",ST=[["s","♠"],["h","♥"],["d","♦"],["c","♣"]];
+const lab=c=>(c[0]==="T"?"10":c[0])+ST.find(s=>s[0]===c[1])[1];const red=c=>c[1]==="h"||c[1]==="d";
+let HERO=[],BOARD=[],VIL=[],pick=null;
+function usadas(ex){return new Set([...HERO,...BOARD,...VIL].filter(c=>!ex.includes(c)));}
+function deck(el,sel,max,onchg){const u=usadas(sel);el.innerHTML=ST.map(([s])=>[...RK].map(r=>{const c=r+s;return`<button class="cd${red(c)?" r":""}${sel.includes(c)?" on":""}" data-c="${c}" ${u.has(c)?"disabled":""}>${lab(c)}</button>`}).join("")).join("");
+ el.onclick=e=>{const b=e.target.closest(".cd");if(!b||b.disabled)return;const c=b.dataset.c,i=sel.indexOf(c);if(i>=0)sel.splice(i,1);else{if(sel.length>=max)sel.shift();sel.push(c);}deck(el,sel,max,onchg);onchg&&onchg();};}
+deck($("deckHero"),HERO,2,()=>{$("heroSel").innerHTML=HERO.length?"Suas cartas: "+HERO.map(c=>`<span class="mini${red(c)?" r":""}">${lab(c)}</span>`).join(""):"Toque em 2 cartas.";});
+/* motor da mão */
+let G=null,HIST=[];
+function msg(id,html,ok){$(id).innerHTML=html?`<div class="${ok?"ok":"err"}">${html}</div>`:"";}
+function novo(){const L=POS[V.jogadores],st=+(V.stk||$("stack").value.replace(",","."));const ante=V.ante==="Com ante"?0.1:0;
+ const g={L,st0:st,ante,stack:{},inv:{},vivo:new Set(L),allin:new Set(),agiu:new Set(),rua:0,maxTo:1,lastRaise:1,acoes:[],board:[],pot:0,vez:null,fim:null};
+ L.forEach(p=>{g.stack[p]=st-ante;g.pot+=ante;g.inv[p]=0;});
+ const post=(p,v)=>{if(!L.includes(p))return;const x=Math.min(v,g.stack[p]);g.stack[p]-=x;g.inv[p]=x;if(g.stack[p]<=0)g.allin.add(p);};
+ if(L.length===2){post("SB",.5);post("BB",1);}else{post("SB",.5);post("BB",1);}
+ g.vez=L.length===2?"SB":L[0];return g;}
+const ordemPos=g=>g.rua===0?g.L:["SB","BB",...g.L.filter(p=>p!=="SB"&&p!=="BB")].filter(p=>g.L.includes(p)).sort((a,b)=>g.L.length===2?(a==="BB"?-1:1):0);
+function prox(g,p){const o=ordemPos(g);let i=o.indexOf(p);for(let k=0;k<o.length;k++){i=(i+1)%o.length;const q=o[i];if(g.vivo.has(q)&&!g.allin.has(q))return q;}return null;}
+function ruaFechada(g){const at=[...g.vivo].filter(p=>!g.allin.has(p));if(g.vivo.size<=1||at.length===0)return true;
+ if(at.length===1&&g.inv[at[0]]>=g.maxTo&&[...g.vivo].some(p=>g.allin.has(p)))return true;
+ return at.every(p=>g.agiu.has(p)&&g.inv[p]>=g.maxTo);}
+function potTotal(g){return g.pot+g.L.reduce((s,p)=>s+g.inv[p],0);}
+function aplicar(g,p,a,to){const toCall=g.maxTo-g.inv[p];
+ if(a==="fold"){g.vivo.delete(p);g.acoes.push({p,a:"fold"});}
+ else if(a==="check"){g.acoes.push({p,a:"check"});}
+ else if(a==="call"){const x=Math.min(toCall,g.stack[p]);g.stack[p]-=x;g.inv[p]+=x;if(g.stack[p]<=0.0001){g.stack[p]=0;g.allin.add(p);}g.acoes.push({p,a:"call"});}
+ else{const prev=g.maxTo;let alvo=a==="allin"?g.inv[p]+g.stack[p]:Math.min(to,g.inv[p]+g.stack[p]);const add=alvo-g.inv[p];g.stack[p]-=add;g.inv[p]=alvo;
+  if(g.stack[p]<=0.0001){g.stack[p]=0;g.allin.add(p);}
+  if(alvo>g.maxTo){g.lastRaise=Math.max(alvo-g.maxTo,g.lastRaise);g.maxTo=alvo;g.agiu=new Set();}
+  if(g.allin.has(p))g.acoes.push({p,a:"allin"});else g.acoes.push({p,a:(g.rua>0&&prev===0)?"bet":"raise",to:Math.round(alvo*100)/100});}
+ g.agiu.add(p);
+ if(g.vivo.size===1){g.fim="todos foldaram";g.vez=null;return;}
+ if(ruaFechada(g)){fecharRua(g);return;}
+ g.vez=prox(g,p);if(!g.vez){fecharRua(g);}}
+function fecharRua(g){g.L.forEach(p=>{g.pot+=g.inv[p];g.inv[p]=0;});g.maxTo=0;g.lastRaise=1;g.agiu=new Set();g.vez=null;
+ const podem=[...g.vivo].filter(p=>!g.allin.has(p));
+ if(g.rua===3){g.fim="showdown";return;}
+ g.pedeCartas=true;g.semAcao=podem.length<=1;}
+function proximaRua(g,cs){g.rua++;g.board.push(...cs);g.ruaIdx=g.acoes.length+1;g.acoes.push({rua:["","Flop","Turn","River"][g.rua],cartas:cs.map(lab)});g.pedeCartas=false;
+ if(g.semAcao){if(g.rua<3){g.pedeCartas=true;}else g.fim="showdown";return;}
+ const o=ordemPos(g);g.vez=o.find(p=>g.vivo.has(p)&&!g.allin.has(p));}
+/* tela */
+const RUAS=["Pré-flop","Flop","Turn","River"];
+function tela(){const g=G;$("ruaT").textContent=RUAS[Math.min(g.rua,3)];
+ $("info").innerHTML=`<span>💰 Pote: <b>${f(potTotal(g))} bb</b></span><span>👥 Na mão: ${[...g.vivo].map(p=>p===V.hero?"<b>Você</b>":NOME[p]).join(", ")}</span>`;
+ $("board").innerHTML=g.board.length?"Mesa: "+g.board.map(c=>`<span class="mini${red(c)?" r":""}">${lab(c)}</span>`).join(""):"";
+ $("hist").innerHTML=HIST.length?HIST.slice(-8).join("<br>"):"As jogadas aparecem aqui.";
+ const showAct=!!g.vez&&!g.fim&&!g.pedeCartas;["acts","sizes","custom","skip","vez"].forEach(i=>$(i).style.display=showAct?"":"none");
+ $("cardsBox").classList.toggle("off",!g.pedeCartas);
+ if(g.pedeCartas){const n=g.rua===0?3:1;$("cardsT").textContent=n===3?"Quais as 3 cartas do flop?":`Qual a carta do ${g.rua===1?"turn":"river"}?`;pick=[];
+  deck($("deckBoard"),pick,n,()=>{$("boardSel").textContent=pick.length+" de "+n;});$("boardSel").textContent="0 de "+n;
+  $("cardsBox").scrollIntoView({behavior:"smooth",block:"center"});}
+ if(g.fim){$("s4").classList.remove("off");$("fimTxt").innerHTML=g.fim==="todos foldaram"?`A mão acabou: ${[...g.vivo].map(p=>p===V.hero?"você levou":NOME[p]+" levou").join("")} o pote de ${f(potTotal(g))} bb.`:`A mão foi ao showdown. Pote final: ${f(potTotal(g))} bb.`;
+  const vs=[...G.vivo].filter(p=>p!==V.hero);$("vilChips").innerHTML=(vs.length?vs:G.L.filter(p=>p!==V.hero)).map(p=>`<button class="chip${VILP===p?" on":""}" data-vp="${p}">${NOME[p]}</button>`).join("");if(!VILP)VILP=vs[0]||null;
+  deck($("deckVil"),VIL,2);$("s4").scrollIntoView({behavior:"smooth"});return;}
+ if(!showAct)return;const p=g.vez,toCall=g.maxTo-g.inv[p],eff=g.inv[p]+g.stack[p];
+ $("vez").innerHTML=`Vez ${p===V.hero?"de <b>você</b>":"do <b>"+NOME[p]+"</b>"} <small>(${p} · stack ${f(g.stack[p])} bb${toCall>0?" · paga "+f(Math.min(toCall,g.stack[p]))+" bb":""})</small>`;
+ const A=[`<button class="ac f" data-a="fold">Fold</button>`];
+ A.push(toCall>0?`<button class="ac c" data-a="call">Call ${f(Math.min(toCall,g.stack[p]))}</button>`:`<button class="ac c" data-a="check">Check</button>`);
+ A.push(`<button class="ac a" data-a="allin">All-in ${f(eff)}</button>`);$("acts").innerHTML=A.join("");
+ let S=[];const pt=potTotal(g);
+ if(eff>g.maxTo+0.0001){if(g.rua===0){const base=g.maxTo<=1?[2,2.2,2.5,3,4]:[2.2,2.5,3,4].map(x=>g.maxTo*x);S=base;}
+  else if(g.maxTo===0)S=[.25,.33,.5,.66,.75,1,1.5].map(k=>pt*k);
+  else{const pAfter=pt+toCall;S=[2.5,3,4].map(x=>g.maxTo*x).concat([pAfter*0.75+g.maxTo,pAfter+g.maxTo]);}
+  S=[...new Set(S.map(x=>Math.round(x*10)/10))].filter(x=>x>g.maxTo&&x<eff);}
+ const lbl=x=>g.rua===0?(g.maxTo<=1?f(x)+" bb":f(x)+" bb"):(g.maxTo===0?f(x)+" bb ("+Math.round(x/pt*100)+"% do pote)":f(x)+" bb");
+ $("sizes").innerHTML=S.length?`<span class="tiny" style="width:100%">${g.maxTo>0?(g.rua===0&&g.maxTo<=1?"Aumenta para:":"Aumenta para (total):"):"Aposta:"}</span>`+S.map(x=>`<button class="chip" data-to="${x}">${lbl(x)}</button>`).join(""):"";
+ $("custom").style.display=eff>g.maxTo?"flex":"none";
+ const o=ordemPos(g);let sk=[],q=p;for(let k=0;k<o.length;k++){q=prox(g,q);if(!q||q===p)break;sk.push(q);}
+ $("skip").innerHTML=sk.length?sk.map(q=>`<button class="chip" data-skip="${q}">Ir para ${q===V.hero?"você":NOME[q]}</button>`).join(""):"<span class='tiny'>—</span>";
+ $("skip").previousElementSibling.style.display=sk.length?"":"none";}
+const desc=(p,a,to)=>`${p===V.hero?"<b>Você</b>":NOME[p]}: ${{fold:"fold",check:"check",call:"call",allin:"all-in",raise:"aumenta para "+f(to)+" bb",bet:"aposta "+f(to)+" bb"}[a]}`;
+let PILHA=[];
+function salvar(){PILHA.push(JSON.stringify({G:{...G,vivo:[...G.vivo],allin:[...G.allin],agiu:[...G.agiu]},HIST}));}
+function jogar(a,to){salvar();const p=G.vez;const n=G.acoes.length;aplicar(G,p,a,to);const ult=G.acoes[n];HIST.push(desc(ult.p,ult.a,ult.to));tela();}
+$("acts").onclick=e=>{const b=e.target.closest(".ac");if(b)jogar(b.dataset.a);};
+$("sizes").onclick=e=>{const b=e.target.closest("[data-to]");if(b)jogar("raise",+b.dataset.to);};
+$("cbtn").onclick=()=>{const v=+$("cval").value.replace(",",".");if(!(v>G.maxTo)){msg("e2","O valor precisa ser maior que a aposta atual ("+f(G.maxTo)+" bb).");return;}msg("e2","");$("cval").value="";jogar("raise",v);};
+$("skip").onclick=e=>{const b=e.target.closest("[data-skip]");if(!b)return;const alvo=b.dataset.skip;salvar();let guard=0;
+ while(G.vez&&G.vez!==alvo&&!G.fim&&!G.pedeCartas&&guard++<12){const p=G.vez;const a=G.maxTo>G.inv[p]?"fold":"check";aplicar(G,p,a);HIST.push(desc(p,a));}tela();};
+$("undo").onclick=()=>{if(!PILHA.length)return;const s=JSON.parse(PILHA.pop());G=s.G;G.vivo=new Set(G.vivo);G.allin=new Set(G.allin);G.agiu=new Set(G.agiu);HIST=s.HIST;BOARD=G.board.slice();
+ $("s4").classList.add("off");$("s5").classList.add("off");tela();};
+$("reset").onclick=()=>{if(!confirm("Recomeçar a mão do zero?"))return;iniciar();};
+$("cardsOk").onclick=()=>{const n=G.rua===0?3:1;if(pick.length!==n){$("boardSel").textContent="Escolha "+n+(n>1?" cartas":" carta")+".";return;}salvar();BOARD.push(...pick);proximaRua(G,pick.slice());HIST.push("— "+RUAS[G.rua]+": "+pick.map(lab).join(" "));tela();};
+function iniciar(){G=novo();HIST=[];PILHA=[];BOARD=[];VIL=[];VILP=null;$("s4").classList.add("off");$("s5").classList.add("off");$("s2").classList.remove("off");tela();}
+$("b1").onclick=()=>{const falta=[];const st=+(V.stk||$("stack").value.replace(",","."));if(!(st>0))falta.push("stack");if(!V.hero)falta.push("sua posição");if(HERO.length!==2)falta.push("suas 2 cartas");
+ if(falta.length){msg("e1","Falta: "+falta.join(", ")+".");return;}msg("e1","");iniciar();$("s2").scrollIntoView({behavior:"smooth"});};
+/* showdown */
+let VILP=null;
+$("vilChips").onclick=e=>{const b=e.target.closest("[data-vp]");if(!b)return;VILP=b.dataset.vp;[...$("vilChips").children].forEach(x=>x.classList.toggle("on",x===b));};
+deck($("deckVil"),VIL,2);
+/* voz só para a dúvida */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+$("micDuv").onclick=()=>{if(!SR){alert("O seu navegador não ouve áudio. Use o Chrome ou digite.");return;}if(rec){rec.stop();return;}const el=$("duv"),base=el.value?el.value+" ":"";rec=new SR();rec.lang="pt-BR";rec.interimResults=true;rec.continuous=true;$("micDuv").textContent="⏹️ Parar";
+ rec.onresult=ev=>{let t="";for(const r of ev.results)t+=r[0].transcript;el.value=base+t;};rec.onend=rec.onerror=()=>{rec=null;$("micDuv").textContent="🎙️ Falar";};rec.start();};
+let MAO=null;
+$("b4").onclick=()=>{if(!V.sd){msg("e4","Escolha uma opção do showdown.");return;}if(!$("duv").value.trim()){msg("e4","Escreva ou fale a sua dúvida.");return;}
+ const acoes=G.acoes.slice();if(V.sd==="Mostrar a mão do vilão"){if(VIL.length!==2||!VILP){msg("e4","Escolha o vilão e as 2 cartas dele.");return;}acoes.push({p:VILP,a:"mostra",cartas:VIL.map(lab)});}
+ const plat=V.platc||$("plat").value.trim()||"—";
+ MAO={titulo:`${HERO.map(lab).join(" ")} de ${V.hero}`,mesa:[`Mesa de ${V.jogadores}`,`${f(G.st0)} bb`,V.tipo,V.icm,V.local&&(V.local+": "+plat),$("valor").value.trim()&&("Buy-in "+$("valor").value.trim())].filter(Boolean).join(" · "),
+  jogadores:+V.jogadores,stacks:{"*":G.st0},blinds:[0.5,1],ante:G.ante,hero:V.hero,cartas:HERO.map(lab),acoes,board:[],
+  pergunta:V.sd==="Deixar a comunidade adivinhar"?$("duv").value.trim()+" E qual era a mão do vilão?":$("duv").value.trim(),opcoes:[],comentario:"",
+  info:{tipo:V.tipo||null,icm:V.icm||null,local:V.local||null,plataforma:plat,buyin:$("valor").value.trim()||null,showdown:V.sd}};
+ try{localStorage.setItem("tm_mao_preview",JSON.stringify(MAO));}catch{}
+ $("prev").src="mao.html?local=1&t="+Date.now();$("s5").classList.remove("off");$("s5").scrollIntoView({behavior:"smooth"});msg("e4","");};
+$("edit").onclick=()=>$("s2").scrollIntoView({behavior:"smooth"});
+const sb=window.supabase?supabase.createClient("https://yvffwarzvxiniwtbqkiv.supabase.co","sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx"):null;
+$("env").onclick=async()=>{if(!sb){msg("e5","Sem conexão agora. Tente de novo em instantes.");return;}const{data:{session}}=await sb.auth.getSession();
+ if(!session){msg("e5",'Para enviar, <a href="/#conta" target="_blank">entre na sua conta</a> numa nova aba e depois toque em Enviar de novo. O que você montou continua aqui.');return;}
+ const{error}=await sb.from("tm_maos_audio").insert({dados:MAO,transcricao:HIST.join("\n").replace(/<[^>]+>/g,"").slice(0,8000),email:session.user.email||null});
+ msg("e5",error?"Não deu para enviar. Tente de novo.":"Mão enviada! A equipe ThinktoMove confere, faz o quiz e publica em Mãos comentadas.",!error);if(!error)$("env").disabled=true;};
+</script><script src="/fb.js" defer></script></body></html>
