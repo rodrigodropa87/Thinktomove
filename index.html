@@ -2795,3 +2795,13 @@ render();boot().then(()=>{if(S.editor)loadInbox();});
 }
 </script>
 <script src="/fb.js" defer></script>
+
+<div id="tmVid" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:39;width:clamp(96px,24vw,150px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2px solid #b026ff;box-shadow:0 0 24px rgba(176,38,255,.5);background:#000;cursor:pointer" title="Toque para ver com som">
+<video id="tmVidV" src="/media/thinktomove-intro.mp4" poster="/media/thinktomove-intro.jpg" muted autoplay loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+<button type="button" aria-label="Fechar vídeo" id="tmVidX" style="position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font:700 16px/28px sans-serif;cursor:pointer;padding:0">×</button>
+<span id="tmVidT" style="position:absolute;left:6px;bottom:5px;font:700 11px sans-serif;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:2px 6px">🔊 Toque</span></div>
+<script>(()=>{const b=document.getElementById("tmVid"),v=document.getElementById("tmVidV"),t=document.getElementById("tmVidT");let big=false;
+try{if(sessionStorage.getItem("tmVidOff")){b.remove();return}}catch(e){}
+const small=b.getAttribute("style");
+document.getElementById("tmVidX").onclick=e=>{e.stopPropagation();if(big){big=false;b.setAttribute("style",small);v.muted=true;v.controls=false;t.style.display="";return}b.remove();try{sessionStorage.setItem("tmVidOff","1")}catch(e){}};
+b.onclick=()=>{if(big)return;big=true;t.style.display="none";b.setAttribute("style",small+";left:50%;bottom:50%;transform:translate(-50%,50%);width:min(80vw,360px);z-index:60");v.muted=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{})};})();</script>
