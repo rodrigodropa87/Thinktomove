@@ -1,0 +1,91 @@
+{
+ "id": "g077-a8o-hj-11",
+ "titulo": "A8o no BB contra o all-in do HJ (11 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-10",
+ "mesa": "Mesa de 9 · 11 bb efetivos · ante 0,1 · ChipEV · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 13,
+  "HJ": 11
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♣",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "allin"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ vai all-in com cerca de 20% das mãos (pares 55+, A4s+, A7o+, K9s+, K9o+, QTs+, QJo+). Em ChipEV, você paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra esse range, a sua equidade passa do que o pote exige",
+   10,
+   "Certo. Você tem cerca de 44% de equidade contra esse range e precisa de 43% (paga 9,9 bb para um pote final de 23,2 bb)."
+  ],
+  [
+   "Foldar: contra esse range, a sua equidade não chega ao que o pote exige",
+   0,
+   "Não desta vez. Você tem cerca de 44% de equidade contra esse range e precisa de 43% (paga 9,9 bb para um pote final de 23,2 bb)."
+  ],
+  [
+   "Pagar, porque já tem 1 bb seu no pote",
+   4,
+   "A decisão está certa, mas o motivo não. O blind que você já pôs ajuda nas odds, só que o que decide é a equidade contra o range."
+  ],
+  [
+   "Foldar: é melhor esperar um spot melhor",
+   5,
+   "Esperar custa caro: quando a conta dá call, foldar joga fichas fora no longo prazo."
+  ],
+  [
+   "Foldar: contra all-in, só se paga com par alto ou AK",
+   0,
+   "Isso é apertado demais. Contra quem vai all-in com muitas mãos, o call fica bem mais largo."
+  ]
+ ],
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (44%) contra o preço do pote (43%). Atenção: perto da premiação (ICM), você precisaria de bem mais equidade, e este call viraria fold.",
+ "fim": null
+}

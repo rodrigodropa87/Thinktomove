@@ -1,0 +1,79 @@
+{
+ "id": "g081-t8o-sb-10",
+ "titulo": "T8o no BB contra o all-in do small blind (10 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-10",
+ "mesa": "Mesa de 6 · 10 bb efetivos · ante 0,1 · ChipEV · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 25,
+  "SB": 10
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "10♣",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O small blind vai all-in com cerca de 52% das mãos (pares 22+, A2s+, A2o+, K2s+, K2o+, Q2s+, Q4o+, J5s+, J7o+, T6s+, T8o+, 98s+). Em ChipEV, você paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra esse range, a sua equidade passa do que o pote exige",
+   0,
+   "Não desta vez. Você tem cerca de 38% de equidade contra esse range e precisa de 44% (paga 8,9 bb para um pote final de 20,4 bb)."
+  ],
+  [
+   "Foldar: contra esse range, a sua equidade não chega ao que o pote exige",
+   10,
+   "Certo. Você tem cerca de 38% de equidade contra esse range e precisa de 44% (paga 8,9 bb para um pote final de 20,4 bb)."
+  ],
+  [
+   "Foldar só porque nunca vale arriscar o torneio",
+   4,
+   "A decisão está certa, mas o motivo não. Às vezes arriscar é o certo; aqui a conta é que não fecha."
+  ],
+  [
+   "Pagar: a mão é boa demais para foldar com esse stack",
+   2,
+   "A mão parece boa, mas contra esse range ela não tem equidade suficiente."
+  ],
+  [
+   "Pagar: o big blind precisa defender sempre",
+   0,
+   "Não existe defender sempre. Contra um all-in, o que decide é a equidade contra o range e as odds do pote."
+  ]
+ ],
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (38%) contra o preço do pote (44%). Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
+ "fim": null
+}

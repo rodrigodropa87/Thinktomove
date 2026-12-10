@@ -1,0 +1,91 @@
+{
+ "id": "g090-ats-utg11-13",
+ "titulo": "ATs no BB contra o all-in do UTG+1 (13 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-10",
+ "mesa": "Mesa de 9 · 13 bb efetivos · ante 0,1 · ChipEV · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 28,
+  "UTG+1": 13
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "allin"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG+1 vai all-in com cerca de 12% das mãos (pares 66+, A8s+, A9o+, KTs+, KQo+, QJs+). Em ChipEV, você paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra esse range, a sua equidade passa do que o pote exige",
+   10,
+   "Certo. Você tem cerca de 46% de equidade contra esse range e precisa de 44% (paga 11,9 bb para um pote final de 27,2 bb)."
+  ],
+  [
+   "Foldar: contra esse range, a sua equidade não chega ao que o pote exige",
+   0,
+   "Não desta vez. Você tem cerca de 46% de equidade contra esse range e precisa de 44% (paga 11,9 bb para um pote final de 27,2 bb)."
+  ],
+  [
+   "Pagar, porque já tem 1 bb seu no pote",
+   4,
+   "A decisão está certa, mas o motivo não. O blind que você já pôs ajuda nas odds, só que o que decide é a equidade contra o range."
+  ],
+  [
+   "Foldar: é melhor esperar um spot melhor",
+   5,
+   "Esperar custa caro: quando a conta dá call, foldar joga fichas fora no longo prazo."
+  ],
+  [
+   "Foldar: contra all-in, só se paga com par alto ou AK",
+   0,
+   "Isso é apertado demais. Contra quem vai all-in com muitas mãos, o call fica bem mais largo."
+  ]
+ ],
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (46%) contra o preço do pote (44%). Atenção: perto da premiação (ICM), você precisaria de bem mais equidade, e este call viraria fold.",
+ "fim": null
+}

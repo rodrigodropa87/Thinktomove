@@ -123,13 +123,18 @@ def faz(s, idx):
 
 DATA = sys.argv[3] if len(sys.argv) > 3 else "2026-12-09"
 alvo = {"Fácil": int(sys.argv[1]) // 3, "Médio": int(sys.argv[1]) // 3, "Difícil": int(sys.argv[1]) - 2 * (int(sys.argv[1]) // 3)}
+_LP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "maos", "lista.json")
+_LISTA = json.load(open(_LP)) if os.path.exists(_LP) else []
+TIT_EXIST = {x["titulo"] for x in _LISTA}
+BASE = max([int(x["id"][1:4]) for x in _LISTA if x["id"][:1] == "g" and x["id"][1:4].isdigit()] or [0])
 feitas, vistos, i = [], set(), 0
 while any(alvo.values()) and i < 2000:
     i += 1
     s = spot(); key = (s["hand"], s["vil"], s["st"], s["n"])
     if key in vistos or sum(1 for h in feitas if h["titulo"].startswith(s["hand"]+" ")) >= 2 or sum(1 for h in feitas if h["titulo"].startswith(s["hand"]+" ") and NOME[s["vil"]] in h["titulo"]): continue
     vistos.add(key)
-    h = faz(s, len(feitas) + 1)
+    h = faz(s, BASE + len(feitas) + 1)
+    if h and h["titulo"] in TIT_EXIST: continue
     if h and alvo[h["nivel"]] > 0:
         alvo[h["nivel"]] -= 1; feitas.append(h)
 random.shuffle(feitas)

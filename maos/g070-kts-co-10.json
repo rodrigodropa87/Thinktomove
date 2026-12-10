@@ -1,0 +1,79 @@
+{
+ "id": "g070-kts-co-10",
+ "titulo": "KTs no BB contra o all-in do cutoff (10 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-10",
+ "mesa": "Mesa de 6 · 10 bb efetivos · ante 0,1 · ChipEV · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 19,
+  "CO": 10
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O cutoff vai all-in com cerca de 33% das mãos (pares 33+, A2s+, A2o+, K5s+, K7o+, Q7s+, Q9o+, J9s+, JTo+, T9s+). Em ChipEV, você paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra esse range, a sua equidade passa do que o pote exige",
+   10,
+   "Certo. Você tem cerca de 49% de equidade contra esse range e precisa de 43% (paga 8,9 bb para um pote final de 20,9 bb)."
+  ],
+  [
+   "Foldar: contra esse range, a sua equidade não chega ao que o pote exige",
+   0,
+   "Não desta vez. Você tem cerca de 49% de equidade contra esse range e precisa de 43% (paga 8,9 bb para um pote final de 20,9 bb)."
+  ],
+  [
+   "Pagar, porque já tem 1 bb seu no pote",
+   4,
+   "A decisão está certa, mas o motivo não. O blind que você já pôs ajuda nas odds, só que o que decide é a equidade contra o range."
+  ],
+  [
+   "Foldar: é melhor esperar um spot melhor",
+   2,
+   "Esperar custa caro: quando a conta dá call, foldar joga fichas fora no longo prazo."
+  ],
+  [
+   "Foldar: contra all-in, só se paga com par alto ou AK",
+   0,
+   "Isso é apertado demais. Contra quem vai all-in com muitas mãos, o call fica bem mais largo."
+  ]
+ ],
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (49%) contra o preço do pote (43%). Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
+ "fim": null
+}
