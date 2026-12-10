@@ -1,0 +1,119 @@
+{
+ "id": "curso-a4-1",
+ "titulo": "Aula 4 · Projeto de flush contra aposta do tamanho do pote",
+ "nivel": "Fácil",
+ "mesa": "Curso Aprenda do zero · Aula 4 · Mesa de 9 · 40 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "9♥",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 9.1
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "No turn, o botão apostou o tamanho do pote (9,1 bb). Você tem projeto de flush de copas. Paga ou folda?",
+ "opcoes": [
+  [
+   "Fold: tenho cerca de 20% e preciso de 33%",
+   10,
+   "Isso! 9 outs × 2 = 18% (exato: 19,6%). Pagar 9,1 para um pote final de 27,3 pede 33%."
+  ],
+  [
+   "Call: projeto de flush do Ás é forte",
+   2,
+   "O projeto é bom, mas o preço está alto demais para uma carta só."
+  ],
+  [
+   "All-in",
+   0,
+   "Você colocaria muito mais fichas com uma mão que ainda não está feita."
+  ]
+ ],
+ "comentario": "Conta da aula 4: equidade (cerca de 20%) contra o preço (33%). Preço maior que a chance: fold."
+}

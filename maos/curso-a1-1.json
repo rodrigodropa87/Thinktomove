@@ -1,0 +1,136 @@
+{
+ "id": "curso-a1-1",
+ "titulo": "Aula 1 · Quem ganha: par de reis ou par de damas?",
+ "nivel": "Fácil",
+ "mesa": "Curso Aprenda do zero · Aula 1 · Mesa de 9 · 40 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♥",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "9♦",
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "mostra",
+   "cartas": [
+    "Q♠",
+    "Q♦"
+   ]
+  }
+ ],
+ "board": [],
+ "pergunta": "O big blind mostrou Q♠ Q♦. Quem ganha a mão?",
+ "opcoes": [
+  [
+   "Você: par de reis ganha de par de damas",
+   10,
+   "Isso! Você usa o K♥ com o K♣ da mesa e faz um par de reis, mais forte que o par de damas."
+  ],
+  [
+   "O vilão: par de damas na mão vale mais",
+   0,
+   "Não importa se o par está na mão ou se usa a mesa: par de reis é sempre maior que par de damas."
+  ],
+  [
+   "Empate: os dois têm um par",
+   0,
+   "Os dois têm um par, mas o par de reis é maior. Só empata quando o jogo de 5 cartas é igual."
+  ]
+ ],
+ "comentario": "Regra da aula 1: cada um usa as 5 melhores cartas entre as 2 dele e as 5 da mesa. Par de reis ganha de par de damas."
+}

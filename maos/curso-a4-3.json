@@ -1,0 +1,104 @@
+{
+ "id": "curso-a4-3",
+ "titulo": "Aula 4 · 15 outs no flop contra all-in",
+ "nivel": "Fácil",
+ "mesa": "Curso Aprenda do zero · Aula 4 · Mesa de 9 · 30 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "J♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "9♣",
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você tem J♠ 10♠ na mesa Q♠ 9♣ 4♠. O big blind voltou all-in. Paga ou folda?",
+ "opcoes": [
+  [
+   "Call: 15 outs dão cerca de 54% até o river",
+   10,
+   "Isso! 9 cartas de espadas + 6 outros reis e oitos = 15 outs. 15 × 4 = 60% (exato: cerca de 54%)."
+  ],
+  [
+   "Fold: ainda não tenho nada",
+   0,
+   "Você não tem nada feito, mas tem muitas cartas que te fazem ganhar. Contra um par, você é favorito."
+  ],
+  [
+   "Call só se o all-in fosse menor",
+   3,
+   "Com tantos outs, você paga até um all-in grande."
+  ]
+ ],
+ "comentario": "Projeto de flush + sequência aberta é uma das mãos mais fortes no flop, mesmo sem nada feito."
+}

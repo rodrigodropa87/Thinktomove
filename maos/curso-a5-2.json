@@ -1,0 +1,133 @@
+{
+ "id": "curso-a5-2",
+ "titulo": "Aula 5 · Apostar por valor no river",
+ "nivel": "Fácil",
+ "mesa": "Curso Aprenda do zero · Aula 5 · Mesa de 9 · 40 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♠",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "8♦",
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você tem A♠ K♥ e a mesa terminou K♣ 8♦ 4♠ 2♥ J♣. O big blind deu check. O que fazer?",
+ "opcoes": [
+  [
+   "Apostar cerca de 2/3 do pote",
+   10,
+   "Isso! Reis com kicker pior, valetes e oitos podem pagar. Aposta de valor."
+  ],
+  [
+   "Check",
+   3,
+   "Você tem a melhor mão na maioria das vezes: dar check deixa de ganhar fichas."
+  ],
+  [
+   "All-in",
+   2,
+   "Grande demais: só paga quem tem mão melhor."
+  ]
+ ],
+ "comentario": "Aposte por valor quando mãos piores podem pagar."
+}

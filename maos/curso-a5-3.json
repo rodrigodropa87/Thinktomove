@@ -1,0 +1,123 @@
+{
+ "id": "curso-a5-3",
+ "titulo": "Aula 5 · Par médio no river: check",
+ "nivel": "Fácil",
+ "mesa": "Curso Aprenda do zero · Aula 5 · Mesa de 9 · 40 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "9♣",
+  "9♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "7♠",
+    "5♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você tem 9♣ 9♦ e a mesa é Q♥ 7♠ 5♣ 3♦ 2♣. O big blind deu check. O que fazer?",
+ "opcoes": [
+  [
+   "Check",
+   10,
+   "Isso! Se você apostar, mãos piores largam e damas pagam."
+  ],
+  [
+   "Apostar 2/3 do pote",
+   2,
+   "Quem paga essa aposta costuma ter mão melhor que a sua."
+  ],
+  [
+   "All-in",
+   0,
+   "Arrisca tudo com uma mão que só ganha de blefes."
+  ]
+ ],
+ "comentario": "Com mão média no river, o check costuma ser a melhor jogada."
+}

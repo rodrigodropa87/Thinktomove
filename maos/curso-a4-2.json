@@ -1,0 +1,119 @@
+{
+ "id": "curso-a4-2",
+ "titulo": "Aula 4 · O mesmo projeto, agora contra aposta pequena",
+ "nivel": "Fácil",
+ "mesa": "Curso Aprenda do zero · Aula 4 · Mesa de 9 · 40 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "9♥",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.3
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Agora o botão apostou só 1/4 do pote (2,3 bb). Mesmo projeto de flush. Paga ou folda?",
+ "opcoes": [
+  [
+   "Call: preciso de cerca de 17% e tenho cerca de 20%",
+   10,
+   "Isso! Pagar 2,3 para um pote final de 13,7 pede 17%, e você tem 19,6%."
+  ],
+  [
+   "Fold: projeto não se paga",
+   3,
+   "Depende do preço. Com aposta pequena, o pote paga o seu projeto."
+  ],
+  [
+   "Raise",
+   2,
+   "Possível em outras situações, mas o call simples já é lucrativo e mais barato."
+  ]
+ ],
+ "comentario": "A mão é a mesma da anterior. O que mudou foi o preço: aposta pequena, call; aposta grande, fold."
+}

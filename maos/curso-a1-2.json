@@ -1,0 +1,124 @@
+{
+ "id": "curso-a1-2",
+ "titulo": "Aula 1 · Qual é o seu jogo com 7♠ 6♠?",
+ "nivel": "Fácil",
+ "mesa": "Curso Aprenda do zero · Aula 1 · Mesa de 9 · 40 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "7♠",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♠",
+    "9♠",
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "A mesa terminou A♠ 9♠ 2♣ K♠ 4♦. Qual é o seu jogo?",
+ "opcoes": [
+  [
+   "Flush de espadas",
+   10,
+   "Isso! A♠ 9♠ K♠ da mesa com o seu 7♠ 6♠ fazem 5 cartas de espadas."
+  ],
+  [
+   "Sequência",
+   0,
+   "Para sequência precisa de 5 cartas em ordem. Aqui você não tem."
+  ],
+  [
+   "Carta alta: não acertei nada",
+   0,
+   "Olhe os naipes: são 5 espadas entre as suas cartas e as da mesa. Isso é flush."
+  ]
+ ],
+ "comentario": "Flush é uma mão muito forte: ganha de sequência, trinca, dois pares e um par. Sempre confira os naipes da mesa."
+}
