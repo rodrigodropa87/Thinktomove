@@ -881,7 +881,7 @@ function rankingTable(){
   return `<div class="stack" style="gap:12px">${tabs}<div class="tblw">${tbl}</div></div>`;
 }
 function mmProvas(){const el=document.getElementById("mmProvas");if(!el)return;
- const pr=L=>{let h="",f="";[["F","Fácil","🟢","fáceis"],["M","Médio","🟡","médias"],["D","Difícil","🔴","difíceis"]].forEach(([k,n,e,pl])=>{const c=L.filter(m=>m.nivel===n).length,q=Math.floor(c/10);
+ const pr=L=>{let h="",f="";[["I","Iniciante","🔵","bem fáceis"],["F","Fácil","🟢","fáceis"],["M","Médio","🟡","médias"],["D","Difícil","🔴","difíceis"]].forEach(([k,n,e,pl])=>{const c=L.filter(m=>m.nivel===n).length,q=Math.floor(c/10);
   for(let p=q;p>=1;p--)h+=`<a class="panel" style="display:block;text-decoration:none;color:inherit" href="/maos/prova.html?n=${k}&p=${p}"><b>🏆 Prova ${e} ${n} ${p}</b><p class="muted small" style="margin:4px 0 0">10 perguntas ${pl} valendo pontos</p></a>`;
   if(c%10)f+=`${e} ${n}: faltam ${10-c%10} mãos para a próxima prova. `;});
   el.innerHTML=(h||`<div class="empty">A primeira prova sai com 10 mãos do mesmo nível.</div>`)+(f?`<p class="muted small" style="grid-column:1/-1;margin:0">${f.trim()}</p>`:"");};
@@ -895,7 +895,7 @@ V.videos=()=>{
     <p class="note"><b>Responda enquanto assiste.</b> Só a primeira vez que você assiste conta para o ranking. Se assistir de novo, não pontua mais.</p></div>
   ${(()=>{const qz=S.perguntas.filter(q=>q.mao?.sdQuiz).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm))).slice(0,12);return qz.length?`<div class="head"><span class="eyebrow">🎯 Adivinhe o showdown</span><h3 style="margin:0">Mãos da comunidade: qual era a mão do vilão?</h3><p class="small muted" style="margin:0">Veja a mão até o fim, dê o seu palpite nos comentários e toque em "Revelar o showdown".</p></div><div class="stack" style="gap:14px">${qz.map(q=>maoCard(q)).join("")}</div>`:"";})()}
   <div class="panel"><div class="head" style="margin:0"><span class="badge">Novo</span><h3 style="margin:8px 0 4px">Provas e mãos com quiz</h3>
-    <p class="muted small" style="margin:0">Veja a mão no replayer, escolha a jogada e confira os pontos. As mãos são separadas em fácil, médio e difícil. A cada 10 mãos do mesmo nível sai uma prova daquele nível, e tem mãos novas todo dia.</p></div>
+    <p class="muted small" style="margin:0">Veja a mão no replayer, escolha a jogada e confira os pontos. As mãos são separadas em iniciante, fácil, médio e difícil. Comece pelo Iniciante e vá subindo. A cada 10 mãos do mesmo nível sai uma prova daquele nível, e tem mãos novas todo dia.</p></div>
     <div class="grid" id="mmProvas" style="margin-top:12px"><div class="empty">${LOAD}Carregando provas…</div></div>
     <div class="acts"><a class="btn grad" href="/maos/">Ver todas as mãos</a> <a class="btn ghost" href="/maos/audio.html">🎙️ Contar a minha mão</a></div></div>
   ${(setTimeout(mmProvas,0),"")}

@@ -14,7 +14,7 @@ table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid
 const sb=supabase.createClient("https://yvffwarzvxiniwtbqkiv.supabase.co","sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx");
 const P=Math.max(1,parseInt(new URLSearchParams(location.search).get("p"))||1);const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const $=i=>document.getElementById(i);let M=[],ans={};
-const NVS={F:["Fácil","🟢",100],M:["Médio","🟡",200],D:["Difícil","🔴",300]},NK=(new URLSearchParams(location.search).get("n")||"").toUpperCase(),NV=NVS[NK]||null,PID=NV?NV[2]+P:P,PNOME=NV?`Prova ${NV[1]} ${NV[0]} ${P}`:`Prova ${P}`;
+const NVS={I:["Iniciante","🔵",400],F:["Fácil","🟢",100],M:["Médio","🟡",200],D:["Difícil","🔴",300]},NK=(new URLSearchParams(location.search).get("n")||"").toUpperCase(),NV=NVS[NK]||null,PID=NV?NV[2]+P:P,PNOME=NV?`Prova ${NV[1]} ${NV[0]} ${P}`:`Prova ${P}`;
 async function ranking(){const{data}=await sb.from("tm_provas").select("nome,pontos,maximo").eq("prova",PID).order("pontos",{ascending:false}).order("created_at").limit(50);
  $("rk").innerHTML=data&&data.length?`<table>${data.map((r,i)=>`<tr><td>${i<3?["🥇","🥈","🥉"][i]:i+1+"º"} ${esc(r.nome)}</td><td>${r.pontos}/${r.maximo}</td></tr>`).join("")}</table>`:"<p>Ninguém fez esta prova ainda. Seja o primeiro!</p>";}
 let atual=0;

@@ -1,0 +1,90 @@
+{
+ "id": "g052-kk-sb-8",
+ "titulo": "KK no BB contra o all-in do small blind (8 bb)",
+ "nivel": "Iniciante",
+ "data": "2026-12-09",
+ "mesa": "Mesa de 9 · 8 bb efetivos · ante 0,1 · ChipEV · Nível iniciante",
+ "jogadores": 9,
+ "stacks": {
+  "*": 23,
+  "SB": 8
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♦",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O small blind vai all-in com cerca de 58% das mãos (pares 22+, A2s+, A2o+, K2s+, K2o+, Q2s+, Q3o+, J3s+, J5o+, T6s+, T7o+, 97s+, 98o+). Em ChipEV, você paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra esse range, a sua equidade passa do que o pote exige",
+   10,
+   "Certo. Você tem cerca de 81% de equidade contra esse range e precisa de 41% (paga 6,9 bb para um pote final de 16,7 bb)."
+  ],
+  [
+   "Foldar: contra esse range, a sua equidade não chega ao que o pote exige",
+   0,
+   "Não desta vez. Você tem cerca de 81% de equidade contra esse range e precisa de 41% (paga 6,9 bb para um pote final de 16,7 bb)."
+  ],
+  [
+   "Pagar, porque já tem 1 bb seu no pote",
+   4,
+   "A decisão está certa, mas o motivo não. O blind que você já pôs ajuda nas odds, só que o que decide é a equidade contra o range."
+  ],
+  [
+   "Foldar: é melhor esperar um spot melhor",
+   2,
+   "Esperar custa caro: quando a conta dá call, foldar joga fichas fora no longo prazo."
+  ],
+  [
+   "Foldar: contra all-in, só se paga com par alto ou AK",
+   0,
+   "Isso é apertado demais. Contra quem vai all-in com muitas mãos, o call fica bem mais largo."
+  ]
+ ],
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (81%) contra o preço do pote (41%). Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece."
+}
