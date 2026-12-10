@@ -1,0 +1,123 @@
+{
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "J♦"
+ ],
+ "board": [],
+ "id": "curso-a1-river",
+ "titulo": "Aula 1 · O river: a 5ª e última carta",
+ "mesa": "Curso Aprenda do zero · Aula 1 · Mesa de 9 · 30 bb",
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  }
+ ],
+ "pergunta": "Saiu a última carta, o 2♠. A mesa é K♠ 8♦ 3♣ 10♥ 2♠ e você tem A♠ J♦. Qual é o seu jogo?",
+ "opcoes": [
+  [
+   "Carta alta: Ás",
+   10,
+   "Isso! Nenhuma carta sua forma par com a mesa. O seu melhor jogo é A-K-J-10-8, carta alta Ás."
+  ],
+  [
+   "Um par de reis",
+   2,
+   "O rei está só na mesa, uma vez. Par precisa de duas cartas iguais."
+  ],
+  [
+   "Sequência",
+   0,
+   "Para sequência faltaria a dama: A-K-Q-J-10."
+  ]
+ ],
+ "comentario": "River = 5ª e última carta. Depois dele vem a última rodada de apostas e, se ainda tiver mais de um jogador, o showdown."
+}

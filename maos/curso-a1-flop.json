@@ -1,0 +1,87 @@
+{
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "J♦"
+ ],
+ "board": [],
+ "id": "curso-a1-flop",
+ "titulo": "Aula 1 · O flop: as 3 primeiras cartas da mesa",
+ "mesa": "Curso Aprenda do zero · Aula 1 · Mesa de 9 · 30 bb",
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♦",
+    "3♣"
+   ]
+  }
+ ],
+ "pergunta": "Saíram 3 cartas na mesa: K♠ 8♦ 3♣. De quem são essas cartas?",
+ "opcoes": [
+  [
+   "De todos: são cartas comunitárias, cada um combina com as suas 2",
+   10,
+   "Isso! O flop tem 3 cartas e todos os jogadores podem usá-las."
+  ],
+  [
+   "Só de quem aumentou no pré-flop",
+   0,
+   "As cartas da mesa são de todos os jogadores que ainda estão na mão."
+  ],
+  [
+   "Do dealer",
+   0,
+   "O dealer só distribui. As cartas da mesa são de todos."
+  ]
+ ],
+ "comentario": "Flop = 3 cartas comunitárias de uma vez. Depois delas vem uma nova rodada de apostas, agora começando pelo primeiro jogador à esquerda do botão."
+}

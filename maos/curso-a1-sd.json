@@ -1,0 +1,144 @@
+{
+ "id": "curso-a1-sd",
+ "titulo": "Aula 1 · O showdown: hora de mostrar as cartas",
+ "nivel": "Fácil",
+ "mesa": "Curso Aprenda do zero · Aula 1 · Mesa de 9 · 30 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "mostra",
+   "cartas": [
+    "K♣",
+    "8♣"
+   ]
+  }
+ ],
+ "board": [],
+ "pergunta": "No river o big blind apostou, você pagou e ele mostrou K♣ 8♣. A mesa é K♠ 8♦ 3♣ 10♥ 2♠ e você tem A♠ J♦. Quem ganha?",
+ "opcoes": [
+  [
+   "O big blind: dois pares (reis e oitos)",
+   10,
+   "Isso! Ele usa K♣ e 8♣ com o K♠ e o 8♦ da mesa: dois pares. Você tem só carta alta Ás."
+  ],
+  [
+   "Você: o Ás é a carta mais alta da mesa",
+   0,
+   "Carta alta só vale quando ninguém tem par. Dois pares ganha de carta alta."
+  ],
+  [
+   "Empate: os dois usam a mesa",
+   0,
+   "Ele usa as duas cartas dele para fazer dois pares. Não é empate."
+  ]
+ ],
+ "comentario": "Showdown é o fim da mão: depois da última aposta do river, quem continuou mostra as cartas e o melhor jogo de 5 leva o pote. Quem foi pago mostra primeiro."
+}

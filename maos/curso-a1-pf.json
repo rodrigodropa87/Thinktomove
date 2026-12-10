@@ -1,0 +1,79 @@
+{
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "J♦"
+ ],
+ "board": [],
+ "id": "curso-a1-pf",
+ "titulo": "Aula 1 · A rodada do pré-flop",
+ "mesa": "Curso Aprenda do zero · Aula 1 · Mesa de 9 · 30 bb",
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  }
+ ],
+ "pergunta": "Cada um recebeu 2 cartas e a mesa ainda está vazia. Essa primeira rodada de apostas se chama:",
+ "opcoes": [
+  [
+   "Pré-flop: a rodada antes de sair qualquer carta na mesa",
+   10,
+   "Isso! O pré-flop começa à esquerda do big blind (UTG) e vai até o big blind. Cada um decide: fold, call ou raise."
+  ],
+  [
+   "Flop",
+   0,
+   "O flop vem depois, quando saem as 3 primeiras cartas da mesa."
+  ],
+  [
+   "Showdown",
+   0,
+   "O showdown é o fim da mão, quando as cartas são mostradas."
+  ]
+ ],
+ "comentario": "No pré-flop você só tem as suas 2 cartas. Aqui o CO aumentou para 2,2 bb, o botão e o big blind pagaram: 3 jogadores seguem para o flop."
+}

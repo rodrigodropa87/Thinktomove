@@ -1,0 +1,105 @@
+{
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "J♦"
+ ],
+ "board": [],
+ "id": "curso-a1-turn",
+ "titulo": "Aula 1 · O turn: a 4ª carta",
+ "mesa": "Curso Aprenda do zero · Aula 1 · Mesa de 9 · 30 bb",
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♥"
+   ]
+  }
+ ],
+ "pergunta": "Depois do flop saiu mais uma carta, o 10♥. Quantas cartas a mesa tem agora e como se chama essa carta?",
+ "opcoes": [
+  [
+   "4 cartas: a nova se chama turn",
+   10,
+   "Isso! O turn é a 4ª carta da mesa, e vem com mais uma rodada de apostas."
+  ],
+  [
+   "3 cartas: ainda é o flop",
+   0,
+   "O flop tem 3 cartas. Com a nova, a mesa tem 4: é o turn."
+  ],
+  [
+   "5 cartas: é o river",
+   0,
+   "Ainda falta uma. O river é a 5ª e última carta."
+  ]
+ ],
+ "comentario": "Turn = 4ª carta. A mesa mudou: agora cada jogador combina as 2 cartas dele com 4 da mesa."
+}
