@@ -414,6 +414,11 @@ const TTM=(()=>{if(!sb)return null;
       let adm=null;const isAdm=async()=>{if(adm===null){const{data}=await sb.rpc("is_admin");adm=!!data;}return adm;};
       return{id:async()=>u.id,email:u.email,canEdit:isAdm,isOwner:isAdm};}
     return null;}};})();
+function tmSess(){try{let x=sessionStorage.getItem("tm_s");if(!x){x=Math.random().toString(36).slice(2,12);sessionStorage.setItem("tm_s",x);}return x;}catch{return "";}}
+function tmOrigem(){try{const p=new URLSearchParams(location.search);const u=p.get("utm_source")||p.get("ref");if(u)return u.slice(0,80);const r=document.referrer?new URL(document.referrer).hostname:"";return r&&!/thinktomove/.test(r)?r.slice(0,80):"direto";}catch{return "";}}
+function tmEv(tipo,ref){try{if(!sb||S?.editor)return;sb.from("tm_eventos").insert({tipo,ref:ref?String(ref).slice(0,80):null,origem:tmOrigem(),sessao:tmSess()}).then(()=>{},()=>{});}catch{}}
+try{if(!sessionStorage.getItem("tm_v")){sessionStorage.setItem("tm_v","1");setTimeout(()=>tmEv("visita",(location.hash||"#inicio").slice(1)),1500);}}catch{}
+if(sb)sb.auth.onAuthStateChange((ev,ses)=>{try{if(ev==="SIGNED_IN"&&ses?.user&&Date.now()-new Date(ses.user.created_at).getTime()<180000&&!sessionStorage.getItem("tm_c")){sessionStorage.setItem("tm_c","1");tmEv("cadastro");}}catch{}});
 if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")location.reload();if(ev==="PASSWORD_RECOVERY")setTimeout(async()=>{const np=prompt("Escreva a sua senha nova (mínimo 6 letras ou números):");if(np&&np.length>=6){const{error}=await sb.auth.updateUser({password:np});toast(error?"Não deu para trocar a senha. Tente de novo.":"Senha nova salva!");}},400);});
 const tmf=v=>Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})+" TM Money";
 const TM_TAXA=0.05;const tmPreco=n=>Math.round(n*(1+TM_TAXA)*100)/100;
@@ -1532,12 +1537,14 @@ function aprOuvir(b){const SS=window.speechSynthesis;if(!SS){b.textContent="🔇
  const partes=txt.match(/[^.!?]+[.!?]*/g)||[txt];const vz=SS.getVoices().find(v=>/pt[-_]BR/i.test(v.lang))||SS.getVoices().find(v=>/^pt/i.test(v.lang));
  partes.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p.trim());u.lang="pt-BR";if(vz)u.voice=vz;u.rate=1;if(i===partes.length-1)u.onend=()=>{b.textContent="🔊 Ouvir a aula";};SS.speak(u);});
  b.textContent="⏹️ Parar o áudio";}
+document.addEventListener("click",e=>{if(e.target.closest?.("[data-act=metr-atualiza]")){S.metr=null;render();}});
+document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-af]");if(a)tmEv("clique_afiliado",a.dataset.af||a.hostname);},true);
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act^=apr-]");if(!b)return;e.preventDefault();const A=S.apr||(S.apr={m:0,resp:{}}),a=b.dataset.act;
  if(a==="apr-ouvir"){aprOuvir(b);return;}
  try{speechSynthesis.cancel();}catch{}
- if(a==="apr-mod"){A.m=+b.dataset.i;render();scrollTo({top:0,behavior:"smooth"});return;}
+ if(a==="apr-mod"){A.m=+b.dataset.i;tmEv("aula",String(A.m+1));render();scrollTo({top:0,behavior:"smooth"});return;}
  if(a==="apr-refaz"){delete A.resp[A.m];render();return;}
- if(a==="apr-r"){const r=A.resp[A.m]||(A.resp[A.m]={});r[+b.dataset.k]=+b.dataset.j;const m=TRILHA[A.m];if(m.quiz.every((_,k)=>r[k]!==undefined)&&m.quiz.filter((q,k)=>r[k]===q[2]).length>=(m.min||m.quiz.length))aprMarca(A.m);render();}});
+ if(a==="apr-r"){const r=A.resp[A.m]||(A.resp[A.m]={});r[+b.dataset.k]=+b.dataset.j;const m=TRILHA[A.m];if(m.quiz.every((_,k)=>r[k]!==undefined)&&m.quiz.filter((q,k)=>r[k]===q[2]).length>=(m.min||m.quiz.length)){aprMarca(A.m);tmEv(A.m===TRILHA.length-1?"curso_fim":"aula",A.m===TRILHA.length-1?"prova":"ok-"+(A.m+1));}render();}});
 /* --- Dicionário do poker --- */
 const GLOS=[
  ["Stack","stacks?","Quantas fichas você tem na mesa."],
@@ -2205,7 +2212,7 @@ V.afiliados=()=>!S.editor?`<section class="band"><div class="wrap"><div class="n
     <div class="panel"><div class="n">3</div><h3>Jogue US$ 250 em torneios</h3><p class="muted small">Some o valor das inscrições dos torneios que você jogar até chegar a US$ 250.</p></div>
     <div class="panel"><div class="n" style="background:var(--grad);border:0">4</div><h3>Ganhe US$ 50</h3><p class="muted small">Completou? A ThinktoMove te dá US$ 50. É o seu depósito de volta: você jogou de graça.</p></div>
   </div>
-  <div class="stack" style="gap:14px">${S.promos.length?S.promos.map(p=>{const l=safeUrl(p.link);return `<article class="panel promo"><div class="head" style="gap:8px"><span class="badge g">${esc(p.plataforma)}</span><h3>${esc(p.titulo)}</h3><p class="muted small">${esc(p.condicoes||"")}</p>${l?`<div class="acts"><a class="btn" href="${esc(l)}" target="_blank" rel="noopener sponsored">Criar conta com o nosso link</a></div>`:""}</div>${qr(l)}</article>`;}).join(""):`<div class="empty">${S.ready?"As promoções das plataformas parceiras entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
+  <div class="stack" style="gap:14px">${S.promos.length?S.promos.map(p=>{const l=safeUrl(p.link);return `<article class="panel promo"><div class="head" style="gap:8px"><span class="badge g">${esc(p.plataforma)}</span><h3>${esc(p.titulo)}</h3><p class="muted small">${esc(p.condicoes||"")}</p>${l?`<div class="acts"><a class="btn" href="${esc(l)}" target="_blank" rel="noopener sponsored" data-af="${esc(p.plataforma||"")}">Criar conta com o nosso link</a></div>`:""}</div>${qr(l)}</article>`;}).join(""):`<div class="empty">${S.ready?"As promoções das plataformas parceiras entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
   <p class="note">Condições sujeitas às regras de cada plataforma e a verificação da conta. Valores de exemplo.</p>
   ${banner("meio")}
   <div class="cols">
@@ -2353,7 +2360,7 @@ const TIPO_INBOX={comentario:"Comentário numa mão",video:"Vídeo enviado",perg
 const LABELS={linkDireto:"Link direto do clube",app:"Aplicativo",idClube:"ID do clube",liga:"Liga",jogos:"Jogos",horarios:"Horários",beneficios:"Benefícios",tipoLocal:"Tipo",cidade:"Cidade",endereco:"Endereço",dias:"Dias",horario:"Horário",torneios:"Torneios",coachAnalise:"Coach",reviewTotal:"Review do plano Total",resultados:"Resultados",qualidades:"Como agrega e ensina",foto:"Foto",nome:"Nome",duracao:"Duração",tipoConteudo:"Conteúdo",descricao:"Descrição",titulo:"Título",categoria:"Tema",markup:"Markup",percentual:"% à venda",obs:"Observações",email:"E-mail",whatsapp:"WhatsApp",instagram:"Instagram",autorizaStory:"Autoriza story",contato:"Contato",mensagem:"Mensagem",torneio:"Torneio",resultado:"Resultado",duvida:"Dúvida",time:"Time",jogadores:"Jogadores",coach:"Coach",especialidade:"Especialidade",preco:"Valor",bio:"Biografia",discord:"Discord",jogo:"Joga",jogador:"Jogador",plataforma:"Plataforma",tipoParceria:"Parceria",url:"Vídeo",resumo:"Resumo",pergunta:"Pergunta",valor:"Valor",tipoPost:"Tipo",videoTitulo:"Vídeo do spot",minuto:"Minuto",investidor:"Investidor"};
 V.painel=()=>{
   if(!S.editor) return `<section class="band"><div class="wrap"><div class="note">Esta área é só para a equipe da ThinktoMove.</div></div></section>`;
-  const tabs=[["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["creditos","Créditos online"],["leilao","Leilão"],["ferramentas","Ferramentas"],["plataformasint","Plataformas internacionais"],["clubesapp","Clubes de apps"],["aovivo","Clubes ao vivo"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
+  const tabs=[["metricas","📊 Métricas"],["recebidos","Recebidos"],["videos","Vídeos e quizzes"],["coaches","Coaches"],["promos","Promoções"],["creditos","Créditos online"],["leilao","Leilão"],["ferramentas","Ferramentas"],["plataformasint","Plataformas internacionais"],["clubesapp","Clubes de apps"],["aovivo","Clubes ao vivo"],["banners","Banners"],["links","Links"],["saldos","Membros e saldos"],["equipe","Equipe e acessos"]];
   let body="";
   if(S.painelTab==="recebidos"){
     const tipos=["Todos",...Object.keys(TIPO_INBOX)];
@@ -2364,6 +2371,19 @@ V.painel=()=>{
       ${i.mao?replayerHTML("ib-"+i.id,i.mao):""}${Array.isArray(i.arquivos)&&i.arquivos.length?`<span class="small"><span class="muted">Arquivos TXT:</span> ${i.arquivos.map(a=>blobUrl(a.url)?`<a href="${esc(blobUrl(a.url))}" target="_blank" rel="noopener">${esc(a.nome)}</a>`:esc(a.nome)).join(", ")}</span>`:""}
       ${i.texto?`<pre>${esc(String(i.texto).slice(0,6000))}</pre>${String(i.texto).length>6000||i.cortado?`<button class="btn sm ghost" data-act="baixar-txt" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Baixar texto completo (.txt)</button>`:""}`:""}<span class="tiny">${new Date(i.enviadoEm).toLocaleString("pt-BR")}</span>
       <div class="acts">${APROVA[i.tipo]&&i.status==="novo"?`<button class="btn sm grad" data-act="aprovar" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">${APROVA[i.tipo]}</button><button class="btn sm danger" data-act="status" data-st="recusado" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Recusar</button>`:i.status==="novo"?`<button class="btn sm ghost" data-act="status" data-st="visto" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Marcar como visto</button>`:""}<button class="btn sm danger" data-act="del-inbox" data-uid="${esc(i._uid)}" data-id="${esc(i.id)}">Apagar</button></div></div>`).join(""):`<div class="empty">Nada recebido ainda. Torneios, respostas do fórum, propostas e candidaturas chegam aqui.</div>`}</div>`;
+  } else if(S.painelTab==="metricas"){
+    const M=S.metr;if(!M&&!S.metrLoad){S.metrLoad=1;sb.rpc("tm_metricas2",{p_dias:30}).then(({data})=>{S.metr=data||[];S.metrLoad=0;render();},()=>{S.metr=[];S.metrLoad=0;render();});}
+    const R=M||[];const hoje=new Date().toISOString().slice(0,10);const d7=new Date(Date.now()-6*864e5).toISOString().slice(0,10);
+    const soma=(t,f)=>R.filter(r=>r.tipo===t&&f(r)).reduce((a,r)=>a+Number(t==="visita"?r.sessoes:r.total),0);
+    const card=(t,n,h)=>`<div class="panel" style="padding:14px;gap:4px"><span class="tiny muted">${t}</span><b style="font-size:28px">${n}</b><span class="tiny">${h}</span></div>`;
+    const tot=t=>[soma(t,r=>String(r.dia)===hoje),soma(t,r=>String(r.dia)>=d7),soma(t,()=>true)];
+    const linha=(n,t)=>{const[a,b,c]=tot(t);return card(n,b,`hoje ${a} · 30 dias ${c}`);};
+    const porRef=t=>{const m={};R.filter(r=>r.tipo===t).forEach(r=>m[r.ref||"(sem)"]=(m[r.ref||"(sem)"]||0)+Number(r.total));return Object.entries(m).sort((a,b)=>b[1]-a[1]);};
+    const tab=(tit,arr)=>`<div class="panel" style="gap:6px"><b>${tit}</b>${arr.length?arr.map(([k,v])=>`<div class="acts" style="justify-content:space-between;margin:0"><span>${esc(k)}</span><b>${v}</b></div>`).join(""):`<span class="tiny muted">Nada ainda.</span>`}</div>`;
+    body=M?`<div class="stack" style="gap:12px"><p class="small muted" style="margin:0">Últimos 7 dias (números grandes). Visitas da equipe não contam.</p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px">${linha("👀 Visitantes","visita")}${linha("📝 Cadastros","cadastro")}${linha("🎓 Aulas abertas","aula")}${linha("🏁 Terminaram o curso","curso_fim")}${linha("🤝 Cliques em afiliados","clique_afiliado")}</div>
+      <div class="cols" style="align-items:start">${tab("🤝 Cliques por plataforma",porRef("clique_afiliado"))}${tab("🎓 Aulas mais abertas",porRef("aula").slice(0,8))}${tab("🌐 De onde vêm as visitas",(()=>{const m={};R.filter(r=>r.tipo==="visita").forEach(r=>m[r.origem||"direto"]=(m[r.origem||"direto"]||0)+Number(r.sessoes));return Object.entries(m).sort((x,y)=>y[1]-x[1]);})())}</div>
+      <button class="btn sm ghost" data-act="metr-atualiza" style="justify-self:start">Atualizar</button></div>`:`<div class="empty">${LOAD}Carregando métricas…</div>`;
   } else if(S.painelTab==="videos"){
     const pf=S.prefill||{};
     body=`<form class="panel" data-form="adm-video">
