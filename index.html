@@ -1101,11 +1101,11 @@ function videoForm(coach){const canFile=!!S.assets;
     ${canFile?`<label class="drop" id="drop" for="ev-file"><b>Arraste o vídeo para cá</b><span class="muted small">ou clique para escolher o arquivo</span><span class="tiny" id="ev-fname">${S.pendingFile?esc(S.pendingFile.name)+" · "+(S.pendingFile.size/1048576).toFixed(1)+" MB":VLIM_TXT}</span></label>
     <input id="ev-file" name="arquivo" type="file" accept="video/*" hidden>`:""}
     <div class="fld"><label for="ev-url">${canFile?"Ou cole o link do vídeo":"Link do vídeo"} (YouTube, Google Drive, Vimeo)</label><input id="ev-url" name="url" type="url" placeholder="https://..."></div>
-    <div class="fld"><label for="ev-t">Título</label><input id="ev-t" name="titulo" required maxlength="140" placeholder="${coach?"Ex.: Análise da minha mesa final no Sunday Million":""}"></div>
+    <div class="fld"><label for="ev-t">Título</label><input id="ev-t" name="titulo" maxlength="140" placeholder="${coach?"Ex.: Análise da minha mesa final no Sunday Million":""}"></div>
     <div class="two"><div class="fld"><label for="ev-c">Conteúdo</label><select id="ev-c" name="tipoConteudo">${TIPOS.filter(t=>t!=="Team Quiz").map(t=>`<option ${coach&&t==="Review completo (PT4)"?"selected":""}>${t}</option>`).join("")}</select></div>
     <div class="fld"><label for="ev-du">Duração</label><select id="ev-du" name="duracao">${DURS_ALL.map(t=>`<option>${t}</option>`).join("")}</select></div></div>
-    <div class="fld"><label for="ev-d">Sobre o que é o vídeo? (obrigatório)</label><textarea id="ev-d" name="descricao" required minlength="20" maxlength="2000" rows="4" placeholder="Explique o vídeo: qual torneio ou jogo, buy-in, o que acontece, o que a pessoa vai aprender ou ver..."></textarea><span class="tiny">Conte em pelo menos 20 letras. Sem essa explicação, o vídeo não é enviado.</span></div>
-    <div class="fld"><label for="ev-n">Seu nome</label><input id="ev-n" name="nome" required maxlength="80" value="${esc(S.membro?.nome||"")}"></div>
+    <div class="fld"><label for="ev-d">Sobre o que é o vídeo? (opcional)</label><textarea id="ev-d" name="descricao" maxlength="2000" rows="4" placeholder="Explique o vídeo: qual torneio ou jogo, buy-in, o que acontece, o que a pessoa vai aprender ou ver..."></textarea></div>
+    <div class="fld"><label for="ev-n">Seu nome</label><input id="ev-n" name="nome" maxlength="80" value="${esc(S.membro?.nome||"")}"></div>
     <button class="btn grad" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
     <p class="tiny" style="margin:0">Vídeo maior que ${VLIM_MB} MB? Suba no YouTube como <b>não listado</b> ou no Google Drive com acesso por link, e cole o link acima.</p>
   </form>`;}
@@ -1146,6 +1146,9 @@ V.forum=()=>{
       <div class="fld"><label for="fq-t">Título</label><input id="fq-t" name="titulo" required maxlength="160" placeholder="Ex.: Quando dar shove com 12 bb no SB?"></div>
       <div class="fld"><label for="fq-c">Tema</label>${catSelect("fq-c","categoria","")}</div>
       <div class="fld"><label for="fq-x">Detalhes</label><textarea id="fq-x" name="texto" maxlength="3000" rows="4" placeholder="Stacks, posições, a mão. Numa correção, diga qual seria a melhor jogada e por quê."></textarea></div>
+      <div class="panel" style="gap:8px;padding:14px"><b>🎬 Vídeo da mão (opcional)</b><p class="tiny" style="margin:0">Converta a sua mão em vídeo no replayer do Shark Nest, baixe e anexe aqui. Pode ser qualquer vídeo até ${VLIM_MB} MB.</p>
+      <div class="acts" style="margin:0"><a class="btn sm ghost" href="https://sharknest.poker/ferramentas" target="_blank" rel="noopener">🦈 Converter a mão no Shark Nest</a></div>
+      <input id="fq-vid" name="videoArquivo" type="file" accept="video/*"><input name="videoLink" type="url" placeholder="Ou cole o link do vídeo (https://...)" aria-label="Link do vídeo"></div>
 
       <button class="btn" type="submit" style="justify-self:start">Enviar</button><p class="status"></p>
     </form>
@@ -1160,7 +1163,7 @@ V.forum=()=>{
   <div class="stack" style="gap:14px">${qs.length?qs.map(q=>{
     const ans=S.respostas.filter(r=>r.perguntaId===q.id).sort((a,b)=>forcaResp(b)-forcaResp(a)||saldoVoto(b)-saldoVoto(a)||String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));
     return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
-      <h3>${esc(q.titulo)}</h3>${q.mao?replayerHTML("q-"+q.id,q.mao,q.titulo)+`<div class="acts">${btnLink(q.id)}</div>`:""}${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
+      <h3>${esc(q.titulo)}</h3>${blobUrl(q.videoArq)?`<video class="player" controls playsinline preload="metadata" src="${esc(blobUrl(q.videoArq))}"></video>`:""}${safeUrl(q.videoLink)?`<p class="small"><a href="${esc(safeUrl(q.videoLink))}" target="_blank" rel="noopener">🎬 Ver o vídeo da mão</a></p>`:""}${q.mao?replayerHTML("q-"+q.id,q.mao,q.titulo)+`<div class="acts">${btnLink(q.id)}</div>`:""}${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
       ${votoBtns("pergunta",q)}
       ${ans.map(r=>{if(r.tipo==="comentario")return comentHTML(r);const link=safeUrl(r.url);const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}${nt!==null?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="price">${+r.preco?tmf(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
         ${votoBtns("resposta",r)}
@@ -1392,7 +1395,7 @@ function comentForm(q){const tit=`<b>Comente a mão</b>`;
 const nomesMao=M=>{if(!M||!M.players)return "";const vs=vilsDe(M);const P=RP_POS[Math.min(9,Math.max(2,+M.n||2))]||[];const L=[[+M.hero,"Hero"],...vs.map((i,k)=>[i,vs.length>1?"Vilão "+(k+1):"Vilão"])].filter(([i])=>String(M.players[i]?.nick||"").trim());
   return L.length?`<p class="small" style="margin:0">${L.map(([i,r])=>`<b>${r}:</b> ${esc(M.players[i].nick)} (${esc(P[i]||"")})`).join(" · ")}</p>`:"";};
 function maoCard(q,solo){return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="badge">${esc(q.categoria)}</span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
-    <h3>${esc(q.titulo)}</h3>${nomesMao(q.mao)}${q.mao?replayerHTML("m-"+q.id,q.mao,q.titulo):""}${q.texto?`<p class="muted" style="white-space:pre-line">${esc(q.texto)}</p>`:""}
+    <h3>${esc(q.titulo)}</h3>${blobUrl(q.videoArq)?`<video class="player" controls playsinline preload="metadata" src="${esc(blobUrl(q.videoArq))}"></video>`:""}${safeUrl(q.videoLink)?`<p class="small"><a href="${esc(safeUrl(q.videoLink))}" target="_blank" rel="noopener">🎬 Ver o vídeo da mão</a></p>`:""}${nomesMao(q.mao)}${q.mao?replayerHTML("m-"+q.id,q.mao,q.titulo):""}${q.texto?`<p class="muted" style="white-space:pre-line">${esc(q.texto)}</p>`:""}
     <div class="acts">${votoBtns("pergunta",q)}${btnLink(q.id)}</div>
     ${(()=>{const cs=S.respostas.filter(r=>r.perguntaId===q.id).sort((a,b)=>String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));const com=cs.filter(r=>r.tipo==="comentario"),vid=cs.length-com.length;
       return `<div class="stack" style="gap:10px"><b class="small">${com.length?com.length+" comentário"+(com.length>1?"s":""):"Nenhum comentário ainda"}${vid?` · ${vid} resposta${vid>1?"s":""} em vídeo no <a href="#forum">Fórum RPG</a>`:""}</b>${(solo?com:com.slice(-3)).map(comentHTML).join("")}${!solo&&com.length>3?`<a class="small" href="#mao-${esc(q.id)}">Ver todos os ${com.length} comentários</a>`:""}${comentForm(q)}</div>`;})()}</article>`;}
@@ -2703,19 +2706,21 @@ document.addEventListener("submit",async e=>{
         await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
       case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
         if(!file&&!safeUrl(d.url)){say("Escolha um arquivo ou cole um link que comece com https://");break;}
-        if(String(d.descricao||"").trim().length<20){say("Explique sobre o que é o vídeo (pelo menos 20 letras).");break;}
+        if(!String(d.titulo||"").trim())d.titulo=file?String(file.name).replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").slice(0,140):"Vídeo da comunidade";
         if(file&&file.size>VLIM){say(`Este arquivo tem mais de ${VLIM_MB} MB. Suba no YouTube (não listado) ou no Google Drive e cole o link.`);break;}
         let assetUrl="",assetId="";
         if(file){if(!S.assets){say("O envio de arquivo não está disponível para a sua conta. Cole um link.");break;}say("Enviando o vídeo… pode levar um pouco.");const r=await S.assets.upload(file);assetUrl=r.url;assetId=r.id;}
         const info={titulo:d.titulo,descricao:d.descricao,tipoConteudo:d.tipoConteudo,duracao:d.duracao,url:file?"":d.url,assetUrl,assetId,nome:d.nome,coachAnalise:d.quem==="coach"?"Sim: torneio do próprio coach, analisado por ele":""};
         S.pendingFile=null;
-        if(S.editor){S.prefill={...info,tipo:info.tipoConteudo};S.qdraft=[];S.painelTab="videos";location.hash="#painel";break;}
+        if(S.editor){const vid=newId();await S.db.doc("videos/"+vid).set({titulo:info.titulo,descricao:info.descricao||"",tipo:info.tipoConteudo||"Estudo",duracao:info.duracao||"",url:info.url||"",...(assetUrl?{assetUrl,assetId}:{}),perguntas:[],publicadoEm:new Date().toISOString()});live().reset();S.pendingFile=null;const fn=$("#ev-fname");if(fn)fn.textContent=VLIM_TXT;say(`Vídeo publicado! <a href="#video-${vid}">Ver agora</a>. Para pôr quiz depois, use o Painel.`);break;}
         await sendInbox("video",info);live().reset();const fn=$("#ev-fname");if(fn)fn.textContent=VLIM_TXT;S.evCoach=false;say("Vídeo enviado. Ele aparece no site depois que a equipe aprovar.");break;}
       case "comentario": { if(!podeQuiz()){say(`Comentar é para membros do plano Básico (R$ 20 por mês) ou Total. <a href="#conta">Ver planos</a>`);break;} const q=S.perguntas.find(x=>x.id===f.dataset.id);
         if(String(d.texto||"").trim().length<2){say("Escreva o seu comentário.");break;}
         if(S.editor){await S.db.doc("respostas/"+newId()).set({tipo:"comentario",perguntaId:f.dataset.id,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",texto:d.texto,preco:0,aprovadaEm:new Date().toISOString()});live().reset();say("Comentário publicado.");break;}
         await sendInbox("comentario",{texto:d.texto,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();say("Comentário enviado. Ele aparece depois que a equipe aprovar.");break;}
-      case "pergunta": { if(d.tipoPost!=="mao"&&!podeQuiz()){say(semPlanoForum);break;} S.fmao=false; const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null;
+      case "pergunta": { if(d.tipoPost!=="mao"&&!podeQuiz()){say(semPlanoForum);break;} S.fmao=false;
+        {const vf=d.videoArquivo;delete d.videoArquivo;if(vf&&vf.size){if(vf.size>VLIM){say(`O vídeo tem mais de ${VLIM_MB} MB. Cole um link do YouTube ou Drive.`);break;}if(!S.assets){say("Entre na sua conta para anexar vídeo.");break;}say("Enviando o vídeo…");try{d.videoArq=(await S.assets.upload(vf)).url;}catch(err){say("Não deu para enviar o vídeo. Tente de novo ou cole um link.");break;}}
+         const vl=safeUrl(d.videoLink);if(vl)d.videoLink=vl;else delete d.videoLink;} const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null;
         if(d.tipoPost==="mao"&&S.hand){const M=maoLimpa(S.hand);if(parseCards(M.players[M.hero].cards).length!==2){say("No replayer, coloque as suas duas cartas (ex.: Ah Kd).");break;}d.mao=M;
           d.texto=[d.modalidade&&"Modalidade: "+d.modalidade,d.torneio&&"Torneio: "+d.torneio,d.fase&&d.fase!=="Não se aplica"&&"Momento: "+d.fase,d.leitura&&"Leitura do vilão: "+d.leitura,d.duvida&&"Dúvida: "+d.duvida].filter(Boolean).join("\n");S.maoPronta=false;} }
         if(S.editor){const pid=newId();await S.db.doc("perguntas/"+pid).set({...d,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",criadaEm:new Date().toISOString()});live().reset();if(d.mao){S.hand=null;S.fmao=false;S.maoEnviada=pid;render();break;}say("Pergunta publicada.");break;}
