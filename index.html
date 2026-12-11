@@ -2709,7 +2709,7 @@ document.addEventListener("submit",async e=>{
         if(!String(d.titulo||"").trim())d.titulo=file?String(file.name).replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").slice(0,140):"Vídeo da comunidade";
         if(file&&file.size>VLIM){say(`Este arquivo tem mais de ${VLIM_MB} MB. Suba no YouTube (não listado) ou no Google Drive e cole o link.`);break;}
         let assetUrl="",assetId="";
-        if(file){if(!S.assets){say("O envio de arquivo não está disponível para a sua conta. Cole um link.");break;}say("Enviando o vídeo… pode levar um pouco.");const r=await S.assets.upload(file);assetUrl=r.url;assetId=r.id;}
+        if(file){if(!S.assets){say("O envio de arquivo não está disponível para a sua conta. Cole um link.");break;}say("Enviando o vídeo… pode levar um pouco.");try{const r=await S.assets.upload(file);assetUrl=r.url;assetId=r.id;}catch(err){say("Não deu para enviar o arquivo ("+esc(String(err?.message||err||"erro"))+"). Tente de novo ou cole um link do YouTube.");break;}}
         const info={titulo:d.titulo,descricao:d.descricao,tipoConteudo:d.tipoConteudo,duracao:d.duracao,url:file?"":d.url,assetUrl,assetId,nome:d.nome,coachAnalise:d.quem==="coach"?"Sim: torneio do próprio coach, analisado por ele":""};
         S.pendingFile=null;
         if(S.editor){const vid=newId();await S.db.doc("videos/"+vid).set({titulo:info.titulo,descricao:info.descricao||"",tipo:String(info.tipoConteudo||"").startsWith("Biblioteca: ")?info.tipoConteudo:/Review|Torneio|Mesa final/.test(info.tipoConteudo||"")?"Biblioteca: Torneio completo":"Biblioteca: Estudo",duracao:info.duracao||"",url:info.url||"",...(assetUrl?{assetUrl,assetId}:{}),perguntas:[],publicadoEm:new Date().toISOString()});live().reset();S.pendingFile=null;const fn=$("#ev-fname");if(fn)fn.textContent=VLIM_TXT;say(`Vídeo publicado na Biblioteca! <a href="#video-${vid}">Ver agora</a>. Para virar quiz depois, use o Painel.`);break;}
@@ -2719,7 +2719,7 @@ document.addEventListener("submit",async e=>{
         if(S.editor){await S.db.doc("respostas/"+newId()).set({tipo:"comentario",perguntaId:f.dataset.id,autor:S.uid,autorNome:S.membro?.nick||S.membro?.nome||"Equipe",texto:d.texto,preco:0,aprovadaEm:new Date().toISOString()});live().reset();say("Comentário publicado.");break;}
         await sendInbox("comentario",{texto:d.texto,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||"Jogador"});live().reset();say("Comentário enviado. Ele aparece depois que a equipe aprovar.");break;}
       case "pergunta": { if(d.tipoPost!=="mao"&&!podeQuiz()){say(semPlanoForum);break;} S.fmao=false;
-        {const vf=d.videoArquivo;delete d.videoArquivo;if(vf&&vf.size){if(vf.size>VLIM){say(`O vídeo tem mais de ${VLIM_MB} MB. Cole um link do YouTube ou Drive.`);break;}if(!S.assets){say("Entre na sua conta para anexar vídeo.");break;}say("Enviando o vídeo…");try{d.videoArq=(await S.assets.upload(vf)).url;}catch(err){say("Não deu para enviar o vídeo. Tente de novo ou cole um link.");break;}}
+        {const vf=f.querySelector("#fq-vid")?.files?.[0];delete d.videoArquivo;if(vf&&vf.size){if(vf.size>VLIM){say(`O vídeo tem mais de ${VLIM_MB} MB. Cole um link do YouTube ou Drive.`);break;}if(!S.assets){say("Entre na sua conta para anexar vídeo.");break;}say("Enviando o vídeo…");try{d.videoArq=(await S.assets.upload(vf)).url;}catch(err){say("Não deu para enviar o vídeo. Tente de novo ou cole um link.");break;}}
          const vl=safeUrl(d.videoLink);if(vl)d.videoLink=vl;else delete d.videoLink;} const vv=S.videos.find(x=>x.id===d.videoId);d.videoTitulo=vv?vv.titulo:"";if(!vv)d.videoId="";if(d.tipoPost==="correcao"&&!vv){say("Escolha o vídeo do spot que você quer corrigir.");break;} S.fprefill=null;
         if(d.tipoPost==="mao"&&S.hand){const M=maoLimpa(S.hand);if(parseCards(M.players[M.hero].cards).length!==2){say("No replayer, coloque as suas duas cartas (ex.: Ah Kd).");break;}d.mao=M;
           d.texto=[d.modalidade&&"Modalidade: "+d.modalidade,d.torneio&&"Torneio: "+d.torneio,d.fase&&d.fase!=="Não se aplica"&&"Momento: "+d.fase,d.leitura&&"Leitura do vilão: "+d.leitura,d.duvida&&"Dúvida: "+d.duvida].filter(Boolean).join("\n");S.maoPronta=false;} }
@@ -2760,7 +2760,7 @@ document.addEventListener("submit",async e=>{
         await S.db.doc("contas/"+uid).set({...c,lancamentos:[...(c.lancamentos||[]),{id:newId(),desc:d.desc,valor:v,data:new Date().toISOString(),status:"pendente"}]});await loadSaldos();say("");toast("Lançado no saldo");break;}
       case "adm-links": await S.db.doc("config/site").set({...S.config,...d});say("Links salvos.");break;
     }
-  }catch(err){say(err&&err.message==="login"?needLogin:"Não foi possível enviar agora. Tente de novo em instantes.");}
+  }catch(err){console.error(err);say(err&&err.message==="login"?needLogin:"Não foi possível enviar agora ("+esc(String(err?.message||err?.error||err||"erro"))+"). Tente de novo ou mande um print para a equipe.");}
   btn.disabled=false;
 });
 
