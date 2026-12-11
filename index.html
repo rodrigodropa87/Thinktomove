@@ -296,6 +296,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 <dialog id="ajuda" aria-labelledby="ajuda-t"><div class="in"><span class="eyebrow">Como funciona</span><h2 id="ajuda-t"></h2><p class="muted" id="ajuda-l" style="margin:0"></p><ol id="ajuda-p"></ol><div class="note small" id="ajuda-v" style="margin:0"></div><div class="acts"><button type="button" class="btn" id="ajuda-x">Entendi</button></div></div></dialog>
 <dialog id="rgdlg" aria-labelledby="rgdlg-t"><div class="in" id="rgdlg-in"></div></dialog>
 <div class="page">
+<div id="obras" style="background:linear-gradient(90deg,#3b0a5c,#1a0730);color:#fff;text-align:center;font:600 14px/1.35 Inter,system-ui,sans-serif;padding:8px 16px;border-bottom:1px solid rgba(176,38,255,.5)">🚧 Site em construção: algumas partes ainda estão sendo montadas.</div>
 <header><div class="nav">
   <a class="logo" href="#inicio"><svg class="mark" width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg><span>Thinkto<b>Move</b></span></a>
   <nav aria-label="Principal" id="mainnav">
@@ -2796,3 +2797,19 @@ render();boot().then(()=>{if(S.editor)loadInbox();});
 </script>
 <script src="/fb.js" defer></script>
 <script>document.addEventListener("click",e=>{const b=e.target.closest("[data-vspd]");if(!b)return;e.preventDefault();e.stopPropagation();const w=b.parentElement,v=w.previousElementSibling;if(v&&v.tagName==="VIDEO"){v.playbackRate=+b.dataset.vspd;w.querySelectorAll("[data-vspd]").forEach(x=>{x.classList.toggle("az",x===b);x.classList.toggle("ghost",x!==b)});}},true);</script>
+
+<div id="tmVid" style="position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:39;width:clamp(96px,24vw,150px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:2px solid #b026ff;box-shadow:0 0 24px rgba(176,38,255,.5);background:#000;cursor:pointer" title="Toque para ver com som">
+<video id="tmVidV" src="/media/thinktomove-intro.mp4" poster="/media/thinktomove-intro.jpg" muted autoplay loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+<button type="button" aria-label="Fechar vídeo" id="tmVidX" style="position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font:700 16px/28px sans-serif;cursor:pointer;padding:0">×</button>
+<span id="tmVidT" style="position:absolute;left:6px;bottom:5px;font:700 11px sans-serif;color:#fff;background:rgba(0,0,0,.55);border-radius:6px;padding:2px 6px">🔊 Toque</span></div>
+<script>(()=>{const b=document.getElementById("tmVid"),v=document.getElementById("tmVidV"),t=document.getElementById("tmVidT");let big=false;
+try{if(sessionStorage.getItem("tmVidOff")){b.remove();return}}catch(e){}
+const small=b.getAttribute("style");
+document.getElementById("tmVidX").onclick=e=>{e.stopPropagation();if(big){big=false;b.setAttribute("style",small);v.muted=true;v.controls=false;t.style.display="";return}b.remove();try{sessionStorage.setItem("tmVidOff","1")}catch(e){}};
+b.onclick=()=>{if(big)return;big=true;t.style.display="none";b.setAttribute("style",small+";left:50%;bottom:50%;transform:translate(-50%,50%);width:min(80vw,360px);z-index:60");v.muted=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{})};})();</script>
+
+<script>(()=>{const OCULTO=new Set(["team-quiz","ranking","coaches","forum","review","mente","creditos","leilao","aovivo","clubesapp","plataformas"]);
+const ed=()=>{const p=document.getElementById("nav-painel");return !!(p&&!p.hidden)};
+const esconde=()=>{if(ed())return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute("href").slice(1);if(OCULTO.has(h))a.style.display="none"});};
+const guarda=()=>{const h=(location.hash||"").slice(1);if(OCULTO.has(h)&&!ed())location.replace("#inicio");};
+window.addEventListener("hashchange",guarda);guarda();esconde();new MutationObserver(esconde).observe(document.body,{childList:true,subtree:true});})();</script>
