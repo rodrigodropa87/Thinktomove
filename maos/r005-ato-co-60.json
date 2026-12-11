@@ -1,0 +1,151 @@
+{
+ "id": "r005-ato-co-60",
+ "titulo": "River: segundo par contra a aposta do botão (60 bb)",
+ "nivel": "Fácil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 60 bb efetivos · ante 0,1 · pote de 3-bet · Nível fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 72,
+  "CO": 60,
+  "BTN": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "A♦",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♠",
+    "10♣",
+    "Q♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5.7
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 36.0
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 4♠ 10♣ Q♥ 9♦ 3♦. O botão deu 3-bet com os 12% melhores (pares 66+, A8s+, A9o+, KTs+, KQo+, QJs+) e agora aposta 125% do pote. Range dele aqui: top pair ou melhor e projetos de sequência abertos que erraram e ficaram sem par (44 combos de valor, 12 de blefes). Você tem segundo par. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: o preço pede 36%, e segundo par fica abaixo disso contra esse range",
+   10,
+   "Certo. Sua equidade contra esse range é 21% e você precisa de 36% (paga 36 bb para um pote final de 100,8 bb). A diferença é de 14,3 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: é melhor esperar um spot mais claro",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 21% e você precisa de 36% (paga 36 bb para um pote final de 100,8 bb)."
+  ],
+  [
+   "Pagar: o pote está grande, então qualquer par já vale o call",
+   1,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 21% e você precisa de 36% (paga 36 bb para um pote final de 100,8 bb)."
+  ],
+  [
+   "Pagar: depois de investir tanto, não dá para largar segundo par",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 21% e você precisa de 36% (paga 36 bb para um pote final de 100,8 bb)."
+  ],
+  [
+   "Pagar: segundo par ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 21% e você precisa de 36% (paga 36 bb para um pote final de 100,8 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 21% de equidade contra 36% necessários. Os blefes são 21% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. Mesmo com alguns blefes no range, o preço não compensa. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+}

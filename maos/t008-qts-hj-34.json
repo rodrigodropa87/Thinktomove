@@ -1,0 +1,136 @@
+{
+ "id": "t008-qts-hj-34",
+ "titulo": "Turn: projeto de flush e sequência aberta contra o check-raise all-in do big blind (34 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 34 bb efetivos · ante 0,1 · pote simples · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 34,
+  "HJ": 34,
+  "BB": 34
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "Q♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "5♥",
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 1.9
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 4.8
+  },
+  {
+   "p": "BB",
+   "a": "allin"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa K♦ 5♥ 6♣ J♥. O big blind pagou com as mãos entre os 5% e os 38% melhores (pares 33 a 66, AJs a A2s, AQo a A2o, K2s+, K6o+, Q6s+, Q8o+, J8s+, J9o+, T9s+) e agora dá check-raise all-in. Range dele aqui: dois pares ou melhor e projetos de flush ou de sequência aberta (26 combos de valor, 22 de projetos). Você tem projeto de flush e sequência aberta. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: contra 26 combos de valor e só 22 de projetos, projeto de flush e sequência aberta não tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 33% e você precisa de 36% (paga 25 bb para um pote final de 69,2 bb). A diferença é de 3 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: all-in assim quase sempre é mão forte",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 33% e você precisa de 36% (paga 25 bb para um pote final de 69,2 bb)."
+  ],
+  [
+   "Pagar: o pote está grande, então qualquer par já vale o call",
+   2,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 33% e você precisa de 36% (paga 25 bb para um pote final de 69,2 bb)."
+  ],
+  [
+   "Pagar: depois de investir tanto, não dá para largar projeto de flush e sequência aberta",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 33% e você precisa de 36% (paga 25 bb para um pote final de 69,2 bb)."
+  ],
+  [
+   "Pagar: projeto de flush e sequência aberta ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 33% e você precisa de 36% (paga 25 bb para um pote final de 69,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 33% de equidade contra 36% necessários. Os projetos são 46% do range dele. Contra só a parte de valor, sua equidade cairia para 30%. Mesmo com alguns projetos no range, o preço não compensa."
+}

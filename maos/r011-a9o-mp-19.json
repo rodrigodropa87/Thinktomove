@@ -1,0 +1,138 @@
+{
+ "id": "r011-a9o-mp-19",
+ "titulo": "River: segundo par contra a aposta do UTG+1 (19 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 19 bb efetivos · ante 0,1 · pote simples · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 24,
+  "MP": 19,
+  "UTG+1": 19
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "A♠",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.0
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "9♣",
+    "6♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 3.2
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 8.4
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 7♣ 9♣ 6♣ 2♥ 10♦. O UTG+1 abriu com os 15% melhores (pares 55+, A7s+, A8o+, KTs+, KJo+, QJs+) e agora aposta 66% do pote. Range dele aqui: overpair ou melhor e projetos de flush que erraram e ficaram sem par (57 combos de valor, 27 de blefes). Você tem segundo par. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra 57 combos de valor e 27 de blefes, segundo par tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 32% e você precisa de 28% (paga 8,4 bb para um pote final de 29,6 bb). A diferença é de 3,8 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: segundo par é boa demais para largar aqui",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 32% e você precisa de 28% (paga 8,4 bb para um pote final de 29,6 bb)."
+  ],
+  [
+   "Foldar: segundo par perde para quase tudo que paga ou aposta assim",
+   2,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 32% e você precisa de 28% (paga 8,4 bb para um pote final de 29,6 bb)."
+  ],
+  [
+   "Foldar e esperar uma mão melhor",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 32% e você precisa de 28% (paga 8,4 bb para um pote final de 29,6 bb)."
+  ],
+  [
+   "Foldar: ele nunca aposta aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 32% e você precisa de 28% (paga 8,4 bb para um pote final de 29,6 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 32% de equidade contra 28% necessários. Os blefes são 32% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os blefes no range dele, não a força absoluta da sua mão."
+}

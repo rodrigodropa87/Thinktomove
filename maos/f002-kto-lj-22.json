@@ -1,0 +1,117 @@
+{
+ "id": "f002-kto-lj-22",
+ "titulo": "Flop: projeto de flush contra o check-raise all-in do big blind (22 bb)",
+ "nivel": "Fácil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 22 bb efetivos · ante 0,1 · pote simples · Nível fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 22,
+  "LJ": 22,
+  "BB": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "K♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "2♣",
+    "8♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2.9
+  },
+  {
+   "p": "BB",
+   "a": "allin"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 7♣ 2♣ 8♣. O big blind pagou com as mãos entre os 5% e os 35% melhores (pares 33 a 66, AJs a A2s, AQo a A2o, K5s+, K7o+, Q6s+, Q8o+, J8s+, JTo+, T9s+) e agora dá check-raise all-in. Range dele aqui: top pair ou melhor e projetos de flush (50 combos de valor, 99 de projetos). Você tem projeto de flush. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra 50 combos de valor e 99 de projetos, projeto de flush tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 45% e você precisa de 37% (paga 16,8 bb para um pote final de 45,2 bb). A diferença é de 8,1 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: projeto de flush é boa demais para largar aqui",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 45% e você precisa de 37% (paga 16,8 bb para um pote final de 45,2 bb)."
+  ],
+  [
+   "Foldar: ele tem 50 combos de valor, e isso é demais para projeto de flush",
+   1,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 45% e você precisa de 37% (paga 16,8 bb para um pote final de 45,2 bb)."
+  ],
+  [
+   "Foldar e esperar uma mão melhor",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 45% e você precisa de 37% (paga 16,8 bb para um pote final de 45,2 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 45% e você precisa de 37% (paga 16,8 bb para um pote final de 45,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 45% de equidade contra 37% necessários. Os projetos são 66% do range dele. Contra só a parte de valor, sua equidade cairia para 38%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão."
+}

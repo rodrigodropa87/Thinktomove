@@ -1,0 +1,130 @@
+{
+ "id": "r012-66-sb-50",
+ "titulo": "River: par de 6 abaixo da mesa contra a aposta do big blind (50 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 6 · 50 bb efetivos · ante 0,1 · pote simples · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 55,
+  "SB": 50,
+  "BB": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "6♥",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♦",
+    "7♣",
+    "10♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.7
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 9.8
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 3♦ 7♣ 10♥ 4♦ 9♥. O big blind pagou com as mãos entre os 5% e os 55% melhores (pares 22 a 66, AJs a A2s, AQo a A2o, K2s+, K2o+, Q2s+, Q3o+, J4s+, J7o+, T6s+, T7o+, 97s+) e agora aposta 75% do pote. Range dele aqui: dois pares ou melhor e projetos de sequência abertos que erraram e ficaram sem par (42 combos de valor, 16 de blefes). Você tem par de 6 abaixo da mesa. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: o preço pede 30,1%, e par de 6 abaixo da mesa fica abaixo disso contra esse range",
+   10,
+   "Certo. Sua equidade contra esse range é 27,6% e você precisa de 30,1% (paga 9,8 bb para um pote final de 32,6 bb). A diferença é de 2,5 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: é melhor esperar um spot mais claro",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 27,6% e você precisa de 30,1% (paga 9,8 bb para um pote final de 32,6 bb)."
+  ],
+  [
+   "Pagar: o range dele tem 16 combos de blefes, então par de 6 abaixo da mesa está na frente muitas vezes",
+   3,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 27,6% e você precisa de 30,1% (paga 9,8 bb para um pote final de 32,6 bb)."
+  ],
+  [
+   "Pagar: quem aposta assim está sempre blefando",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 27,6% e você precisa de 30,1% (paga 9,8 bb para um pote final de 32,6 bb)."
+  ],
+  [
+   "Pagar: par de 6 abaixo da mesa ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 27,6% e você precisa de 30,1% (paga 9,8 bb para um pote final de 32,6 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 27,6% de equidade contra 30,1% necessários. Os blefes são 28% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. É um spot no limite: se ele tiver um pouco mais blefes do que isso, a decisão muda."
+}

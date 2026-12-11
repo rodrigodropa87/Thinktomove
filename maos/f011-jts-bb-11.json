@@ -1,0 +1,113 @@
+{
+ "id": "f011-jts-bb-11",
+ "titulo": "Flop: projeto de sequência aberta contra o raise all-in do LJ (11 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 11 bb efetivos · ante 0,1 · pote simples · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 11,
+  "BB": 11,
+  "LJ": 11
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "J♣",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.0
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "9♠",
+    "8♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "LJ",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 5♠ 9♠ 8♥. O LJ abriu com os 20% melhores (pares 55+, A4s+, A7o+, K9s+, K9o+, QTs+, QJo+) e agora aumenta all-in. Range dele aqui: overpair ou melhor e projetos de flush (33 combos de valor, 13 de projetos). Você tem projeto de sequência aberta. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: contra 33 combos de valor e só 13 de projetos, projeto de sequência aberta não tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 28,7% e você precisa de 30,6% (paga 7,1 bb para um pote final de 23,2 bb). A diferença é de 1,9 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: all-in assim quase sempre é mão forte",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 28,7% e você precisa de 30,6% (paga 7,1 bb para um pote final de 23,2 bb)."
+  ],
+  [
+   "Pagar: o range dele tem 13 combos de projetos, então projeto de sequência aberta está na frente muitas vezes",
+   3,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 28,7% e você precisa de 30,6% (paga 7,1 bb para um pote final de 23,2 bb)."
+  ],
+  [
+   "Pagar: quem vai all-in assim está sempre blefando",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 28,7% e você precisa de 30,6% (paga 7,1 bb para um pote final de 23,2 bb)."
+  ],
+  [
+   "Pagar: projeto de sequência aberta ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 28,7% e você precisa de 30,6% (paga 7,1 bb para um pote final de 23,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 28,7% de equidade contra 30,6% necessários. Os projetos são 28% do range dele. Contra só a parte de valor, sua equidade cairia para 30%. É um spot no limite: se ele tiver um pouco mais projetos do que isso, a decisão muda."
+}

@@ -1,0 +1,118 @@
+{
+ "id": "f010-ajo-bb-30",
+ "titulo": "Flop: top pair com kicker A contra o raise all-in do LJ (30 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 30 bb efetivos · ante 0,1 · pote de 3-bet · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 35,
+  "BB": 30,
+  "LJ": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♦",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 8.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "J♣",
+    "10♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 6.1
+  },
+  {
+   "p": "LJ",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 9♥ J♣ 10♣. O LJ abriu e pagou o 3-bet com as mãos entre os 3% e os 20% melhores (pares 55 a 77, A4s+, A7o+, K9s+, K9o+, QTs+, QJo+) e agora aumenta all-in. Range dele aqui: dois pares ou melhor e projetos de flush (16 combos de valor, 9 de projetos). Você tem top pair com kicker A. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: contra 16 combos de valor e só 9 de projetos, top pair com kicker A não tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 21% e você precisa de 25% (paga 15,3 bb para um pote final de 61,2 bb). A diferença é de 4 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: all-in assim quase sempre é mão forte",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 21% e você precisa de 25% (paga 15,3 bb para um pote final de 61,2 bb)."
+  ],
+  [
+   "Pagar: o pote está grande, então qualquer par já vale o call",
+   2,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 21% e você precisa de 25% (paga 15,3 bb para um pote final de 61,2 bb)."
+  ],
+  [
+   "Pagar: depois de investir tanto, não dá para largar top pair com kicker A",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 21% e você precisa de 25% (paga 15,3 bb para um pote final de 61,2 bb)."
+  ],
+  [
+   "Pagar: top pair com kicker A ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 21% e você precisa de 25% (paga 15,3 bb para um pote final de 61,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 21% de equidade contra 25% necessários. Os projetos são 36% do range dele. Contra só a parte de valor, sua equidade cairia para 4%. Mesmo com alguns projetos no range, o preço não compensa. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+}

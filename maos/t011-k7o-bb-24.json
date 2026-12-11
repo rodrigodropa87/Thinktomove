@@ -1,0 +1,132 @@
+{
+ "id": "t011-k7o-bb-24",
+ "titulo": "Turn: top pair com kicker 7 contra o raise all-in do LJ (24 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 24 bb efetivos · ante 0,1 · pote simples · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 36,
+  "BB": 24,
+  "LJ": 24
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♠",
+  "7♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "5♦",
+    "K♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2.9
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5.8
+  },
+  {
+   "p": "LJ",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 9♥ 5♦ K♣ 8♣. O LJ abriu com os 20% melhores (pares 55+, A4s+, A7o+, K9s+, K9o+, QTs+, QJo+) e agora aumenta all-in. Range dele aqui: dois pares ou melhor e projetos de flush ou de sequência aberta (16 combos de valor, 9 de projetos). Você tem top pair com kicker 7. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra 16 combos de valor e 9 de projetos, top pair com kicker 7 tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 32% e você precisa de 26% (paga 13 bb para um pote final de 49,2 bb). A diferença é de 5,8 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: ele pode estar blefando",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 32% e você precisa de 26% (paga 13 bb para um pote final de 49,2 bb)."
+  ],
+  [
+   "Foldar: ele tem 16 combos de valor, e isso é demais para top pair com kicker 7",
+   2,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 32% e você precisa de 26% (paga 13 bb para um pote final de 49,2 bb)."
+  ],
+  [
+   "Foldar e esperar uma mão melhor",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 32% e você precisa de 26% (paga 13 bb para um pote final de 49,2 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 32% e você precisa de 26% (paga 13 bb para um pote final de 49,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 32% de equidade contra 26% necessários. Os projetos são 36% do range dele. Contra só a parte de valor, sua equidade cairia para 9%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão."
+}

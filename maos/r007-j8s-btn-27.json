@@ -1,0 +1,134 @@
+{
+ "id": "r007-j8s-btn-27",
+ "titulo": "River: segundo par contra o all-in do big blind (27 bb)",
+ "nivel": "Fácil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 6 · 27 bb efetivos · ante 0,1 · pote simples · Nível fácil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 39,
+  "BTN": 27,
+  "BB": 27
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "J♣",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♦",
+    "A♣",
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5.6
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 6♦ A♣ 2♣ 9♥ J♦. O big blind pagou com as mãos entre os 5% e os 50% melhores (pares 22 a 66, AJs a A2s, AQo a A2o, K2s+, K2o+, Q3s+, Q6o+, J5s+, J7o+, T7s+, T8o+, 98s+) e agora vai all-in. Range dele aqui: dois pares ou melhor e projetos de flush ou de sequência que erraram e ficaram sem par (47 combos de valor, 12 de blefes). Você tem segundo par. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: o preço pede 30%, e segundo par fica abaixo disso contra esse range",
+   10,
+   "Certo. Sua equidade contra esse range é 20% e você precisa de 30% (paga 16,3 bb para um pote final de 54,9 bb). A diferença é de 9,4 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: perder esse pote deixaria você curto demais",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 20% e você precisa de 30% (paga 16,3 bb para um pote final de 54,9 bb)."
+  ],
+  [
+   "Pagar: o pote está grande, então qualquer par já vale o call",
+   1,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 20% e você precisa de 30% (paga 16,3 bb para um pote final de 54,9 bb)."
+  ],
+  [
+   "Pagar: quem vai all-in assim está sempre blefando",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 20% e você precisa de 30% (paga 16,3 bb para um pote final de 54,9 bb)."
+  ],
+  [
+   "Pagar: segundo par ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 20% e você precisa de 30% (paga 16,3 bb para um pote final de 54,9 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 20% de equidade contra 30% necessários. Os blefes são 20% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. Mesmo com alguns blefes no range, o preço não compensa."
+}

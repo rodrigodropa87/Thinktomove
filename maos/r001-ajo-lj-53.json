@@ -1,0 +1,150 @@
+{
+ "id": "r001-ajo-lj-53",
+ "titulo": "River: top pair com kicker A contra o all-in do HJ (53 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 53 bb efetivos · ante 0,1 · pote de 3-bet · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 65,
+  "LJ": 53,
+  "HJ": 53
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "A♦",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♥",
+    "J♣",
+    "3♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 11.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "allin"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 8♥ J♣ 3♠ 4♥ 9♠. O HJ deu 3-bet com os 8% melhores (pares 77+, A9s+, AJo+, KQs+) e agora vai all-in. Range dele aqui: dois pares ou melhor e projetos de flush ou de sequência que erraram e ficaram sem par (7 combos de valor, 4 de blefes). Você tem top pair com kicker A. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: o preço pede só 31%, e top pair com kicker A passa disso contra esse range",
+   10,
+   "Certo. Sua equidade contra esse range é 36% e você precisa de 31% (paga 33,9 bb para um pote final de T8,2 bb). A diferença é de 5 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: top pair com kicker A é boa demais para largar aqui",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 36% e você precisa de 31% (paga 33,9 bb para um pote final de T8,2 bb)."
+  ],
+  [
+   "Foldar: ele tem 7 combos de valor, e isso é demais para top pair com kicker A",
+   2,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 36% e você precisa de 31% (paga 33,9 bb para um pote final de T8,2 bb)."
+  ],
+  [
+   "Foldar: com top pair com kicker A, nunca vale arriscar tanto",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 36% e você precisa de 31% (paga 33,9 bb para um pote final de T8,2 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 36% e você precisa de 31% (paga 33,9 bb para um pote final de T8,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 36% de equidade contra 31% necessários. Os blefes são 36% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os blefes no range dele, não a força absoluta da sua mão. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+}

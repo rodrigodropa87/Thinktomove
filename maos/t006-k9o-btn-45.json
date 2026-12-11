@@ -1,0 +1,137 @@
+{
+ "id": "t006-k9o-btn-45",
+ "titulo": "Turn: top pair com kicker 9 contra o check-raise all-in do small blind (45 bb)",
+ "nivel": "Fácil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 45 bb efetivos · ante 0,1 · pote de 3-bet · Nível fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 57,
+  "BTN": 45,
+  "SB": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "K♠",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 9.5
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "K♥",
+    "3♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 10.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 21.0
+  },
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 6♠ K♥ 3♦ 10♣. O small blind deu 3-bet com os 12% melhores (pares 66+, A8s+, A9o+, KTs+, KQo+, QJs+) e agora dá check-raise all-in. Range dele aqui: dois pares ou melhor e projetos de sequência abertos (8 combos de valor, 4 de projetos). Você tem top pair com kicker 9. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: o preço pede só 4%, e top pair com kicker 9 passa disso contra esse range",
+   10,
+   "Certo. Sua equidade contra esse range é 28% e você precisa de 4% (paga 3,9 bb para um pote final de 91,7 bb). A diferença é de 23,8 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: top pair com kicker 9 é boa demais para largar aqui",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 28% e você precisa de 4% (paga 3,9 bb para um pote final de 91,7 bb)."
+  ],
+  [
+   "Foldar: top pair com kicker 9 perde para quase tudo que paga ou aposta assim",
+   1,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 28% e você precisa de 4% (paga 3,9 bb para um pote final de 91,7 bb)."
+  ],
+  [
+   "Foldar e esperar uma mão melhor",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 28% e você precisa de 4% (paga 3,9 bb para um pote final de 91,7 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 28% e você precisa de 4% (paga 3,9 bb para um pote final de 91,7 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 28% de equidade contra 4% necessários. Os projetos são 33% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+}

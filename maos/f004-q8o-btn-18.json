@@ -1,0 +1,117 @@
+{
+ "id": "f004-q8o-btn-18",
+ "titulo": "Flop: top pair com kicker 8 contra o check-raise all-in do big blind (18 bb)",
+ "nivel": "Fácil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 18 bb efetivos · ante 0,1 · pote simples · Nível fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 23,
+  "BTN": 18,
+  "BB": 18
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "Q♣",
+  "8♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.0
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "Q♥",
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.7
+  },
+  {
+   "p": "BB",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 10♦ Q♥ 6♣. O big blind pagou com as mãos entre os 5% e os 50% melhores (pares 22 a 66, AJs a A2s, AQo a A2o, K2s+, K2o+, Q3s+, Q6o+, J5s+, J7o+, T7s+, T8o+, 98s+) e agora dá check-raise all-in. Range dele aqui: dois pares ou melhor e projetos de sequência abertos (15 combos de valor, 35 de projetos). Você tem top pair com kicker 8. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra 15 combos de valor e 35 de projetos, top pair com kicker 8 tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 49% e você precisa de 35% (paga 13,2 bb para um pote final de 37,2 bb). A diferença é de 13,5 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: já tem muita ficha no pote para desistir agora",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 49% e você precisa de 35% (paga 13,2 bb para um pote final de 37,2 bb)."
+  ],
+  [
+   "Foldar: top pair com kicker 8 perde para quase tudo que paga ou aposta assim",
+   1,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 49% e você precisa de 35% (paga 13,2 bb para um pote final de 37,2 bb)."
+  ],
+  [
+   "Foldar e esperar uma mão melhor",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 49% e você precisa de 35% (paga 13,2 bb para um pote final de 37,2 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 49% e você precisa de 35% (paga 13,2 bb para um pote final de 37,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 49% de equidade contra 35% necessários. Os projetos são 70% do range dele. Contra só a parte de valor, sua equidade cairia para 13%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão."
+}

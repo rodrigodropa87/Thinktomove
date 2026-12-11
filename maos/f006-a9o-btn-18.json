@@ -1,0 +1,117 @@
+{
+ "id": "f006-a9o-btn-18",
+ "titulo": "Flop: segundo par contra o check-raise all-in do cutoff (18 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 18 bb efetivos · ante 0,1 · pote simples · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 18,
+  "BTN": 18,
+  "CO": 18
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.0
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "9♣",
+    "4♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3.2
+  },
+  {
+   "p": "CO",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 10♦ 9♣ 4♠. O cutoff abriu com os 29% melhores (pares 44+, A2s+, A3o+, K5s+, K8o+, Q8s+, QTo+, JTs+, JTo+) e agora dá check-raise all-in. Range dele aqui: dois pares ou melhor e projetos de flush ou de sequência aberta (7 combos de valor, 16 de projetos). Você tem segundo par. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra 7 combos de valor e 16 de projetos, segundo par tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 34,8% e você precisa de 33,2% (paga 12,7 bb para um pote final de 38,2 bb). A diferença é de 1,6 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: já tem muita ficha no pote para desistir agora",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 34,8% e você precisa de 33,2% (paga 12,7 bb para um pote final de 38,2 bb)."
+  ],
+  [
+   "Foldar: segundo par perde para quase tudo que paga ou aposta assim",
+   3,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 34,8% e você precisa de 33,2% (paga 12,7 bb para um pote final de 38,2 bb)."
+  ],
+  [
+   "Foldar: com segundo par, nunca vale arriscar tanto",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 34,8% e você precisa de 33,2% (paga 12,7 bb para um pote final de 38,2 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 34,8% e você precisa de 33,2% (paga 12,7 bb para um pote final de 38,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 34,8% de equidade contra 33,2% necessários. Os projetos são 70% do range dele. Contra só a parte de valor, sua equidade cairia para 1%. É um spot no limite: se ele tiver um pouco menos projetos do que isso, a decisão muda."
+}

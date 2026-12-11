@@ -1,0 +1,130 @@
+{
+ "id": "r010-a5s-btn-38",
+ "titulo": "River: top pair com kicker 5 contra o all-in do small blind (38 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 6 · 38 bb efetivos · ante 0,1 · pote de 3-bet · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 38,
+  "BTN": 38,
+  "SB": 38
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "5♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 9.5
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♥",
+    "9♠",
+    "A♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 13.6
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 8♥ 9♠ A♠ 2♠ 4♦. O small blind deu 3-bet com os 12% melhores (pares 66+, A8s+, A9o+, KTs+, KQo+, QJs+) e agora vai all-in. Range dele aqui: dois pares ou melhor e projetos de flush que erraram e ficaram sem par (18 combos de valor, 6 de blefes). Você tem top pair com kicker 5. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra 18 combos de valor e 6 de blefes, top pair com kicker 5 tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 25% e você precisa de 19% (paga 14,8 bb para um pote final de 77,4 bb). A diferença é de 5,9 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: top pair com kicker 5 é boa demais para largar aqui",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 25% e você precisa de 19% (paga 14,8 bb para um pote final de 77,4 bb)."
+  ],
+  [
+   "Foldar: ele tem 18 combos de valor, e isso é demais para top pair com kicker 5",
+   2,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 25% e você precisa de 19% (paga 14,8 bb para um pote final de 77,4 bb)."
+  ],
+  [
+   "Foldar: com top pair com kicker 5, nunca vale arriscar tanto",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 25% e você precisa de 19% (paga 14,8 bb para um pote final de 77,4 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 25% e você precisa de 19% (paga 14,8 bb para um pote final de 77,4 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 25% de equidade contra 19% necessários. Os blefes são 25% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os blefes no range dele, não a força absoluta da sua mão. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+}

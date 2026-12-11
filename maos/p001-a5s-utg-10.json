@@ -1,0 +1,58 @@
+{
+ "id": "p001-a5s-utg-10",
+ "titulo": "A5s com 10 bb no UTG: all-in ou fold?",
+ "nivel": "Fácil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 10 bb · ante 0,1 · ChipEV · Nível fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 25,
+  "UTG": 10
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG",
+ "cartas": [
+  "A♠",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos foldaram até você, no UTG, com 10 bb. Faixas de call contra o seu all-in: quem está entre você e os blinds paga com 4% (pares 77+, AQs+); o small blind com 6% (pares 77+, ATs+, AKo+, KQs+); o big blind com 9% (pares 66+, A9s+, AJo+, KTs+). All-in ou fold?",
+ "opcoes": [
+  [
+   "All-in: o pote que você rouba compensa as vezes em que pagam e A5s está atrás",
+   10,
+   "Certo. Todos foldam 67% das vezes e você leva 2,4 bb. Quando pagam, sua equidade média é 33% e você precisaria de 23%. EV do all-in: +0,70 bb (o fold vale 0)."
+  ],
+  [
+   "All-in: A5s é boa demais para foldar",
+   4,
+   "A ação está certa (ir all-in), mas o motivo é fraco: quem decide é o fold equity e a equidade quando pagam. Todos foldam 67% das vezes e você leva 2,4 bb. Quando pagam, sua equidade média é 33% e você precisaria de 23%. EV do all-in: +0,70 bb (o fold vale 0)."
+  ],
+  [
+   "Foldar: quem paga tem range melhor que A5s, então o shove perde",
+   1,
+   "Parece técnico, mas a conta manda ir all-in. Todos foldam 67% das vezes e você leva 2,4 bb. Quando pagam, sua equidade média é 33% e você precisaria de 23%. EV do all-in: +0,70 bb (o fold vale 0)."
+  ],
+  [
+   "Foldar e esperar uma posição melhor",
+   0,
+   "Esse raciocínio não usa as faixas nem o pote. O certo é ir all-in. Todos foldam 67% das vezes e você leva 2,4 bb. Quando pagam, sua equidade média é 33% e você precisaria de 23%. EV do all-in: +0,70 bb (o fold vale 0)."
+  ],
+  [
+   "Foldar: ninguém folda para um all-in de 10 bb",
+   0,
+   "Não é isso que decide. O certo é ir all-in. Todos foldam 67% das vezes e você leva 2,4 bb. Quando pagam, sua equidade média é 33% e você precisaria de 23%. EV do all-in: +0,70 bb (o fold vale 0)."
+  ]
+ ],
+ "comentario": "EV do all-in: +0,70 bb. A conta considera só o primeiro jogador que paga (overcalls são raros com essas faixas)."
+}

@@ -1,0 +1,127 @@
+{
+ "id": "t007-a9o-lj-16",
+ "titulo": "Turn: top pair com kicker 9 contra o all-in do cutoff (16 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 16 bb efetivos · ante 0,1 · pote simples · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 16,
+  "LJ": 16,
+  "CO": 16
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "A♠",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.0
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "A♣",
+    "10♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2.1
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "allin"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 6♠ A♣ 10♦ 8♥. O cutoff pagou com as mãos entre os 4% e os 16% melhores (pares 55 a 66, AJs a A7s, A8o+, K9s+, KTo+, QTs+) e agora vai all-in. Range dele aqui: top pair ou melhor e projetos de sequência abertos (43 combos de valor, 4 de projetos). Você tem top pair com kicker 9. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: somando valor e projetos, top pair com kicker 9 ganha menos vezes do que o preço exige",
+   10,
+   "Certo. Sua equidade contra esse range é 29% e você precisa de 35% (paga 11,8 bb para um pote final de 34,2 bb). A diferença é de 5,9 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: é melhor esperar um spot mais claro",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 29% e você precisa de 35% (paga 11,8 bb para um pote final de 34,2 bb)."
+  ],
+  [
+   "Pagar: o range dele tem 4 combos de projetos, então top pair com kicker 9 está na frente muitas vezes",
+   2,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 29% e você precisa de 35% (paga 11,8 bb para um pote final de 34,2 bb)."
+  ],
+  [
+   "Pagar: depois de investir tanto, não dá para largar top pair com kicker 9",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 29% e você precisa de 35% (paga 11,8 bb para um pote final de 34,2 bb)."
+  ],
+  [
+   "Pagar: top pair com kicker 9 ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 29% e você precisa de 35% (paga 11,8 bb para um pote final de 34,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 29% de equidade contra 35% necessários. Os projetos são 9% do range dele. Contra só a parte de valor, sua equidade cairia para 23%. Mesmo com alguns projetos no range, o preço não compensa."
+}

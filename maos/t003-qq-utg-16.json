@@ -1,0 +1,128 @@
+{
+ "id": "t003-qq-utg-16",
+ "titulo": "Turn: par de Q abaixo da mesa contra o raise all-in do UTG+1 (16 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 16 bb efetivos · ante 0,1 · pote simples · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 21,
+  "UTG": 16,
+  "UTG+1": 16
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG",
+ "cartas": [
+  "Q♠",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.0
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♦",
+    "3♠",
+    "10♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 2.1
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 5.3
+  },
+  {
+   "p": "UTG+1",
+   "a": "allin"
+  },
+  {
+   "p": "UTG",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 4♦ 3♠ 10♥ A♦. O UTG+1 pagou com as mãos entre os 4% e os 13% melhores (pares 55 a 66, AJs a A8s, A9o+, KTs+, KJo+, QJs+) e agora aumenta all-in. Range dele aqui: dois pares ou melhor e projetos de flush (9 combos de valor, 4 de projetos). Você tem par de Q abaixo da mesa. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: contra 9 combos de valor e 4 de projetos, par de Q abaixo da mesa tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 24% e você precisa de 19% (paga 6,5 bb para um pote final de 34,2 bb). A diferença é de 5,5 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: par de Q abaixo da mesa é boa demais para largar aqui",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 24% e você precisa de 19% (paga 6,5 bb para um pote final de 34,2 bb)."
+  ],
+  [
+   "Foldar: par de Q abaixo da mesa perde para quase tudo que paga ou aposta assim",
+   2,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 24% e você precisa de 19% (paga 6,5 bb para um pote final de 34,2 bb)."
+  ],
+  [
+   "Foldar e esperar uma mão melhor",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 24% e você precisa de 19% (paga 6,5 bb para um pote final de 34,2 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 24% e você precisa de 19% (paga 6,5 bb para um pote final de 34,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 24% de equidade contra 19% necessários. Os projetos são 31% do range dele. Contra só a parte de valor, sua equidade cairia para 5%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão."
+}

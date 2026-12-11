@@ -1,0 +1,132 @@
+{
+ "id": "t009-tt-co-33",
+ "titulo": "Turn: par de 10 abaixo da mesa contra o all-in do LJ (33 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 33 bb efetivos · ante 0,1 · pote de 3-bet · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 33,
+  "CO": 33,
+  "LJ": 33
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "10♥",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 6.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "7♦",
+    "4♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 7.7
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "allin"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 5♠ 7♦ 4♦ K♦. O LJ abriu e pagou o 3-bet com as mãos entre os 3% e os 20% melhores (pares 55 a 77, A4s+, A7o+, K9s+, K9o+, QTs+, QJo+) e agora vai all-in. Range dele aqui: top pair ou melhor e projetos de flush ou de sequência aberta (69 combos de valor, 46 de projetos). Você tem par de 10 abaixo da mesa. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: os 46 combos de projetos no range dele bastam para par de 10 abaixo da mesa pagar esse preço",
+   10,
+   "Certo. Sua equidade contra esse range é 29,9% e você precisa de 27,4% (paga 18,7 bb para um pote final de 68,2 bb). A diferença é de 2,5 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: ele pode estar blefando",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 29,9% e você precisa de 27,4% (paga 18,7 bb para um pote final de 68,2 bb)."
+  ],
+  [
+   "Foldar: ele tem 69 combos de valor, e isso é demais para par de 10 abaixo da mesa",
+   3,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 29,9% e você precisa de 27,4% (paga 18,7 bb para um pote final de 68,2 bb)."
+  ],
+  [
+   "Foldar e esperar uma mão melhor",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 29,9% e você precisa de 27,4% (paga 18,7 bb para um pote final de 68,2 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 29,9% e você precisa de 27,4% (paga 18,7 bb para um pote final de 68,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 29,9% de equidade contra 27,4% necessários. Os projetos são 40% do range dele. Contra só a parte de valor, sua equidade cairia para 3%. É um spot no limite: se ele tiver um pouco menos projetos do que isso, a decisão muda. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+}

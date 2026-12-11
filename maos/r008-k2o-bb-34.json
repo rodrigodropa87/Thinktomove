@@ -1,0 +1,134 @@
+{
+ "id": "r008-k2o-bb-34",
+ "titulo": "River: top pair com kicker 2 contra a aposta do botão (34 bb)",
+ "nivel": "Fácil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 6 · 34 bb efetivos · ante 0,1 · pote simples · Nível fácil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 34,
+  "BB": 34,
+  "BTN": 34
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♠",
+  "2♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "K♦",
+    "5♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 9.1
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 7♥ K♦ 5♦ 9♥ 6♦. O botão abriu com os 42% melhores (pares 33+, A2s+, A2o+, K2s+, K4o+, Q4s+, Q7o+, J8s+, J9o+, T8s+, T9o+) e agora aposta 100% do pote. Range dele aqui: dois pares ou melhor e projetos de flush que erraram e ficaram sem par (T6 combos de valor, 10 de blefes). Você tem top pair com kicker 2. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: somando valor e blefes, top pair com kicker 2 ganha menos vezes do que o preço exige",
+   10,
+   "Certo. Sua equidade contra esse range é 9% e você precisa de 33% (paga 9,1 bb para um pote final de 27,3 bb). A diferença é de 24,7 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: aposta grande assim quase sempre é mão forte",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 9% e você precisa de 33% (paga 9,1 bb para um pote final de 27,3 bb)."
+  ],
+  [
+   "Pagar: o pote está grande, então qualquer par já vale o call",
+   1,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 9% e você precisa de 33% (paga 9,1 bb para um pote final de 27,3 bb)."
+  ],
+  [
+   "Pagar: depois de investir tanto, não dá para largar top pair com kicker 2",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 9% e você precisa de 33% (paga 9,1 bb para um pote final de 27,3 bb)."
+  ],
+  [
+   "Pagar: top pair com kicker 2 ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 9% e você precisa de 33% (paga 9,1 bb para um pote final de 27,3 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 9% de equidade contra 33% necessários. Os blefes são 9% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. Mesmo com alguns blefes no range, o preço não compensa."
+}

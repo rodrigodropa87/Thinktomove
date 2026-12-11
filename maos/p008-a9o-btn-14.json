@@ -1,0 +1,83 @@
+{
+ "id": "p008-a9o-btn-14",
+ "titulo": "A9o no botão contra o all-in do cutoff (14 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 14 bb · ante 0,1 · ChipEV · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 18,
+  "BTN": 14,
+  "CO": 14
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O cutoff vai all-in com 14 bb e cerca de 22% das mãos (pares 55+, A4s+, A6o+, K7s+, K9o+, Q9s+, QJo+). Você está no botão com A9o; considere que os blinds foldam depois. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: o preço pede só 46%, e A9o passa disso contra esse range",
+   10,
+   "Certo. Sua equidade contra esse range é 48,2% e você precisa de 46% (paga 13,9 bb para um pote final de 30,2 bb). A diferença é de 2,2 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: já tem muita ficha no pote para desistir agora",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 48,2% e você precisa de 46% (paga 13,9 bb para um pote final de 30,2 bb)."
+  ],
+  [
+   "Foldar: o range dele é forte demais para A9o",
+   3,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 48,2% e você precisa de 46% (paga 13,9 bb para um pote final de 30,2 bb)."
+  ],
+  [
+   "Foldar e esperar uma mão melhor",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 48,2% e você precisa de 46% (paga 13,9 bb para um pote final de 30,2 bb)."
+  ],
+  [
+   "Foldar: ele só vai all-in com mão forte",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 48,2% e você precisa de 46% (paga 13,9 bb para um pote final de 30,2 bb)."
+  ]
+ ],
+ "comentario": "Equidade de 48,2% contra 46% necessários (Monte Carlo, 40 mil simulações). Em ChipEV; perto da premiação (ICM) o call precisa de mais equidade."
+}

@@ -1,0 +1,146 @@
+{
+ "id": "r002-k8o-bb-47",
+ "titulo": "River: par baixo contra a aposta do cutoff (47 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 47 bb efetivos · ante 0,1 · pote simples · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 52,
+  "BB": 47,
+  "CO": 47
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♦",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "8♦",
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 16.0
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 9♥ 8♦ 2♠ 3♥ 10♦. O cutoff abriu com os 29% melhores (pares 44+, A2s+, A3o+, K5s+, K8o+, Q8s+, QTo+, JTs+, JTo+) e agora aposta 125% do pote. Range dele aqui: dois pares ou melhor e projetos de flush ou de sequência que erraram e ficaram sem par (23 combos de valor, 12 de blefes). Você tem par baixo. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: contra 23 combos de valor e só 12 de blefes, par baixo não tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 34,3% e você precisa de 35,7% (paga 16 bb para um pote final de 44,8 bb). A diferença é de 1,4 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: perder esse pote deixaria você curto demais",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 34,3% e você precisa de 35,7% (paga 16 bb para um pote final de 44,8 bb)."
+  ],
+  [
+   "Pagar: o range dele tem 12 combos de blefes, então par baixo está na frente muitas vezes",
+   3,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 34,3% e você precisa de 35,7% (paga 16 bb para um pote final de 44,8 bb)."
+  ],
+  [
+   "Pagar: depois de investir tanto, não dá para largar par baixo",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 34,3% e você precisa de 35,7% (paga 16 bb para um pote final de 44,8 bb)."
+  ],
+  [
+   "Pagar: par baixo ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 34,3% e você precisa de 35,7% (paga 16 bb para um pote final de 44,8 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 34,3% de equidade contra 35,7% necessários. Os blefes são 34% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. É um spot no limite: se ele tiver um pouco mais blefes do que isso, a decisão muda."
+}

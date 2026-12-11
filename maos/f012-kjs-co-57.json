@@ -1,0 +1,122 @@
+{
+ "id": "f012-kjs-co-57",
+ "titulo": "Flop: projeto de sequência aberta contra o check-raise all-in do HJ (57 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 9 · 57 bb efetivos · ante 0,1 · pote de 3-bet · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 69,
+  "CO": 57,
+  "HJ": 57
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "K♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♠",
+    "7♣",
+    "Q♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 5.7
+  },
+  {
+   "p": "HJ",
+   "a": "allin"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 10♠ 7♣ Q♥. O HJ abriu e pagou o 3-bet com as mãos entre os 3% e os 20% melhores (pares 55 a 77, A4s+, A7o+, K9s+, K9o+, QTs+, QJo+) e agora dá check-raise all-in. Range dele aqui: dois pares ou melhor e projetos de sequência abertos (5 combos de valor, 9 de projetos). Você tem projeto de sequência aberta. Paga ou folda?",
+ "opcoes": [
+  [
+   "Pagar: os 9 combos de projetos no range dele bastam para projeto de sequência aberta pagar esse preço",
+   10,
+   "Certo. Sua equidade contra esse range é 44% e você precisa de 38% (paga 43,7 bb para um pote final de 116,2 bb). A diferença é de 6,3 pontos a favor de pagar."
+  ],
+  [
+   "Pagar: projeto de sequência aberta é boa demais para largar aqui",
+   4,
+   "A ação está certa (pagar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 44% e você precisa de 38% (paga 43,7 bb para um pote final de 116,2 bb)."
+  ],
+  [
+   "Foldar: projeto de sequência aberta perde para quase tudo que paga ou aposta assim",
+   2,
+   "Parece técnico, mas a conta manda pagar. Sua equidade contra esse range é 44% e você precisa de 38% (paga 43,7 bb para um pote final de 116,2 bb)."
+  ],
+  [
+   "Foldar: com projeto de sequência aberta, nunca vale arriscar tanto",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é pagar. Sua equidade contra esse range é 44% e você precisa de 38% (paga 43,7 bb para um pote final de 116,2 bb)."
+  ],
+  [
+   "Foldar: ele nunca vai all-in aqui com projeto",
+   0,
+   "Não é isso que decide. O certo é pagar. Sua equidade contra esse range é 44% e você precisa de 38% (paga 43,7 bb para um pote final de 116,2 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 44% de equidade contra 38% necessários. Os projetos são 64% do range dele. Contra só a parte de valor, sua equidade cairia para 30%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+}

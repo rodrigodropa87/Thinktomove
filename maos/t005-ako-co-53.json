@@ -1,0 +1,116 @@
+{
+ "id": "t005-ako-co-53",
+ "titulo": "Turn: projeto de flush contra o all-in do small blind (53 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-11",
+ "mesa": "Mesa de 6 · 53 bb efetivos · ante 0,1 · pote de 3-bet · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 53,
+  "CO": 53,
+  "SB": 53
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "A♦",
+  "K♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 9.5
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♦",
+    "5♠",
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 13.6
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Mesa 6♦ 5♠ 8♦ 3♦. O small blind deu 3-bet com os 12% melhores (pares 66+, A8s+, A9o+, KTs+, KQo+, QJs+) e agora vai all-in. Range dele aqui: top pair ou melhor e projetos de sequência abertos (43 combos de valor, 6 de projetos). Você tem projeto de flush. Paga ou folda?",
+ "opcoes": [
+  [
+   "Foldar: contra 43 combos de valor e só 6 de projetos, projeto de flush não tem a equidade que o preço pede",
+   10,
+   "Certo. Sua equidade contra esse range é 26,7% e você precisa de 27,7% (paga 29,8 bb para um pote final de T7,4 bb). A diferença é de 1,1 pontos a favor de foldar."
+  ],
+  [
+   "Foldar: é melhor esperar um spot mais claro",
+   4,
+   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 26,7% e você precisa de 27,7% (paga 29,8 bb para um pote final de T7,4 bb)."
+  ],
+  [
+   "Pagar: o range dele tem 6 combos de projetos, então projeto de flush está na frente muitas vezes",
+   3,
+   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 26,7% e você precisa de 27,7% (paga 29,8 bb para um pote final de T7,4 bb)."
+  ],
+  [
+   "Pagar: depois de investir tanto, não dá para largar projeto de flush",
+   0,
+   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 26,7% e você precisa de 27,7% (paga 29,8 bb para um pote final de T7,4 bb)."
+  ],
+  [
+   "Pagar: projeto de flush ganha de todos os projetos dele",
+   1,
+   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 26,7% e você precisa de 27,7% (paga 29,8 bb para um pote final de T7,4 bb)."
+  ]
+ ],
+ "comentario": "Conta feita carta a carta: 26,7% de equidade contra 27,7% necessários. Os projetos são 12% do range dele. Contra só a parte de valor, sua equidade cairia para 26%. É um spot no limite: se ele tiver um pouco mais projetos do que isso, a decisão muda. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+}
