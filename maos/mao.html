@@ -26,7 +26,7 @@ h1{font-size:24px;margin:6px 16px 2px;text-align:center}.sub{color:rgba(255,255,
 .acts{display:flex;gap:10px;margin:12px 0 24px;flex-wrap:wrap;justify-content:center}.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer}.btn.g{background:transparent;border:2px solid rgba(255,255,255,.4)}
 .foot{color:#c77dff;font-weight:700;margin-bottom:24px}
 body.video .acts,body.video .quiz,body.video .res{display:none!important}
-.prova .top,.prova #h1,.prova #q,.prova #quiz,.prova #res,.prova .foot,.prova .acts a{display:none!important}.prova main,.prova body{padding-top:0}</style></head><body>
+.prova .top,.prova #h1,.prova #q,.prova #quiz,.prova #res,.prova .foot,.prova .acts a{display:none!important}.prova main,.prova body{padding-top:0}.spd{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:13px;color:rgba(255,255,255,.7)}.spd button{border:1px solid rgba(176,38,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer}.spd button.on{background:#b026ff;border-color:#b026ff}body.video .spd{display:none}</style></head><body>
 <a class="top" href="/">Thinkto<span>Move</span></a>
 <h1 id="h1">Conte sua mão</h1><p class="sub" id="sub"></p>
 <div class="table" id="t"><div class="felt"></div><div class="pot"><small>POTE</small><span id="pot"></span></div><div class="board" id="board"></div></div>
@@ -34,6 +34,7 @@ body.video .acts,body.video .quiz,body.video .res{display:none!important}
 <div style="display:flex;justify-content:flex-end;margin:6px 0" class="semvideo"><span id="tmaud"></span></div>
 <div class="q" id="q"></div>
 <div class="quiz" id="quiz"></div><div class="res" id="res"></div>
+<div class="spd" id="spd" role="group" aria-label="Velocidade"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
 <div class="acts"><button class="btn" id="re">▶ Ver de novo</button><a class="btn g" href="/maos/">Mais mãos</a><a class="btn g" href="/#forum">Fórum RPG</a></div>
 <div class="foot">thinktomove.com.br · @thinktomove</div>
 <script>
@@ -88,8 +89,11 @@ function quiz(){const q=$("quiz"),r=$("res");r.classList.remove("on");const O=H.
 function play(){timers.forEach(clearTimeout);timers=[];["q","quiz","res"].forEach(i=>$(i).classList.remove("on"));build();
  const [sb,bb]=H.blinds,L=POS[H.jogadores];put("SB",sb);put("BB",bb);if(H.jogadores===2){}
  if(H.ante){L.forEach(p=>{st[p]-=H.ante;potv+=H.ante;show(p)});$("pot").textContent=f(potv)+" bb";}
- let tt=0;steps().forEach(([d,fn])=>{tt+=d;timers.push(setTimeout(fn,tt))});}
+ let tt=0;steps().forEach(([d,fn])=>{tt+=d/SPD;timers.push(setTimeout(fn,tt))});}
 $("re").onclick=play;
+let SPD=1;try{SPD=+localStorage.getItem("tm_spd")||1}catch(e){}
+const spdUI=()=>document.querySelectorAll("#spd button").forEach(b=>b.classList.toggle("on",+b.dataset.v===SPD));spdUI();
+$("spd").onclick=e=>{const b=e.target.closest("button");if(!b)return;SPD=+b.dataset.v;try{localStorage.setItem("tm_spd",SPD)}catch(e){}spdUI();if(H&&timers.length&&!$("quiz").classList.contains("on"))play();};
 (prm.has("local")?Promise.resolve(JSON.parse(localStorage.getItem("tm_mao_preview")||"null")):fetch(ID+".json?v="+Date.now()).then(r=>r.json())).then(h=>{if(!h)throw 0;H=h;document.title=h.titulo+" · ThinktoMove";$("h1").textContent=h.titulo;$("sub").textContent=h.mesa||"";$("q").innerHTML=`${esc(h.pergunta)} 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":"Escolha uma resposta e veja quantos pontos fez"}</span>`;layout();play();})
  .catch(()=>log('Mão não encontrada. <a href="/maos/">Ver todas as mãos</a>'));
 </script><script>(()=>{const i=(new URLSearchParams(location.search).get("m")||"").replace(/[^a-z0-9-]/gi,"");const e=document.getElementById("tmaud");if(i&&!/^preview|local/.test(i)&&!new URLSearchParams(location.search).has("local"))e.dataset.audio="mao-"+i;else e.remove();if(document.body.classList.contains("video"))e.parentElement.remove();})();</script><script src="/audio.js" defer></script></body></html>
