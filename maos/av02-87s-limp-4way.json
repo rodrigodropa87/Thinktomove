@@ -1,0 +1,204 @@
+{
+ "id": "av02-87s-limp-4way",
+ "titulo": "87 de espadas em pote limpado com 4 jogadores (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-10",
+ "mesa": "Cash · 100 bb · pote limpado com 4 jogadores · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "8♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "6♦",
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 20
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  }
+ ],
+ "fim": "O LJ folda e o Hero leva o pote",
+ "pergunta": "Projeto gigante em pote limpado: outs, call no turn e blefe no river.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você tem 8♠7♠ num flop 9♠6♦2♠. Quantos outs você tem para fazer flush ou sequência?",
+   "opcoes": [
+    [
+     "15 outs",
+     10,
+     "Certo: 9 espadas + 6 cincos e dez que não são de espadas (4 + 4 − 2)."
+    ],
+    [
+     "12 outs",
+     0,
+     "Faltou somar as cartas de sequência que não são de espadas."
+    ],
+    [
+     "9 outs",
+     0,
+     "Esse é só o flush. Você também tem sequência aberta (5 ou 10)."
+    ]
+   ],
+   "comentario": "Flush draw + sequência aberta é um dos projetos mais fortes do poker."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Turn K♥. O LJ aposta 7 bb num pote de 13,5. Contra o range dele (top pair, dois pares e trincas), você tem cerca de 31% de equidade. Paga ou folda?",
+   "opcoes": [
+    [
+     "Pagar: 31% passa dos 25% que o pote pede",
+     10,
+     "Certo: 7 ÷ 27,5 = 25,5%. Paga sem nem precisar contar com o que ganha depois."
+    ],
+    [
+     "Foldar: não dá para pagar só com projeto",
+     0,
+     "Dá sim: com 15 outs e uma aposta de meio pote, a conta fecha."
+    ],
+    [
+     "Foldar: o rei assustou",
+     0,
+     "O rei não muda as suas cartas de vitória."
+    ]
+   ],
+   "comentario": "Projeto forte contra aposta pequena: call pela conta, sem depender de sorte."
+  },
+  {
+   "rua": "River",
+   "pergunta": "River 3♣: você errou tudo e ficou com 8 alto. Pote de 27,5 bb. Se você apostar 20 bb como blefe, quantas vezes o LJ precisa foldar para o blefe dar lucro?",
+   "opcoes": [
+    [
+     "Mais de 42%",
+     10,
+     "Certo: 20 ÷ (27,5 + 20) = 42%."
+    ],
+    [
+     "Mais de 25%",
+     0,
+     "Isso é o que o pote pediu no turn. Para blefe a conta é aposta ÷ (pote + aposta)."
+    ],
+    [
+     "Mais de 58%",
+     0,
+     "Alto demais: o blefe só precisa funcionar 42% das vezes."
+    ],
+    [
+     "Mais de 73%",
+     0,
+     "Muito alto. Use aposta ÷ (pote + aposta)."
+    ]
+   ],
+   "comentario": "Blefe também é conta: quanto menor a aposta, menos vezes ele precisa funcionar."
+  }
+ ]
+}

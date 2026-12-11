@@ -1,0 +1,157 @@
+{
+ "id": "av01-kqs-bb-3way",
+ "titulo": "KQs no BB contra dois all-ins (12 bb)",
+ "nivel": "Avançado",
+ "data": "2026-12-10",
+ "mesa": "Torneio · mesa de 6 · 12 bb · 3 jogadores na mão · ChipEV · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 20,
+  "BTN": 12,
+  "SB": 12,
+  "BB": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "allin"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "A♠",
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "J♠",
+    "J♣"
+   ]
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "5♦",
+    "2♥"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♠"
+   ]
+  }
+ ],
+ "fim": "Hero ganha com par de reis",
+ "pergunta": "Dois all-ins na sua frente. Quanto você precisa e paga ou folda?",
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "O botão foi all-in com 35% das mãos e o small blind pagou com um range forte (77+, ATs+, AJo+, KQs). Você paga 11 bb para disputar um pote de 36 bb. Quanto de equidade precisa?",
+   "opcoes": [
+    [
+     "Cerca de 31%",
+     10,
+     "Certo: 11 ÷ 36 = 30,6%. Com 3 jogadores, o pote fica maior e a conta fica mais barata."
+    ],
+    [
+     "Cerca de 46%",
+     0,
+     "Esse seria o número contra um adversário só. Com dois, o pote é maior."
+    ],
+    [
+     "Cerca de 23%",
+     0,
+     "Barato demais: o pote final é de 36 bb, não de 48."
+    ]
+   ],
+   "comentario": "Primeiro a conta do pote, depois a mão."
+  },
+  {
+   "rua": "Pré-flop",
+   "pergunta": "KQ de copas tem cerca de 31% contra os dois ranges juntos. Paga ou folda?",
+   "opcoes": [
+    [
+     "Pagar: 31% bate os 30,6% que o pote pede",
+     10,
+     "Certo, por um fio. É um call de limite."
+    ],
+    [
+     "Foldar: KQ vai mal contra um range forte",
+     0,
+     "KQ vai mal contra o small blind, mas o botão tem muitas mãos piores e o pote paga bem."
+    ]
+   ],
+   "comentario": "Spot de limite: KQs, AJs e 77 ficam colados nos 31%. Contra dois all-ins, o call fica bem mais apertado que contra um só.",
+   "range": {
+    "titulo": "Mãos que pagam aqui (verde)",
+    "maos": [
+     "AA",
+     "KK",
+     "QQ",
+     "JJ",
+     "TT",
+     "99",
+     "88",
+     "AKs",
+     "AKo",
+     "AQs",
+     "AQo",
+     "KQs"
+    ],
+    "nota": "AJs e 77 ficam no limite. A sua mão está marcada em amarelo."
+   }
+  }
+ ]
+}

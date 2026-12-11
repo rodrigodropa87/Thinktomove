@@ -26,12 +26,11 @@ h1{font-size:24px;margin:6px 16px 2px;text-align:center}.sub{color:rgba(255,255,
 .acts{display:flex;gap:10px;margin:12px 0 24px;flex-wrap:wrap;justify-content:center}.btn{border:0;border-radius:999px;padding:12px 18px;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer}.btn.g{background:transparent;border:2px solid rgba(255,255,255,.4)}
 .foot{color:#c77dff;font-weight:700;margin-bottom:24px}
 body.video .acts,body.video .quiz,body.video .res{display:none!important}
-.prova .top,.prova #h1,.prova #q,.prova #quiz,.prova #res,.prova .foot,.prova .acts a{display:none!important}.prova main,.prova body{padding-top:0}.spd{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:13px;color:rgba(255,255,255,.7)}.spd button{border:1px solid rgba(176,38,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer}.spd button.on{background:#b026ff;border-color:#b026ff}body.video .spd{display:none}</style></head><body>
+.prova .top,.prova #h1,.prova .foot,.prova .acts a{display:none!important}.prova main,.prova body{padding-top:0}.qn{font-size:13px;color:#c77dff;letter-spacing:.05em;text-transform:uppercase}.rgw{margin-top:8px}.rg{display:grid;grid-template-columns:repeat(13,1fr);gap:2px;margin:6px 0;max-width:420px}.rg i{font-style:normal;font-size:9px;font-weight:700;text-align:center;padding:4px 0;border-radius:3px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.55)}.rg i.on{background:#2fa866;color:#fff}.rg i.me{outline:2px solid #ffd60a}.rgw small{color:rgba(255,255,255,.7)}.prova .res{display:none!important}.spd{display:flex;align-items:center;gap:6px;margin:8px 0 0;font-size:13px;color:rgba(255,255,255,.7)}.spd button{border:1px solid rgba(176,38,255,.6);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer}.spd button.on{background:#b026ff;border-color:#b026ff}body.video .spd{display:none}</style></head><body>
 <a class="top" href="/">Thinkto<span>Move</span></a>
 <h1 id="h1">Conte sua mão</h1><p class="sub" id="sub"></p>
 <div class="table" id="t"><div class="felt"></div><div class="pot"><small>POTE</small><span id="pot"></span></div><div class="board" id="board"></div></div>
 <div class="log" id="log">Carregando a mão...</div>
-<div style="display:flex;justify-content:flex-end;margin:6px 0" class="semvideo"><span id="tmaud"></span></div>
 <div class="q" id="q"></div>
 <div class="quiz" id="quiz"></div><div class="res" id="res"></div>
 <div class="spd" id="spd" role="group" aria-label="Velocidade"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
@@ -63,37 +62,53 @@ function act(p){t.querySelectorAll(".seat").forEach(s=>s.classList.remove("act")
 const log=m=>$("log").innerHTML=m;
 const nome=p=>p===H.hero?"Hero":p;
 function newStreet(){t.querySelectorAll(".bet").forEach(b=>b.remove());Object.keys(inv).forEach(p=>inv[p]=0);}
-function steps(){const S=[];let maxTo=H.blinds[1];
+const PROVA=prm.has("prova");
+function PQ(){if(H.perguntas&&H.perguntas.length)return H.perguntas;return [{pergunta:H.pergunta,opcoes:H.opcoes||[],comentario:H.comentario,range:H.range}];}
+const RK="AKQJT98765432";
+function grade(rg){if(!rg||!rg.maos)return"";const on=new Set(rg.maos);let h=`<div class="rgw"><b>${esc(rg.titulo||"Range")}</b><div class="rg">`;
+ for(let i=0;i<13;i++)for(let j=0;j<13;j++){const a=RK[i],b=RK[j];const k=i===j?a+a:i<j?a+b+"s":b+a+"o";h+=`<i class="${on.has(k)?"on":""}${H.cartasCls===k?" me":""}">${k}</i>`;}
+ return h+`</div>${rg.nota?`<small>${esc(rg.nota)}</small>`:""}</div>`;}
+function steps(){const S=[];let maxTo=H.blinds[1];const temQ=H.acoes.some(a=>a.q!==undefined);let lastP=-1;if(!temQ)H.acoes.forEach((a,i)=>{if(a.a==="pensa")lastP=i});
  S.push([1200,()=>{log(`Hero ${H.hero} com ${H.cartas.join(" ")}`)}]);
- for(const a of H.acoes){
-  if(a.rua){S.push([1300,()=>{newStreet();maxTo=0;const cs=a.cartas||[];cs.forEach(c=>$("board").insertAdjacentHTML("beforeend",card(c)));act();log(`${a.rua}: ${cs.join(" ")}`)}]);continue;}
+ H.acoes.forEach((a,ai)=>{
+  if(a.rua){S.push([1300,()=>{newStreet();maxTo=0;const cs=a.cartas||[];cs.forEach(c=>$("board").insertAdjacentHTML("beforeend",card(c)));act();log(`${a.rua}: ${cs.join(" ")}`)}]);return;}
   const p=a.p;
   if(a.a==="fold"){S.push([700,()=>{act(p);log(`${nome(p)} folda`)}],[500,()=>{const s=seatEl(p);s.classList.add("out");s.querySelector(".cards").innerHTML=""}]);}
   else if(a.a==="check")S.push([900,()=>{act(p);log(`${nome(p)} dá check`)}]);
-  else if(a.a==="pensa")S.push([1300,()=>{act(p);log(`${nome(p)} pensa bastante... 🤔`)}]);
+  else if(a.a==="pensa"){const qi=a.q!==undefined?a.q:(ai===lastP?0:-1);S.push([1300,()=>{act(p);log(`${nome(p)} pensa bastante... 🤔`)}]);if(qi>=0)S.push([500,()=>pergunta(qi)]);}
   else if(a.a==="mostra")S.push([1400,()=>{act(p);seatEl(p).querySelector(".cards").innerHTML=a.cartas.map(card).join("");log(`${nome(p)} mostra ${a.cartas.join(" ")}`)}]);
   else S.push([1300,()=>{act(p);let to;if(a.a==="allin")to=inv[p]+st[p];else if(a.a==="call")to=Math.min(maxTo,inv[p]+st[p]);else to=a.to;
    if(a.a!=="call")maxTo=Math.max(maxTo,to);put(p,to);
    const txt=a.a==="allin"||st[p]<=0?(a.a==="call"?"paga o all-in":"vai ALL-IN: "+f(inv[p])+" bb!"):a.a==="call"?"paga "+f(to)+" bb":a.a==="bet"?"aposta "+f(to)+" bb":"aumenta para "+f(to)+" bb";
    log(`${nome(p)} ${txt}`)}]);
- }
+ });
  S.push([1100,()=>{act();log(`Pote: ${f(potv)} bb`+(H.fim?` · ${esc(H.fim)}`:""))}]);
- S.push([1100,()=>{$("q").classList.add("on");quiz()}]);return S;}
-function quiz(){const q=$("quiz"),r=$("res");r.classList.remove("on");const O=H.opcoes||[];if(!O.length)return;
- const best=Math.max(...O.map(o=>o[1]));const ord=O.map((o,i)=>i).sort(()=>Math.random()-.5);
- q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEFGH"[k]}</b>${esc(O[i][0])}<span class="pt"></span></button>`).join("");
- q.querySelectorAll(".op").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;q.querySelectorAll(".op").forEach(x=>{x.disabled=true;const o=O[+x.dataset.i];x.querySelector(".pt").textContent=o[1]+" pts";if(o[1]===best)x.classList.add("best")});b.classList.add("pick");
-  const bi=O.findIndex(o=>o[1]===best);
-  r.innerHTML=`<b>Você fez ${O[i][1]} de ${best} pontos.</b> ${esc(O[i][2]||"")}<br><br><b style="color:#c77dff">💬 Comentário da ThinktoMove</b><br>A nossa resposta: <b>${esc(O[bi][0])}</b>. ${esc(O[bi][2]||"")} ${esc(H.comentario||"")}`;r.classList.add("on")});
- q.classList.add("on");}
-function play(){timers.forEach(clearTimeout);timers=[];["q","quiz","res"].forEach(i=>$(i).classList.remove("on"));build();
- const [sb,bb]=H.blinds,L=POS[H.jogadores];put("SB",sb);put("BB",bb);if(H.jogadores===2){}
+ S.push([300,()=>fimMao()]);return S;}
+let RES=[];
+function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return;const n=PQ().length;
+ return new Promise(ok=>{const q=$("quiz"),r=$("res"),hq=$("q");r.classList.remove("on");
+ hq.innerHTML=`${n>1?`<span class="qn">${esc(Q.rua||"")} · pergunta ${qi+1} de ${n}</span><br>`:""}${esc(Q.pergunta)} 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>`;hq.classList.add("on");
+ const O=Q.opcoes,best=Math.max(...O.map(o=>o[1]));const ord=O.map((o,i)=>i).sort(()=>Math.random()-.5);
+ q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEFGH"[k]}</b>${esc(O[i][0])}<span class="pt"></span></button>`).join("");q.classList.add("on");
+ q.querySelectorAll(".op").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;RES[qi]=i;q.querySelectorAll(".op").forEach(x=>x.disabled=true);b.classList.add("pick");
+  if(PROVA){parent.postMessage({tm:"resp",id:H.id,q:qi,i},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},700);return;}
+  q.querySelectorAll(".op").forEach(x=>{const o=O[+x.dataset.i];x.querySelector(".pt").textContent=o[1]+" pts";if(o[1]===best)x.classList.add("best")});
+  const bi=O.findIndex(o=>o[1]===best),acertou=O[i][1]===best;
+  r.innerHTML=`<b>${acertou?"✅ Boa!":"Quase."} Você fez ${O[i][1]} de ${best} pontos.</b> ${esc(O[i][2]||"")}<br><br><b style="color:#c77dff">💬 ThinktoMove</b><br>A nossa resposta: <b>${esc(O[bi][0])}</b>. ${acertou?"":esc(O[bi][2]||"")} ${esc(Q.comentario||"")}
+  ${Q.range?`<div style="margin-top:10px">${acertou?"🎁 <b>Prêmio por acertar:</b>":"📊 <b>Veja o range:</b>"}${grade(Q.range)}</div>`:""}
+  ${qi<n-1||H.acoes.length?`<button class="btn" id="seg" style="margin-top:12px">▶ Continuar a mão</button>`:""}`;r.classList.add("on");
+  const sg=$("seg");if(sg)sg.onclick=()=>{q.classList.remove("on");hq.classList.remove("on");r.classList.remove("on");ok()};else ok();});});}
+function fimMao(){if(PROVA)parent.postMessage({tm:"fim",id:H.id},"*");}
+let RUN=0;const dorme=ms=>new Promise(r=>setTimeout(r,ms));
+async function play(){const my=++RUN;RES=[];["q","quiz","res"].forEach(i=>$(i).classList.remove("on"));build();
+ const [sb,bb]=H.blinds,L=POS[H.jogadores];put("SB",sb);put("BB",bb);
  if(H.ante){L.forEach(p=>{st[p]-=H.ante;potv+=H.ante;show(p)});$("pot").textContent=f(potv)+" bb";}
- let tt=0;steps().forEach(([d,fn])=>{tt+=d/SPD;timers.push(setTimeout(fn,tt))});}
+ for(const [d,fn] of steps()){await dorme(d/SPD);if(my!==RUN)return;const r=fn();if(r&&r.then)await r;if(my!==RUN)return;}}
 $("re").onclick=play;
 let SPD=1;try{SPD=+localStorage.getItem("tm_spd")||1}catch(e){}
 const spdUI=()=>document.querySelectorAll("#spd button").forEach(b=>b.classList.toggle("on",+b.dataset.v===SPD));spdUI();
-$("spd").onclick=e=>{const b=e.target.closest("button");if(!b)return;SPD=+b.dataset.v;try{localStorage.setItem("tm_spd",SPD)}catch(e){}spdUI();if(H&&timers.length&&!$("quiz").classList.contains("on"))play();};
-(prm.has("local")?Promise.resolve(JSON.parse(localStorage.getItem("tm_mao_preview")||"null")):fetch(ID+".json?v="+Date.now()).then(r=>r.json())).then(h=>{if(!h)throw 0;H=h;document.title=h.titulo+" · ThinktoMove";$("h1").textContent=h.titulo;$("sub").textContent=h.mesa||"";$("q").innerHTML=`${esc(h.pergunta)} 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":"Escolha uma resposta e veja quantos pontos fez"}</span>`;layout();play();})
+$("spd").onclick=e=>{const b=e.target.closest("button");if(!b)return;SPD=+b.dataset.v;try{localStorage.setItem("tm_spd",SPD)}catch(e){}spdUI();};
+if(PROVA&&window.ResizeObserver)new ResizeObserver(()=>parent.postMessage({tm:"h",h:document.documentElement.scrollHeight},"*")).observe(document.body);
+(prm.has("local")?Promise.resolve(JSON.parse(localStorage.getItem("tm_mao_preview")||"null")):fetch(ID+".json?v="+Date.now()).then(r=>r.json())).then(h=>{if(!h)throw 0;H=h;if(h.cartas){const c=h.cartas.map(x=>x.slice(0,-1).replace("10","T"));const[a,b]=c;const i1=RK.indexOf(a),i2=RK.indexOf(b);const su=h.cartas[0].slice(-1)===h.cartas[1].slice(-1);H.cartasCls=a===b?a+a:(i1<i2?a+b:b+a)+(su?"s":"o");}document.title=h.titulo+" · ThinktoMove";$("h1").textContent=h.titulo;$("sub").textContent=h.mesa||"";layout();play();})
  .catch(()=>log('Mão não encontrada. <a href="/maos/">Ver todas as mãos</a>'));
-</script><script>(()=>{const i=(new URLSearchParams(location.search).get("m")||"").replace(/[^a-z0-9-]/gi,"");const e=document.getElementById("tmaud");if(i&&!/^preview|local/.test(i)&&!new URLSearchParams(location.search).has("local"))e.dataset.audio="mao-"+i;else e.remove();if(document.body.classList.contains("video"))e.parentElement.remove();})();</script><script src="/audio.js" defer></script></body></html>
+</script></body></html>

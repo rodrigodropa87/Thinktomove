@@ -1,0 +1,180 @@
+{
+ "id": "av05-k7o-bvb-river",
+ "titulo": "K7 no BB contra all-in do small blind no river",
+ "nivel": "Avançado",
+ "data": "2026-12-10",
+ "mesa": "Torneio · 15 bb · blind contra blind, pote limpado · ChipEV · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 15
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "K♣",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♥",
+    "4♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "Q♦",
+    "J♦"
+   ]
+  }
+ ],
+ "fim": "O SB blefou: Hero ganha com par de reis",
+ "pergunta": "Overbet all-in no river: conte valor, blefes e o seu bloqueio.",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O small blind vai all-in com 13 bb num pote de 4. Quanto você precisa para pagar?",
+   "opcoes": [
+    [
+     "Cerca de 43%",
+     10,
+     "Certo: 13 ÷ (4 + 13 + 13) = 43%."
+    ],
+    [
+     "Cerca de 33%",
+     0,
+     "Isso seria aposta do tamanho do pote. Aqui ele aposta mais de 3 potes."
+    ],
+    [
+     "Cerca de 76%",
+     0,
+     "Você está pensando em 13 ÷ 17. O seu call também entra no pote final."
+    ]
+   ],
+   "comentario": "Overbet pede mais equidade, mas não tanto quanto parece."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O seu 7♦ bloqueia qual mão de valor do small blind?",
+   "opcoes": [
+    [
+     "76, que fez sequência",
+     10,
+     "Certo: 7-6 faz 4-5-6-7-8. Com o seu 7, sobram menos combinações dessa sequência."
+    ],
+    [
+     "QJ",
+     0,
+     "QJ é blefe, e não tem 7."
+    ],
+    [
+     "K8",
+     0,
+     "Você bloqueia o K8 com o seu rei, não com o 7."
+    ]
+   ],
+   "comentario": "Bloquear valor é bom para quem paga."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Contra valor (K8, K5, K4, 84, 63, A3, trincas e 76) e projetos que erraram (QJ, QT, JT, T9, 96s), você ganha cerca de 45% das vezes. Paga ou folda?",
+   "opcoes": [
+    [
+     "Pagar: 45% passa dos 43%",
+     10,
+     "Certo, por pouco. Blind contra blind, o small blind blefa bastante."
+    ],
+    [
+     "Foldar: overbet é sempre força",
+     0,
+     "Nem sempre: os projetos que erraram também aparecem."
+    ]
+   ],
+   "comentario": "Call de limite. Se ele não tivesse QT e T9 no range, seria fold."
+  }
+ ]
+}
