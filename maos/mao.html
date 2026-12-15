@@ -110,7 +110,7 @@ $("re").onclick=play;
 let SPD=1;try{SPD=+localStorage.getItem("tm_spd")||1}catch(e){}
 const spdUI=()=>document.querySelectorAll("#spd button").forEach(b=>b.classList.toggle("on",+b.dataset.v===SPD));spdUI();
 $("spd").onclick=e=>{const b=e.target.closest("button");if(!b)return;SPD=+b.dataset.v;try{localStorage.setItem("tm_spd",SPD)}catch(e){}spdUI();};
-if(PROVA&&window.ResizeObserver)new ResizeObserver(()=>parent.postMessage({tm:"h",h:document.documentElement.scrollHeight},"*")).observe(document.body);
+if(PROVA&&window.ResizeObserver){document.documentElement.style.height=document.body.style.height="auto";document.body.style.minHeight="0";new ResizeObserver(()=>parent.postMessage({tm:"h",h:Math.ceil(document.body.offsetHeight)},"*")).observe(document.body);}
 (prm.has("local")?Promise.resolve(JSON.parse(localStorage.getItem("tm_mao_preview")||"null")):fetch(ID+".json?v="+Date.now()).then(r=>r.json())).then(h=>{if(!h)throw 0;H=h;if(h.cartas){const c=h.cartas.map(x=>x.slice(0,-1).replace("10","T"));const[a,b]=c;const i1=RK.indexOf(a),i2=RK.indexOf(b);const su=h.cartas[0].slice(-1)===h.cartas[1].slice(-1);H.cartasCls=a===b?a+a:(i1<i2?a+b:b+a)+(su?"s":"o");}document.title=h.titulo+" · ThinktoMove";$("h1").textContent=h.titulo;$("sub").textContent=h.mesa||"";layout();play();})
  .catch(()=>log('Mão não encontrada. <a href="/maos/">Ver todas as mãos</a>'));
 </script></body></html>
