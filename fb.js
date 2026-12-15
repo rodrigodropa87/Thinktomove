@@ -1,7 +1,8 @@
 /* ThinktoMove: botão de sugestões e aviso de segurança, em todas as páginas */
 (()=>{if(window.__tmfb)return;window.__tmfb=1;
 const URL_SB="https://yvffwarzvxiniwtbqkiv.supabase.co",KEY="sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx";
-const css=`.tmfb-b{position:fixed;right:14px;bottom:14px;z-index:9998;border:0;border-radius:999px;padding:11px 15px;font:800 14px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer}
+const css=`.tmfb-b{position:fixed;right:0;top:46%;transform:translateY(-50%);z-index:9998;border:2px solid #fff3c4;border-right:0;border-radius:20px 0 0 20px;padding:24px 13px;writing-mode:vertical-rl;font:800 19px Inter,system-ui,sans-serif;color:#3a0b2a;background:linear-gradient(180deg,#ff9fd0,#ffc9b0 55%,#ffe58a);box-shadow:0 0 14px #ffb3c8,0 0 34px rgba(255,200,150,.6);cursor:pointer}
+@media(max-width:640px){.tmfb-b{padding:18px 8px;font-size:17px}}
 .tmfb-m{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center}
 .tmfb-c{width:100%;max-width:460px;background:#0c0814;border:2px solid rgba(176,38,255,.6);border-radius:18px 18px 0 0;padding:18px;color:#fff;font:15px Inter,system-ui,sans-serif;display:grid;gap:10px;max-height:92vh;overflow:auto}
 @media(min-width:600px){.tmfb-m{align-items:center}.tmfb-c{border-radius:18px}}
