@@ -9,7 +9,7 @@ h1{font-size:28px;margin:16px 0 4px}p{color:rgba(255,255,255,.78)}.card{border:2
 input{width:100%;padding:12px;border-radius:10px;border:2px solid rgba(176,38,255,.5);background:#0c0814;color:#fff;font-size:16px;margin:8px 0}
 table{width:100%;border-collapse:collapse}td{padding:8px;border-bottom:1px solid rgba(255,255,255,.12)}td:last-child{text-align:right;font-weight:800}</style></head><body><main>
 <a class="top" href="/">Thinkto<span>Move</span></a><h1 id="h">Prova</h1><p id="d">Carregando...</p><div id="box"></div>
-<h2 style="margin-top:28px">🏆 Ranking do campeonato</h2><div id="rk">Carregando...</div></main>
+<p id="dsf" hidden><a href="/desafio.html">🏆 Esta prova vale pontos no Desafio. Ver prêmios e regras</a></p><h2 style="margin-top:28px">🏆 Ranking do campeonato</h2><div id="rk">Carregando...</div></main>
 <script>
 const sb=supabase.createClient("https://yvffwarzvxiniwtbqkiv.supabase.co","sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx");
 const P=Math.max(1,parseInt(new URLSearchParams(location.search).get("p"))||1);const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -46,14 +46,14 @@ async function fim(){
  M.forEach((h,k)=>PQ(h).forEach((Q,qi)=>{const b=Math.max(...Q.opcoes.map(o=>o[1]));const a=(ans[k]||[])[qi];const v=a!==undefined?Q.opcoes[a][1]:0;max+=b;pts+=v;if(v<b)erros.push([h,k,Q,qi,a]);}));
  const{data:{session}}=await sb.auth.getSession();
  $("box").innerHTML=`<div class="card"><h2 style="margin:0">Você fez ${pts} de ${max} pontos</h2>${session?`<p>Escolha o nome que vai aparecer no ranking:</p>
-<input id="nm" maxlength="40" placeholder="Seu nick"><button class="btn" id="env">Enviar para o ranking</button><p id="st"></p>`:`<p>Para entrar no ranking, <a href="/#conta">entre na sua conta</a> e faça a prova de novo.</p>`}</div>
+<input id="nm" maxlength="40" placeholder="O seu @ do Instagram"><button class="btn" id="env">Enviar para o ranking</button><p id="st"></p>`:`<p>Para entrar no ranking, <a href="/#conta">entre na sua conta</a> e faça a prova de novo.</p>`}</div>
  <h2 style="margin-top:24px">📝 Resumo da prova${erros.length?` · ${erros.length} para rever`:""}</h2>
  ${erros.length?erros.map(([h,k,Q,qi,a])=>{const best=Math.max(...Q.opcoes.map(o=>o[1]));return `<div class="card"><b>Mão ${k+1}${PQ(h).length>1?` · ${esc(Q.rua||"")} (pergunta ${qi+1})`:""}: ${esc(h.titulo)}</b> · <a href="mao.html?m=${encodeURIComponent(h.id)}" target="_blank">ver a mão de novo</a>
  <p style="margin:6px 0">${esc(Q.pergunta)}</p>
  ${Q.opcoes.map((o,i)=>`<div style="border-left:4px solid ${o[1]===best?"#3ddc84":i===a?"#ff4d6d":"rgba(255,255,255,.2)"};padding:6px 10px;margin:8px 0"><b>${o[1]===best?"✅ Correta: ":i===a?"❌ A sua: ":""}${esc(o[0])}</b> <span style="opacity:.7">(${o[1]} pts)</span><br><span style="color:rgba(255,255,255,.8)">${esc(o[2]||"")}</span></div>`).join("")}
  ${Q.comentario?`<p><b style="color:#c77dff">💬 ThinktoMove:</b> ${esc(Q.comentario)}</p>`:""}${Q.range?grade(Q.range,cls(h)):""}</div>`;}).join(""):`<p>Você acertou todas! 🏆</p>`}`;
  if(session)$("env").onclick=async()=>{const nome=$("nm").value.trim();if(!nome)return;const{error}=await sb.from("tm_provas").insert({prova:PID,nome,pontos:pts,maximo:max});
-  $("st").textContent=error?(String(error.message).includes("duplicate")?"Você já enviou um resultado nesta prova.":"Não deu para enviar. Tente de novo."):"Resultado enviado! Boa sorte no campeonato.";if(!error)ranking();};
+  $("st").textContent=error?(String(error.message).includes("duplicate")?"Você já enviou um resultado nesta prova.":"Não deu para enviar. Tente de novo."):"Resultado enviado! Boa sorte.";if(!error)ranking();};
  scrollTo({top:0,behavior:"smooth"});}
 init();
 </script><script src="/fb.js" defer></script></body></html>
