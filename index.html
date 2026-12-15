@@ -180,7 +180,7 @@ details[open]>summary::before{content:"– "}
 #drop-txt{padding:22px 16px}#drop-txt b{font-size:20px}
 .drop.over{border-color:var(--orange);background:rgba(176,38,255,.12)}
 .drop b{font:800 24px "Barlow Condensed"}
-video.player{width:100%;max-width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}@media(min-width:861px){.cols.apr{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}}
+video.player{width:100%;max-width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}.btn.neo,a.btn.neo{background:#e6ff00!important;color:#0a0612!important;border:0!important;box-shadow:0 0 14px rgba(230,255,0,.75),0 0 2px #e6ff00;font-weight:800}.btn.neo:hover{filter:brightness(1.08)}.panel.neo{border-color:#e6ff00!important;box-shadow:0 0 18px rgba(230,255,0,.25)}@media(min-width:861px){.cols.apr{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#fff;color:#0a0710;padding:10px 16px;border-radius:10px;font-weight:700;z-index:20}
 footer{margin-top:auto;border-top:1px solid var(--line);padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));color:var(--mute);font-size:14px;background:rgba(10,7,16,.6)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -965,12 +965,12 @@ V.video=id=>{
   <div class="cols">
     <div class="stack" style="gap:14px">
       ${blobUrl(v.assetUrl)?`<video class="player" id="player" controls preload="metadata" src="${esc(blobUrl(v.assetUrl))}"></video><div class="vspd" style="display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px">Velocidade: <button type="button" class="btn ghost" data-vspd="1">1x</button><button type="button" class="btn ghost" data-vspd="1.5">1,5x</button><button type="button" class="btn ghost" data-vspd="2">2x</button></div>`:link?`<a class="thumb" href="${esc(link)}" target="_blank" rel="noopener"><span class="play"></span><span class="tl">Assistir no vídeo</span></a>`:`<div class="thumb"><span class="tl">Link do vídeo em breve</span></div>`}
-      <span class="badge">${esc([v.duracao,isBib(v)?"Biblioteca · "+bibCat(v):v.tipo,v.time].filter(Boolean).join(" · "))}</span>
+      <button type="button" class="btn neo" data-act="cm-ir" style="justify-self:start">💬 Comentar ou tirar dúvida</button><span class="badge">${esc([v.duracao,isBib(v)?"Biblioteca · "+bibCat(v):v.tipo,v.time].filter(Boolean).join(" · "))}</span>
       <h2>${esc(v.titulo)}</h2>
       ${v.descricao?`<p class="muted">${esc(v.descricao)}</p>`:""}
       ${isBib(v)?"":`<p class="note">Assista com esta página aberta. Quando o vídeo parar numa pergunta, escolha a sua alternativa aqui. Só a primeira vez que você assiste conta para o ranking.</p>`}
       <p class="tiny">Publicado em ${fmtDate(v.publicadoEm)}</p>
-      <p class="small">Viu um erro em algum spot? <a href="#forum" data-act="corrigir" data-id="${esc(v.id)}">Mande a sua correção no fórum</a>.</p>
+      <p class="small">Viu um erro em algum spot? <a class="btn sm neo" href="#forum" data-act="corrigir" data-id="${esc(v.id)}">💬 Mande a sua correção no fórum</a></p>
     </div>
     ${isBib(v)&&!qs.length?"":`<div class="panel">${prova}</div>`}
   </div>
@@ -1155,7 +1155,7 @@ V.forum=()=>{
       <div class="acts" style="margin:0"><a class="btn sm ghost" href="https://sharknest.poker/ferramentas" target="_blank" rel="noopener">🦈 Converter a mão no Shark Nest</a></div>
       <input id="fq-vid" name="videoArquivo" type="file" accept="video/*"><input name="videoLink" type="url" placeholder="Ou cole o link do vídeo (https://...)" aria-label="Link do vídeo"></div>
 
-      <button class="btn" type="submit" style="justify-self:start">Enviar</button><p class="status"></p>
+      <button class="btn neo" type="submit" style="justify-self:start">💬 Enviar dúvida</button><p class="status"></p>
     </form>
     <div class="panel"><h3>Como funcionam as respostas</h3><ol class="flow">
       <li><span class="n">1</span><div><b>Alguém responde em vídeo</b><span>Coloca o link do vídeo e, se quiser, um valor em TM Money para assistir.</span></div></li>
@@ -1181,7 +1181,7 @@ V.forum=()=>{
           ${S.assets&&S.uid?`<div class="fld"><label for="r-f-${esc(q.id)}">Ou anexe o vídeo (até 50 MB)</label><input id="r-f-${esc(q.id)}" name="arquivo" type="file" accept="video/*"></div>`:""}</div>
           ${`<div class="fld" style="max-width:280px"><label for="r-p-${esc(q.id)}">Valor para assistir à resposta (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"><span class="tiny">Deixe 0 para uma resposta grátis. Moderadores vitalícios assistem de graça.</span></div>`}
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
-          <button class="btn sm" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
+          <button class="btn sm neo" type="submit" style="justify-self:start">💬 Enviar resposta</button><p class="status"></p>
         </form></details>
     </article>`;}).join(""):`<div class="empty">${S.ready?"Nenhuma pergunta ainda. Faça a primeira.":LOAD+"Carregando…"}</div>`}</div>
 </div></section>`;};
@@ -1396,7 +1396,7 @@ const comentHTML=r=>{const nt=notaDe(r.autor);return `<div class="ans"><div clas
 function comentForm(q){const tit=`<b>Comente a mão</b>`;
   if(!S.uid)return `<div class="note small">${tit}: só membros da comunidade comentam. <a href="#conta">Entre na sua conta</a> e assine o plano Básico (R$ 20 por mês) ou o Total.</div>`;
   if(!podeQuiz())return `<div class="note small">${tit}: comentar nas mãos é para membros do plano <b>Básico (R$ 20 por mês)</b> ou <b>Total</b>. <a href="#conta">Ver planos</a></div>`;
-  return `<form class="stack" data-form="comentario" data-id="${esc(q.id)}" style="gap:8px"><label for="cm-${esc(q.id)}">${tit}: o que você faria nessa mão?</label><textarea id="cm-${esc(q.id)}" name="texto" required minlength="2" maxlength="1500" rows="3" placeholder="Ex.: eu daria fold no turn, porque o range dele aqui é muito forte..."></textarea><button class="btn sm grad" type="submit" style="justify-self:start">Enviar comentário</button><p class="status"></p></form>`;}
+  return `<form class="stack" data-form="comentario" data-id="${esc(q.id)}" style="gap:8px"><label for="cm-${esc(q.id)}">${tit}: o que você faria nessa mão?</label><textarea id="cm-${esc(q.id)}" name="texto" required minlength="2" maxlength="1500" rows="3" placeholder="Ex.: eu daria fold no turn, porque o range dele aqui é muito forte..."></textarea><button class="btn sm neo" type="submit" style="justify-self:start">💬 Enviar comentário</button><p class="status"></p></form>`;}
 const nomesMao=M=>{if(!M||!M.players)return "";const vs=vilsDe(M);const P=RP_POS[Math.min(9,Math.max(2,+M.n||2))]||[];const L=[[+M.hero,"Hero"],...vs.map((i,k)=>[i,vs.length>1?"Vilão "+(k+1):"Vilão"])].filter(([i])=>String(M.players[i]?.nick||"").trim());
   return L.length?`<p class="small" style="margin:0">${L.map(([i,r])=>`<b>${r}:</b> ${esc(M.players[i].nick)} (${esc(P[i]||"")})`).join(" · ")}</p>`:"";};
 function maoCard(q,solo){return `<article class="panel qa"><div class="acts" style="justify-content:space-between"><span class="badge">${esc(q.categoria)}</span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
@@ -1501,7 +1501,7 @@ V.mao=()=>{const bq=String(S.maoBusca||"").trim().toLowerCase();const maos=S.per
     <div class="fld"><label for="mq-fase">Momento do torneio</label><select id="mq-fase" name="fase">${["Começo","Meio","Perto da bolha","Bolha","ITM","Mesa final","Heads-up","Não se aplica"].map(x=>`<option>${x}</option>`).join("")}</select></div></div>
     <div class="fld"><label for="mq-lei">Como você leu o vilão?</label><textarea id="mq-lei" name="leitura" maxlength="800" rows="2" placeholder="Ex.: regular agressivo, 3-beta muito do BB, nunca tinha mostrado bluff">${esc(S.miaInfo?.leitura||"")}</textarea></div>
     <div class="fld"><label for="mq-duv">Qual é a sua dúvida? (obrigatório)</label><textarea id="mq-duv" name="duvida" required minlength="10" maxlength="1500" rows="3" placeholder="Ex.: o call no flop foi certo ou eu devia ter dado shove?">${esc(S.miaInfo?.duvida||"")}</textarea></div>
-    <button class="btn grad" type="submit" style="justify-self:start">Enviar para o Fórum RPG</button><p class="status"></p>`}
+    <button class="btn neo" type="submit" style="justify-self:start">💬 Enviar dúvida para o Fórum RPG</button><p class="status"></p>`}
   </form>
   <div class="head"><h3>Mãos da comunidade</h3><p class="muted small" style="margin:0">Toque cada mão, veja a equidade e responda no Fórum RPG.</p></div><div class="fld" style="max-width:360px"><label for="mao-busca">Buscar mãos por jogador ou título</label><input id="mao-busca" type="search" value="${esc(S.maoBusca||"")}" placeholder="Ex.: o nick de um jogador"></div>
   <div class="stack" style="gap:14px">${maos.length?maos.map(q=>maoCard(q)).join(""):`<div class="empty">${S.ready?"Nenhuma mão ainda. Monte a primeira.":LOAD+"Carregando…"}</div>`}</div>
@@ -1528,7 +1528,7 @@ V.aprenda=()=>{const feitos=new Set(aprFeitos()),A=S.apr||(S.apr={i:0,resp:{}});
   <div class="head"><span class="eyebrow">Curso GL Ultra · ThinktoMove</span><h2>Aprenda a jogar poker</h2>
   <p class="lead">${APR.length} temas curtos. Cada um tem um vídeo, um quiz e um espaço para você comentar e trocar ideia com a comunidade. Grátis para todos.</p>
   <p class="small muted" style="margin:0">Você concluiu ${APR.filter(x=>feitos.has(x.k)).length} de ${APR.length}.</p></div>
-  <div class="cols apr" style="align-items:start"><div class="stack" style="gap:12px"><span class="badge">${esc(m.nivel)} · tema ${i+1} de ${APR.length}</span><h3 style="margin:0">${esc(m.t)}</h3><p class="muted small" style="margin:0">${esc(m.r)}</p>${video}${adm}${quiz}${discHTML("apr-"+m.k,m.t)}</div><div class="stack" style="gap:6px"><b>Todos os temas</b>${lista}</div></div>
+  <div class="cols apr" style="align-items:start"><div class="stack" style="gap:12px"><span class="badge">${esc(m.nivel)} · tema ${i+1} de ${APR.length}</span><h3 style="margin:0">${esc(m.t)}</h3><p class="muted small" style="margin:0">${esc(m.r)}</p>${video}<button type="button" class="btn neo" data-act="cm-ir" style="justify-self:start">💬 Comentar ou tirar dúvida</button>${adm}${quiz}${discHTML("apr-"+m.k,m.t)}</div><div class="stack" style="gap:6px"><b>Todos os temas</b>${lista}</div></div>
  </div></section>`;};
 document.addEventListener("click",e=>{if(e.target.closest?.("[data-act=metr-atualiza]")){S.metr=null;render();}});
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-af]");if(a)tmEv("clique_afiliado",a.dataset.af||a.hostname);},true);
@@ -1546,11 +1546,12 @@ const minTxt=s=>{s=Math.max(0,Math.floor(+s||0));return Math.floor(s/60)+":"+Str
 function discHTML(tid,titulo){const cs=(S.respostas||[]).filter(r=>r.perguntaId===tid&&r.tipo==="comentario").sort((a,b)=>forcaResp(b)-forcaResp(a)||saldoVoto(b)-saldoVoto(a)||String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));
  const lista=cs.map(r=>{const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>${esc(r.autorNome||"Jogador")}${nt!==null?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="tiny">${fmtDate(r.aprovadaEm)}</span></div>${r.minuto?`<button type="button" class="btn sm ghost" data-act="cm-seek" data-t="${esc(r.minuto)}" style="justify-self:start">⏱️ ${esc(r.minuto)}</button>`:""}<p style="margin:0;white-space:pre-line">${esc(r.texto||"")}</p>${votoBtns("resposta",r)}</div>`;}).join("");
  const tit=`<b>💬 Deixe seu comentário</b>`;
- const form=!S.uid?`<div class="note small">${tit}: <a href="#conta">entre na sua conta</a> e assine o plano Básico (R$ 20 por mês) ou o Total para comentar.</div>`
+ const form=!S.uid?`<div class="note small" style="display:grid;gap:8px">${tit}: só membros do plano Básico (R$ 20 por mês) ou Total comentam.<a class="btn sm neo" href="#conta" style="justify-self:start">💬 Entrar para comentar</a></div>`
   :!podeQuiz()?`<div class="note small">${tit}: comentar é para membros do plano <b>Básico (R$ 20 por mês)</b> ou <b>Total</b>. <a href="#conta">Ver planos</a></div>`
-  :`<form class="stack" data-form="comentario" data-id="${esc(tid)}" data-titulo="${esc(titulo||"")}" style="gap:8px">${tit}<div class="two"><div class="fld"><label for="cmm-${esc(tid)}">Em qual minuto? (opcional)</label><div class="acts" style="margin:0"><input id="cmm-${esc(tid)}" name="minuto" maxlength="8" placeholder="Ex.: 3:25" style="max-width:110px"><button type="button" class="btn sm ghost" data-act="cm-agora">Pegar o minuto do vídeo</button></div></div></div>
-   <div class="fld"><label for="cmt-${esc(tid)}">O que você acha? O que você faria?</label><textarea id="cmt-${esc(tid)}" name="texto" required minlength="2" maxlength="1500" rows="3" placeholder="Ex.: no 3:25 eu daria fold, porque o range dele aqui é muito forte…"></textarea></div><button class="btn sm grad" type="submit" style="justify-self:start">Enviar comentário</button><p class="status"></p></form>`;
- return `<div class="panel stack" style="gap:10px;padding:16px"><div class="head" style="gap:2px"><h3 style="margin:0">Discussão</h3><p class="small muted" style="margin:0">${cs.length?cs.length+" comentário"+(cs.length>1?"s":""):"Ninguém comentou ainda. Seja o primeiro."} No topo ficam as opiniões de quem tem mais nível no <a href="#forum">Fórum RPG</a> (calculado pelo profit) e mais votos.</p></div>${lista}${form}</div>`;}
+  :`<form class="stack" data-form="comentario" data-id="${esc(tid)}" data-titulo="${esc(titulo||"")}" style="gap:8px">${tit}<div class="two"><div class="fld"><label for="cmm-${esc(tid)}">Em qual minuto? (opcional)</label><div class="acts" style="margin:0"><input id="cmm-${esc(tid)}" name="minuto" maxlength="8" placeholder="Ex.: 3:25" style="max-width:110px"><button type="button" class="btn sm neo" data-act="cm-agora">⏱️ Pegar o minuto do vídeo</button></div></div></div>
+   <div class="fld"><label for="cmt-${esc(tid)}">O que você acha? O que você faria?</label><textarea id="cmt-${esc(tid)}" name="texto" required minlength="2" maxlength="1500" rows="3" placeholder="Ex.: no 3:25 eu daria fold, porque o range dele aqui é muito forte…"></textarea></div><button class="btn sm neo" type="submit" style="justify-self:start">💬 Enviar comentário</button><p class="status"></p></form>`;
+ return `<div class="panel stack neo" id="disc-box" style="gap:10px;padding:16px;scroll-margin-top:110px"><div class="head" style="gap:2px"><h3 style="margin:0">Discussão</h3><p class="small muted" style="margin:0">${cs.length?cs.length+" comentário"+(cs.length>1?"s":""):"Ninguém comentou ainda. Seja o primeiro."} No topo ficam as opiniões de quem tem mais nível no <a href="#forum">Fórum RPG</a> (calculado pelo profit) e mais votos.</p></div>${lista}${form}</div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=cm-ir]");if(!b)return;e.preventDefault();const d=document.getElementById("disc-box");if(d){d.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>d.querySelector("textarea,a")?.focus({preventScroll:true}),500);}});
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=cm-agora],[data-act=cm-seek]");if(!b)return;e.preventDefault();const p=document.querySelector("video.player");
  if(b.dataset.act==="cm-agora"){const inp=b.closest("form")?.querySelector("[name=minuto]");if(p&&inp)inp.value=minTxt(p.currentTime);else toast("Dê play no vídeo primeiro.");return;}
  if(p){const[a,c]=String(b.dataset.t).split(":").map(Number);p.currentTime=(c===undefined?a:a*60+c)||0;p.play?.();p.scrollIntoView({behavior:"smooth",block:"center"});}});
