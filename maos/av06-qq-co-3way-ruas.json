@@ -1,0 +1,197 @@
+{
+ "id": "av06-qq-co-3way-ruas",
+ "titulo": "QQ no cutoff contra dois jogadores: flop, turn e river (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-15",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 3 jogadores no flop · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♠",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "6♣",
+    "2♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 11
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 27
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero folda e guarda 81 bb",
+ "pergunta": "Par alto contra dois: tamanho no flop, rei no turn e flush no river.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Flop 9♣6♣2♦, pote de 8 bb, dois adversários. O botão costuma ter pares de 9, pares de 7, 8, 10 e J, trincas de 2 e 6 e projetos de flush. O big blind deu check. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 5,5 bb (2/3 do pote)",
+     10,
+     "Certo. Você tem 68% de equidade contra o range do botão, e muita mão pior paga: pares de 9, 10 e J e projetos."
+    ],
+    [
+     "Apostar 1,5 bb",
+     4,
+     "Barato demais: os projetos de flush veem a próxima carta quase de graça."
+    ],
+    [
+     "Dar check",
+     3,
+     "Dá carta de graça para dois jogadores numa mesa com muitos projetos."
+    ],
+    [
+     "Ir all-in com 97,5 bb",
+     0,
+     "Só paga quem ganha de você ou tem um projeto enorme. Os pares de 9 foldam."
+    ]
+   ],
+   "comentario": "Mesa molhada e mais de um adversário pedem aposta maior, para cobrar dos projetos."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O botão pagou e o big blind foldou. Turn K♥, pote de 19 bb. O botão chega aqui com 68 combos e só 6 têm um rei. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 11 bb de novo",
+     10,
+     "Certo. Você ainda ganha de 56 dos 68 combos e tem 72% de equidade. Cobre de novo dos projetos e dos pares."
+    ],
+    [
+     "Dar check, com medo do rei",
+     5,
+     "O rei assusta, mas quase não está no range dele: só K com outra carta de paus ou K9. Você perde uma aposta boa."
+    ],
+    [
+     "Ir all-in com 92 bb",
+     1,
+     "Quase 5 vezes o pote. As mãos piores foldam e as trincas pagam."
+    ]
+   ],
+   "comentario": "Antes de ter medo de uma carta, conte quantas mãos do outro ela ajudou. Aqui foram 6 em 68."
+  },
+  {
+   "rua": "River",
+   "pergunta": "River 7♣: o flush completou. Você deu check e o botão apostou 27 bb num pote de 41. Com trinca, sequência ou flush ele tem 26 combos, e todos ganham de você. O que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. O call pede 28% (27 ÷ 95). Ele precisaria de uns 10 combos de blefe, mas os projetos dele viraram flush: quase não sobrou blefe."
+    ],
+    [
+     "Pagar 27 bb",
+     3,
+     "Você só ganha de blefe, e os projetos que poderiam blefar acertaram."
+    ],
+    [
+     "Ir all-in com 81 bb",
+     0,
+     "Nenhum flush vai foldar. Seria pagar para ver a derrota."
+    ]
+   ],
+   "comentario": "A mesma mão foi aposta, aposta e fold. O que mudou não foi a sua dama: foi o range dele."
+  }
+ ]
+}

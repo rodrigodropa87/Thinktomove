@@ -1,0 +1,69 @@
+{
+ "id": "p011-a5s-squeeze-sb-100",
+ "titulo": "A5s no small blind: raise do cutoff e call do botão (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-15",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O cutoff abriu com 19% das mãos e só continua contra um 3-bet com 10-10+, AQ+ e AJs. O botão pagou com mãos médias (22 a JJ, ATs a AQs, AQo, KQo, KTs+, QTs+ e cartas seguidas do mesmo naipe, de JTs a 76s) e só continua com 10-10, JJ e AQ. O que você faz?",
+ "opcoes": [
+  [
+   "Aumentar para 12 bb (squeeze)",
+   10,
+   "Certo. Os dois foldam juntos 65% das vezes. Você arrisca 11,5 bb para ganhar 6,5 bb, e isso pede 64%. Já empata só com os folds, e ainda sobra a sua chance quando alguém paga."
+  ],
+  [
+   "Aumentar para 5 bb",
+   3,
+   "Pequeno demais. O cutoff paga só mais 2,5 bb com quase tudo, e você joga o resto da mão falando primeiro."
+  ],
+  [
+   "Pagar 2,5 bb",
+   4,
+   "Dá para ver o flop, mas você joga contra dois (ou três) e fala primeiro em todas as ruas. Perde a chance de ganhar o pote agora."
+  ],
+  [
+   "Foldar",
+   3,
+   "Seguro, mas deixa 6,5 bb na mesa quando os dois foldam 65% das vezes."
+  ]
+ ],
+ "comentario": "Squeeze é o 3-bet contra quem abriu e quem pagou. A conta: o cutoff folda 80% e o botão 81%; juntos, 0,80 × 0,81 = 65%. O seu ás ajuda: sobram menos AA e AK para eles. Quando alguém paga, você ainda tem uns 31% de equidade. Se eles pagam muito mais do que isso, o squeeze deixa de ser bom."
+}

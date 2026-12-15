@@ -1,0 +1,98 @@
+{
+ "id": "f016-k8s-co-limp-4way",
+ "titulo": "Flop: top pair em pote de limp com 4 jogadores, aposta e raise (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote de limp com 4 jogadores · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "K♠",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "9♥",
+    "5♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 11
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ apostou 3 bb e o HJ aumentou para 11 bb. O HJ faz isso com trincas, K9, K5, KQ, KJ e alguns projetos de flush. O LJ aposta com reis, 9, trinca de 5 e projetos. Você tem par de reis com kicker 8. O que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Contra os dois ranges você tem só 13% de equidade, e o call pede 37% (11 ÷ 29,5)."
+  ],
+  [
+   "Pagar 11 bb",
+   2,
+   "Mesmo só contra o HJ você teria 26%, longe dos 37%. E o LJ ainda pode aumentar."
+  ],
+  [
+   "Aumentar para 30 bb",
+   0,
+   "As mãos piores foldam e as melhores continuam. Você infla o pote quando está atrás."
+  ],
+  [
+   "Ir all-in com 99 bb",
+   0,
+   "99 bb por um pote de 18,5 bb, com par e kicker fraco, é dar presente para K9 e trincas."
+  ]
+ ],
+ "comentario": "Em pote com muita gente, um par vale menos: cada jogador a mais é mais uma chance de alguém ter dois pares ou trinca. Aposta + raise, com gente para falar, é sinal de força. Top pair com kicker 8 foi feito para pote pequeno."
+}

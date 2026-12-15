@@ -1,0 +1,73 @@
+{
+ "id": "p013-kjs-btn-bounty-28",
+ "titulo": "KJs no botão contra o all-in do MP em torneio com bounty",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Torneio com bounty · Mesa de 9 · ante 0,1 · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30,
+  "MP": 10.1,
+  "BTN": 28.1
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "K♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "allin"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP foi all-in de 10 bb com 12% das mãos (55+, A7s+, ATo+, KTs+, KQo e QJs). Você tem 28 bb e, se eliminar ele, ganha um bounty que vale 5 bb. O que você faz?",
+ "opcoes": [
+  [
+   "All-in, para tirar os blinds da mão",
+   10,
+   "Certo. Com o bounty você precisa de 36,5% (10 ÷ 27,4) e tem 39,8%. O all-in faz os blinds foldarem quase tudo e você disputa o bounty sozinho com ele."
+  ],
+  [
+   "Só pagar 10 bb",
+   6,
+   "A conta fecha, mas abre a porta para os blinds entrarem, e aí você pode perder o pote e o bounty."
+  ],
+  [
+   "Foldar",
+   4,
+   "Seria o certo sem bounty: aí precisaria de 44,6% e você só tem 39,8%. O prêmio pela cabeça muda a resposta."
+  ]
+ ],
+ "comentario": "Em torneio com bounty, some o valor do bounty ao pote antes de fazer a conta: 10 (dele) + 10 (seus) + 2,4 (blinds e antes) + 5 (bounty) = 27,4. É um lucro pequeno. Se o bounty valer menos de 3 bb, volte a foldar."
+}

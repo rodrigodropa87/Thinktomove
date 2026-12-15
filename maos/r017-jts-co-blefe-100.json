@@ -1,0 +1,127 @@
+{
+ "id": "r017-jts-co-blefe-100",
+ "titulo": "River: J10 de copas com o flush que não veio e um rei na mesa (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-15",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote simples · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "J♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "8♣",
+    "3♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O pote tem 28,5 bb. O big blind chega aqui com 65 combos. Contra aposta de 9 bb ele só folda o que não tem par (9 combos). Contra 21 bb ele folda também os pares de 8, 9, 10 e J e as damas fracas (39 combos). Contra o all-in ele folda ainda AQ (51 combos). O que você faz?",
+ "opcoes": [
+  [
+   "Apostar 21 bb (3/4 do pote)",
+   10,
+   "Certo. Ele folda 39 de 65, ou 60%, e o blefe só precisa de 42%. Lucro médio de 8,7 bb."
+  ],
+  [
+   "Dar check e desistir",
+   3,
+   "Com valete alto você quase nunca ganha no showdown: só de 4 dos 65 combos."
+  ],
+  [
+   "Apostar 9 bb (1/3 do pote)",
+   1,
+   "Barato, mas precisa de 24% de folds e só consegue 14%. Os pares pagam."
+  ],
+  [
+   "Ir all-in com 86 bb",
+   4,
+   "Até dá lucro (ele folda 78% e você precisa de 75%), mas ganha em média só 3,9 bb arriscando muito mais."
+  ]
+ ],
+ "comentario": "Bom blefe precisa de três coisas: a sua mão não ganha no showdown, a carta nova ajuda a sua história (você pode ter AK e KQ) e o tamanho faz pares foldarem. Contra quem paga tudo, não blefe."
+}

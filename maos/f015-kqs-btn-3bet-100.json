@@ -1,0 +1,94 @@
+{
+ "id": "f015-kqs-btn-3bet-100",
+ "titulo": "Flop: KQ sem par em pote de 3-bet com mesa seca A-7-2 (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote de 3-bet · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "K♥",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 8
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♣",
+    "7♦",
+    "2♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você deu 3-bet e o cutoff pagou com: 77 a QQ, ATs a AQs, AQo, KTs a KQs, QJs, JTs e T9s. O pote tem 17,5 bb e ele deu check. Contra aposta pequena, ele folda o que não tem par. O que você faz?",
+ "opcoes": [
+  [
+   "Apostar 4,5 bb (1/4 do pote)",
+   10,
+   "Certo. Precisa dar certo só 20% das vezes (4,5 ÷ 22) e ele folda 31% desse range na hora."
+  ],
+  [
+   "Dar check",
+   5,
+   "Não é um desastre, mas você tem só rei alto e deixa de ganhar o pote barato nas vezes em que ele não tem nada."
+  ],
+  [
+   "Apostar 17,5 bb (o pote)",
+   2,
+   "Precisa de 50% de folds. Os ases não saem, e as mãos sem par já saíam com a aposta pequena."
+  ],
+  [
+   "Ir all-in com 92 bb",
+   0,
+   "Arrisca 92 bb para ganhar 17,5 bb. Só paga quem tem ás ou trinca, que ganha de você."
+  ]
+ ],
+ "comentario": "Mesa seca com ás favorece quem deu 3-bet, porque AA e AK estão quase só do seu lado. Por isso a aposta pequena funciona. Se ele pagar, pare e pense de novo: 15 combos dele têm ás e 3 são trinca de 7."
+}

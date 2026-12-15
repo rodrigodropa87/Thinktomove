@@ -1,0 +1,135 @@
+{
+ "id": "r016-tt-mp-35",
+ "titulo": "River: par de 10 contra a aposta do botão depois do turn de check (35 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Torneio · Mesa de 9 · 35 bb · ante 0,1 · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 35
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "10♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "7♠",
+    "4♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 2.3
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O botão aposta 8 bb num pote de 11,4 bb. O range dele tem 24 combos que ganham de você (damas, reis e trincas) e 14 que perdem (copas que erraram o flush e JTs). O que você faz?",
+ "opcoes": [
+  [
+   "Pagar 8 bb",
+   10,
+   "Certo. Você ganha de 14 em 38 combos, ou 37%. O preço pede 29% (8 ÷ 27,4)."
+  ],
+  [
+   "Foldar",
+   3,
+   "Dá medo com a dama e o rei na mesa, mas o preço só pede 29% e você tem 37%."
+  ],
+  [
+   "Ir all-in com 30,4 bb",
+   0,
+   "Transforma uma mão boa em blefe: os blefes dele foldam e a maioria das mãos melhores paga."
+  ],
+  [
+   "Aumentar para 18 bb",
+   1,
+   "Mesmo problema do all-in: quem está pior folda e quem está melhor continua."
+  ]
+ ],
+ "comentario": "Isso é um bluff-catch: a sua mão só ganha dos blefes. Então conte os blefes. Detalhe bom: os seus dois 10 não são de copas, por isso não tiram os projetos de flush errados do range dele. Se ele tiver menos de 10 combos de blefe, o certo vira fold."
+}

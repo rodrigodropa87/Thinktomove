@@ -1,0 +1,122 @@
+{
+ "id": "r015-kts-hj-valor-100",
+ "titulo": "River: KT com top pair depois do check do big blind (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-15",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote simples · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "K♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "8♣",
+    "4♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O pote tem 9,1 bb. O big blind paga assim: aposta de 3 bb, com qualquer par de 8 para cima; aposta de 6 bb, só com 10-10, reis e dois pares ou melhor; aposta de 13,5 bb, só com KJ e dois pares ou melhor. O que você faz?",
+ "opcoes": [
+  [
+   "Apostar 3 bb (1/3 do pote)",
+   10,
+   "Certo. Você ganha de 57% das mãos que pagam essa aposta. Passou de 50%, é aposta por valor."
+  ],
+  [
+   "Dar check atrás",
+   6,
+   "Seguro, mas deixa de ganhar dos pares de 8 e 9 que pagariam barato."
+  ],
+  [
+   "Apostar 6 bb (2/3 do pote)",
+   2,
+   "Os pares de 8 e 9 foldam. Das mãos que sobram, você só ganha de 30%."
+  ],
+  [
+   "Apostar 13,5 bb (1,5 vez o pote)",
+   0,
+   "Só paga quem ganha de você: 0% das mãos que pagam são piores que KT."
+  ]
+ ],
+ "comentario": "Valor fino é apostar pouco para uma mão pior pagar. A pergunta não é 'eu estou ganhando?', e sim 'quem paga é pior do que eu?'. Com 3 bb a resposta é sim em 57% das vezes; com 6 bb cai para 30%. Se ele aumentar depois da sua aposta pequena, quase sempre tem dois pares ou melhor."
+}
