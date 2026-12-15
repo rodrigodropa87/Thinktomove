@@ -1,0 +1,139 @@
+{
+ "id": "cl-4868-280",
+ "titulo": "AK no SB em pote de 3: pagar a aposta do BB no flop?",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Cash 2/4 · Mesa de 4 · 100 bb",
+ "jogadores": 4,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.25,
+ "hero": "SB",
+ "cartas": [
+  "A♦",
+  "K♠"
+ ],
+ "nicks": {
+  "CO": "camavinga035",
+  "BTN": "Joãofernandes239",
+  "SB": "AnatolyKarpov",
+  "BB": "Rm03"
+ },
+ "acoes": [
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♦",
+    "8♠",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4.29
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 7.12
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  }
+ ],
+ "fim": "O BB mostra Q♠6♥ e ganha com Q-Q-8-8",
+ "pergunta": "Flop 2♦8♠Q♣, pote de 13 bb. Você aumentou do SB, deu check e o BB apostou 4,3 bb. O botão largou. Você tem A♦K♠ sem par. O que você faz?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Flop 2♦8♠Q♣, pote de 13 bb. Você aumentou do SB, deu check e o BB apostou 4,3 bb. O botão largou. Você tem A♦K♠ sem par. O que você faz?",
+   "opcoes": [
+    [
+     "Pagar 4,3 bb",
+     10,
+     "Você precisa de 20%. Com AK você tem 6 cartas para fazer top pair (Ás ou Rei) e o BB aposta muitas mãos piores. Pagar e ver o turn é o mais lucrativo."
+    ],
+    [
+     "Desistir",
+     6,
+     "Muito cedo. Com o preço bom e duas cartas acima, largar AK aqui joga fora equidade."
+    ],
+    [
+     "Aumentar para 13 bb",
+     4,
+     "Pode funcionar como blefe, mas o BB paga com Qx e 8x, e você fica sem saída nas próximas ruas."
+    ]
+   ],
+   "comentario": "Preço de 20% com duas cartas acima: pague o flop e decida no turn."
+  }
+ ]
+}

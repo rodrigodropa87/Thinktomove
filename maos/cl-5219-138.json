@@ -1,0 +1,137 @@
+{
+ "id": "cl-5219-138",
+ "titulo": "A9 suited no botão: pagar a aposta pequena no river?",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Cash 2/4 · Mesa de 6 · 100 bb",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.25,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "9♦"
+ ],
+ "nicks": {
+  "LJ": "Levi1980",
+  "HJ": "Reiis07",
+  "CO": "chafil",
+  "BTN": "AnatolyKarpov",
+  "SB": "joaoviktor777",
+  "BB": "Novenove"
+ },
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "T♣",
+    "A♥",
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 6.93
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 8.04
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  }
+ ],
+ "fim": "O SB mostra A♣T♦ (dois pares) e leva o pote",
+ "pergunta": "River Q♥. Pote de 24,4 bb. O small blind, que só pagou até aqui, aposta 8 bb (1/3 do pote). Você tem par de Ás com kicker 9. O que você faz?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "River Q♥. Pote de 24,4 bb. O small blind, que só pagou até aqui, aposta 8 bb (1/3 do pote). Você tem par de Ás com kicker 9. O que você faz?",
+   "opcoes": [
+    [
+     "Pagar 8 bb",
+     10,
+     "Certo. Você paga 8 para um pote final de 40,4 bb: precisa ganhar só 20%. A9 ganha de A2 a A8, de 2x, 4x e dos blefes. Mesmo perdendo para AT nessa mão, pagar é a jogada que dá lucro."
+    ],
+    [
+     "Desistir",
+     4,
+     "Larga demais. Com aposta pequena assim, o preço é ótimo e muita mão pior ainda aposta por valor fino."
+    ],
+    [
+     "Aumentar para 25 bb",
+     1,
+     "Só paga quem ganha de você (AJ+, AT, dois pares). As mãos piores largam."
+    ]
+   ],
+   "comentario": "Aposta pequena no river = preço bom. Com top pair, pague e não tente adivinhar."
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "id": "cl-4868-253",
+ "titulo": "K4 de paus no SB: pagar aposta do tamanho do pote com mesa dobrada?",
+ "nivel": "Difícil",
+ "data": "2026-12-15",
+ "mesa": "Cash 2/4 · Mesa de 4 · 100 bb",
+ "jogadores": 4,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.25,
+ "hero": "SB",
+ "cartas": [
+  "K♣",
+  "4♣"
+ ],
+ "nicks": {
+  "CO": "camavinga035",
+  "BTN": "Vzika7",
+  "SB": "AnatolyKarpov",
+  "BB": "Rm03"
+ },
+ "acoes": [
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "5♠",
+    "3♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 12
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  }
+ ],
+ "fim": "O BB mostra Q♦6♣. Os dois têm 8-8-3-3 e o seu K desempata: você ganha",
+ "pergunta": "River 3♦. Mesa 8♦5♠3♣8♥3♦. Pote de 12 bb e o big blind aposta 12 bb (o pote inteiro). Você só tem K alto. O que você faz?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "River 3♦. Mesa 8♦5♠3♣8♥3♦. Pote de 12 bb e o big blind aposta 12 bb (o pote inteiro). Você só tem K alto. O que você faz?",
+   "opcoes": [
+    [
+     "Pagar 12 bb",
+     10,
+     "O preço pede 33%. Quem paga o turn e aposta o pote no river tem muitos projetos que erraram: 7-6, 6-4, 7-4, 4-2. Com K você ganha de todos esses blefes."
+    ],
+    [
+     "Desistir",
+     6,
+     "Defensável: 8x, 5x e pares de 4 a 7 ganham de você. Mas os projetos que erraram são muitos, e o seu K vira mão boa."
+    ],
+    [
+     "Aumentar all-in",
+     0,
+     "Nada pior paga e os blefes já perderam. Aumentar aqui só queima fichas."
+    ]
+   ],
+   "comentario": "Na mesa dobrada, conte os blefes que erraram. Se eles passam de 1 em 3, pagar dá lucro."
+  }
+ ]
+}

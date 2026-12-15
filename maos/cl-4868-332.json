@@ -1,0 +1,154 @@
+{
+ "id": "cl-4868-332",
+ "titulo": "AA no BB: pagar as três apostas na mesa K-5-2-5-6?",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Cash 2/4 · Mesa de 5 · 100 bb",
+ "jogadores": 5,
+ "stacks": {
+  "*": 100,
+  "SB": 0.25
+ },
+ "blinds": [
+  0,
+  1
+ ],
+ "ante": 0.25,
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "A♦"
+ ],
+ "nicks": {
+  "HJ": "Rm03",
+  "CO": "SaraDantas",
+  "BTN": "camavinga035",
+  "SB": "(vazio)",
+  "BB": "AnatolyKarpov"
+ },
+ "acoes": [
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "5♥",
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 5.28
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 8.76
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 14.55
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  }
+ ],
+ "fim": "O HJ mostra trinca de 5 e leva o pote. Pagar estava certo: no longo prazo, AA ganha aqui",
+ "pergunta": "River 6♣. Mesa K♣5♥2♥5♦6♣, pote de 44 bb. O HJ apostou nas três ruas e agora aposta 14,5 bb. Você tem A♠A♦. O que você faz?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "River 6♣. Mesa K♣5♥2♥5♦6♣, pote de 44 bb. O HJ apostou nas três ruas e agora aposta 14,5 bb. Você tem A♠A♦. O que você faz?",
+   "opcoes": [
+    [
+     "Pagar 14,5 bb",
+     10,
+     "Você precisa de só 20%. AA ganha de todo Kx, dos projetos de copas que erraram e de pares menores. Perder para trinca de 5 às vezes faz parte."
+    ],
+    [
+     "Desistir",
+     4,
+     "Largar AA por esse preço só é certo contra quem nunca blefa e nunca aposta Kx três vezes."
+    ],
+    [
+     "Aumentar all-in",
+     2,
+     "Kx fraco larga e só 5x e 6x pagam. O raise perde valor."
+    ]
+   ],
+   "comentario": "Mesa dobrada assusta, mas o preço de 20% manda pagar com overpair."
+  }
+ ]
+}

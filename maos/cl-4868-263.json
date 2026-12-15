@@ -1,0 +1,122 @@
+{
+ "id": "cl-4868-263",
+ "titulo": "AQ de paus no botão: o SB aposta pouco no turn",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Cash 2/4 · Mesa de 3 · 100 bb",
+ "jogadores": 3,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.25,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "Q♣"
+ ],
+ "nicks": {
+  "BTN": "AnatolyKarpov",
+  "SB": "Rm03",
+  "BB": "camavinga035"
+ },
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♥",
+    "3♣",
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "T♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.22
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 8.56
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  }
+ ],
+ "fim": "O SB mostra K♦6♥ (par de 6 no river) e ganha do seu Ás alto",
+ "pergunta": "Turn T♦. Mesa 5♥3♣2♦T♦, pote de 9,75 bb. O small blind aposta só 3,2 bb. Você tem A♣Q♣: Ás alto e o 4 te dá sequência. O que você faz?",
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "Turn T♦. Mesa 5♥3♣2♦T♦, pote de 9,75 bb. O small blind aposta só 3,2 bb. Você tem A♣Q♣: Ás alto e o 4 te dá sequência. O que você faz?",
+   "opcoes": [
+    [
+     "Pagar 3,2 bb",
+     10,
+     "Preço ótimo: você paga 3,2 para um pote de 16,2 bb e precisa de 20%. Ás, Dama e o 4 são cerca de 10 cartas boas. Pagar mantém o pote pequeno com mão que ainda não está feita."
+    ],
+    [
+     "Aumentar para 8,5 bb",
+     6,
+     "É um semi-blefe possível, mas o SB paga com qualquer par e você fica sem mão no river."
+    ],
+    [
+     "Desistir",
+     2,
+     "Largar com tanta carta boa por um preço tão barato joga fora valor."
+    ]
+   ],
+   "comentario": "Aposta pequena no turn: com Ás alto e projeto, o preço manda pagar."
+  }
+ ]
+}

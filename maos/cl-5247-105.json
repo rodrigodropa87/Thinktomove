@@ -1,0 +1,123 @@
+{
+ "id": "cl-5247-105",
+ "titulo": "AJ no BB contra all-in no flop 7-4-7",
+ "nivel": "Difícil",
+ "data": "2026-12-15",
+ "mesa": "Cash 2/4 · Mesa de 5 · 100 bb",
+ "jogadores": 5,
+ "stacks": {
+  "*": 100,
+  "HJ": 26
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.25,
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "J♦"
+ ],
+ "nicks": {
+  "HJ": "juancastilhoo",
+  "CO": "SkiPNho",
+  "BTN": "tratorforte",
+  "SB": "Jpompers",
+  "BB": "AnatolyKarpov"
+ },
+ "acoes": [
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 7.25
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "4♥",
+    "7♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 8.25
+  },
+  {
+   "p": "HJ",
+   "a": "allin"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  }
+ ],
+ "fim": "Vocês bateram duas vezes e o HJ ganhou as duas com full house",
+ "pergunta": "Flop 7♥4♥7♣. Você apostou 8,25 bb e o HJ foi all-in (18,5 bb). O SB largou. Você tem A♠J♦: só Ás alto. Pagar custa 10,25 bb para um pote de 62 bb. O que você faz?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Flop 7♥4♥7♣. Você apostou 8,25 bb e o HJ foi all-in (18,5 bb). O SB largou. Você tem A♠J♦: só Ás alto. Pagar custa 10,25 bb para um pote de 62 bb. O que você faz?",
+   "opcoes": [
+    [
+     "Pagar",
+     10,
+     "Você precisa ganhar só 16,5%. Depois de limpar e pagar o seu raise, o HJ tem muitos pares menores e projetos de copas, e AJ tem 6 cartas boas mais as vezes em que já está na frente."
+    ],
+    [
+     "Desistir",
+     5,
+     "Contra 7x e 4x você está muito atrás, mas o preço é tão bom que basta ganhar 1 vez em 6."
+    ]
+   ],
+   "comentario": "Stack curto indo all-in dá preço ótimo. Com Ás alto e cartas vivas, pague."
+  }
+ ]
+}

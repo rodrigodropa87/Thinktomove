@@ -1,0 +1,129 @@
+{
+ "id": "cl-5134-1166",
+ "titulo": "AT no CO em pote de 4 jogadores: o que fazer no flop A-4-7?",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Cash 2/4 · Mesa de 6 · 100 bb",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100,
+  "BTN": 23.25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.25,
+ "hero": "CO",
+ "cartas": [
+  "T♦",
+  "A♠"
+ ],
+ "nicks": {
+  "LJ": "MatheusFlamengo",
+  "HJ": "cacheta67",
+  "CO": "AnatolyKarpov",
+  "BTN": "Rossi18",
+  "SB": "jacarA©007",
+  "BB": "AxelRodrigues"
+ },
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 7
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♠",
+    "A♣",
+    "7♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 20.46
+  },
+  {
+   "p": "BTN",
+   "a": "allin"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  }
+ ],
+ "fim": "O BTN foi all-in com menos fichas; vocês bateram duas vezes",
+ "pergunta": "Flop 4♠A♣7♦, pote de 31 bb, 4 jogadores. Os dois primeiros deram check. Você tem A♠T♦: top pair. O que você faz?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Flop 4♠A♣7♦, pote de 31 bb, 4 jogadores. Os dois primeiros deram check. Você tem A♠T♦: top pair. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 20 bb (2/3 do pote)",
+     10,
+     "Com top pair em pote de 4 jogadores, aposte por valor e proteção: Ax pior, 7x, 4x e projetos de sequência pagam."
+    ],
+    [
+     "Apostar 8 bb (1/4 do pote)",
+     6,
+     "Pequena demais com 3 adversários: dá preço bom para todos os projetos."
+    ],
+    [
+     "Dar check",
+     3,
+     "Com 4 jogadores, dar carta de graça é perigoso e você perde valor de Ax pior."
+    ]
+   ],
+   "comentario": "Multiway com top pair: aposta maior, para cobrar de quem tem projeto."
+  }
+ ]
+}

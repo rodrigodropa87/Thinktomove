@@ -1,0 +1,130 @@
+{
+ "id": "cl-4868-304",
+ "titulo": "Dois pares no turn em mesa de sequência: apostar ou passar?",
+ "nivel": "Médio",
+ "data": "2026-12-15",
+ "mesa": "Cash 2/4 · Mesa de 4 · 100 bb",
+ "jogadores": 4,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.25,
+ "hero": "CO",
+ "cartas": [
+  "Q♠",
+  "8♣"
+ ],
+ "nicks": {
+  "CO": "AnatolyKarpov",
+  "BTN": "Rm03",
+  "SB": "camavinga035",
+  "BB": "Fonseca0377"
+ },
+ "acoes": [
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "T♣",
+    "Q♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 7.26
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  }
+ ],
+ "fim": "O SB mostra J♥T♠ e o J do river dá full house para ele",
+ "pergunta": "Turn 8♠. Mesa J♠T♣Q♦8♠, pote de 25,5 bb. O SB pagou o flop e deu check. Você tem Q♠8♣: dois pares. O que você faz?",
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "Turn 8♠. Mesa J♠T♣Q♦8♠, pote de 25,5 bb. O SB pagou o flop e deu check. Você tem Q♠8♣: dois pares. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 17 bb (2/3 do pote)",
+     10,
+     "Dois pares numa mesa com tanto projeto precisam apostar: Jx, Tx e projetos de sequência pagam, e você cobra antes de uma carta ruim sair."
+    ],
+    [
+     "Dar check",
+     5,
+     "Protege contra sequência feita (K9), mas dá carta de graça para J-T, J-x e projetos que te passam."
+    ],
+    [
+     "All-in",
+     2,
+     "Grande demais: só paga quem tem sequência ou dois pares melhores."
+    ]
+   ],
+   "comentario": "Mão forte e vulnerável: aposte. Check só quando o adversário quase só tem mão melhor."
+  }
+ ]
+}
