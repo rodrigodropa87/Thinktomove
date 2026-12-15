@@ -180,7 +180,7 @@ details[open]>summary::before{content:"– "}
 #drop-txt{padding:22px 16px}#drop-txt b{font-size:20px}
 .drop.over{border-color:var(--orange);background:rgba(176,38,255,.12)}
 .drop b{font:800 24px "Barlow Condensed"}
-video.player{width:100%;max-width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}
+video.player{width:100%;max-width:100%;border-radius:10px;background:#000;aspect-ratio:16/9}@media(min-width:861px){.cols.apr{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:#fff;color:#0a0710;padding:10px 16px;border-radius:10px;font-weight:700;z-index:20}
 footer{margin-top:auto;border-top:1px solid var(--line);padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));color:var(--mute);font-size:14px;background:rgba(10,7,16,.6)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -1516,7 +1516,7 @@ const aprSrc=k=>{const o=S.config?.["apr_"+k];return o?(blobUrl(o)?{v:blobUrl(o)
 V.aprenda=()=>{const feitos=new Set(aprFeitos()),A=S.apr||(S.apr={i:0,resp:{}});const i=Math.min(A.i,APR.length-1),m=APR[i],r=A.resp[m.k]||{};
  const lista=["Aprendiz","Iniciante"].map(nv=>`<b class="small" style="margin-top:6px">${nv}</b>`+APR.map((x,j)=>x.nivel!==nv?"":`<button type="button" class="chip" data-act="apr-mod" data-i="${j}" aria-pressed="${j===i}" style="font:600 14px/1.3 Inter,system-ui,sans-serif;justify-content:flex-start;text-align:left;white-space:normal">${feitos.has(x.k)?"✅":"▶️"} ${j+1}. ${esc(x.t)}</button>`).join("")).join("");
  const src=aprSrc(m.k);const tudo=m.quiz.every((_,q)=>r[q]!==undefined);const ac=m.quiz.filter((q,j)=>r[j]===q[2]).length;const meta=Math.ceil(m.quiz.length*0.75);
- const video=src.v?`<video class="player" id="player" controls playsinline preload="metadata" src="${esc(src.v)}"></video>`:`<a class="btn grad" href="${esc(src.l)}" target="_blank" rel="noopener">▶️ Assistir o vídeo</a>`;
+ const video=src.v?`<video class="player" id="player" controls playsinline preload="metadata" src="${esc(src.v)}" style="aspect-ratio:auto;max-height:80vh"></video>`:`<a class="btn grad" href="${esc(src.l)}" target="_blank" rel="noopener">▶️ Assistir o vídeo</a>`;
  const adm=S.editor?`<details class="panel" style="gap:8px;padding:14px;border-color:rgba(176,38,255,.6)"><summary style="cursor:pointer;font-weight:700">🎬 Anexe o regravado (só você vê)</summary>
    <form class="stack" data-form="apr-regravado" data-k="${esc(m.k)}" style="gap:8px"><p class="small muted" style="margin:0">Envie o vídeo novo deste tema (até 50 MB) ou cole um link do YouTube ou do Drive. Ele entra no lugar do vídeo atual para todo mundo.</p>
    <div class="fld"><label for="apr-f">Arquivo do vídeo</label><input id="apr-f" type="file" accept="video/*"></div>
@@ -1528,7 +1528,7 @@ V.aprenda=()=>{const feitos=new Set(aprFeitos()),A=S.apr||(S.apr={i:0,resp:{}});
   <div class="head"><span class="eyebrow">Curso GL Ultra · ThinktoMove</span><h2>Aprenda a jogar poker</h2>
   <p class="lead">${APR.length} temas curtos. Cada um tem um vídeo, um quiz e um espaço para você comentar e trocar ideia com a comunidade. Grátis para todos.</p>
   <p class="small muted" style="margin:0">Você concluiu ${APR.filter(x=>feitos.has(x.k)).length} de ${APR.length}.</p></div>
-  <div class="cols" style="align-items:start"><div class="stack" style="gap:12px"><span class="badge">${esc(m.nivel)} · tema ${i+1} de ${APR.length}</span><h3 style="margin:0">${esc(m.t)}</h3><p class="muted small" style="margin:0">${esc(m.r)}</p>${video}${adm}${quiz}${discHTML("apr-"+m.k,m.t)}</div><div class="stack" style="gap:6px"><b>Todos os temas</b>${lista}</div></div>
+  <div class="cols apr" style="align-items:start"><div class="stack" style="gap:12px"><span class="badge">${esc(m.nivel)} · tema ${i+1} de ${APR.length}</span><h3 style="margin:0">${esc(m.t)}</h3><p class="muted small" style="margin:0">${esc(m.r)}</p>${video}${adm}${quiz}${discHTML("apr-"+m.k,m.t)}</div><div class="stack" style="gap:6px"><b>Todos os temas</b>${lista}</div></div>
  </div></section>`;};
 document.addEventListener("click",e=>{if(e.target.closest?.("[data-act=metr-atualiza]")){S.metr=null;render();}});
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-af]");if(a)tmEv("clique_afiliado",a.dataset.af||a.hostname);},true);
