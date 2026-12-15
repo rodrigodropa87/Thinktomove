@@ -2,7 +2,7 @@
 <title>ThinktoMove</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%230a0710%22%20stroke%3D%22%23b026ff%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2212%2025.7%22/%3E%3Cpath%20d%3D%22M42%2050%20L60%2040%20L78%2052%20L68%2074%20L50%2072%20Z%22%20stroke%3D%22%23c77dff%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2210%22%20fill%3D%22%23b026ff%22/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Ecossistema de poker e jogos da mente: quiz em vídeo, análise grátis de torneios, Fórum RPG, replayer de mãos, coaches, grade de clubes e Esportes da Mente.">
+<meta name="description" content="Aprenda poker tomando decisões: curso grátis do zero, provas de mãos com a conta explicada, vídeos, fórum, conversor de mãos e análise grátis de torneios.">
 <meta name="theme-color" content="#0a0710">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="canonical" href="https://thinktomove.com.br/">
@@ -11,7 +11,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://thinktomove.com.br/">
 <meta property="og:title" content="ThinktoMove: veja a mão, pense no move, acerte e suba no ranking">
-<meta property="og:description" content="Ecossistema de poker e jogos da mente: quiz em vídeo, análise grátis de torneios, Fórum RPG, replayer de mãos, grade de clubes e Esportes da Mente.">
+<meta property="og:description" content="Aprenda poker tomando decisões: curso grátis do zero, provas de mãos com a conta explicada, vídeos, fórum, conversor de mãos e análise grátis de torneios.">
 <meta property="og:image" content="https://thinktomove.com.br/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -329,7 +329,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 
 <footer><div class="wrap">
   <span>© <span id="yr"></span> ThinktoMove · Think together. Grow together. · Conteúdo para maiores de 18 anos. Jogue com responsabilidade. A ThinktoMove nunca pede senha, código ou Pix por mensagem.</span>
-  <nav aria-label="Redes"><a id="ft-dc" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Discord</a> <a href="/privacidade.html">Privacidade</a> <a href="/termos.html">Termos</a> <a href="/parcerias.html">Parcerias</a> <a href="/seguranca.html">Segurança</a> <a href="https://www.youtube.com/" rel="noopener">YouTube</a><a href="https://www.instagram.com/thinktomove" rel="noopener">Instagram</a></nav>
+  <nav aria-label="Redes"><a id="ft-dc" href="https://discord.gg/2CEZ9VpdXn" target="_blank" rel="noopener">Discord</a> <a href="/privacidade.html">Privacidade</a> <a href="/termos.html">Termos</a> <a href="/parcerias.html">Parcerias</a> <a href="/seguranca.html">Segurança</a>  <a href="https://www.instagram.com/thinktomove" rel="noopener">Instagram</a></nav>
 </div></footer>
 </div>
 <div class="toast" id="toast" hidden role="status"></div>
@@ -343,7 +343,7 @@ const LOAD=`<span class="spin"><svg viewBox="0 0 120 120" width="100%" height="1
 {const t0=Date.now(),hide=()=>{const l=document.getElementById("loader");if(!l)return;setTimeout(()=>{l.classList.add("out");setTimeout(()=>l.remove(),400);},Math.max(0,700-(Date.now()-t0)));};if(document.readyState==="complete")hide();else addEventListener("load",hide);setTimeout(hide,6000);}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>{try{const x=new URL(String(u||""));return x.protocol==="https:"?x.href:"";}catch{return "";}};
-const blobUrl=u=>{u=String(u||"");return /^\/_blob\/[A-Za-z0-9_-]+/.test(u)||/^\/media\/[A-Za-z0-9_.-]+\.mp4$/.test(u)||u.startsWith("https://yvffwarzvxiniwtbqkiv.supabase.co/storage/v1/object/public/uploads/")?u:"";};
+const blobUrl=u=>{u=String(u||"");return /^\/_blob\/[A-Za-z0-9_-]+/.test(u)||/^\/media\/(?:[A-Za-z0-9_-]+\/)?[A-Za-z0-9_.-]+\.mp4$/.test(u)||u.startsWith("https://yvffwarzvxiniwtbqkiv.supabase.co/storage/v1/object/public/uploads/")?u:"";};
 const brl=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const fmtDate=s=>{try{return new Date(s).toLocaleDateString("pt-BR");}catch{return "";}};
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
@@ -434,7 +434,7 @@ async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({emai
 
 /* ---------- ajuda: "Clique aqui para entender esta aba" ---------- */
 const AJUDA={
- inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove: principalmente poker, com jogos da mente e parcerias com os esportes da mente.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Embaixo tem um quadro para cada parte do site, com um resumo. Toque para conhecer.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
+ inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove: principalmente poker, com jogos da mente e parcerias com os esportes da mente.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Nunca jogou? Comece pelo curso. Já joga? Faça uma prova. Tem dúvida numa mão? Conte a mão.","Embaixo tem um quadro para cada parte do site, com um resumo.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
  mente:["Esportes da Mente","Todos os jogos de tabuleiro e de estratégia na ThinktoMove, numa aba só.",["Escolha uma modalidade para ver o que vem por aí.","Cada uma vai ter vídeos, quizzes de lances, material de estudo e comunidade.","Federações e clubes podem pedir para fazer parte."]],
  xadrez:["Xadrez","O espaço do xadrez na ThinktoMove.",["Em breve: partidas comentadas que viram quiz, aulas e estudo.","Ache o melhor lance, acerte e suba no ranking.","Federações e clubes de xadrez podem pedir para fazer parte."]],
  go:["Go","O espaço do Go na ThinktoMove.",["Em breve: vídeos, problemas para resolver e estudo.","Federações e clubes de Go podem pedir para fazer parte."]],
@@ -465,12 +465,12 @@ const AJUDA={
  review:["Vídeos","A biblioteca de vídeos de poker, sem quiz e sem pontuação.",["Filtre por tipo de vídeo: torneios, bastidores, aulas e mais.","Clique em um vídeo para assistir.","Quer mandar o seu? Clique em Enviar vídeo."]],
  enviar:["Enviar vídeo","Mande qualquer vídeo de poker para o arsenal.",["Arraste o vídeo (até 50 MB) ou cole o link do YouTube, Drive ou Vimeo.","Coach: escolha Sou coach e mande um torneio seu analisado por você.","A equipe assiste, aprova e publica na aba Vídeos. Nada aparece antes da aprovação."]],
  "team-quiz":["Team Quiz","Uma prova para descobrir o nível técnico real de cada jogador do seu time.",["O time inteiro responde ao mesmo quiz.","Você recebe a nota de cada jogador e os principais erros de cada um.","Peça o seu Team Quiz pelo formulário da página."]],
- analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o arquivo de texto (TXT) do torneio no site onde você joga. O tutorial ensina, site por site.","Arraste o arquivo ou cole o texto e envie.","A equipe escolhe as jogadas mais importantes, monta um quiz e grava um vídeo explicando.","Quem tem o plano Total pode pedir até 5 análises por mês, na frente da fila."]],
+ analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o arquivo de texto (TXT) do torneio no site onde você joga. O tutorial ensina, site por site.","Arraste o arquivo ou cole o texto e envie.","São 5 análises grátis por semana. Se a semana encheu, o seu continua na fila.","A equipe escolhe as jogadas mais importantes, monta um quiz e grava um vídeo explicando.","Quem tem o plano Total pode pedir até 5 análises por mês, na frente da fila."]],
  mao:["Conte sua mão","Conte a mão falando e o replay se monta sozinho.",["Toque no microfone grande e conte a mão completa: jogadores na mesa e na mão, tipo de torneio, ICM ou ChipEV, stacks e a ação de cada rua.","Se preferir, escreva no campo embaixo do microfone.","Precisa de ajuda? Toque em Passo a passo e preencha os campos obrigatórios (com asterisco vermelho).","Escolha: mostrar o showdown (vai para o Fórum RPG) ou deixar a comunidade adivinhar a mão do adversário (vai para o Move do Mestre Quiz).","Quando você termina de falar, o site pergunta se já pode montar a mão. Antes de dizer sim, confira as suas dúvidas e comentários em Observações.","Conversor: anexe o arquivo .txt da mão, ou cole o texto, e ela vira replay e vídeo. É grátis.","No fim, escolha se o vídeo vai só para o Fórum RPG ou também para a aba Vídeos.","Montar a mão falando: a 1ª é grátis; depois, R$ 0,30 em TM Money."]],
  forum:["Fórum RPG","Uma biblioteca de dúvidas de poker, separada por ramos.",["Procure a sua dúvida na busca ou abra um ramo: Modalidades, Spots e ruas, Estudo e ferramentas ou Fora da mesa.","Escolha o tema dentro do ramo para ver só as dúvidas dele. Use \"Sem resposta\" para ajudar quem ainda espera.","Não achou? Aperte o botão amarelo Enviar dúvida e escolha o ramo certo.","Responda em vídeo, com link ou arquivo, e cobre em TM Money se quiser.","Vote com Gostei ou Não gostei: as respostas de quem tem mais nível ficam no topo."]],
  coaches:["Coaches","Fale com professores de poker (coaches) e peça uma análise do seu torneio.",["Veja a foto, os resultados e quanto cada coach cobra por análise.","Clique em um coach para ver as aulas e pedir uma análise.","É coach? Mostre a sua qualidade pelo formulário da página."]],
  coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça uma análise de torneio.","Preencha o pedido e o coach entra em contato."]],
- academy:["Academy","A nossa comunidade no Discord.",["Entre no Discord da THINKtoMOVE Academy, aberto também para o plano Gratuito.","Participe do chat, das revisões de mãos e dos quizzes.","Mostrou capacidade e seriedade? Você pode ser investido."]],
+ academy:["Academy","A nossa comunidade no Discord.",["Entre no Discord da THINKtoMOVE Academy, aberto também para o plano Gratuito.","Participe do chat, das revisões de mãos e dos quizzes.","Mostrou capacidade e seriedade? Você pode ser chamado para o time."]],
  investir:["Shark Nest","A plataforma parceira, com três abas: Lobby principal, Conversor e Ao vivo.",["Lobby principal: abre a página inicial do Shark Nest.","Conversor: abre a ferramenta do Shark Nest para transformar a sua mão em replay e vídeo.","Ao vivo: abre a grade de torneios de poker ao vivo do Brasil no Shark Nest."]],
  creditos:["Créditos e Leilão","Compre, venda e leiloe créditos das salas de poker.",["Para comprar, fale com um dos nossos parceiros.","Para vender, anuncie em Quero vender e transfira para o nick da ThinktoMove. O valor fica travado na sua carteira.","Os créditos vendidos vão para o leilão, na mesma página. Quando o lote é vendido, você recebe o valor de compra mais 40% do lucro.","Leilão: sessões das 15h às 16h e das 20h às 21h. Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos."]],
  leilao:["Leilão","Lotes de créditos online pelo melhor preço.",["As sessões são todos os dias, das 15h às 16h e das 20h às 21h.","Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos.","Se ninguém der outro lance, ganha quem deu o último.","Para dar lance, você precisa ter TM Money para pagar o lote. Quem ganha paga em até 2 minutos."]],
@@ -761,58 +761,54 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act]");i
 /* ---------- views ---------- */
 const V={};
 const DISCORD_DEF="https://discord.gg/2CEZ9VpdXn";
-V.inicio=()=>`
-<section class="band"><div class="wrap stack">
+const tmNum=()=>{const n=S.nMaos;if(n===undefined){S.nMaos=0;fetch("/maos/lista.json").then(r=>r.json()).then(L=>{S.nMaos=L.filter(m=>!(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil"||m.oculta)).length;if((location.hash||"#inicio")==="#inicio")render();}).catch(()=>{});}
+  return [[APR.length,"temas no curso grátis"],[S.nMaos||0,"mãos com quiz"],[S.videos.length,"vídeos"]].filter(x=>x[0]>0);};
+V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scroll-margin-top:110px;margin-top:10px"><h2 style="margin:0">${t}</h2><p class="muted" style="margin:0">${d}</p></div>
+  <div class="grid eco">${L.map(([h,i,tt,dd,c])=>`<a class="panel tile" href="${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${tt}</h3><p class="muted small" style="margin:0">${dd}</p><span class="small" style="color:#c77dff;font-weight:700">${c} →</span></a>`).join("")}</div>`;
+  return `<section class="band"><div class="wrap stack">
   <div class="hero">
     <div class="head" style="gap:18px">
-      <span class="eyebrow">ThinktoMove · Ecossistema de poker e jogos da mente</span>
-      <h1>Um ecossistema principalmente de poker, com jogos da mente também.</h1>
-      <p class="sub" style="color:var(--ink);font-weight:600">Estudo, jogo, comunidade e oportunidades num lugar só, com parcerias com os esportes da mente.</p>
-      <p class="sub">Veja a mão, pense no move, acerte e suba no ranking. <b style="color:var(--ink)">Think together. Grow together.</b></p>
-      <div class="acts"><a class="btn grad" href="#conta">Criar conta grátis</a><button type="button" class="btn ghost" data-act="ir" data-alvo="eco">Conhecer as ferramentas</button></div>
+      <span class="eyebrow">ThinktoMove · poker e jogos da mente</span>
+      <h1>Aprenda poker tomando decisões.</h1>
+      <p class="sub" style="color:var(--ink);font-weight:600">Veja a mão, pense no que deve ser feito, acerte e suba no ranking.</p>
+      <p class="sub">Aqui você não só assiste. Você escolhe a jogada, vê os pontos e entende a conta, explicada de um jeito simples.</p>
+      <div class="acts"><a class="btn grad" href="#aprenda" style="font-size:18px;padding:16px 24px">🎓 Começar do zero, grátis</a><a class="btn ghost" href="/maos/" style="font-size:17px;padding:15px 22px">🏆 Já jogo: fazer uma prova</a></div>
+      <p class="small" style="margin:0"><b>Think together. Grow together.</b></p>
     </div>
-    <div class="panel" style="gap:14px">
-      <span class="eyebrow">Todas as ferramentas num só lugar</span>
-      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","🦈 Shark Nest"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],...(S.editor?[["afiliados","🤝 Afiliados"]]:[]),["mente","♟️ Esportes da Mente"],["pirata","🏴‍☠️ Elite Pirata"],["aprenda","🎓 Aprenda a jogar poker"],["dicionario","📖 Dicionário do poker"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
-    </div>
+    <div class="panel" style="gap:12px"><span class="eyebrow">O que já tem aqui</span>
+      <div style="display:grid;gap:10px">${tmNum().map(([n,t])=>`<div style="display:flex;align-items:baseline;gap:12px"><b style="font-size:40px;line-height:1;color:#c77dff;min-width:64px">${n}</b><span>${t}</span></div>`).join("")}</div>
+      <p class="small muted" style="margin:0">Entram mãos e vídeos novos toda semana.</p></div>
   </div>
-  ${banner("topo")}
-  <div class="head" id="eco" style="scroll-margin-top:90px"><span class="eyebrow">Bem-vindo ao ecossistema ThinktoMove</span><h2>Tudo o que você encontra aqui</h2><p class="muted" style="margin:0">Estudo, jogo, comunidade e oportunidades no poker e nos jogos da mente, num lugar só. Toque em qualquer parte para conhecer.</p></div>
-  <div class="grid eco">
-    ${[["videos","🎥","Move do Mestre Quiz","Reviews de torneios e mesas finais em que você joga junto: o quiz aparece no vídeo, você escolhe a jogada e ganha pontos."],
-       ["analise","🔍","Análise grátis","Mande o TXT do seu torneio. A gente analisa de graça, escolhe os melhores spots e transforma em vídeo com quiz."],
-       ["team-quiz","👥","Team Quiz","Uma prova para o seu time inteiro: descubra o nível técnico real de cada jogador e os erros que custam caro."],
-       ["ranking","🏆","Ranking","Quem mais acerta nos quizzes sobe. Ranking geral e por tipo de vídeo, e prioridade na análise para os melhores."],
-       ["coaches","🎓","Coaches","Coaches com foto, resultados e preço. Veja as aulas e peça um review do seu torneio."],
-       ["mao","🃏","Conte sua mão","Monte a mão num replayer só com cliques, dê um range para cada vilão (como no Equilab), veja a equidade e compartilhe o link."],
-       ["forum","💬","Fórum RPG","Pergunte, corrija spots e responda em vídeo. Cada jogador tem um nível de 0,0 a 6,9 e as melhores respostas ficam no topo."],
-       ["review","📺","Vídeos","A biblioteca de vídeos de poker: torneios, aulas, bastidores. Mande os seus vídeos também."],
-       ["academy","🦈","Academy","A nossa comunidade no Discord, aberta até para o plano grátis: chat, revisões de mãos e quizzes."],
-       ["investir","🦈","Shark Nest","Parceiro da ThinktoMove: conversor de mãos e a grade de poker ao vivo."],
-       ["creditos","💳","Créditos e Leilão","Compre e venda créditos das salas. O que você vende vai a leilão e você recebe o valor mais 40% do lucro."],
-       ["maxx","⏰","MAXX","Nunca mais perca um torneio: avisa antes de fechar a inscrição, mostra quanto você ganha e organiza as mesas na tela. Vendedor oficial."],
-       ["ferramentas","🛠️","Ferramentas","Ferramentas de poker indicadas pela equipe. Criadores de ferramentas podem se candidatar."],
-       ["aovivo","📍","Clubes ao vivo","A grade dos torneios ao vivo do Brasil inteiro: clubes, circuitos e home games, com data, buy-in e garantido."],
-       ["clubesapp","📱","Clubes de aplicativos","Os clubes de poker em aplicativos como Suprema, PPPoker, X-Poker e ClubGG, com ID, jogos, horários e benefícios."],
-       ["pirata","🏴‍☠️","Elite Pirata","Poker Adventure · Ranking 2026: uma Guerra toda quarta-feira."],
-       ["mente","🧠","Esportes da Mente","Xadrez, damas, Go, bridge, dominó, truco e mais de 20 jogos de tabuleiro e estratégia. Em breve."],
-       ["plataformas","🌎","Plataformas internacionais","As plataformas de poker internacionais indicadas pela ThinktoMove, com jogos, depósitos e benefícios."],
-       ["afiliados","🤝","Quer se tornar um afiliado?","Jogue pelas plataformas parceiras com o nosso link e receba o valor do seu depósito de volta."],
-       ["sobre","📖","Sobre","Quem somos e como tudo funciona. Fale direto com a equipe."],
-       ["conta","👤","Minha conta e planos","Crie a sua conta grátis, compre TM Money pelo PIX e assine o Básico (R$ 20) ou o Total (R$ 100)."]]
-      .map(([h,i,t,d])=>`<a class="panel tile" href="#${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="small" style="color:#c77dff;font-weight:700">Conhecer →</span></a>`).join("")}
-  </div>
+  ${bloco("eco","Por onde eu começo?","Escolha a frase que combina com você.",[
+    ["#aprenda","🌱","Nunca joguei ou sei pouco","Um curso grátis: vídeo curto, quiz e o passo seguinte já escolhido. No fim, você faz a sua primeira prova.","Começar o curso"],
+    ["/maos/","🎯","Já jogo e quero melhorar","Provas de 5 mãos com flop, turn e river. Cada resposta vale pontos e vem com a conta.","Fazer uma prova"],
+    ["#mao","🃏","Fiquei na dúvida numa mão","Conte falando, com botões ou anexando o arquivo. Ela vira replay e vídeo, e a comunidade comenta.","Contar a minha mão"]])}
+  ${bloco("eco-estudo","Para estudar","No seu ritmo, sem palavra complicada.",[
+    ["#videos","🎥","Move do Mestre Quiz","O vídeo para na decisão e você joga junto.","Jogar"],
+    ["#review","📺","Vídeos","Sessões, aulas e torneios. Você assiste aqui mesmo, sem sair do site.","Assistir"],
+    ["#analise","🔍","Análise grátis","Mande o seu torneio. A equipe analisa 5 por semana.","Mandar o meu"],
+    ["#dicionario","📖","Dicionário do poker","As palavras do jogo explicadas para quem está começando.","Consultar"]])}
+  ${bloco("eco-junto","Para jogar e conversar","Poker se aprende mais rápido em grupo.",[
+    ["#forum","💬","Fórum RPG","Mande a sua dúvida e responda as dos outros. O site ajuda você a explicar bem.","Entrar no fórum"],
+    ["#academy","🦈","Academy","A nossa comunidade no Discord: conversa, revisão de mãos e o time.","Conhecer"],
+    ["#pirata","🏴‍☠️","Elite Pirata","O torneio de toda quarta que vira uma aventura com ranking.","Entrar para a tripulação"],
+    ["#ranking","🏆","Ranking","Quem mais acerta nos quizzes sobe.","Ver o ranking"]])}
+  ${bloco("eco-ferr","Ferramentas e parceiros","O que ajuda na hora de jogar.",[
+    ["#ferramentas","🛠️","Ferramentas grátis","Conversor de mãos, chance de ganhar e calculadora do pote.","Usar agora"],
+    ["#maxx","⏰","MAXX","Avisa antes de fechar a inscrição e arruma as mesas. Teste grátis de 7 dias.","Conhecer"],
+    ["#investir","🦈","Shark Nest","A grade de poker ao vivo do Brasil, no site do nosso parceiro.","Abrir"]])}
+  ${bannerSo("topo")}
   <div class="panel" style="gap:12px">
-    <span class="eyebrow">Planos</span>
+    <h2 style="margin:0">Planos</h2>
     <div class="three">
-      <div><b>Gratuito</b><p class="muted small" style="margin:4px 0 0">Assiste aos vídeos, entra na Academy no Discord e posta as suas mãos.</p></div>
-      <div><b>Básico · R$ 20 por mês</b><p class="muted small" style="margin:4px 0 0">Quizzes, ranking, perguntas, respostas e comentários no fórum.</p></div>
+      <div><b>Gratuito</b><p class="muted small" style="margin:4px 0 0">O curso, os vídeos, a Academy no Discord e contar as suas mãos.</p></div>
+      <div><b>Básico · R$ 20 por mês</b><p class="muted small" style="margin:4px 0 0">Quizzes em vídeo, ranking, perguntas, respostas e comentários no fórum.</p></div>
       <div><b>Total · R$ 100 por mês</b><p class="muted small" style="margin:4px 0 0">Tudo do Básico, 5 reviews dos seus torneios por mês e VIP no Discord.</p></div>
     </div>
     <div class="acts"><a class="btn grad" href="#conta">Criar a minha conta grátis</a></div>
   </div>
-  ${banner("meio")}
-</div></section>`;
+</div></section>`;};
+const bannerSo=k=>(S.banners||[]).some(b=>b.posicao===k||b.posicao==="todas")?banner(k):"";
 
 V.sobre=()=>`
 <section class="band"><div class="wrap stack">
@@ -820,17 +816,18 @@ V.sobre=()=>`
     <div class="head" style="gap:14px">
       <span class="eyebrow">Quem somos</span>
       <h2>Sobre o ThinktoMove</h2>
-      <p class="muted">O ThinktoMove transforma reviews de poker em algo que você joga junto. Em cada spot você decide, compara a sua linha com a análise, testa o que sabe e sobe no ranking.</p>
-      <p class="muted">A equipe ThinktoMove revisa torneios de graça, comenta o torneio inteiro ou a mesa final e monta um quiz para cada episódio. Vários outros coaches também fazem reviews, gratuitos ou pagos, e você fala direto com eles na aba <a href="#coaches">Coaches</a>.</p>
-      <p class="muted">Mostrou capacidade e seriedade? Você pode ser investido pela <b style="color:var(--ink)">THINKtoMOVE Academy</b>. Investimos em cash game, MTT, Sit &amp; Go e Omaha, em qualquer plataforma.</p>
-      <p class="muted">Joga poker ao vivo? Conheça o <a href="#investir">Shark Nest</a>, um aplicativo parceiro e amigo da ThinktoMove, focado no poker ao vivo: lá você vê a grade de torneios do Brasil, monta a sua e pode vender ações dos torneios ao vivo que vai jogar.</p>
-      <p class="muted">Em <a href="#afiliados">Quer se tornar um afiliado?</a> ficam as promoções das plataformas parceiras: clubes com rakeback acessível, taxas menores e o custo zero de derrota. Se você depositar numa parceira e perder, a gente devolve o valor, desde que cumpra as regras da promoção.</p>
-      <p class="muted">Quer fazer parte da Academy? Preencha o Fale comigo ao lado.</p>
+      <p class="lead" style="margin:0">A ThinktoMove ensina poker de um jeito simples: você vê a mão, escolhe a jogada e entende a conta.</p>
+      <ul class="muted" style="margin:0;padding-left:20px;display:grid;gap:8px">
+        <li><b style="color:var(--ink)">Para quem nunca jogou:</b> um <a href="#aprenda">curso grátis</a> do começo, com quiz em cada tema.</li>
+        <li><b style="color:var(--ink)">Para quem já joga:</b> <a href="/maos/">provas</a>, vídeos, <a href="#forum">fórum</a> e a <a href="#analise">análise grátis</a> de torneios.</li>
+        <li><b style="color:var(--ink)">Para quem quer fazer parte do time:</b> a <a href="#academy">Academy</a>.</li></ul>
+      <p class="muted">Quem escreve as mãos e responde é a equipe ThinktoMove, junto com a comunidade. Cada resposta do quiz mostra de onde veio o número. Achou um erro? Toque em Sugestões e a gente corrige.</p>
+      <p class="muted">Poker tem sorte no curto prazo, e ninguém ganha sempre. Aqui você aprende a decidir melhor. Jogue só com dinheiro que não faz falta.</p>
       <div class="acts">${(safeUrl(S.config.discord)||DISCORD_DEF)?`<a class="btn grad" href="${esc(safeUrl(S.config.discord)||DISCORD_DEF)}" target="_blank" rel="noopener">Entrar na Academy no Discord</a>`:`<span class="btn grad" aria-disabled="true" style="opacity:.5">Entrar na Academy no Discord (link em breve)</span>`}</div>
     </div>
     <form class="panel" data-form="contato">
-      <span class="eyebrow">Quero fazer parte da Academy</span>
-      <h3>Fale comigo</h3>
+      <span class="eyebrow">Contato</span>
+      <h3>Fale com a equipe</h3>
       <div class="fld"><label for="cn">Nome</label><input id="cn" name="nome" required maxlength="80" autocomplete="name"></div>
       <div class="two"><div class="fld"><label for="ce">E-mail</label><input id="ce" name="email" type="email" required maxlength="120" autocomplete="email"></div>
       <div class="fld"><label for="cw">WhatsApp</label><input id="cw" name="whatsapp" type="tel" required maxlength="30" autocomplete="tel" placeholder="(11) 90000-0000"></div></div>
@@ -856,6 +853,7 @@ function normQ(q){const o=(q.o||[]).map((x,k)=>x&&typeof x==="object"?{t:String(
 const qsOf=v=>(v.perguntas||[]).map(normQ);
 const maxPts=q=>Math.max(0,...q.o.map(x=>x.p));
 function minToSec(m){const p=String(m||"").trim().split(":").map(Number);if(!p.length||p.some(isNaN))return 0;return p.reduce((s,x)=>s*60+x,0);}
+const ytId=u=>{try{const x=new URL(safeUrl(u));const h=x.hostname.replace(/^www\.|^m\./,"");const id=h==="youtu.be"?x.pathname.slice(1).split("/")[0]:h==="youtube.com"?(x.searchParams.get("v")||(/^\/(?:shorts|embed|live)\/([\w-]+)/.exec(x.pathname)||[])[1]||""):"";return /^[\w-]{11}$/.test(id)?id:"";}catch{return "";}};
 function linkAt(url,min){const u=safeUrl(url);if(!u)return "";try{const x=new URL(u);const h=x.hostname.replace(/^www\.|^m\./,"");const sec=minToSec(min);if(sec&&(h==="youtube.com"||h==="youtu.be"))x.searchParams.set("t",sec+"s");return x.href;}catch{return u;}}
 function videoScore(v,pv){const qs=qsOf(v);const resp=pv?.resp||{};let pts=0,n=0;qs.forEach((q,i)=>{const k=resp[i];if(k!==undefined&&k!==null&&q.o[k]){pts+=q.o[k].p;n++;}});return {pts,n,total:qs.length,done:qs.length>0&&n===qs.length,max:qs.reduce((s,q)=>s+maxPts(q),0)};}
 const PESO={"10 minutos":1,"20 minutos":2};
@@ -964,7 +962,7 @@ V.video=id=>{
   <a href="#${v.coach&&v.tipo==="Aula"?"coach-"+esc(v.coach):v.tipo==="Team Quiz"?"team-quiz":isBib(v)?"review":"videos"}" class="small muted">← Voltar</a>
   <div class="cols">
     <div class="stack" style="gap:14px">
-      ${blobUrl(v.assetUrl)?`<video class="player" id="player" controls preload="metadata" src="${esc(blobUrl(v.assetUrl))}"></video><div class="vspd" style="display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px">Velocidade: <button type="button" class="btn ghost" data-vspd="1">1x</button><button type="button" class="btn ghost" data-vspd="1.5">1,5x</button><button type="button" class="btn ghost" data-vspd="2">2x</button></div>`:link?`<a class="thumb" href="${esc(link)}" target="_blank" rel="noopener"><span class="play"></span><span class="tl">Assistir no vídeo</span></a>`:`<div class="thumb"><span class="tl">Link do vídeo em breve</span></div>`}
+      ${blobUrl(v.assetUrl)?`<video class="player" id="player" controls preload="metadata" src="${esc(blobUrl(v.assetUrl))}"></video><div class="vspd" style="display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px">Velocidade: <button type="button" class="btn ghost" data-vspd="1">1x</button><button type="button" class="btn ghost" data-vspd="1.5">1,5x</button><button type="button" class="btn ghost" data-vspd="2">2x</button></div>`:ytId(v.url)?`<iframe class="player" src="https://www.youtube-nocookie.com/embed/${ytId(v.url)}?rel=0&playsinline=1" title="${esc(v.titulo)}" style="width:100%;aspect-ratio:16/9;height:auto;border:0;border-radius:14px" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe><p class="tiny" style="margin:0">Vídeo do YouTube, crédito ao canal original. Não abriu? <a href="${esc(link)}" target="_blank" rel="noopener">Assista no YouTube</a>.</p>`:link?`<a class="thumb" href="${esc(link)}" target="_blank" rel="noopener"><span class="play"></span><span class="tl">Assistir no vídeo</span></a>`:`<div class="thumb"><span class="tl">Link do vídeo em breve</span></div>`}
       <button type="button" class="btn neo" data-act="cm-ir" style="justify-self:start">💬 Comentar ou tirar dúvida</button><span class="badge">${esc([v.duracao,isBib(v)?"Biblioteca · "+bibCat(v):v.tipo,v.time].filter(Boolean).join(" · "))}</span>
       <h2>${esc(v.titulo)}</h2>
       ${v.descricao?`<p class="muted">${esc(v.descricao)}</p>`:""}
@@ -1082,6 +1080,7 @@ V.analise=()=>`
 <section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Grátis</span><h2>Analisamos o seu torneio de graça</h2>
   <p class="lead">Quer um review do seu torneio? Arraste os arquivos TXT (o histórico de mãos que a sala ou o PokerTracker salvam) ou cole o texto abaixo. Não sabe pegar o TXT? O tutorial logo abaixo ensina. A gente escolhe os spots mais legais, monta um quiz e grava um vídeo comentando.</p>
+  <div style="padding:14px 16px;border-radius:14px;border:2px solid #f5c542;background:rgba(245,197,66,.1);display:grid;gap:4px"><b style="font-size:19px">📅 São 5 análises grátis por semana</b><span class="small">A equipe pega por ordem de chegada. Quem tem o plano Total ou está no topo do ranking vai na frente. Se a semana já encheu, o seu torneio continua na fila e entra na próxima. Você não precisa mandar de novo.</span></div>
   <p class="small muted" style="margin:0">Quer mandar outro tipo de vídeo de poker? Use <a href="#enviar">Enviar vídeo</a>, na aba Vídeos.</p></div>
   ${tutorialTxt()}
   <div class="cols">
@@ -1748,7 +1747,7 @@ function miaPainel(){const M=miaSt();
   const chipQ=(on,v,t)=>`<button type="button" class="chip" aria-pressed="${!!on}" data-act="mia-sd" data-v="${v}">${t}</button>`;
   const espera=S.miaLoad?`<div style="display:flex;align-items:center;gap:12px;padding:6px 0">${LOAD.replace('class="spin"','class="spin" style="width:46px;height:46px;margin:0;flex:none"')}<div><b>Desculpe a demora, a sua mão está sendo criada à mão.</b><p class="tiny muted" style="margin:0">A ficha para de girar quando a mesa estiver pronta.</p></div></div>`:"";
   if(M.modo!=="guiado")return `<div class="panel" id="mao-ia" style="gap:10px;border-color:rgba(176,38,255,.6)">
-    <div style="padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(138,0,255,.35),rgba(217,70,239,.25));border:1px solid #d946ef;box-shadow:0 0 18px rgba(176,38,255,.45)"><b>⚡ Exclusivo ThinktoMove: você fala, a mesa se monta sozinha</b><p class="small" style="margin:4px 0 0">Em outros lugares você perde minutos clicando em cada posição, carta e aposta. Aqui você conta a mão em 1 minuto, como contaria para um amigo, e o replay fica pronto para a comunidade analisar. Só a ThinktoMove faz isso.</p></div>
+    <div style="padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(138,0,255,.35),rgba(217,70,239,.25));border:1px solid #d946ef;box-shadow:0 0 18px rgba(176,38,255,.45)"><b>⚡ Você fala, a mesa se monta sozinha</b><p class="small" style="margin:4px 0 0">Conte a mão como contaria para um amigo, sem clicar em cada posição, carta e aposta. O replay fica pronto para a comunidade analisar.</p></div>
     <h3 style="margin:0">🎙️ Conte a mão completa aqui</h3>
     <p class="tiny muted" style="margin:0">A 1ª mão é grátis. Depois, R$ 0,30 em TM Money por mão. No plano Total, conte à vontade.</p>
     <button type="button" class="btn grad" data-act="mia-mic" style="width:100%;min-height:68px;font-size:19px;border-radius:16px">${S.miaRec&&S.miaRec!=="obs"?"⏹️ Parar de gravar":"🎙️ Toque e conte a mão"}</button>
@@ -1899,7 +1898,7 @@ V.review=()=>{
   const all=S.videos.filter(isBib);
   const list=all.filter(v=>S.flt.bib==="Todos"||bibCat(v)===S.flt.bib).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
   const cnt=t=>t==="Todos"?all.length:all.filter(v=>bibCat(v)===t).length;
-  const card=v=>`<a class="panel tile" href="#video-${esc(v.id)}"><div class="thumb"><span class="play" aria-hidden="true"></span><span class="tl">${esc([bibCat(v),v.duracao].filter(Boolean).join(" · "))}</span></div><h3>${esc(v.titulo)}</h3>${v.descricao?`<p class="muted small">${esc(String(v.descricao).slice(0,140))}</p>`:""}</a>`;
+  const card=v=>`<a class="panel tile" href="#video-${esc(v.id)}"><div class="thumb"${ytId(v.url)?` style="background:linear-gradient(rgba(5,3,10,.15),rgba(5,3,10,.45)),url(https://i.ytimg.com/vi/${ytId(v.url)}/hqdefault.jpg) center/cover"`:""}><span class="play" aria-hidden="true"></span><span class="tl">${esc([bibCat(v),v.duracao].filter(Boolean).join(" · "))}</span></div><h3>${esc(v.titulo)}</h3>${v.descricao?`<p class="muted small">${esc(String(v.descricao).slice(0,140))}</p>`:""}</a>`;
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Vídeos · Biblioteca</span><h2>O arsenal de vídeos do ThinktoMove</h2>
   <p class="lead">Uma biblioteca grande com todo tipo de vídeo de poker, sem quiz e sem pontuação: torneios completos, bastidores das gravações, gente estudando e conversando sobre mãos, os vídeos mais longos e também entretenimento. É só procurar e assistir quando quiser.</p></div>
@@ -1941,14 +1940,21 @@ V.academy=()=>{const dc=safeUrl(S.config.discord)||DISCORD_DEF;return `
 <section class="band"><div class="wrap stack">
   <div class="hero">
     <div class="head" style="gap:16px"><span class="eyebrow">THINKtoMOVE Academy</span><h2>A comunidade de quem joga sério</h2>
-    <p class="lead">A Academy é o nosso time e a nossa comunidade no Discord. Ali tem chat entre amigos e membros, revisão de mãos e acompanhamento. Quem ainda não tem banca começa aqui: a gente acompanha o seu jogo e, se você mostrar capacidade e honestidade, pode entrar nos investimentos do futuro.</p>
+    <p class="lead">A Academy é o nosso time e a nossa comunidade no Discord. Ali tem chat entre amigos e membros, revisão de mãos e acompanhamento. Quem ainda não tem banca começa aqui: a gente acompanha o seu jogo e, se você mostrar capacidade e honestidade, pode ser chamado para o time.</p>
     <div class="acts">${dc?`<a class="btn grad" href="${esc(dc)}" target="_blank" rel="noopener">Conhecer a Academy no Discord</a>`:`<span class="btn" aria-disabled="true" style="opacity:.5">Conhecer a Academy no Discord (link em breve)</span>`}</div></div>
     <div class="panel"><span class="eyebrow">O caminho</span><ol class="flow">
       <li><span class="n">1</span><div><b>Entre no Discord</b><span>Participe do chat, das revisões e dos Move do Mestre Quiz.</span></div></li>
       <li><span class="n">2</span><div><b>Mostre o seu jogo</b><span>Mande torneios, faça as provas, suba no ranking.</span></div></li>
       <li><span class="n">3</span><div><b>Avaliação</b><span>A equipe avalia capacidade técnica e honestidade.</span></div></li>
-      <li><span class="n">4</span><div><b>Investimento</b><span>Aprovados podem ser investidos pelo Shark Nest.</span></div></li></ol></div>
+      <li><span class="n">4</span><div><b>Time da Academy</b><span>Quem for aprovado pode entrar no time quando abrir vaga. As regras vão por escrito antes de começar.</span></div></li></ol></div>
   </div>
+  <div class="panel" id="socio" style="gap:12px;border-color:#f5c542;scroll-margin-top:110px"><span class="eyebrow">Parceria</span><h3 style="margin:0;font-size:24px">🤝 Procuramos um sócio investidor</h3>
+    <p style="margin:0">Queremos alguém que acredite em ensinar poker do jeito certo, para quem nunca jogou, e ajude a formar o primeiro time da Academy.</p>
+    <div class="two"><div><b>O que já está pronto</b><ul class="small muted" style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px"><li>Curso grátis com ${APR.length} temas, vídeo e quiz</li><li>Provas de mãos com a conta explicada</li><li>Conversor que transforma a mão em replay e vídeo</li><li>Fórum, biblioteca de vídeos e comunidade no Discord</li></ul></div>
+    <div><b>O que o sócio faz</b><ul class="small muted" style="margin:6px 0 0;padding-left:18px;display:grid;gap:4px"><li>Ajuda a bancar o primeiro grupo de jogadores</li><li>Acompanha os números com a equipe</li><li>Participa do resultado, na divisão combinada em contrato</li></ul></div></div>
+    <p class="small" style="margin:0">Tem interesse? Chame no privado do Instagram e mandamos um convite formal.</p>
+    <div class="acts"><a class="btn grad" href="https://ig.me/m/thinktomove" target="_blank" rel="noopener">Chamar no privado</a></div>
+    <p class="tiny" style="margin:0">É um convite para conversar, não uma oferta de investimento. Todo negócio tem risco e não prometemos ganho.</p></div>
   <form class="panel" data-form="academy">
     <h3>Quero fazer parte da Academy</h3>
     <div class="two"><div class="fld"><label for="ac-n">Nome</label><input id="ac-n" name="nome" required maxlength="80"></div>
@@ -2027,8 +2033,8 @@ V.maxx=()=>{const IMG="https://maxxcontrol.pages.dev/",ZAP="5541995193521",GRUPO
    <h2 style="font-size:clamp(34px,7vw,56px);line-height:1.02;margin:0"><span class="mx">[MAXX]</span><br>Menos cliques. Mais foco nas mesas.</h2>
    <p class="lead" style="margin:0">São dois programas para quem joga torneios online: o <b>MAXX Control</b> avisa a hora de se inscrever e mostra seus resultados, e o <b>MAXX Poker Support</b> arruma as mesas e deixa o jogo mais rápido.</p>
    <span class="badge">🎁 Teste grátis por 7 dias · sem cartão</span>
-   <button type="button" class="btn ghost" style="align-self:flex-start" onclick="mxFala(this)">🔊 Ouvir explicação</button>
-   <div class="acts"><button type="button" class="btn az" onclick="mxAba('maxx-control',1)">⏰ MAXX Control</button><button type="button" class="btn az" onclick="mxAba('maxx-support',1)">🗂️ MAXX Poker Support</button><button type="button" class="btn ghost" onclick="document.getElementById('maxx-planos').scrollIntoView({behavior:'smooth'})">Ver planos</button></div>
+   <div class="acts"><button type="button" class="btn az" style="font-size:18px;padding:16px 24px" onclick="document.getElementById('maxx-abas').scrollIntoView({behavior:'smooth'})">⬇️ Testar grátis por 7 dias</button></div>
+   <p class="small" style="margin:0"><a href="#maxx" onclick="event.preventDefault();mxFala(this)">🔊 Ouvir explicação</a> · <a href="#maxx" onclick="event.preventDefault();document.getElementById('maxx-planos').scrollIntoView({behavior:'smooth'})">Ver os planos</a></p>
    <p class="small muted" style="margin:0">✓ Windows 10 ou 11 · ✓ Download direto · ✓ Suporte pelo WhatsApp</p></div>
    <img class="shot" src="${IMG}mockup.png" alt="O programa MAXX aberto no computador" loading="lazy" onerror="this.remove()"></div>
   <div class="stack" id="maxx-abas" style="gap:14px"><div class="acts" role="tablist" style="justify-content:center">
@@ -2038,6 +2044,7 @@ V.maxx=()=>{const IMG="https://maxxcontrol.pages.dev/",ZAP="5541995193521",GRUPO
   ${prod("maxx-support","MAXX Poker Support","Menos cliques, mesas organizadas e suas sessões num lugar só.","Arrume a tela antes de jogar, ache suas mesas durante o jogo e veja seus resultados depois.",DL_S,"Programa 2 · arquivo .zip",S).replace('style="gap:14px"','style="gap:14px;display:none"')}</div>
   <div class="stack" style="gap:14px"><div class="head"><span class="eyebrow">Por dentro do programa</span><h2>Veja as telas</h2></div>
   <div class="grid">${shots.map(([f,t])=>`<figure class="panel" style="margin:0;gap:8px"><img class="shot" src="${IMG+f}" alt="${t}" loading="lazy" onerror="const g=this.closest('.grid');this.closest('figure').remove();if(!g.children.length)g.parentElement.remove()"><figcaption class="small muted">${t}</figcaption></figure>`).join("")}</div></div>
+  <div class="panel" style="gap:8px"><h3 style="margin:0">🛡️ Como conferir o arquivo antes de abrir</h3><ol class="small" style="margin:0;padding-left:20px;display:grid;gap:6px"><li>Baixe só pelos botões desta página. Não aceite o arquivo de outra pessoa.</li><li>Antes de abrir, mande o arquivo para o <a href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a>. É grátis e testa o arquivo em vários antivírus.</li><li>O Windows pode mostrar um aviso em programas pouco conhecidos. Na dúvida, não abra e chame o suporte.</li><li>Nunca passe a senha das suas salas de poker para ninguém, nem para quem disser que é do suporte.</li></ol></div>
   <div class="head"><span class="eyebrow">Como instalar</span><h2>4 passos</h2></div>
   <ol class="flow"><li><span class="n">1</span><div><b>Instale o WinRAR</b><span>Os programas vêm numa pasta compactada. Para abrir, você precisa do <a href="${WRAR}" target="_blank" rel="noopener">WinRAR</a> (é grátis).</span></div></li>
    <li><span class="n">2</span><div><b>Baixe o programa</b><span>Toque no botão de download acima. Ele abre a página do MediaFire: toque em "Download".</span></div></li>
@@ -2213,14 +2220,23 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=app-
 /* --- Ferramentas --- */
 async function loadPropostas(){if(!sb||!S.uid||window.claude?.use)return;try{let q=sb.from("ferramentas_propostas").select("*").order("criado_em",{ascending:false}).limit(200);if(!S.editor)q=q.eq("user_id",S.uid);const{data}=await q;S.propostas=data||[];}catch{S.propostas=S.propostas||[];}render();}
 const PST={pendente:"Em análise",aprovada:"Aprovada",recusada:"Não aprovada"};
+function calcPote(){const v=i=>+String(document.getElementById(i)?.value||"").replace(",","."),p=v("cp-pote"),a=v("cp-ap"),o=Math.round(v("cp-outs")),el=document.getElementById("cp-res");if(!el)return;if(!(p>0&&a>0)){el.textContent="";return;}
+  const x=a/(p+2*a)*100,f=n=>String(Math.round(n*10)/10).replace(".",",");let h=`Você paga ${f(a)} para disputar ${f(p+2*a)}. Precisa ganhar pelo menos <b style="color:#c77dff;font-size:22px">${f(x)}%</b> das vezes.`;
+  if(o>0&&o<=21){const t=o/46*100,fl=(1-(47-o)*(46-o)/(47*46))*100;const d=y=>y>=x?"dá para pagar":"não chega só com as outs";h+=`<br><span class="small">Com ${o} outs: no turn, com uma carta para vir, você tem ${f(t)}% (${d(t)}). No flop, se for all-in e vierem as duas cartas, ${f(fl)}% (${d(fl)}).</span>`;}el.innerHTML=h;}
+document.addEventListener("input",e=>{if(/^cp-(pote|ap|outs)$/.test(e.target.id))calcPote();});
+document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-ferr]");if(a)setTimeout(()=>document.getElementById(a.dataset.ferr)?.scrollIntoView({behavior:"smooth",block:"start"}),250);});
 V.ferramentas=()=>{const L=S.ferramentas||[];if(sb&&S.uid&&S.propostas===undefined){S.propostas=null;loadPropostas();}const minhas=(S.propostas||[]).filter(x=>x.user_id===S.uid);
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Ferramentas</span><h2>Ferramentas de poker</h2>
-  <p class="lead">Programas, calculadoras, trackers e solvers que a ThinktoMove indica para a sua evolução no jogo.</p></div>
+  <p class="lead">As nossas são grátis e funcionam aqui mesmo. Depois vêm os programas que a gente indica.</p></div>
+  <div class="grid eco">${[["#mao","🔄","Conversor de mãos","Anexe o arquivo .txt da sua mão. Ela vira replay e vídeo.","Converter","conversor"],["#mao","🃏","Replay com chance de ganhar","Monte a mão, dê um range ao adversário e veja a sua chance em cada rua.","Montar","mao-ia"],["#dicionario","📖","Dicionário do poker","As palavras do jogo, explicadas de um jeito simples.","Consultar",""],["/maos/","🏆","Provas de mãos","5 mãos por prova, com os pontos na hora.","Fazer uma prova",""]].map(([h,i,t,d,c,al])=>`<a class="panel tile" href="${h}" ${al?`data-ferr="${al}"`:""}><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p><span class="small" style="color:#c77dff;font-weight:700">${c} →</span></a>`).join("")}</div>
+  <div class="panel" style="gap:12px"><h3 style="margin:0">🧮 Vale a pena pagar?</h3><p class="small muted" style="margin:0">Coloque o pote e a aposta. A calculadora mostra quanto você precisa ganhar para o call não perder fichas.</p>
+    <div class="three"><div class="fld"><label for="cp-pote">Pote antes da aposta</label><input id="cp-pote" inputmode="decimal" placeholder="Ex.: 10"></div><div class="fld"><label for="cp-ap">Aposta dele</label><input id="cp-ap" inputmode="decimal" placeholder="Ex.: 5"></div><div class="fld"><label for="cp-outs">Cartas que te salvam (outs), se souber</label><input id="cp-outs" inputmode="numeric" placeholder="Ex.: 9"></div></div>
+    <p id="cp-res" role="status" style="margin:0;font-size:17px"></p></div>
   <article class="panel" style="border-color:rgba(56,189,248,.6);gap:8px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">⏰ MAXX</h3><span class="badge">Vendedor oficial</span></div>
     <p class="muted" style="margin:0">Avisa antes de fechar a inscrição, mostra quanto você ganha e organiza as mesas. Teste grátis de 7 dias.</p>
     <div class="acts"><a class="btn grad" href="#maxx">Conhecer o MAXX</a></div></article>
-  <div class="grid">${L.length?L.map(t=>`<article class="panel">${safeUrl(t.imagem)?`<img src="${esc(safeUrl(t.imagem))}" alt="" style="width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover">`:""}<h3>${esc(t.nome)}</h3>${t.categoria?`<span class="badge">${esc(t.categoria)}</span>`:""}${t.descricao?`<p class="muted small" style="white-space:pre-line">${esc(t.descricao)}</p>`:""}${t.cupom?`<p class="small"><b>Cupom da comunidade:</b> ${esc(t.cupom)}</p>`:""}${safeUrl(t.link)?`<div class="acts"><a class="btn grad" href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Conhecer a ferramenta</a></div>`:""}</article>`).join(""):`<div class="empty">${S.ready?"As primeiras ferramentas entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
+  <div class="grid">${L.length?L.map(t=>`<article class="panel">${safeUrl(t.imagem)?`<img src="${esc(safeUrl(t.imagem))}" alt="" style="width:100%;border-radius:10px;aspect-ratio:16/9;object-fit:cover">`:""}<h3>${esc(t.nome)}</h3>${t.categoria?`<span class="badge">${esc(t.categoria)}</span>`:""}${t.descricao?`<p class="muted small" style="white-space:pre-line">${esc(t.descricao)}</p>`:""}${t.cupom?`<p class="small"><b>Cupom da comunidade:</b> ${esc(t.cupom)}</p>`:""}${safeUrl(t.link)?`<div class="acts"><a class="btn grad" href="${esc(safeUrl(t.link))}" target="_blank" rel="noopener">Conhecer a ferramenta</a></div>`:""}</article>`).join(""):""}</div>
   <div class="cols"><form class="panel" id="ferr-form"><h3>Adicione a sua ferramenta</h3>
     <p class="small muted" style="margin:0">Você criou ou vende uma ferramenta de poker? Mostre o seu produto para a comunidade. Conte o que ele faz, onde encontrar e qual proposta de afiliado você sugere. A equipe analisa e entra em contato para negociar.</p>
     ${!sb||window.claude?.use?"":S.uid?`<div class="two"><div class="fld"><label for="fr-n">Nome da ferramenta</label><input id="fr-n" name="nome" required maxlength="80" placeholder="Ex.: Meu Solver"></div>
@@ -2309,16 +2325,16 @@ V.leilao=()=>{setTimeout(()=>{const el=document.getElementById("leilao-sec");if(
 V.afiliados=()=>!S.editor?`<section class="band"><div class="wrap"><div class="note">Esta página ainda não está aberta. Volte em breve.</div></div></section>`:`
 <section class="band"><div class="wrap"><div class="note" style="border-color:#c77dff">👻 Página fantasma: só você (equipe) vê. Ela ainda não aparece para o público.</div></div></section>
 <section class="band"><div class="wrap stack">
-  <div class="head"><span class="eyebrow">Quer se tornar um afiliado?</span><h2>Jogue US$ 250 em torneios e ganhe US$ 50</h2>
-  <p class="lead">Crie a sua conta pelo link da ThinktoMove em uma plataforma parceira, faça um depósito e jogue US$ 250 em torneios. Quando completar, a ThinktoMove te dá US$ 50.</p></div>
+  <div class="head"><span class="eyebrow">Quer se tornar um afiliado?</span><h2>Deposite US$ 50, jogue e ganhe mais US$ 50</h2>
+  <p class="lead">Vale na YaPoker. Crie a conta pelo link da ThinktoMove, deposite US$ 50 e jogue até pagar US$ 25 em taxas (rake). Quando o painel da plataforma confirmar, a ThinktoMove te dá um bônus de US$ 50.</p></div>
   <div class="grid">
     <div class="panel"><div class="n">1</div><h3>Crie a conta pelo nosso link</h3><p class="muted small">Use o link ou o QR Code da promoção. Sem o nosso link, a promoção não vale.</p></div>
-    <div class="panel"><div class="n">2</div><h3>Deposite</h3><p class="muted small">Exemplo: deposite US$ 50 na plataforma parceira.</p></div>
-    <div class="panel"><div class="n">3</div><h3>Jogue US$ 250 em torneios</h3><p class="muted small">Some o valor das inscrições dos torneios que você jogar até chegar a US$ 250.</p></div>
-    <div class="panel"><div class="n" style="background:var(--grad);border:0">4</div><h3>Ganhe US$ 50</h3><p class="muted small">Completou? A ThinktoMove te dá US$ 50. É o seu depósito de volta: você jogou de graça.</p></div>
+    <div class="panel"><div class="n">2</div><h3>Deposite</h3><p class="muted small">Deposite US$ 50 na YaPoker.</p></div>
+    <div class="panel"><div class="n">3</div><h3>Jogue até US$ 25 de taxa</h3><p class="muted small">Taxa (rake) é a parte da sala em cada inscrição. Num torneio de US$ 11, por exemplo, costuma ser US$ 1.</p></div>
+    <div class="panel"><div class="n" style="background:var(--grad);border:0">4</div><h3>Ganhe US$ 50</h3><p class="muted small">A equipe confere no painel da plataforma e libera o bônus. Quem não completar os US$ 25 de taxa não recebe.</p></div>
   </div>
   <div class="stack" style="gap:14px">${S.promos.length?S.promos.map(p=>{const l=safeUrl(p.link);return `<article class="panel promo"><div class="head" style="gap:8px"><span class="badge g">${esc(p.plataforma)}</span><h3>${esc(p.titulo)}</h3><p class="muted small">${esc(p.condicoes||"")}</p>${l?`<div class="acts"><a class="btn" href="${esc(l)}" target="_blank" rel="noopener sponsored" data-af="${esc(p.plataforma||"")}">Criar conta com o nosso link</a></div>`:""}</div>${qr(l)}</article>`;}).join(""):`<div class="empty">${S.ready?"As promoções das plataformas parceiras entram aqui em breve.":LOAD+"Carregando…"}</div>`}</div>
-  <p class="note">Condições sujeitas às regras de cada plataforma e a verificação da conta. Valores de exemplo.</p>
+  <p class="note">O bônus só vale para conta nova criada pelo nosso link e depois que a plataforma confirmar as taxas. Você pode perder o que depositou jogando. Só para maiores de 18 anos.</p>
   ${banner("meio")}
   <div class="cols">
     <form class="panel" data-form="plataforma">
