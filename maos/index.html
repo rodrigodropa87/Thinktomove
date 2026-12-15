@@ -14,9 +14,9 @@ h1{font-size:30px;margin:18px 0 6px}p{color:rgba(255,255,255,.75)}.l{display:gri
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let LL=[],NV="";const nvb=v=>v?`<span class="nv ${v[0]==="A"?"A":v[0]==="F"?"F":v[0]==="M"?"M":"D"}">${esc(v)}</span>`:"";
 document.getElementById("f").onclick=e=>{const b=e.target.closest("button");if(!b)return;NV=b.dataset.n;document.querySelectorAll("#f button").forEach(x=>x.classList.toggle("on",x===b));draw();};
-let RU="";const rua=m=>(/^(Flop|Turn|River):/.exec(m.titulo)||[0,/^av\d/.test(m.id)?"Mão inteira":/^(g|p)\d|^aq-/.test(m.id)?"Pré-flop":"Curso"])[1];
+let RU="";const rua=m=>m.rua||(/^(Flop|Turn|River):/.exec(m.titulo)||[0,/^av\d/.test(m.id)?"Mão inteira":/^(g|p)\d|^aq-/.test(m.id)?"Pré-flop":"Curso"])[1];
 document.getElementById("ru").onclick=e=>{const b=e.target.closest("button");if(!b)return;RU=b.dataset.r;document.querySelectorAll("#ru button").forEach(x=>x.classList.toggle("on",x===b));draw();};
-const FORA=m=>(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil");
+const FORA=m=>(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil"||m.oculta);
 fetch("lista.json?v="+Date.now()).then(r=>r.json()).then(L=>{LL=L.filter(m=>!FORA(m));draw();});
 function draw(){const L=LL;let h="";const NVS=[["A","Avançado","🟣"],["F","Fácil","🟢"],["M","Médio","🟡"],["D","Difícil","🔴"]];
  NVS.filter(([k,n])=>!NV||NV===n).forEach(([k,n,e])=>{const c=L.filter(m=>m.nivel===n).length,T=5,q=Math.floor(c/T);
