@@ -1534,6 +1534,7 @@ V.aprenda=()=>{const feitos=new Set(aprFeitos()),A=S.apr||(S.apr={i:0,resp:{}});
  return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Curso GL Ultra · ThinktoMove</span><h2>Aprenda a jogar poker</h2>
   <p class="lead">${APR.length} temas curtos. Cada um tem um vídeo, um quiz e um espaço para você comentar e trocar ideia com a comunidade. Grátis para todos.</p>
+  <p class="small" style="margin:0">Com estudo e disciplina, o poker pode virar um complemento de renda. Não é garantido, e o caminho começa por aprender certo.</p>
   <p class="small muted" style="margin:0">Você concluiu ${APR.filter(x=>feitos.has(x.k)).length} de ${APR.length}.</p>${APR.every(x=>feitos.has(x.k))&&!tudo?aprSelo():""}</div>
   <div class="cols apr" style="align-items:start"><div class="stack" style="gap:12px"><span class="badge">${esc(m.nivel)} · tema ${i+1} de ${APR.length}</span><h3 style="margin:0">${esc(m.t)}</h3><p class="muted small" style="margin:0">${esc(m.r)}</p>${video}<button type="button" class="btn neo" data-act="cm-ir" style="justify-self:start">💬 Comentar ou tirar dúvida</button>${adm}${quiz}${discHTML("apr-"+m.k,m.t)}</div><div class="stack" style="gap:6px"><b>Todos os temas</b>${lista}</div></div>
  </div></section>`;};
