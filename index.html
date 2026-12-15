@@ -471,7 +471,7 @@ const AJUDA={
  coaches:["Coaches","Fale com professores de poker (coaches) e peça uma análise do seu torneio.",["Veja a foto, os resultados e quanto cada coach cobra por análise.","Clique em um coach para ver as aulas e pedir uma análise.","É coach? Mostre a sua qualidade pelo formulário da página."]],
  coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça uma análise de torneio.","Preencha o pedido e o coach entra em contato."]],
  academy:["Academy","A nossa comunidade no Discord.",["Entre no Discord da THINKtoMOVE Academy, aberto também para o plano Gratuito.","Participe do chat, das revisões de mãos e dos quizzes.","Mostrou capacidade e seriedade? Você pode ser investido."]],
- investir:["Shark Nest","A plataforma parceira com ferramentas de poker, e a área de investimento.",["Conheça as ferramentas do Shark Nest: seus resultados, o controle do seu dinheiro do poker, a lista de torneios, a repetição das mãos e estudo.","Ao vivo: veja todos os torneios do Brasil, monte a sua grade, venda ações e acompanhe com os recibos.","Investimento: jogadores anunciam a grade e quanto buscam, e investidores escolhem em quem apostar."]],
+ investir:["Shark Nest","A plataforma parceira, com duas abas: Conversor e Ao vivo.",["Conversor: abre a ferramenta do Shark Nest para transformar a sua mão em replay e vídeo.","Ao vivo: abre a grade de torneios de poker ao vivo do Brasil no Shark Nest."]],
  creditos:["Créditos e Leilão","Compre, venda e leiloe créditos das salas de poker.",["Para comprar, fale com um dos nossos parceiros.","Para vender, anuncie em Quero vender e transfira para o nick da ThinktoMove. O valor fica travado na sua carteira.","Os créditos vendidos vão para o leilão, na mesma página. Quando o lote é vendido, você recebe o valor de compra mais 40% do lucro.","Leilão: sessões das 15h às 16h e das 20h às 21h. Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos."]],
  leilao:["Leilão","Lotes de créditos online pelo melhor preço.",["As sessões são todos os dias, das 15h às 16h e das 20h às 21h.","Cada lance sobe 1 centavo por dólar e reinicia um relógio de 30 segundos.","Se ninguém der outro lance, ganha quem deu o último.","Para dar lance, você precisa ter TM Money para pagar o lote. Quem ganha paga em até 2 minutos."]],
  maxx:["MAXX","O programa MAXX, com a ThinktoMove como vendedora oficial.",["São dois programas: MAXX Control e MAXX Poker Support.","Instale o WinRAR, baixe e descompacte o programa.","Use 7 dias de graça, sem cartão.","Gostou? Escolha o plano e fale com a equipe ThinktoMove no WhatsApp.","Dúvidas: toque em Falar com o suporte."]],
@@ -773,7 +773,7 @@ V.inicio=()=>`
     </div>
     <div class="panel" style="gap:14px">
       <span class="eyebrow">Todas as ferramentas num só lugar</span>
-      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","💰 Investir em jogadores"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],...(S.editor?[["afiliados","🤝 Afiliados"]]:[]),["mente","♟️ Esportes da Mente"],["pirata","🏴‍☠️ Elite Pirata"],["aprenda","🎓 Aprenda a jogar poker"],["dicionario","📖 Dicionário do poker"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
+      <div class="chips">${[["videos","🎥 Quiz em vídeo"],["analise","🔍 Análise grátis"],["mao","🃏 Replayer + equidade"],["forum","💬 Fórum RPG"],["ranking","🏆 Ranking"],["coaches","🎓 Coaches"],["team-quiz","👥 Team Quiz"],["review","📺 Vídeos"],["academy","🦈 Academy"],["investir","🦈 Shark Nest"],["creditos","💳 Créditos e Leilão"],["ferramentas","🛠️ Ferramentas"],["aovivo","📍 Clubes ao vivo"],...(S.editor?[["afiliados","🤝 Afiliados"]]:[]),["mente","♟️ Esportes da Mente"],["pirata","🏴‍☠️ Elite Pirata"],["aprenda","🎓 Aprenda a jogar poker"],["dicionario","📖 Dicionário do poker"]].map(([h,t])=>`<a class="chip" href="#${h}" style="text-decoration:none;color:inherit;display:inline-flex;align-items:center;font:600 15px/1.2 Barlow,system-ui,sans-serif;padding:8px 14px;min-height:0">${t}</a>`).join("")}</div>
     </div>
   </div>
   ${banner("topo")}
@@ -788,7 +788,7 @@ V.inicio=()=>`
        ["forum","💬","Fórum RPG","Pergunte, corrija spots e responda em vídeo. Cada jogador tem um nível de 0,0 a 6,9 e as melhores respostas ficam no topo."],
        ["review","📺","Vídeos","A biblioteca de vídeos de poker: torneios, aulas, bastidores. Mande os seus vídeos também."],
        ["academy","🦈","Academy","A nossa comunidade no Discord, aberta até para o plano grátis: chat, revisões de mãos e quizzes."],
-       ["investir","🦈","Shark Nest","Parceiro com ferramentas para ver os seus resultados, controlar o seu dinheiro do poker, estudar e ver os torneios ao vivo de Curitiba. E a área de investimento."],
+       ["investir","🦈","Shark Nest","Parceiro da ThinktoMove: conversor de mãos e a grade de poker ao vivo."],
        ["creditos","💳","Créditos e Leilão","Compre e venda créditos das salas. O que você vende vai a leilão e você recebe o valor mais 40% do lucro."],
        ["maxx","⏰","MAXX","Nunca mais perca um torneio: avisa antes de fechar a inscrição, mostra quanto você ganha e organiza as mesas na tela. Vendedor oficial."],
        ["ferramentas","🛠️","Ferramentas","Ferramentas de poker indicadas pela equipe. Criadores de ferramentas podem se candidatar."],
@@ -1838,44 +1838,12 @@ V.academy=()=>{const dc=safeUrl(S.config.discord)||DISCORD_DEF;return `
 </div></section>`;};
 
 /* --- Shark Nest --- */
-V.investir=()=>{
-  const sn=safeUrl(S.config.sharknest)||"https://sharknest.poker";
-  const plats=[...new Set(S.grade.map(g=>g.plataforma).filter(Boolean))];
-  const list=S.grade.filter(g=>S.flt.grade==="Todas"||g.plataforma===S.flt.grade).sort((a,b)=>String(b.atualizadoEm).localeCompare(String(a.atualizadoEm)));
-  const mine=S.grade.find(g=>g.id===S.uid);
-  const F=[["🏠","Início","Um painel com o resumo de tudo o que importa no seu jogo."],["🎯","Meu jogo","Acompanhe a sua evolução e os seus resultados ao longo do tempo."],["📝","Lançar meus dados","Registre as suas sessões e torneios para ter os números sempre em dia."],["💰","Meu dinheiro do poker","Controle a sua banca: quanto entrou, quanto saiu e como ela está agora."],["🌐","Sites e dados","Organize as salas em que você joga e os dados de cada uma."],["🗓️","Minha grade","Monte e acompanhe a grade de torneios que você vai jogar."],["🃏","Replayer de mão","Reveja as suas mãos para estudar as decisões."],["📚","Biblioteca de range","Consulte ranges para estudar as situações do jogo."],["💻","Estudar online","Conteúdo para estudar e evoluir de onde estiver."],["📍","Ao vivo","Veja todos os torneios de poker ao vivo do Brasil inteiro, de Curitiba aos grandes circuitos."],["🗓️","Montar grade ao vivo","Escolha os torneios ao vivo que você vai jogar e monte a sua grade."],["🤝","Vender ações","Com a grade montada, venda ações dos torneios que você quer jogar."],["🧾","Acompanhar","Durante a viagem ou a série, lance os recibos e acompanhe tudo o que você está jogando."]];
-  return `<section class="band sharkbg"><div class="wrap stack">
-  <div class="head" style="gap:12px"><span class="eyebrow">Parceiro da ThinktoMove</span><div style="display:flex;gap:16px;align-items:center"><img class="snlogo" src="https://sharknest.poker/icon-512.png" alt="Logo do Shark Nest" onerror="this.remove()"><h2 style="margin:0">Conheça o Shark Nest</h2></div>
-    <p class="lead"><b style="color:var(--ink)">Resultados, ranking e controle do seu time de poker, num painel só.</b> O Shark Nest junta tudo o que um jogador e um time precisam para levar o poker a sério: os seus dados e a sua banca organizados, estudo com replayer e ranges, a sua grade e a agenda do poker ao vivo.</p><p class="sub" style="margin:0">Conheça o Shark Nest e toda a grade de poker ao vivo do Brasil, inclusive o que rola em Curitiba. Monte a sua grade, venda ações dos seus torneios e acompanhe tudo com os recibos.</p>
-    <div class="acts"><a class="btn grad" href="${esc(sn)}" target="_blank" rel="noopener">Conhecer o Shark Nest</a><a class="btn ghost" href="https://sharknest.poker/ferramentas?tab=series" target="_blank" rel="noopener">Ver a grade de poker ao vivo</a></div></div>
-  <div class="grid eco">${F.map(([i,t,d])=>`<a class="panel tile" href="${esc(sn)}" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t}</h3><p class="muted small" style="margin:0">${d}</p></a>`).join("")}</div>
+V.investir=()=>`<section class="band sharkbg"><div class="wrap stack">
+  <div class="head" style="gap:12px"><span class="eyebrow">Parceiro da ThinktoMove</span><div style="display:flex;gap:16px;align-items:center"><img class="snlogo" src="https://sharknest.poker/icon-512.png" alt="Logo do Shark Nest" onerror="this.remove()"><h2 style="margin:0">Shark Nest</h2></div>
+    <p class="lead">Escolha uma aba. Ela abre direto no site do Shark Nest.</p></div>
+  <div class="grid eco" id="sn-abas">${[["🔄","Conversor","Transforme a sua mão em replay e vídeo.","https://sharknest.poker/ferramentas"],["📍","Ao vivo","Veja a grade de torneios de poker ao vivo do Brasil.","https://sharknest.poker/ferramentas?tab=series"]].map(([i,t,d,u])=>`<a class="panel tile" href="${u}" target="_blank" rel="noopener"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${t} ↗</h3><p class="muted small" style="margin:0">${d}</p></a>`).join("")}</div>
   <p class="tiny" style="margin:0">O Shark Nest é uma plataforma independente, parceira da ThinktoMove. As ferramentas ficam no site deles.</p>
-  <div class="hero" style="margin-top:12px">
-    <div class="head" style="gap:16px"><span class="eyebrow">Shark Nest · Investimento no poker ao vivo</span><h2>Invista em jogadores. Seja investido.</h2>
-    <p class="lead">Jogadores anunciam a grade de torneios ao vivo que querem jogar e quanto buscam. Investidores escolhem em quem apostar. O acompanhamento acontece no aplicativo Shark Nest.</p>
-    <div class="acts"><a class="btn grad" href="#anunciar">Anunciar minha grade</a></div></div>
-    <div class="panel"><span class="eyebrow">Como funciona</span><ol class="flow">
-      <li><span class="n">1</span><div><b>O jogador anuncia</b><span>Torneios ao vivo, buy-ins, valor, markup e quanto da ação está à venda.</span></div></li>
-      <li><span class="n">2</span><div><b>O investidor escolhe</b><span>Vê as grades e diz em quem quer investir.</span></div></li>
-      <li><span class="n">3</span><div><b>Acordo no Shark Nest</b><span>Valores, resultados e pagamentos ficam registrados no aplicativo.</span></div></li></ol></div>
-  </div>
-  <div class="head"><h3>Grade de jogadores</h3></div>
-  <div class="chips">${["Todas",...plats].map(p=>`<button class="chip" aria-pressed="${p===S.flt.grade}" data-flt="grade" data-v="${esc(p)}">${esc(p)}</button>`).join("")}</div>
-  ${list.length?`<div class="tblw"><table><thead><tr><th>Jogador</th><th>Plataforma</th><th>Grade</th><th class="num">Busca</th><th class="num">Markup</th><th class="num">À venda</th><th></th></tr></thead><tbody>${list.map(g=>`<tr class="${g.id===S.uid?"me":""}"><td><b>${esc(g.nome)}</b>${g.obs?`<div class="tiny">${esc(g.obs)}</div>`:""}</td><td>${esc(g.plataforma)}</td><td>${esc(g.grade)}</td><td class="num">${esc(g.moeda||"US$")} ${Number(g.valor||0).toLocaleString("pt-BR")}</td><td class="num">${Number(g.markup||1).toFixed(2)}</td><td class="num">${+g.percentual||0}%</td><td>${g.id===S.uid?`<span class="tiny">Seu anúncio</span>`:`<button class="btn sm" data-act="investir" data-id="${esc(g.id)}" data-nome="${esc(g.nome)}">Quero investir</button>`}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${S.ready?"Nenhum jogador anunciou a grade ainda.":LOAD+"Carregando…"}</div>`}
-  <form class="panel" data-form="grade" id="anunciar">
-    <h3>${mine?"Editar minha grade":"Anunciar minha grade"}</h3>
-    <div class="three"><div class="fld"><label for="g-n">Nome ou nick</label><input id="g-n" name="nome" required maxlength="60" value="${esc(mine?.nome||S.membro?.nick||"")}"></div>
-    <div class="fld"><label for="g-p">Plataforma</label><input id="g-p" name="plataforma" required maxlength="40" value="${esc(mine?.plataforma||"")}"></div>
-    <div class="fld"><label for="g-c">Contato</label><input id="g-c" name="contato" required maxlength="120" value="${esc(mine?.contato||"")}" placeholder="Só a equipe vê"></div></div>
-    <div class="fld"><label for="g-g">Grade (torneios, buy-ins, período)</label><input id="g-g" name="grade" required maxlength="160" value="${esc(mine?.grade||"")}" placeholder="Ex.: 40 MTTs de $5,50 a $22 em dezembro"></div>
-    <div class="three"><div class="fld"><label for="g-v">Valor que busca (US$)</label><input id="g-v" name="valor" type="number" min="0" required value="${esc(mine?.valor||"")}"></div>
-    <div class="fld"><label for="g-m">Markup</label><input id="g-m" name="markup" type="number" min="1" max="2" step="0.01" value="${esc(mine?.markup||"1.00")}"></div>
-    <div class="fld"><label for="g-pc">% da ação à venda</label><input id="g-pc" name="percentual" type="number" min="1" max="100" value="${esc(mine?.percentual||"50")}"></div></div>
-    <div class="fld"><label for="g-o">Observações</label><input id="g-o" name="obs" maxlength="200" value="${esc(mine?.obs||"")}" placeholder="Resultados, quanto você ganha por torneio, ranking na ThinktoMove..."></div>
-    <div class="acts"><button class="btn" type="submit">${mine?"Enviar alteração":"Enviar anúncio"}</button>${mine?`<button class="btn danger" type="button" data-act="del-grade">Pedir para remover</button>`:""}<span class="tiny">Todo anúncio passa pela aprovação da equipe.</span></div><p class="status"></p>
-  </form>
-  <p class="note">Investir em jogadores de poker envolve risco de perder todo o valor. Os acordos são feitos entre jogador e investidor no Shark Nest; a ThinktoMove apresenta os anúncios e não garante resultados.</p>
-</div></section>`;};
+</div></section>`;
 
 /* --- Clubes ao vivo --- */
 const UFS=["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
