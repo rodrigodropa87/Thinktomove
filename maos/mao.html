@@ -64,6 +64,8 @@ const log=m=>$("log").innerHTML=m;
 const nome=p=>p===H.hero?"Hero":p;
 function newStreet(){t.querySelectorAll(".bet").forEach(b=>b.remove());Object.keys(inv).forEach(p=>inv[p]=0);}
 const PROVA=prm.has("prova");
+const DSFM=Date.now()<Date.UTC(2026,11,17,3)&&new Set("f007-kqo-co-14 r001-ajo-lj-53 t003-qq-utg-16 p005-t8s-btn-14 f005-66-hj-48 r011-a9o-mp-19 t011-k7o-bb-24 f012-kjs-co-57 f014-ako-utg-40 p013-kjs-btn-bounty-28 r002-k8o-bb-47 f006-a9o-btn-18 aq-utg r012-66-sb-50 t005-ako-co-53 r015-kts-hj-valor-100 cl-4868-287 p011-a5s-squeeze-sb-100 r017-jts-co-blefe-100 cl-4868-253".split(" ")).has(ID)&&!PROVA;
+if(DSFM)location.replace("/desafio.html?mao=1");
 function PQ(){if(H.perguntas&&H.perguntas.length)return H.perguntas;return [{pergunta:H.pergunta,opcoes:H.opcoes||[],comentario:H.comentario,range:H.range}];}
 const RK="AKQJT98765432";
 function grade(rg){if(!rg||!rg.maos)return"";const on=new Set(rg.maos);let h=`<div class="rgw"><b>${esc(rg.titulo||"Range")}</b><div class="rg">`;

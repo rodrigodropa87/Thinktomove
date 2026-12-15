@@ -18,15 +18,18 @@ const NVS={A:["Avançado","🟣",500],F:["Fácil","🟢",100],M:["Médio","🟡"
 async function ranking(){const{data}=await sb.from("tm_provas").select("nome,pontos,maximo").eq("prova",PID).order("pontos",{ascending:false}).order("created_at").limit(50);
  $("rk").innerHTML=data&&data.length?`<table>${data.map((r,i)=>`<tr><td>${i<3?["🥇","🥈","🥉"][i]:i+1+"º"} ${esc(r.nome)}</td><td>${r.pontos}/${r.maximo}</td></tr>`).join("")}</table>`:"<p>Ninguém fez esta prova ainda. Seja o primeiro!</p>";}
 const DSF_IDS={"201": ["f007-kqo-co-14", "r001-ajo-lj-53", "t003-qq-utg-16", "p005-t8s-btn-14", "f005-66-hj-48"], "202": ["r011-a9o-mp-19", "t011-k7o-bb-24", "f012-kjs-co-57", "f014-ako-utg-40", "p013-kjs-btn-bounty-28"], "301": ["r002-k8o-bb-47", "f006-a9o-btn-18", "aq-utg", "r012-66-sb-50", "t005-ako-co-53"], "302": ["r015-kts-hj-valor-100", "cl-4868-287", "p011-a5s-squeeze-sb-100", "r017-jts-co-blefe-100", "cl-4868-253"]},DSF=DSF_IDS[PID]&&Date.now()<Date.UTC(2026,11,17,3)?DSF_IDS[PID]:null;if(DSF)$("dsf").hidden=false;
-let atual=0;
-async function init(){const L=await (await fetch("lista.json?v="+Date.now())).json();const L2=L.filter(m=>!(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil"||m.oculta)),LN=NV?L2.filter(m=>m.nivel===NV[0]):L2,TAM=5,ids=DSF?DSF.map(id=>({id})):LN.slice((P-1)*TAM,P*TAM);
+let atual=0,AK="";/* AK: no desafio, guarda a primeira resposta de cada pergunta */
+async function init(){const L=await (await fetch("lista.json?v="+Date.now())).json();const L2=L.filter(m=>!(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil"||m.oculta)),LN=NV?L2.filter(m=>m.nivel===NV[0]):L2,TAM=5,ABERTO=Date.now()<Date.UTC(2026,11,17,3),RES=new Set(Object.values(DSF_IDS).flat()),LIV=ABERTO?LN.filter(m=>!RES.has(m.id)):LN,PP=ABERTO&&(NK==="M"||NK==="D")?P-2:P,ids=DSF?DSF.map(id=>({id})):LIV.slice((PP-1)*TAM,PP*TAM);
  $("h").textContent=`🏆 ${PNOME}`;document.title=PNOME+" · ThinktoMove";
  if(DSF){const{data:{session}}=await sb.auth.getSession();
-  if(!session){$("d").textContent="";$("box").innerHTML='<div class="card" style="border-color:#e6ff00"><b>Entre na sua conta para começar.</b><p>Esta prova vale prêmio, então os pontos precisam ficar no seu nome. É grátis.</p><a class="btn" style="background:#e6ff00;color:#120a00" href="/#conta">Entrar ou criar conta</a><p>Depois, volte para a <a href="/desafio.html">página do Desafio</a>.</p></div>';ranking();return;}
+  if(!session){$("d").textContent="";$("box").innerHTML='<div class="card" style="border-color:#e6ff00"><b>Entre na sua conta para começar.</b><p>Esta prova vale prêmio, então os pontos precisam ficar no seu nome. É grátis.</p><a class="btn" style="background:#e6ff00;color:#120a00" id="ent" href="/#conta">Entrar ou criar conta</a><p>Depois de entrar, você volta sozinho para esta prova.</p></div>';$("ent").onclick=()=>{try{localStorage.setItem("tm_volta",JSON.stringify([location.pathname+location.search,Date.now()]));}catch{}};ranking();return;}
+  AK="tm_pr_"+session.user.id+"_"+PID;try{ans=JSON.parse(localStorage.getItem(AK)||"{}")||{};}catch{ans={};}
   const{data}=await sb.rpc("tm_desafio_ranking");if((data||[]).find(u=>u.eu)?.minhas?.includes(PID)){$("d").textContent="";$("box").innerHTML='<div class="card"><b>✅ Você já enviou esta prova.</b><p>As respostas abrem na quinta, 17/12.</p><a class="btn" href="/desafio.html">Ver o ranking e a próxima prova</a></div>';ranking();return;}}
  if(ids.length<TAM){$("d").textContent=`A ${PNOME} abre quando tivermos ${TAM} mãos${NV?" desse nível":""}. Faltam ${TAM-ids.length}.`;ranking();return;}
  M=await Promise.all(ids.map(m=>fetch(m.id+".json?v="+Date.now()).then(r=>r.json())));
- $("d").textContent="";mostra();ranking();}
+ $("d").textContent=DSF?"Vale só a primeira resposta de cada pergunta. Pense antes de tocar.":"";
+ if(DSF){const feita=k=>(ans[k]||[]).filter(x=>x!==undefined&&x!==null).length>=PQ(M[k]).length;while(atual<M.length&&feita(atual))atual++;if(atual>=M.length){atual=M.length-1;fim();ranking();return;}}
+ mostra();ranking();}
 const RK="AKQJT98765432";
 function grade(rg,me){if(!rg||!rg.maos)return"";const on=new Set(rg.maos);let h=`<div style="margin:8px 0"><b>${esc(rg.titulo||"Range")}</b><div style="display:grid;grid-template-columns:repeat(13,1fr);gap:2px;max-width:420px;margin:6px 0">`;
  for(let i=0;i<13;i++)for(let j=0;j<13;j++){const a=RK[i],b=RK[j];const k=i===j?a+a:i<j?a+b+"s":b+a+"o";h+=`<i style="font-style:normal;font-size:9px;font-weight:700;text-align:center;padding:4px 0;border-radius:3px;background:${on.has(k)?"#2fa866":"rgba(255,255,255,.07)"};color:${on.has(k)?"#fff":"rgba(255,255,255,.55)"};${me===k?"outline:2px solid #ffd60a":""}">${k}</i>`;}
@@ -36,8 +39,8 @@ const cls=h=>{if(!h.cartas)return"";const c=h.cartas.map(x=>x.slice(0,-1).replac
 let fr=null;
 window.addEventListener("message",e=>{if(!fr||e.source!==fr.contentWindow)return;const d=e.data||{};const k=atual;
  if(d.tm==="h")fr.style.height=Math.max(500,d.h+10)+"px";
- if(d.tm==="resp"){(ans[k]=ans[k]||[])[d.q]=d.i;}
- if(d.tm==="fim"){const n=PQ(M[k]).length,ok=(ans[k]||[]).filter(x=>x!==undefined).length>=n;$("prox").disabled=!ok;$("aviso").textContent=ok?"":"Responda todas as perguntas da mão.";}});
+ if(d.tm==="resp"){const r=ans[k]=ans[k]||[];if(!DSF||r[d.q]===undefined||r[d.q]===null)r[d.q]=d.i;if(AK)try{localStorage.setItem(AK,JSON.stringify(ans));}catch{}}
+ if(d.tm==="fim"){const n=PQ(M[k]).length,ok=(ans[k]||[]).filter(x=>x!==undefined&&x!==null).length>=n;$("prox").disabled=!ok;$("aviso").textContent=ok?"":"Responda todas as perguntas da mão.";}});
 function mostra(){const h=M[atual],k=atual;const n=PQ(h).length;
  $("box").innerHTML=`<div class="card"><b>Mão ${k+1} de ${M.length}</b>${n>1?` · <span style="color:#c77dff">${n} perguntas nesta mão</span>`:""}
  <iframe id="fr" src="mao.html?m=${encodeURIComponent(h.id)}&prova=1" title="A mão" style="width:100%;height:760px;border:0;border-radius:12px;margin:8px 0;background:#05030a"></iframe>
@@ -46,7 +49,7 @@ function mostra(){const h=M[atual],k=atual;const n=PQ(h).length;
  fr=$("fr");
  $("prox").onclick=()=>{if(atual<M.length-1){atual++;mostra();scrollTo({top:0,behavior:"smooth"});}else fim();};}
 async function fimDSF(){
- let pts=0,max=0;M.forEach((h,k)=>PQ(h).forEach((Q,qi)=>{max+=Math.max(...Q.opcoes.map(o=>o[1]));const a=(ans[k]||[])[qi];pts+=a!==undefined?Q.opcoes[a][1]:0;}));
+ let pts=0,max=0;M.forEach((h,k)=>PQ(h).forEach((Q,qi)=>{max+=Math.max(...Q.opcoes.map(o=>o[1]));const a=(ans[k]||[])[qi];pts+=Q.opcoes[a]?Q.opcoes[a][1]:0;}));
  $("box").innerHTML=`<div class="card"><h2 style="margin:0">Falta enviar</h2><p>Coloque o seu @ do Instagram e envie. Depois de enviar, não dá para mudar.</p><input id="nm" maxlength="40" placeholder="O seu @ do Instagram"><button class="btn" id="env">Enviar as respostas</button><p id="st" role="status"></p></div>`;
  $("env").onclick=async()=>{const nome=$("nm").value.trim();if(nome.length<2){$("st").textContent="Escreva o seu @ do Instagram.";return;}$("env").disabled=true;$("st").textContent="Enviando…";
   const{error}=await sb.from("tm_provas").insert({prova:PID,nome,pontos:pts,maximo:max});

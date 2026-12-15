@@ -420,6 +420,9 @@ function tmOrigem(){try{const p=new URLSearchParams(location.search);const u=p.g
 function tmEv(tipo,ref){try{if(!sb||S?.editor)return;sb.from("tm_eventos").insert({tipo,ref:ref?String(ref).slice(0,80):null,origem:tmOrigem(),sessao:tmSess()}).then(()=>{},()=>{});}catch{}}
 try{if(!sessionStorage.getItem("tm_v")){sessionStorage.setItem("tm_v","1");setTimeout(()=>tmEv("visita",(location.hash||"#inicio").slice(1)),1500);}}catch{}
 if(sb)sb.auth.onAuthStateChange((ev,ses)=>{try{if(ev==="SIGNED_IN"&&ses?.user&&Date.now()-new Date(ses.user.created_at).getTime()<180000&&!sessionStorage.getItem("tm_c")){sessionStorage.setItem("tm_c","1");tmEv("cadastro");}}catch{}});
+/* Desafio: depois do login, volta para a página de onde a pessoa veio */
+if(sb)(async()=>{try{const v=JSON.parse(localStorage.getItem("tm_volta")||"null");if(!v)return;const ok=Date.now()-v[1]<3600000&&/^\/(desafio\.html|maos\/prova\.html\?n=[MD]&p=[12])$/.test(v[0]);if(!ok){localStorage.removeItem("tm_volta");return;}
+  const{data:{session}}=await sb.auth.getSession();if(!session)return;localStorage.removeItem("tm_volta");if(Date.now()-new Date(session.user.created_at).getTime()<180000)await new Promise(r=>setTimeout(r,900));location.replace(v[0]);}catch{}})();
 if(sb)sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT")location.reload();if(ev==="PASSWORD_RECOVERY")setTimeout(async()=>{const np=prompt("Escreva a sua senha nova (mínimo 6 letras ou números):");if(np&&np.length>=6){const{error}=await sb.auth.updateUser({password:np});toast(error?"Não deu para trocar a senha. Tente de novo.":"Senha nova salva!");}},400);});
 const tmf=v=>Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:0,maximumFractionDigits:2})+" TM Money";
 const TM_TAXA=0.05;const tmPreco=n=>Math.round(n*(1+TM_TAXA)*100)/100;
@@ -877,6 +880,11 @@ function videoCard(v){
     <h3>${esc(v.titulo)}</h3><p class="muted small">${v.time?esc(v.time)+" · ":""}${n?`${n} pergunta${n===1?"":"s"}`:"Vídeo de estudo"}</p>
     ${sc.done?`<span class="badge g">Você fez ${sc.pts} pts · ${pctOf(sc)}%</span>`:sc.n?`<span class="badge">Em andamento: ${sc.n} de ${sc.total}</span>`:""}</a>`;
 }
+/* Ranking ao vivo do desafio de testes, dentro da aba Ranking */
+async function dsfRk(){const el=document.getElementById("dsf-rk");if(!el||!sb)return;const{data:L,error}=await sb.rpc("tm_desafio_ranking");
+  el.innerHTML=error?"Não deu para abrir agora. Atualize a página.":L.length?`<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Pontos</th><th class="num">💬</th><th class="num">Provas</th></tr></thead><tbody>${L.map((u,i)=>`<tr class="${u.eu?"me":""}"><td class="pos">${i+1}</td><td>${esc(u.nome)}</td><td class="num"><b>${u.pontos}</b></td><td class="num">${u.comentarios||0}</td><td class="num">${u.provas} de 4</td></tr>`).join("")}</tbody></table>`:"Ninguém no ranking ainda. Seja o primeiro!";}
+setInterval(()=>{if(!document.hidden)dsfRk();},30000);
+function dsfBox(){setTimeout(dsfRk,0);return `<div class="panel"><h3>🏆 Desafio de testes</h3><p class="muted small">Até quarta, 16/12, às 23h59. Vale só a primeira resposta. No empate, ganha quem tem mais comentários aprovados.</p><div id="dsf-rk" class="tblw">Carregando…</div><p><a class="btn" href="/desafio.html">Participar do desafio</a></p></div><h3 style="margin:0">Ranking dos vídeos</h3>`;}
 function rankingTable(){
   const dur=S.flt.ranking||"Geral";const rows=rankingRows(dur);
   const vazio=dur==="Geral"?"Ninguém pontuou ainda. Assim que alguém completar um Move do Mestre Quiz, o ranking começa a aparecer aqui.":`Ninguém completou um vídeo de ${dur} ainda.`;
@@ -930,7 +938,7 @@ V.ranking=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Temporada</span><h2>Ranking</h2>
     <p class="lead">Quem tem o plano Básico ou Total e completa um Move do Mestre Quiz já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
   <div class="cols">
-    ${rankingTable()}
+    <div class="stack" style="gap:16px">${dsfBox()}${rankingTable()}</div>
     <div class="panel"><h3>Como funciona a pontuação</h3><ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:8px">
       <li>Você participa automaticamente com o plano Básico ou Total. Basta completar um Move do Mestre Quiz.</li>
       <li>Em minutos marcados do vídeo, aparece uma pergunta com alternativas. Cada alternativa vale um peso de pontos diferente, porque no poker existem jogadas ótimas, boas e ruins.</li>
@@ -2850,7 +2858,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
   const a=b.dataset.act;
   if(a==="lg-modo"){S.lgModo=b.dataset.v;render();return;}
   if(!em){if(st)st.textContent="Escreva o seu e-mail primeiro.";$("#l-email")?.focus();return;}
-  try{if(a==="lg-esqueci"){const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/?entrar=1"});if(error)throw error;if(st)st.textContent="Mandamos um link para o seu e-mail para você criar uma senha nova.";}
+  try{if(a==="lg-esqueci"){try{localStorage.removeItem("tm_volta");}catch{}const{error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+"/?entrar=1"});if(error)throw error;if(st)st.textContent="Mandamos um link para o seu e-mail para você criar uma senha nova.";}
     else if(a==="lg-link"){await entrarEmail(em);if(st)st.textContent="Pronto! Abra o seu e-mail e clique no link para entrar.";}}
   catch(err){if(st)st.textContent=lgErro(err);}});
 document.addEventListener("click",async e=>{if(e.target.closest?.("#sair")){await sb.auth.signOut();}});
@@ -2976,7 +2984,7 @@ const small=b.getAttribute("style");
 document.getElementById("tmVidX").onclick=e=>{e.stopPropagation();if(big){big=false;b.setAttribute("style",small);v.muted=true;v.controls=false;t.style.display="";return}b.remove();try{sessionStorage.setItem("tmVidOff","1")}catch(e){}};
 b.onclick=()=>{if(big)return;big=true;t.style.display="none";b.setAttribute("style",small+";left:50%;bottom:50%;transform:translate(-50%,50%);width:min(80vw,360px);z-index:60");v.muted=false;v.controls=true;v.currentTime=0;v.play().catch(()=>{})};})();</script>
 
-<script>(()=>{const OCULTO=new Set(["ranking","team-quiz","coaches","mente","creditos","leilao","aovivo","clubesapp","plataformas"]);
+<script>(()=>{const OCULTO=new Set(["team-quiz","coaches","mente","creditos","leilao","aovivo","clubesapp","plataformas"]);
 const ed=()=>{const p=document.getElementById("nav-painel");return !!(p&&!p.hidden)};
 const esconde=()=>{if(ed())return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute("href").slice(1);if(OCULTO.has(h))a.style.display="none"});};
 const guarda=()=>{const h=(location.hash||"").slice(1);if(OCULTO.has(h)&&!ed())location.replace("#inicio");};
