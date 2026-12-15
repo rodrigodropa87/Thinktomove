@@ -34,9 +34,10 @@ body.video .acts,body.video .quiz,body.video .res{display:none!important}
 <div class="q" id="q"></div>
 <div class="quiz" id="quiz"></div><div class="res" id="res"></div>
 <div class="spd" id="spd" role="group" aria-label="Velocidade"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
-<div class="acts"><button class="btn" id="re">▶ Ver de novo</button><a class="btn g" href="/maos/">Mais mãos</a><a class="btn g" href="/#forum">Fórum RPG</a></div>
+<div class="acts"><button class="btn" id="re">▶ Ver de novo</button><a class="btn g" href="/maos/">Mais mãos</a><a class="btn g" id="disc" href="/#forum">💬 Deixe seu comentário</a></div>
 <div class="foot">thinktomove.com.br · @thinktomove</div>
 <script>
+setTimeout(()=>{const a=document.getElementById("disc"),m=(new URLSearchParams(location.search).get("m")||"").replace(/[^a-z0-9-]/gi,"");if(a&&m)a.href="/#disc-mao-"+m;},0);
 const POS={2:["SB","BB"],3:["BTN","SB","BB"],4:["CO","BTN","SB","BB"],5:["HJ","CO","BTN","SB","BB"],6:["LJ","HJ","CO","BTN","SB","BB"],7:["MP","LJ","HJ","CO","BTN","SB","BB"],8:["UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"],9:["UTG","UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"]};
 const prm=new URLSearchParams(location.search);const ID=(prm.get("m")||"").replace(/[^a-z0-9-]/gi,"");if(prm.has("video"))document.body.classList.add("video");if(prm.has("prova"))document.body.classList.add("prova");
 const $=i=>document.getElementById(i),t=$("t");
