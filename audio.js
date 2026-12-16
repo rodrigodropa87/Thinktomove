@@ -13,7 +13,7 @@ async function init(){await carregarSb();if(!window.supabase){desenhar();return;
  try{const{data}=await sb.storage.from(B).list("",{limit:1000});(data||[]).forEach(o=>existe.add(o.name.replace(/\.webm$/,"")));}catch{}
  try{const{data:{session}}=await sb.auth.getSession();if(session){const{data}=await sb.rpc("is_admin");admin=!!data;}}catch{}
  desenhar();}
-function desenhar(){document.querySelectorAll("[data-audio]").forEach(el=>montar(el));}
+let obs=null;function desenhar(){document.querySelectorAll("[data-audio]").forEach(el=>montar(el));if(!obs&&window.MutationObserver){obs=new MutationObserver(()=>document.querySelectorAll("[data-audio]:not(.tma)").forEach(el=>montar(el)));obs.observe(document.body,{childList:true,subtree:true});}}
 function montar(el){const k=el.dataset.audio.replace(/[^a-z0-9-]/gi,"");el.classList.add("tma");
  let h="";if(existe.has(k))h+=`<button type="button" data-ouvir aria-label="Ouvir a explicação">▶️ Ouvir</button>`;
  if(admin)h+=`<button type="button" data-gravar aria-label="Gravar a explicação">🎙️ ${existe.has(k)?"Regravar":"Gravar"}</button><span class="tms"></span>`;
