@@ -44,15 +44,17 @@ const $=i=>document.getElementById(i),t=$("t");
 const f=n=>String(+(+n).toFixed(1)).replace(".",",");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function card(c){if(!c)return '<div class="card back"></div>';const red=/[♥♦]/.test(c);return `<div class="card${red?" r":""}">${esc(c.slice(0,-1))}<br>${c.slice(-1)}</div>`}
+/* Bonequinho genérico das mãos famosas: iniciais e cor, sem imitar o rosto de ninguém */
+function boneco(p){const a=H.av&&H.av[p];if(!a)return"";const k=/^#[0-9a-f]{6}$/i.test(a[1])?a[1]:"#b026ff";return `<svg viewBox="0 0 60 64" width="46" height="49" aria-hidden="true" style="display:block;margin:0 auto -4px"><path d="M6 64c0-17 10-25 24-25s24 8 24 25z" fill="${k}"/><circle cx="30" cy="25" r="15" fill="#f1d9c2"/><path d="M14 23c0-12 7-18 16-18s16 6 16 18z" fill="${k}"/><rect x="13" y="20" width="37" height="4.5" rx="2" fill="#120a1c"/><circle cx="25" cy="28" r="1.8" fill="#120a1c"/><circle cx="35" cy="28" r="1.8" fill="#120a1c"/><path d="M25 33q5 4 10 0" stroke="#120a1c" stroke-width="1.8" fill="none" stroke-linecap="round"/><text x="30" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="900" fill="#120a1c">${esc(a[0])}</text></svg>`;}
 let H,seats,st,inv,potv,timers=[];
 function layout(){const n=H.jogadores,L=POS[n];const hi=L.indexOf(H.hero);seats={};
  L.forEach((p,i)=>{const k=(i-hi+n)%n;const ang=Math.PI*0.5+k*2*Math.PI/n;const x=50+42*Math.cos(ang),y=50+42*Math.sin(ang);
   seats[p]={x,y,bx:50+(x-50)*0.55,by:50+(y-50)*0.55};});}
-function build(){t.querySelectorAll(".seat,.bet").forEach(e=>e.remove());$("board").innerHTML="";st={};inv={};potv=0;
+function build(){if(H.fama)t.style.margin="64px auto 46px";t.querySelectorAll(".seat,.bet").forEach(e=>e.remove());$("board").innerHTML="";st={};inv={};potv=0;
  POS[H.jogadores].forEach(p=>{const s=seats[p];const d=document.createElement("div");d.className="seat"+(p===H.hero?" hero":"");d.dataset.p=p;d.style.left=s.x+"%";d.style.top=s.y+"%";
   const cs=p===H.hero?H.cartas.map(card).join(""):card()+card();
   st[p]=(H.stacks&&(H.stacks[p]??H.stacks["*"]))||25;inv[p]=0;
-  d.innerHTML=`<div class="cards">${cs}</div><div class="box"><b>${p===H.hero?"Hero ("+p+")":p}</b>${H.nicks&&H.nicks[p]?`<i class="nk">${esc(H.nicks[p])}</i>`:""}<span class="st"></span></div>`;t.appendChild(d);});
+  d.innerHTML=`${boneco(p)}<div class="cards">${cs}</div><div class="box"><b${H.fama?' style="font-size:11px"':""}>${H.fama?esc(H.nicks[p]):p===H.hero?"Hero ("+p+")":p}</b>${!H.fama&&H.nicks&&H.nicks[p]?`<i class="nk">${esc(H.nicks[p])}</i>`:""}<span class="st"></span></div>`;t.appendChild(d);});
  POS[H.jogadores].forEach(p=>show(p));}
 const seatEl=p=>t.querySelector(`.seat[data-p="${p}"]`);
 function show(p){seatEl(p).querySelector(".st").textContent=st[p]<=0?"all-in":f(st[p])+" bb"}
@@ -61,7 +63,7 @@ function put(p,to){const add=Math.min(to-inv[p],st[p]);inv[p]+=add;st[p]-=add;po
  b.textContent=(st[p]<=0?"ALL-IN ":"")+f(inv[p])+" bb";$("pot").textContent=f(potv)+" bb";}
 function act(p){t.querySelectorAll(".seat").forEach(s=>s.classList.remove("act"));if(p)seatEl(p).classList.add("act")}
 const log=m=>$("log").innerHTML=m;
-const nome=p=>p===H.hero?"Hero":p;
+const nome=p=>H.fama?H.nicks[p]:p===H.hero?"Hero":p;
 function newStreet(){t.querySelectorAll(".bet").forEach(b=>b.remove());Object.keys(inv).forEach(p=>inv[p]=0);}
 const PROVA=prm.has("prova");
 const DSFM=Date.now()<Date.UTC(2026,11,17,3)&&new Set("f007-kqo-co-14 r001-ajo-lj-53 t003-qq-utg-16 p005-t8s-btn-14 f005-66-hj-48 r011-a9o-mp-19 t011-k7o-bb-24 f012-kjs-co-57 f014-ako-utg-40 p013-kjs-btn-bounty-28 r002-k8o-bb-47 f006-a9o-btn-18 aq-utg r012-66-sb-50 t005-ako-co-53 r015-kts-hj-valor-100 cl-4868-287 p011-a5s-squeeze-sb-100 r017-jts-co-blefe-100 cl-4868-253".split(" ")).has(ID)&&!PROVA;
@@ -72,7 +74,7 @@ function grade(rg){if(!rg||!rg.maos)return"";const on=new Set(rg.maos);let h=`<d
  for(let i=0;i<13;i++)for(let j=0;j<13;j++){const a=RK[i],b=RK[j];const k=i===j?a+a:i<j?a+b+"s":b+a+"o";h+=`<i class="${on.has(k)?"on":""}${H.cartasCls===k?" me":""}">${k}</i>`;}
  return h+`</div>${rg.nota?`<small>${esc(rg.nota)}</small>`:""}</div>`;}
 function steps(){const S=[];let maxTo=H.blinds[1];const temQ=H.acoes.some(a=>a.q!==undefined);let lastP=-1;if(!temQ)H.acoes.forEach((a,i)=>{if(a.a==="pensa")lastP=i});
- S.push([1200,()=>{log(`Hero ${H.hero} com ${H.cartas.join(" ")}`)}]);
+ S.push([1200,()=>{log(H.fama?`${nome(H.hero)} tem ${H.cartas.join(" ")}`:`Hero ${H.hero} com ${H.cartas.join(" ")}`)}]);
  H.acoes.forEach((a,ai)=>{
   if(a.rua){S.push([1300,()=>{newStreet();maxTo=0;const cs=a.cartas||[];cs.forEach(c=>$("board").insertAdjacentHTML("beforeend",card(c)));act();log(`${a.rua}: ${cs.join(" ")}`)}]);return;}
   const p=a.p;
