@@ -1,0 +1,172 @@
+{
+ "id": "r018-ak-utg-aposta-e-folda-100",
+ "titulo": "River: você aposta por valor e leva um aumento (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-16",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 100 bb · pote simples · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG",
+ "cartas": [
+  "A♠",
+  "K♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♦",
+    "4♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 34
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "UTG",
+   "a": "fold"
+  }
+ ],
+ "board": [],
+ "fim": "Hero folda e guarda 78,3 bb",
+ "pergunta": "AK com o par mais alto no river: aposta de novo? E se o botão aumentar?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "Pote de 24,9 bb. Uma aposta de 10 bb recebe call de 51 combos: 18 de rei pior, 6 de valete, 12 de pares de 9 e 10, e 15 que ganham de você (KJ, trincas e sequência). Uma aposta de 30 bb só recebe call dos 15 e de 8 combos de KQ. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 10 bb",
+     10,
+     "Certo. De cada 51 que pagam, 36 são piores que AK: 71%. Passou de 50%, é valor."
+    ],
+    [
+     "Apostar 30 bb",
+     3,
+     "Pagam 23 combos e você só ganha de 8: 35%. A aposta grande afasta as mãos piores."
+    ],
+    [
+     "Dar check",
+     5,
+     "Seguro, mas o botão dá check atrás com muitas mãos que pagariam 10 bb."
+    ]
+   ],
+   "comentario": "Aposta pequena no river serve para isso: receber de mãos médias que foldariam para uma grande."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O botão aumentou para 34 bb. Ele faz isso com 17 combos: 9 trincas, 4 sequências com 76, 2 de KJ e 2 blefes com A5. Faltam 24 bb para pagar. O que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. O call pede 26% (24 ÷ 92,9) e você só ganha de 2 dos 17 combos: 12%."
+    ],
+    [
+     "Pagar 24 bb",
+     3,
+     "Você só ganha dos 2 blefes. Faltam blefes para a conta fechar."
+    ],
+    [
+     "Ir all-in",
+     0,
+     "Trinca e sequência não foldam. É colocar mais dinheiro quando está atrás."
+    ]
+   ],
+   "comentario": "Apostar por valor e foldar para o aumento não é medo: são duas contas diferentes. Se ele blefasse com 6 combos em vez de 2, pagar já daria lucro."
+  }
+ ]
+}

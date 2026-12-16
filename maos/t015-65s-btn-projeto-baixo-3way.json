@@ -1,0 +1,114 @@
+{
+ "id": "t015-65s-btn-projeto-baixo-3way",
+ "titulo": "Turn: projeto de flush baixo com dois jogadores no pote (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-16",
+ "rua": "Turn",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 3 jogadores no turn · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "6♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "9♥",
+    "3♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 14
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ apostou 14 bb e o CO pagou. O pote tem 49 bb. O HJ tem 35 combos de rei bom, AA, trincas e projetos altos. O CO tem 32 combos: 20 de par ou dois pares, 3 trincas e 9 projetos de flush, todos com uma carta maior que o seu 6. O que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. O call pede 22% (14 ÷ 63) e você só tem 11%. Um flush de 6 perde para os flushes maiores, e eles também tiram cartas de copas suas."
+  ],
+  [
+   "Pagar 14 bb",
+   4,
+   "Parece que 9 cartas de copas dão 20%. Mas parte delas já está na mão deles, e às vezes você acerta e perde."
+  ],
+  [
+   "Aumentar para 45 bb",
+   1,
+   "Apostaram e pagaram na sua frente. Os dois são fortes demais para foldar sempre."
+  ],
+  [
+   "Ir all-in com 93,5 bb",
+   0,
+   "Com 11% de equidade contra os dois, você precisaria que ambos foldassem quase sempre."
+  ]
+ ],
+ "comentario": "Com mais gente no pote, o projeto alto vale mais e o projeto baixo vale menos. Com A♥ e outra carta de copas a história seria outra."
+}

@@ -1,0 +1,122 @@
+{
+ "id": "f017-tt-lj-bounty-plano-3way",
+ "titulo": "Flop: trinca de 10 e o plano para ganhar o bounty do jogador curto",
+ "nivel": "Difícil",
+ "data": "2026-12-16",
+ "rua": "Flop",
+ "mesa": "Torneio com bounty · Mesa de 9 · 3 jogadores no flop · ante 0,1 · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60,
+  "BB": 18.3
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "10♠",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "7♠",
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2.9
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  }
+ ],
+ "board": [],
+ "fim": "O big blind pagou. O plano segue no turn, com 5 bb",
+ "pergunta": "O pote tem 8 bb. O big blind tem só 16 bb, e você leva o bounty se ele perder tudo. Ele paga até 40% do pote com qualquer par, mas folda os pares fracos contra aposta maior. Qual plano coloca as 16 bb dele no pote até o river sem assustar?",
+ "opcoes": [
+  [
+   "Apostar perto de 36% do pote em cada rua",
+   10,
+   "Certo. Só contra ele, as apostas ficam perto de 2,9, depois 5 e depois 8,1 bb. A soma dá 16: ele fica all-in no river."
+  ],
+  [
+   "Apostar 20% do pote em cada rua",
+   4,
+   "Ele paga, mas entram só uns 7 bb. Sobram 9 bb e o bounty escapa."
+  ],
+  [
+   "Apostar 75% do pote já no flop",
+   4,
+   "As fichas entram rápido, mas os pares fracos foldam. Você perde quem mais queria que pagasse."
+  ],
+  [
+   "Ir all-in no flop",
+   1,
+   "São 16 bb num pote de 8. Quase só paga quem tem uma mão muito forte."
+  ],
+  [
+   "Dar check para parecer fraco",
+   2,
+   "Perde uma rua de apostas. Depois fica difícil colocar as 16 bb no pote."
+  ]
+ ],
+ "comentario": "No bounty, você só ganha o prêmio se tirar todas as fichas. Conte quantas fichas faltam e divida em três apostas do mesmo tamanho em relação ao pote."
+}

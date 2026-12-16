@@ -1,0 +1,231 @@
+{
+ "id": "av09-44-hj-trinca-4way-50",
+ "titulo": "Trinca de 4 com 4 jogadores no flop: flush no turn e full no river (50 bb)",
+ "nivel": "Avançado",
+ "data": "2026-12-16",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 50 bb · ante 0,1 · 4 jogadores no flop · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "4♣",
+  "4♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "8♥",
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 11
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 12
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "HJ",
+   "a": "allin"
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "p": "UTG",
+   "a": "mostra",
+   "cartas": [
+    "A♠",
+    "A♣"
+   ]
+  }
+ ],
+ "board": [],
+ "fim": "Hero ganha 105,6 bb com full house",
+ "pergunta": "Trinca pequena, 4 jogadores e mesa molhada. Depois o flush bate e, no river, a mesa dobra.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Pote de 10,2 bb e o UTG apostou 3,5. Ainda faltam falar o botão e o big blind. O UTG tem 41 combos: pares de J a A, trinca de 10, reis e ases com 10, QJ e projetos altos de copas. O que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 11 bb",
+     10,
+     "Certo. Você ganha de 38 dos 41 combos do UTG e tem 81% contra ele. O aumento cobra dos projetos e tira os outros dois."
+    ],
+    [
+     "Só pagar 3,5 bb",
+     4,
+     "Disfarça a trinca, mas com os 4 no pote a sua equidade cai para perto de 54%. A mesa é molhada demais para jogar devagar."
+    ],
+    [
+     "Ir all-in com 47,7 bb",
+     4,
+     "Protege, mas é grande demais: boa parte dos pares pode foldar, e você quer que paguem."
+    ],
+    [
+     "Foldar",
+     0,
+     "Trinca é uma das melhores mãos possíveis aqui."
+    ]
+   ],
+   "comentario": "Jogar devagar é para mesa seca e um adversário. Mesa molhada com gente para falar pede aumento."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Só o UTG pagou. Turn 2♥, o flush completou, e ele deu check. Pote de 32,2 bb e restam 36,7. Ele tem 32 combos: 24 pares altos, 3 trincas de 10 e 5 flushes. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 12 bb",
+     10,
+     "Certo. Você ainda ganha de 24 dos 32 combos (68% de equidade). Os pares altos pagam 12 bb, e quem tem uma carta de copas paga para ver o river."
+    ],
+    [
+     "Dar check",
+     5,
+     "Guarda fichas contra os 5 flushes, mas dá carta de graça para todo par alto com uma copa."
+    ],
+    [
+     "Ir all-in com 36,7 bb",
+     4,
+     "Os pares sem copas podem foldar, e os 8 combos que ganham de você pagam sempre."
+    ]
+   ],
+   "comentario": "Carta ruim não apaga a sua mão. Conte: 5 flushes contra 24 pares. E, mesmo atrás, você ainda faz full com 10 cartas."
+  },
+  {
+   "rua": "River",
+   "pergunta": "River 8♣: agora você tem full house. Pote de 56,2 bb, restam 24,7 e o UTG deu check. O que você faz?",
+   "opcoes": [
+    [
+     "Ir all-in com 24,7 bb",
+     10,
+     "Certo. Você ganha de 29 dos 32 combos (91%). Flush paga, e um par alto só precisa ganhar 23% das vezes para pagar."
+    ],
+    [
+     "Apostar 8 bb",
+     5,
+     "Ganha pouco. Os flushes pagariam as 24,7 bb inteiras."
+    ],
+    [
+     "Dar check com medo de trinca de 10",
+     1,
+     "São só 3 combos em 32. Check aqui deixa dinheiro na mesa."
+    ]
+   ],
+   "comentario": "O 8 que dobrou fez a trinca virar full. Agora os flushes, que ganhavam de você, perdem."
+  }
+ ]
+}

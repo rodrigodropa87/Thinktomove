@@ -1,0 +1,110 @@
+{
+ "id": "t014-donk-turn-qq-co-100",
+ "titulo": "Turn: a mesa dobra e quem só pagava sai apostando (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-16",
+ "rua": "Turn",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote simples · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♥",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "7♠",
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O turn dobrou o 7 e o big blind, que só pagava, apostou 8 bb num pote de 12,5. Ele faz isso com 43 combos: 12 trincas de 7, 4 full houses, 15 pares de 8 e 12 projetos de sequência. Se você aumentar, só as trincas e os fulls continuam. O que você faz?",
+ "opcoes": [
+  [
+   "Pagar 8 bb",
+   10,
+   "Certo. Você está na frente de 27 dos 43 combos e tem 58% de equidade. O call só pede 28% (8 ÷ 28,5)."
+  ],
+  [
+   "Aumentar para 24 bb",
+   3,
+   "Os pares de 8 e os projetos foldam. Sobram 16 combos, e contra eles você só tem 5%."
+  ],
+  [
+   "Foldar",
+   2,
+   "Os 7 assustam, mas são só 16 dos 43 combos. Você joga fora uma mão que ganha 58% das vezes."
+  ],
+  [
+   "Ir all-in com 94 bb",
+   0,
+   "É o mesmo erro do aumento, só que muito mais caro."
+  ]
+ ],
+ "comentario": "Antes de aumentar, pergunte: quem continua? Se só continua quem ganha de você, pagar é melhor. Assim as mãos piores seguem apostando."
+}

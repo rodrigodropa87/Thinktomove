@@ -1,0 +1,116 @@
+{
+ "id": "t016-99-mp-pequena-depois-check-40",
+ "titulo": "Turn: 99 depois de os dois darem check no flop (40 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-16",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 40 bb · ante 0,1 · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "9♠",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♦",
+    "J♣",
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Pote de 5,8 bb. O big blind deu check duas vezes e chega com 139 combos. Contra 3 bb, 61 pagam (par de 6, 7, 8, J ou ás fraco) e 78 foldam (pares de 2, 4 e 5 e cartas altas sem par, como KQ e Q10). O que você faz?",
+ "opcoes": [
+  [
+   "Apostar 3 bb",
+   10,
+   "Certo. Só precisa de 34% de folds, e ele folda 56%. As cartas altas que foldam tinham até 6 cartas para passar você."
+  ],
+  [
+   "Dar check de novo",
+   6,
+   "Não é ruim: você tem 63% de equidade. Mas dá carta de graça para KQ, K10 e Q10."
+  ],
+  [
+   "Apostar 12 bb (2 vezes o pote)",
+   2,
+   "Precisa de 67% de folds, e quem paga essa aposta quase sempre ganha de você."
+  ],
+  [
+   "Ir all-in com 37,7 bb",
+   0,
+   "Arrisca o torneio para ganhar 5,8 bb. Só paga quem está na frente."
+  ]
+ ],
+ "comentario": "Quando o outro dá check duas vezes, ele costuma estar fraco. Uma aposta de meio pote protege o seu par e já ganha o pote muitas vezes."
+}

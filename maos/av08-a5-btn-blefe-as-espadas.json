@@ -1,0 +1,212 @@
+{
+ "id": "av08-a5-btn-blefe-as-espadas",
+ "titulo": "A5 no botão: o blefe com o ás de espadas (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-16",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote simples · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♠",
+  "5♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♠",
+    "3♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 24
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "mostra",
+   "cartas": [
+    "Q♠",
+    "J♠"
+   ]
+  }
+ ],
+ "board": [],
+ "fim": "O big blind ganhou com flush. Boa decisão, resultado ruim",
+ "pergunta": "Você não tem nada, só o A♠. Dá para contar a história de um flush até o river?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Mesa K♠ 8♠ 3♦, pote de 5,5 bb. O big blind folda 45% das mãos dele contra uma aposta pequena. Você não tem par, só o A♠. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 2 bb",
+     10,
+     "Certo. Uma aposta de 2 em 5,5 só precisa de 27% de folds. Ele folda 45%, então ela já dá lucro sozinha."
+    ],
+    [
+     "Dar check",
+     5,
+     "Aceitável: às vezes um ás aparece. Mas você deixa de ganhar o pote nos 45% em que ele desistiria."
+    ],
+    [
+     "Apostar 11 bb (2 vezes o pote)",
+     2,
+     "Precisa de 67% de folds. Você arrisca muito para ganhar pouco."
+    ]
+   ],
+   "comentario": "Conta do blefe: sua aposta ÷ (pote + sua aposta) = quantos folds você precisa."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O big blind pagou. Turn 7♥, pote de 9,5 bb. Você quer apostar 7 bb como blefe. Sem contar com a sorte no river, ele precisa foldar quantas vezes para a aposta empatar?",
+   "opcoes": [
+    [
+     "42%",
+     10,
+     "Certo. 7 ÷ (9,5 + 7) = 42%."
+    ],
+    [
+     "74%",
+     2,
+     "Essa é a conta 7 ÷ 9,5. Faltou somar a sua aposta ao pote."
+    ],
+    [
+     "30%",
+     3,
+     "Isso é 7 ÷ 23,5, a conta de quem paga. Para quem blefa, a conta é outra."
+    ],
+    [
+     "58%",
+     1,
+     "Esse é o outro lado: 9,5 ÷ 16,5 é quanto ele pode defender."
+    ]
+   ],
+   "comentario": "Se ele foldar menos que isso, o blefe só se paga com um plano para o river. O seu plano é a carta de espadas, porque o A♠ está com você."
+  },
+  {
+   "rua": "River",
+   "pergunta": "River 2♠: o flush completou, e o maior flush é impossível para ele, porque o A♠ é seu. Pote de 23,5 bb. Ele tem 62 combos: 42 de um par ou K9 (foldam para 24 bb) e 20 de flush, trinca e outros dois pares (pagam). Contra 8 bb, quase todos pagam. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 24 bb (o pote)",
+     10,
+     "Certo. Precisa de 51% de folds e ele folda 42 de 62: 68%. Lucro médio de 8 bb."
+    ],
+    [
+     "Apostar 45 bb (quase 2 vezes o pote)",
+     5,
+     "Os mesmos 42 combos foldam, mas você perde 45 quando ele paga. O lucro cai para perto de 1,5 bb."
+    ],
+    [
+     "Apostar 8 bb",
+     1,
+     "Barato demais: os reis pagam e você só tem ás alto."
+    ],
+    [
+     "Dar check e desistir",
+     3,
+     "Não perde mais nada, mas você nunca ganha no showdown. O blefe aqui dá lucro."
+    ]
+   ],
+   "comentario": "Desta vez ele tinha Q♠ J♠ e pagou. O blefe deu errado, mas a decisão foi boa: em 100 vezes, ele folda 68. Julgue a conta, não o resultado."
+  }
+ ]
+}

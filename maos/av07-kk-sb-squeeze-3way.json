@@ -1,0 +1,207 @@
+{
+ "id": "av07-kk-sb-squeeze-3way",
+ "titulo": "KK no small blind: squeeze pago por dois, até o ás no river (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-16",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote de 3-bet com 3 jogadores · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♠",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 13
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "7♣",
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 13
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 25
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "mostra",
+   "cartas": [
+    "J♠",
+    "J♦"
+   ]
+  }
+ ],
+ "board": [],
+ "fim": "O HJ também deu check. Hero ganha 116 bb com KK",
+ "pergunta": "Pote gigante, dois adversários, mesa seca e um ás no river. Como jogar cada rua?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O pote tem 40 bb e restam 87. Cada um dos dois tem: AQ, KQ, QJ, pares de 7 a J, AJ, J10 e 10-9 do mesmo naipe. A mesa Q♦ 7♣ 2♥ é seca. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 13 bb (1/3 do pote)",
+     10,
+     "Certo. Você tem 70% de equidade contra os dois juntos. A mesa tem poucos projetos, então a aposta pequena deixa pares piores pagarem."
+    ],
+    [
+     "Apostar 40 bb (o pote)",
+     4,
+     "Ainda é por valor, mas os pares de 8 a J foldam. São eles que você quer no pote."
+    ],
+    [
+     "Dar check",
+     4,
+     "Esconde a força, mas dá uma carta de graça para dois jogadores e deixa de ganhar dos pares."
+    ],
+    [
+     "Ir all-in com 87 bb",
+     2,
+     "São mais de 2 vezes o pote. Quase só paga dama boa ou trinca."
+    ]
+   ],
+   "comentario": "Mesa seca pede aposta pequena. Mesa com muitos projetos pede aposta grande."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O HJ pagou e o botão foldou. Turn 5♠, pote de 66 bb e restam 74. O HJ tem 43 combos: dama, pares de 8 a J e trinca de 7. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 25 bb",
+     10,
+     "Certo. Você ganha de 40 dos 43 combos e tem 87% de equidade. As damas e os pares de 10 e J ainda pagam."
+    ],
+    [
+     "Ir all-in com 74 bb",
+     6,
+     "Dá lucro contra AQ e KQ, mas os 18 combos de 8, 9 e 10 e os de J costumam foldar."
+    ],
+    [
+     "Dar check",
+     3,
+     "O 5 não mudou nada. Não pare de cobrar quando você ganha de 40 em 43."
+    ]
+   ],
+   "comentario": "A pergunta do valor é sempre a mesma: quantas mãos piores pagam este tamanho?"
+  },
+  {
+   "rua": "River",
+   "pergunta": "River A♣. Pote de 116 bb e restam 49. O HJ chega com 28 combos: 9 de AQ, 3 trincas de 7, 4 damas sem ás e 12 pares de 10 e J. Contra o seu all-in, os pares de 10 e J foldam. O que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você ainda ganha de 16 dos 28 combos, mas esses quase não pagam mais. O check leva você ao fim sem gastar 49 bb."
+    ],
+    [
+     "Ir all-in com 49 bb",
+     2,
+     "Pagam 16 combos e você só ganha de 4: 25%. Para apostar por valor, precisa ganhar de mais da metade de quem paga."
+    ],
+    [
+     "Apostar 15 bb",
+     4,
+     "Barato, mas AQ e trinca pagam ou aumentam, e os pares de 10 e J já estão com medo do ás."
+    ]
+   ],
+   "comentario": "Estar na frente e apostar por valor são coisas diferentes. Aqui você costuma estar na frente, mas quem paga ganha de você."
+  }
+ ]
+}
