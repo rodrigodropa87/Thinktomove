@@ -1554,6 +1554,10 @@ V.aprenda=()=>{const feitos=new Set(aprFeitos()),A=S.apr||(S.apr={i:0,resp:{}});
  </div></section>`;};
 document.addEventListener("click",e=>{if(e.target.closest?.("[data-act=metr-atualiza]")){S.metr=null;render();}});
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-af]");if(a)tmEv("clique_afiliado",a.dataset.af||a.hostname);},true);
+/* Aprenda: mede play, metade e fim de cada vídeo (uma vez por visita; a equipe não conta) */
+{const visto=new Set(),aprV=(e,et)=>{const v=e.target;if(v?.id!=="player"||!/^#aprenda/.test(location.hash))return;const k=APR[Math.min(S.apr?.i||0,APR.length-1)].k,r=et+"-"+k;if(visto.has(r))return;visto.add(r);tmEv("aula",r);};
+document.addEventListener("play",e=>aprV(e,"play"),true);
+document.addEventListener("timeupdate",e=>{const v=e.target;if(v?.id!=="player"||!(v.duration>0))return;const p=v.currentTime/v.duration;if(p>=.5)aprV(e,"meio");if(p>=.9)aprV(e,"fim");},true);}
 document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act^=apr-]");if(!b)return;e.preventDefault();const A=S.apr||(S.apr={i:0,resp:{}}),a=b.dataset.act;const m=APR[Math.min(A.i,APR.length-1)];
  if(a==="apr-mod"){A.i=+b.dataset.i;tmEv("aula",APR[A.i].k);render();scrollTo({top:0,behavior:"smooth"});return;}
  if(a==="apr-refaz"){delete A.resp[m.k];render();return;}
