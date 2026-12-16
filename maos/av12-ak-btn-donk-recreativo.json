@@ -1,0 +1,186 @@
+{
+ "id": "av12-ak-btn-donk-recreativo",
+ "titulo": "AK contra quem aposta na sua frente: do valor ao fold (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-16",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 100 bb · adversário recreativo · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "7♥",
+    "2♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 10
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 12
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  }
+ ],
+ "board": [],
+ "fim": "Hero folda. O big blind mostra 9♦ 7♦, trinca de 7",
+ "pergunta": "O recreativo aposta na sua frente no flop, a mesa dobra no turn e ele vai all-in no river. A mesma mão pede três respostas diferentes.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Pote de 5,5 bb e o big blind, jogador recreativo, aposta 3 na sua frente. Ele tem 124 combos: qualquer rei, qualquer 7, pares de 8 a J e poucas trincas e dois pares. O que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 10 bb",
+     10,
+     "Certo. Você ganha de 111 dos 124 combos e tem 78%. Recreativo paga aumento com rei fraco e até com 7."
+    ],
+    [
+     "Só pagar 3 bb",
+     6,
+     "Dá lucro, mas deixa o pote pequeno quando você está muito na frente."
+    ],
+    [
+     "Ir all-in com 97,5 bb",
+     2,
+     "Expulsa os reis fracos e os pares. Fica quem tem trinca ou dois pares."
+    ],
+    [
+     "Foldar",
+     0,
+     "Só 13 dos 124 combos ganham de você."
+    ]
+   ],
+   "comentario": "Primeiro o range, depois a ação. Aposta na frente de recreativo costuma ser um par."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Ele pagou. Turn 7♣: a mesa dobrou e ele aposta 12 bb num pote de 25,5. Agora são 82 combos, e você ganha de 48. O que você faz?",
+   "opcoes": [
+    [
+     "Pagar 12 bb",
+     10,
+     "Certo. O preço pede 24% e você tem 55%. Os reis fracos continuam no range dele."
+    ],
+    [
+     "Ir all-in com 87,5 bb",
+     2,
+     "Rei fraco folda e todo 7 paga. Você transforma uma mão boa em blefe."
+    ],
+    [
+     "Foldar",
+     2,
+     "Medo do 7. Ele existe, mas 48 dos 82 combos ainda perdem para você."
+    ]
+   ],
+   "comentario": "A mão passou de muito forte para média. Mão média paga preço bom; não aumenta."
+  },
+  {
+   "rua": "River",
+   "pergunta": "River 3♠. Ele vai all-in com 75,5 bb num pote de 49,5. Sem os reis fracos, que não fariam isso, restam 52 combos: você ganha de 18 e perde para 34. O que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. O preço pede 38% e você tem 35%. Pagar perde perto de 6 bb por vez."
+    ],
+    [
+     "Pagar 75,5 bb",
+     4,
+     "Está perto do limite. Só vira lucro se ele fizer isso com mais reis do que 10, J e Q, ou blefando."
+    ]
+   ],
+   "comentario": "É a decisão mais difícil: a mesma mão que aumentou no flop folda no river. O que mudou foi o range dele, não as suas cartas."
+  }
+ ]
+}

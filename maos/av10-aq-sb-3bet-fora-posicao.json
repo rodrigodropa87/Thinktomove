@@ -1,0 +1,194 @@
+{
+ "id": "av10-aq-sb-3bet-fora-posicao",
+ "titulo": "AQ no small blind: pote de 3-bet fora de posição até o river (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-16",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote de 3-bet · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♥",
+  "Q♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 11
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "8♠",
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 18
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "mostra",
+   "cartas": [
+    "K♠",
+    "J♠"
+   ]
+  }
+ ],
+ "board": [],
+ "fim": "Hero ganha 73 bb com par de ás",
+ "pergunta": "Você deu a 3-bet, errou o flop e fala primeiro em todas as ruas. Quando apostar e quando parar?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Pote de 23 bb e você fala primeiro. O cutoff tem 71 combos: 39 têm par de 8 ou melhor e devem pagar; 32 não têm nada ou só um par de 7. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 7 bb",
+     10,
+     "Certo. Precisa que ele folde 23% das vezes, e ele folda perto de 45%. É barato e dá lucro mesmo sem você ter nada."
+    ],
+    [
+     "Apostar 23 bb",
+     3,
+     "Agora precisa de 50% de fold. Só funciona se ele também largar os pares médios, e você paga caro para descobrir."
+    ],
+    [
+     "Dar check",
+     4,
+     "Deixa 32 combos sem nada verem carta de graça, numa mesa boa para quem deu a 3-bet."
+    ]
+   ],
+   "comentario": "Mesa seca com rei favorece quem deu a 3-bet. Aposta pequena pede pouco fold."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Ele pagou. Turn 2♣, pote de 37 bb. Os 39 combos que sobraram ganham todos de você agora, e a sua equidade caiu para 10%. O que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Os combos fracos já saíram no flop. Guarde as fichas para as mãos que têm projeto ou rei."
+    ],
+    [
+     "Apostar 18 bb",
+     5,
+     "Precisa de 33% de fold. Pode dar certo se ele largar 9-9 e 10-10, mas sem projeto você quase não melhora quando ele paga."
+    ],
+    [
+     "Ir all-in com 82 bb",
+     1,
+     "Arrisca 82 para ganhar 37. Precisa de 69% de fold, e 12 combos têm par de rei."
+    ]
+   ],
+   "comentario": "Segunda aposta não é obrigação. Pergunte quem foldou no flop: se os fracos já saíram, o blefe perdeu o alvo."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Ele também deu check. River A♦: agora você tem par de ás. Pote de 37 bb. Você ganha de 36 dos 39 combos: 12 com rei e 24 com pares de 8 a J. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 18 bb",
+     10,
+     "Certo. É o tamanho que um par de rei ainda paga. Se só os 12 reis e as 3 trincas pagarem, você ganha 80% dessas vezes."
+    ],
+    [
+     "Dar check",
+     4,
+     "Ele mostra o rei de graça. Com pares médios ele quase nunca aposta por você."
+    ],
+    [
+     "Ir all-in com 82 bb",
+     3,
+     "Grande demais: o par de rei folda e as trincas pagam."
+    ]
+   ],
+   "comentario": "Valor é fazer mão pior pagar. Escolha o tamanho pensando na mão que você quer que pague, aqui o par de rei."
+  }
+ ]
+}
