@@ -1,0 +1,99 @@
+{
+ "id": "fx-3a2052b7ead23c9a",
+ "titulo": "HU cash, 150 bb: 99 no SB contra BB, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "9♣",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♠",
+    "8♦",
+    "J♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 9.\nPote de 5 bb. Ele aposta 4 bb (80% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 69 pares altos: QJs, J9o, J7s → você perde\n• 56 dois pares ou melhor: J4s, JTs, T8o → você perde\n• 73 blefes: um terço dos sem par (A6o, KQo, Q6o) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 4 bb (80% do pote)",
+   10,
+   "Certo. Você ganha de 73 em 198 mãos (37%). Para pagar, precisa de 31%. Resultado médio: +0,8 bb."
+  ],
+  [
+   "Aumentar para 12 bb (62% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -4,3 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

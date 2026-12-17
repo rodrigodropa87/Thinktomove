@@ -1,0 +1,111 @@
+{
+ "id": "fx-c48c789562b22dd2",
+ "titulo": "Blind war, 30 bb: 64s no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Blind war · Mesa de 6 · 30 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "6♠",
+  "4♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "Q♥",
+    "5♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de sequência não veio.\nPote de 13,6 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 185 combinações de mãos:\n• 141 pares fracos (76%): QTs, Q8o, QJo\n• 44 dois pares ou melhor (24%): Q7s, Q7o, 22\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote)",
+   10,
+   "Certo. Ele larga 141 de 185 mãos (76%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: +9,3 bb."
+  ],
+  [
+   "Aposta grande: 13,5 bb (99% do pote)",
+   4,
+   "Ele larga 141 de 185 mãos (76%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: +7,2 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

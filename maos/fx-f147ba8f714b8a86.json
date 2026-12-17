@@ -1,0 +1,95 @@
+{
+ "id": "fx-f147ba8f714b8a86",
+ "titulo": "HU torneio, 30 bb: KJo no BB contra SB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 30 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "2♠",
+    "K♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de reis.\nPote de 7,2 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 337 combinações de mãos:\n• 20 projetos que não vieram (6%): J7s, T4s, 87s → você ganha\n• 170 pares fracos (50%): AQs, T6s, 77 → você ganha\n• 68 pares altos (20%): AA, K5o, K5s → ganha de 48 e perde de 14\n• 79 dois pares ou melhor (23%): KQs, Q9o, 22 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (49% do pote)",
+   0,
+   "Pagam 218 mãos piores e 93 melhores que a sua. Resultado médio: +1,3 bb."
+  ],
+  [
+   "Aposta grande: 11 bb (153% do pote)",
+   10,
+   "Certo. Pagam 218 mãos piores e 93 melhores que a sua. Resultado médio: +4,1 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

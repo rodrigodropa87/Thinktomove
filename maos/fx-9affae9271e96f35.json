@@ -1,0 +1,118 @@
+{
+ "id": "fx-9affae9271e96f35",
+ "nivel": "Médio",
+ "mesa": "Omaha 5 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "Q♦",
+  "J♦",
+  "10♣",
+  "9♥",
+  "2♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "6♣",
+    "5♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "O SB abriu, e você pagou no BB.\nNinguém apostou até o river.\nNo Omaha, você usa 2 cartas da mão e 3 da mesa.\nQual é a sua mão de verdade?",
+ "opcoes": [
+  [
+   "Um par",
+   0,
+   "Não dá para montar um par com 2 cartas da sua mão como a sua melhor mão."
+  ],
+  [
+   "Dois pares",
+   10,
+   "Certo. Você usa Q♦ 10♣ da mão com K♠ 10♥ K♦ da mesa."
+  ],
+  [
+   "Trinca",
+   0,
+   "Não dá para montar trinca com 2 cartas da sua mão como a sua melhor mão."
+  ],
+  [
+   "Sequência",
+   0,
+   "Parece, mas não vale: para ter sequência, você teria de usar 1, 3 ou 4 cartas da mão. São sempre 2."
+  ]
+ ],
+ "fmt": "omaha5",
+ "titulo": "Omaha 5 cartas: Q♦ J♦ 10♣ 9♥ 2♥ no BB, qual é a sua mão?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, são sempre 2 cartas da mão e 3 da mesa. Nem mais, nem menos."
+}

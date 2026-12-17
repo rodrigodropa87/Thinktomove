@@ -1,0 +1,117 @@
+{
+ "id": "fx-41884c7576e26c0a",
+ "titulo": "Torneio, 80 bb: K6s no LJ contra MP, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "K♦",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♦",
+    "9♦",
+    "5♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no LJ.\nVocê tem projeto de flush.\nPote de 13,8 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 74 combinações de mãos:\n• 3 projetos (4%): QJs, QTs, JTs\n• 53 pares fracos (72%): KK, TT, 98s\n• 4 pares altos (5%): AQs, A4s, AJs\n• 14 dois pares ou melhor (19%): 99, 77, 55\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça. Resultado médio: +2,7 bb."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote)",
+   0,
+   "Ele larga 0 de 74 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: 0 bb."
+  ],
+  [
+   "Aposta grande: 10,5 bb (76% do pote)",
+   10,
+   "Certo. Ele larga 53 de 74 mãos (72%). Quando paga, você ainda melhora 20%. Resultado médio: +8,8 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

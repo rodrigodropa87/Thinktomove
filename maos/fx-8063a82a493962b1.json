@@ -1,0 +1,117 @@
+{
+ "id": "fx-8063a82a493962b1",
+ "nivel": "Médio",
+ "mesa": "Omaha 4 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♣",
+  "Q♦",
+  "J♣",
+  "6♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "4♦",
+    "5♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "O LJ abriu, e você pagou no CO.\nNinguém apostou até o river.\nNo Omaha, você usa 2 cartas da mão e 3 da mesa.\nQual é a sua mão de verdade?",
+ "opcoes": [
+  [
+   "Um par",
+   10,
+   "Certo. Você usa A♣ 6♥ da mão com 6♠ K♠ 10♦ da mesa."
+  ],
+  [
+   "Dois pares",
+   0,
+   "Não dá para montar dois pares com 2 cartas da sua mão como a sua melhor mão."
+  ],
+  [
+   "Trinca",
+   0,
+   "Não dá para montar trinca com 2 cartas da sua mão como a sua melhor mão."
+  ],
+  [
+   "Sequência",
+   0,
+   "Parece, mas não vale: para ter sequência, você teria de usar 1, 3 ou 4 cartas da mão. São sempre 2."
+  ]
+ ],
+ "fmt": "omaha4",
+ "titulo": "Omaha 4 cartas: A♣ Q♦ J♣ 6♥ no CO, qual é a sua mão?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, são sempre 2 cartas da mão e 3 da mesa. Nem mais, nem menos."
+}

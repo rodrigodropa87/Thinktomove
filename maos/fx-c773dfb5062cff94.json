@@ -1,0 +1,117 @@
+{
+ "id": "fx-c773dfb5062cff94",
+ "titulo": "6-max, 150 bb: K5s no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♦",
+  "5♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "A♦",
+    "6♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 12.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB. O BB aumentou de novo (3-bet), e você pagou.\nSeu projeto de flush não veio.\nPote de 50 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 52 combinações de mãos:\n• 1 projetos que não vieram (2%): JTs\n• 19 pares fracos (37%): KK, JJ, TT\n• 15 pares altos (29%): AKo, AKs, A5s\n• 17 dois pares ou melhor (33%): AQs, AQo, A4s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 16,5 bb (33% do pote)",
+   3,
+   "Ele larga 20 de 52 mãos (38%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: +9,1 bb."
+  ],
+  [
+   "Aposta grande: 50 bb (100% do pote)",
+   10,
+   "Certo. Ele larga 35 de 52 mãos (67%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: +17,3 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

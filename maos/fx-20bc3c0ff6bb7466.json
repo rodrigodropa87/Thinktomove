@@ -1,0 +1,128 @@
+{
+ "id": "fx-20bc3c0ff6bb7466",
+ "titulo": "Cash game, 100 bb: AKs no SB contra BB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 100 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♥",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "5♦",
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB. O BB aumentou de novo (3-bet), e você pagou.\nVocê tem par de ases.\nPote de 25 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 47 combinações de mãos:\n• 4 projetos que não vieram (9%): KQs, QJs, JTs → você ganha\n• 21 pares fracos (45%): QQ, JJ, TT → você ganha\n• 18 pares altos (38%): AKo, AQs, AJs → você ganha\n• 4 dois pares ou melhor (9%): A5s, AA, 76s → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 8,5 bb (34% do pote)",
+   0,
+   "Pagam 33 mãos piores e 4 melhores que a sua. Resultado médio: +5,2 bb."
+  ],
+  [
+   "Aposta grande: 25 bb (100% do pote)",
+   10,
+   "Certo. Pagam 33 mãos piores e 4 melhores que a sua. Resultado médio: +15,4 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

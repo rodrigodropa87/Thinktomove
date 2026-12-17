@@ -1,0 +1,111 @@
+{
+ "id": "fx-39eecaa2fa57bcba",
+ "titulo": "6-max, 150 bb: JJ no LJ contra HJ, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "J♣",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "J♠",
+    "K♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o HJ pagou.\nVocê tem trinca de valetes.\nPote de 14,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 76 combinações de mãos:\n• 48 pares fracos (63%): 77, 66, 22 → você ganha\n• 28 dois pares ou melhor (37%): QJs, T9s, 88 → ganha de 14 e perde de 14\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 7,5 bb (52% do pote)",
+   0,
+   "Pagam 62 mãos piores e 14 melhores que a sua. Resultado médio: +4,7 bb."
+  ],
+  [
+   "Aposta grande: 14,5 bb (100% do pote)",
+   10,
+   "Certo. Pagam 62 mãos piores e 14 melhores que a sua. Resultado médio: +9,2 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

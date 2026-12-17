@@ -1,0 +1,93 @@
+{
+ "id": "fx-658a99d4c7bf3cb8",
+ "titulo": "Spin & Go, 22 bb: A2s no SB contra BB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "2♠"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "10♠",
+    "7♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 4,3 bb. Ele aposta 1,5 bb (35% do pote).\nSe a sua carta vier, ele paga mais 6,5 bb com par alto ou melhor.\nSe você for all-in, ele paga com tudo.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 309 combinações de mãos:\n• 163 pares fracos (53%): QJo, Q9o, Q8o\n• 90 pares altos (29%): K3o, KJs, K5o\n• 56 dois pares ou melhor (18%): KQo, K7o, J9s\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 1,5 bb (35% do pote)",
+   10,
+   "Certo. Você melhora 20% das vezes, e aí ganha mais 6,5 bb em 47% delas. Resultado médio: +0,5 bb."
+  ],
+  [
+   "All-in de 19,9 bb (252% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 20%. Resultado médio: -11,3 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

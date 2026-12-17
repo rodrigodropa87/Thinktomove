@@ -1,0 +1,105 @@
+{
+ "id": "fx-35ff6405d238a846",
+ "nivel": "Difícil",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♥",
+  "K♠",
+  "8♣",
+  "8♦",
+  "5♦",
+  "3♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "4♠",
+    "6♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "Você abriu no LJ, e o SB pagou.\nVocê tem um par, com projeto: 8 cartas completam sequência ou melhor.\nPote de 8 bb. Ele aposta 4 bb (50% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 32%\n• trinca: 18%\n• flush: 51%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Pagar daria -1,1 bb: você ganha só 18% das vezes e precisa de 25%."
+  ],
+  [
+   "Pagar 4 bb (50% do pote)",
+   6,
+   "Você ganha 18% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 25%. Resultado médio: -1,1 bb."
+  ],
+  [
+   "Aumentar o pote: 20 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 18%. Resultado médio: -11,3 bb."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: A♥ K♠ 8♣ 8♦ 5♦ 3♥ no LJ contra SB, o projeto paga a conta?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

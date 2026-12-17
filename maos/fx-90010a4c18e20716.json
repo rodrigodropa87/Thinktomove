@@ -1,0 +1,93 @@
+{
+ "id": "fx-90010a4c18e20716",
+ "titulo": "Spin & Go, 22 bb: T8s no BB contra SB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "10♠",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "7♥",
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 8,3 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 222 combinações de mãos:\n• 15 projetos (7%): JTs, JTo, T8s\n• 102 pares fracos (46%): A9o, TT, 88\n• 78 pares altos (35%): AQs, QJs, Q6s\n• 27 dois pares ou melhor (12%): QQ, Q7o, 99\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça. Resultado médio: +1,4 bb. E a outra opção, “Aposta pequena: 2,5 bb (30% do pote)”? Ele larga 0 de 222 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -0,2 bb."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote)",
+   3,
+   "Ele larga 0 de 222 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -0,2 bb."
+  ],
+  [
+   "Aposta grande: 8,5 bb (102% do pote)",
+   0,
+   "Ele larga 0 de 222 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -4,1 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

@@ -1,0 +1,119 @@
+{
+ "id": "fx-1ffb9de5a28cba46",
+ "nivel": "Difícil",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "K♦",
+  "J♥",
+  "J♠",
+  "10♦",
+  "9♦",
+  "3♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♣",
+    "9♣",
+    "4♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "O LJ abriu, e você pagou no BTN.\nVocê tem dois pares.\nPote de 8,5 bb. Ele aposta 4,5 bb (50% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 22%\n• trinca: 11%\n• sequência: 15%\n• flush: 52%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Pagar daria -0,9 bb: você ganha só 21% das vezes e precisa de 26%."
+  ],
+  [
+   "Pagar 4,5 bb (50% do pote)",
+   6,
+   "Você ganha 21% das vezes. Para pagar, precisa de 26%. Resultado médio: -0,9 bb."
+  ],
+  [
+   "Aumentar o pote: 22 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 21%. Resultado médio: -11,1 bb."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: K♦ J♥ J♠ 10♦ 9♦ 3♠ no BTN contra LJ, sua mão é boa o bastante?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, todo mundo tem mais combinações. Mão que é ótima no Hold'em vira só uma mão média."
+}

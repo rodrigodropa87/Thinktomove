@@ -1,0 +1,100 @@
+{
+ "id": "fx-b361cc0607ae7160",
+ "titulo": "Spin & Go, 25 bb: A5s no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♦",
+  "5♦"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "7♦",
+    "6♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 13,3 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 213 combinações de mãos:\n• 7 projetos que não vieram (3%): K2s, K8s, J8s\n• 95 pares fracos (45%): A7o, A6o, J7o\n• 69 pares altos (32%): Q4s, Q4o, Q2s\n• 42 dois pares ou melhor (20%): Q9o, Q3o, Q9s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 6,5 bb (49% do pote)”? Ele larga 7 de 213 mãos (3%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -5,8 bb."
+  ],
+  [
+   "Aposta pequena: 6,5 bb (49% do pote)",
+   0,
+   "Ele larga 7 de 213 mãos (3%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -5,8 bb."
+  ],
+  [
+   "Aposta grande: 13,5 bb (102% do pote)",
+   0,
+   "Ele larga 7 de 213 mãos (3%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -12,6 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

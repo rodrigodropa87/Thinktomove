@@ -1,0 +1,86 @@
+{
+ "id": "fx-3a3439c8b806538e",
+ "titulo": "6-max, 100 bb: AQs no CO contra BB e BTN, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♠",
+    "2♣",
+    "8♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO. O BB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O BTN fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 48% sem nada, 26% com par fraco\n• BTN: 36% sem nada, 39% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   2,
+   "Você não arrisca nada."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (31% do pote)",
+   0,
+   "Os dois precisam largar: 48% de 36% dá 17%. Para dar lucro, essa aposta precisa de 24%."
+  ],
+  [
+   "Aposta grande: 6 bb (75% do pote)",
+   10,
+   "Certo. Os dois precisam largar: 74% de 75% dá 55%. Para dar lucro, essa aposta precisa de 43%."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

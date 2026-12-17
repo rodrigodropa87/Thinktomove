@@ -1,0 +1,89 @@
+{
+ "id": "fx-ef8f6f96a45cca57",
+ "titulo": "HU torneio, 40 bb: QTs no BB contra SB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU torneio · 1 contra 1 · 40 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "Q♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "6♦",
+    "9♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 4,2 bb. Ele aposta 3 bb (71% do pote).\nSe a sua carta vier, ele paga mais 6,5 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\nA última carta te ajuda 8 em 46 vezes (17%).\nEle aposta com 389 combinações de mãos:\n• 224 pares fracos (58%): 98o, 65s, 22\n• 114 pares altos (29%): KJs, QJs, J5o\n• 51 dois pares ou melhor (13%): JJ, J6s, 93s\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 3 bb (71% do pote)”? Você melhora 17% das vezes, e aí ganha mais 6,5 bb em 42% delas. Resultado médio: -0,7 bb."
+  ],
+  [
+   "Pagar 3 bb (71% do pote)",
+   3,
+   "Você melhora 17% das vezes, e aí ganha mais 6,5 bb em 42% delas. Resultado médio: -0,7 bb."
+  ],
+  [
+   "All-in de 37,9 bb (342% do pote)",
+   0,
+   "Ele larga 58% das vezes. Quando paga, você só ganha 17%. Resultado médio: -6 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

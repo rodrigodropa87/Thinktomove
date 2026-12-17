@@ -1,0 +1,109 @@
+{
+ "id": "fx-55b8832a5c038e75",
+ "titulo": "Blind war, 50 bb: J9s no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Blind war · Mesa de 9 · 50 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "J♦",
+  "9♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "10♥",
+    "5♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 14,9 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 237 combinações de mãos:\n• 39 projetos (16%): KJs, J3s, 98s\n• 87 pares fracos (37%): A5o, KTs, JTs\n• 78 pares altos (33%): QJs, Q9s, Q7o\n• 33 dois pares ou melhor (14%): Q5s, QTo, 55\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça. Resultado médio: +2,6 bb."
+  ],
+  [
+   "Aposta pequena: 5 bb (34% do pote)",
+   1,
+   "Ele larga 87 de 237 mãos (37%). Quando paga, você ainda melhora 17%. Resultado médio: +5 bb."
+  ],
+  [
+   "Aposta grande: 11 bb (74% do pote)",
+   10,
+   "Certo. Ele larga 165 de 237 mãos (70%). Quando paga, você ainda melhora 17%. Resultado médio: +9 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

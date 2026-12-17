@@ -1,0 +1,53 @@
+{
+ "id": "fx-7eae8bf3b645d80c",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Spin & Go · Mesa de 3 · 10 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 10
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "7♥",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 10 bb. Pote de 3,3 bb.\nO SB paga na medida certa.\nAll-in ou fold?\nO SB aumenta com 50% das mãos. Contra all-in, ele paga com: 33+, A2s+, K3s+, Q7s+, J8s+, A2o+, K7o+, Q8o+, JTo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 30% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 35% das vezes. Resultado médio: -0,3 bb."
+  ],
+  [
+   "All-in de 10 bb",
+   4,
+   "Todos largam 30% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 35% das vezes. Resultado médio: -0,3 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "titulo": "Spin & Go, 10 bb: 76o no BB contra SB, all-in por cima do aumento?",
+ "data": "2026-12-17",
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+}

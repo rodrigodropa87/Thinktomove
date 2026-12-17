@@ -1,0 +1,119 @@
+{
+ "id": "fx-8e3c18c2c63b77a2",
+ "titulo": "Short stack, 20 bb: AA no UTG+1 contra MP, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 8 · 20 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "A♦",
+  "A♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "6♦",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1, e o MP pagou.\nVocê tem par de ases.\nPote de 12,3 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 92 combinações de mãos:\n• 7 projetos que não vieram (8%): ATs, 98s, 87s → você ganha\n• 49 pares fracos (53%): JTs, 76s, 55 → você ganha\n• 21 pares altos (23%): AQo, KQo, QTs → você ganha\n• 15 dois pares ou melhor (16%): QJs, 66, 22 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   3,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 4 bb (33% do pote)",
+   10,
+   "Certo. Pagam 70 mãos piores e 15 melhores que a sua. Resultado médio: +2,4 bb."
+  ],
+  [
+   "Aposta grande: 9 bb (73% do pote)",
+   4,
+   "Pagam 21 mãos piores e 15 melhores que a sua. Resultado médio: +0,6 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

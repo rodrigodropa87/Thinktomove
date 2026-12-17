@@ -1,0 +1,95 @@
+{
+ "id": "fx-65cef0b4ce7b1e1c",
+ "titulo": "HU cash, 100 bb: A2s no BB contra SB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♣",
+  "2♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♣",
+    "8♠",
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 10 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 470 combinações de mãos:\n• 49 projetos que não vieram (10%): A5o, K5s, J5o\n• 162 pares fracos (34%): K7s, T3s, 75s\n• 25 pares altos (5%): KQs, QJs, Q5o\n• 234 dois pares ou melhor (50%): QQ, QTs, Q7s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 3,5 bb (35% do pote)”? Ele larga 49 de 470 mãos (10%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -2,1 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (35% do pote)",
+   2,
+   "Ele larga 49 de 470 mãos (10%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -2,1 bb."
+  ],
+  [
+   "Aposta grande: 7,5 bb (75% do pote)",
+   0,
+   "Ele larga 49 de 470 mãos (10%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: -5,7 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

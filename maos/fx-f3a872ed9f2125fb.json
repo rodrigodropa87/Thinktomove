@@ -1,0 +1,89 @@
+{
+ "id": "fx-f3a872ed9f2125fb",
+ "titulo": "HU cash, 100 bb: 98s no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "9♦",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♦",
+    "Q♦",
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 8 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 222 combinações de mãos:\n• 12 projetos (5%): JTs, J6s, T4s\n• 159 pares fracos (72%): A7s, Q6s, 87s\n• 5 pares altos (2%): K3s, K6s, KJs\n• 46 dois pares ou melhor (21%): K7s, K7o, Q7o\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça. Resultado médio: +1,6 bb."
+  ],
+  [
+   "Aposta pequena: 4 bb (50% do pote)",
+   0,
+   "Ele larga 0 de 222 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -0,9 bb."
+  ],
+  [
+   "Aposta grande: 8 bb (100% do pote)",
+   10,
+   "Certo. Ele larga 159 de 222 mãos (72%). Quando paga, você ainda melhora 20%. Resultado médio: +4,8 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

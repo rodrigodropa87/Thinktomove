@@ -1,0 +1,78 @@
+{
+ "id": "fx-cd521eb31e3b95f1",
+ "titulo": "Spin & Go, 20 bb: KJo no BTN contra SB e BB, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Spin & Go · Mesa de 3 · 20 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "K♣",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♠",
+    "Q♦",
+    "9♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN. O SB e o BB pagaram.\nVocê não acertou a mesa.\nPote de 6,3 bb, com três jogadores. O SB e o BB deram check.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• SB: 19% sem nada, 47% com par fraco\n• BB: 51% sem nada, 31% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 3 bb (48% do pote)”? Os dois precisam largar: 19% de 51% dá 10%. Para dar lucro, essa aposta precisa de 32%."
+  ],
+  [
+   "Aposta pequena: 3 bb (48% do pote)",
+   0,
+   "Os dois precisam largar: 19% de 51% dá 10%. Para dar lucro, essa aposta precisa de 32%."
+  ],
+  [
+   "Aposta grande: 6,5 bb (103% do pote)",
+   0,
+   "Os dois precisam largar: 19% de 51% dá 10%. Para dar lucro, essa aposta precisa de 51%."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

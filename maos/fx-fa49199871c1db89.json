@@ -1,0 +1,105 @@
+{
+ "id": "fx-fa49199871c1db89",
+ "titulo": "6-max, 100 bb: 63s no CO contra LJ, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "6♥",
+  "3♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "A♠",
+    "9♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu, e você pagou no CO.\nVocê tem projeto de flush.\nPote de 10,5 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 161 combinações de mãos:\n• 18 projetos (11%): KJs, QJo, 87s\n• 65 pares fracos (40%): JTs, 98s, 66\n• 49 pares altos (30%): A3s, A6s, AQs\n• 29 dois pares ou melhor (18%): ATs, ATo, TT\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça. Resultado médio: +2,1 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (33% do pote)",
+   3,
+   "Ele larga 65 de 161 mãos (40%). Quando paga, você ainda melhora 20%. Resultado médio: +4,2 bb."
+  ],
+  [
+   "Aposta grande: 10,5 bb (100% do pote)",
+   10,
+   "Certo. Ele larga 114 de 161 mãos (71%). Quando paga, você ainda melhora 20%. Resultado médio: +6,2 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

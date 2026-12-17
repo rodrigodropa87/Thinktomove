@@ -49,11 +49,11 @@ const nota = (o, esc) => { const m = Math.max(...o.map((x) => x[1])); return o.m
 const PERF = { comum: [1, "paga na medida certa"], paga: [1.45, "paga all-in demais"], larga: [.6, "larga demais contra all-in"] };
 const base = (S, pos, n) => Math.min(.65, (pos === "BB" ? (n === 2 ? 4.2 : 3.6) : 2.3) / S); // parte das mãos com que cada um paga
 function curto(F, alvo, usa) {
-  for (let z = 0; z < 4000; z++) {
+  for (let z = 0; z < 8000; z++) {
     const n = um(F.n), L = mesaDe(n), S = um(F.pre), ante = .1, E = S - ante, i = F.par ? 0 : null, por = !F.par && S >= 10 && rf() < .45;
     const iV = por ? ri(0, L.length - 2) : -1, iH = F.par ? L.indexOf("SB") : por ? ri(iV + 1, L.length - 1) : ri(0, L.length - 2), hero = L[iH], V = por ? L[iV] : null;
     if (!F.par && n > 3 && !por && L.length - iH > 5 && S < 9) continue;
-    const h = tira(2).sort((a, b) => b - a), nm = RK[h[0] >> 2] + RK[h[1] >> 2] + (h[0] >> 2 === h[1] >> 2 ? "" : (h[0] & 3) === (h[1] & 3) ? "s" : "o"), pos = ORDEM.indexOf(nm) / 169; if (pos > .8 || pos < .02) continue;
+    const h = tira(2).sort((a, b) => b - a), nm = RK[h[0] >> 2] + RK[h[1] >> 2] + (h[0] >> 2 === h[1] >> 2 ? "" : (h[0] & 3) === (h[1] & 3) ? "s" : "o"), pos = ORDEM.indexOf(nm) / 169; if (pos > (F.par ? .97 : .8) || pos < .02) continue;
     const pk = um(Object.keys(PERF)), [mul, txt] = PERF[pk], dep = L.slice(iH + 1), posto = (p) => p === "SB" ? .5 : p === "BB" ? 1 : 0, p0 = posto(hero), op = por ? 2 : 0;
     const pot0 = r2(1.5 + n * ante + (por ? op - posto(V) : 0)); let res = 1, ev = 0; const linhas = [];
     const entra = (p, R, c) => { const e = equi(h, R), P = 2 * E + pot0 - p0 - posto(p) - (p === V ? op - posto(V) : 0); const q = res * c; ev += q * (e * P - (E - p0)); res *= 1 - c; linhas.push([p, R, c, e]); };
@@ -61,7 +61,7 @@ function curto(F, alvo, usa) {
     if (por) { for (const p of dep) { const R = topo(.05); entra(p, R, chance(h, R)); } const a = ["SB", "BTN", "CO"].includes(V) ? (n === 3 ? .5 : .4) : ["HJ", "LJ"].includes(V) ? .24 : .16; abreP = a; const y = Math.min(a * .9, a * Math.min(.85, (.5 + 2 / S) * mul)), A = topo(a), Y = topo(y); entra(V, Y, chance(h, Y) / chance(h, A)); }
     else for (const p of dep) { const R = topo(Math.min(.62, base(S, p, n) * mul)); entra(p, R, chance(h, R)); }
     ev += res * pot0; const d = Math.abs(ev); if (alvo === "Médio" ? d < .5 || d > 2.5 : d < .15 || d > .5) continue;
-    const lado = ev > 0 ? "a" : "f"; if ((usa[lado] || 0) > (usa[lado === "a" ? "f" : "a"] || 0) + 1) continue; const ch = hero + (V || "") + S + pk; if (usa[ch] && z < 2500) continue;
+    const lado = ev > 0 ? "a" : "f"; if ((usa[lado] || 0) > (usa[lado === "a" ? "f" : "a"] || 0) + 1 && z < 2500) continue; const ch = hero + (V || "") + S + pk; if (usa[ch] && z < 2500) continue;
     usa[lado] = (usa[lado] || 0) + 1; usa[ch] = 1;
     const ac = L.slice(0, iH).map((p) => p === V ? { p, a: "raise", to: op } : { p, a: "fold" }); ac.push({ p: hero, a: "pensa" });
     const rival = V || (dep.length === 1 ? dep[0] : "os " + dep.length + " depois"), hist = V ? `O ${V} aumenta para 2 bb, e você fala no ${hero}.` : n === 2 ? "Você está no small blind (botão) e fala primeiro." : `Todos largam até você, no ${hero}.`;
@@ -122,7 +122,8 @@ const cls = (c) => { const [a, b] = c.map((x) => x.slice(0, -1).replace("10", "T
 const SO = process.argv[4], N = +process.argv[3], DATA = process.argv[2];
 if (/^\d{4}-\d\d-\d\d$/.test(DATA || "")) {
   if (!(N > 0 && N <= 60)) throw "Uso: node formatos.mjs AAAA-MM-DD QUANTAS [formato]";
-  const LP = path.join(RAIZ, "maos/lista.json"), lista = JSON.parse(fs.readFileSync(LP, "utf8")), tit = new Set(lista.map((x) => x.titulo)), novas = [];
+  const LP = path.join(RAIZ, "maos/lista.json"), lista = JSON.parse(fs.readFileSync(LP, "utf8")), tit = new Set(lista.map((x) => x.titulo)), novas = [], salva = (novas) => {
+    const cru = fs.readFileSync(LP, "utf8").replace(/\s*\]\s*$/, "");fs.writeFileSync(LP, cru + "," + novas.map((x) => "\n " + JSON.stringify(x)).join(",") + "\n]\n");JSON.parse(fs.readFileSync(LP, "utf8")); };
   for (const key of SO ? [SO] : Object.keys(FMT)) {
     const F = FMT[key], usa = {}, H = [], meta = { "Avançado": Math.round(N * (F.av || 0)) }, bota = (h) => {
       const om = F.om, titulo = `${F.nome}${om ? "" : `, ${h.stacks["*"]} bb`}: ${om ? h.cartas.join(" ") : cls(h.cartas)} no ${h.hero}${h.tipo === "regra" ? "" : ` contra ${h.rival}`}, ${TIT[h.tipo]}`; if (tit.has(titulo)) return; tit.add(titulo);
@@ -138,7 +139,6 @@ if (/^\d{4}-\d\d-\d\d$/.test(DATA || "")) {
     // mistura os tipos para a prova de 5 não ficar só com um
     for (let i = H.length - 1; i > 0; i--) { const j = ri(0, i); [H[i], H[j]] = [H[j], H[i]]; }
     for (const m of H) { fs.writeFileSync(path.join(RAIZ, "maos", m.id + ".json"), JSON.stringify(m, null, 1)); novas.push({ id: m.id, titulo: m.titulo, pergunta: m.perguntas ? m.pergunta : m.pergunta.split("\n").slice(0, 2).join(" "), nivel: m.nivel, data: DATA, rua: m.rua, fmt: key }); }
-    console.log(key, H.length, JSON.stringify(H.reduce((o, m) => { const k = m.nivel[0] + " " + m.rua; o[k] = (o[k] || 0) + 1; return o; }, {})));
+    salva(novas.splice(0)); console.log(key, H.length, JSON.stringify(H.reduce((o, m) => { const k = m.nivel[0] + " " + m.rua; o[k] = (o[k] || 0) + 1; return o; }, {})));
   }
-  const cru = fs.readFileSync(LP, "utf8").replace(/\s*\]\s*$/, "");fs.writeFileSync(LP, cru + "," + novas.map((x) => "\n " + JSON.stringify(x)).join(",") + "\n]\n");JSON.parse(fs.readFileSync(LP, "utf8"));
 }

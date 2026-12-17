@@ -1,0 +1,117 @@
+{
+ "id": "fx-1e814eba425844e5",
+ "titulo": "Cash game, 100 bb: A2s no UTG+1 contra BTN, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 9 · 100 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG+1",
+ "cartas": [
+  "A♣",
+  "2♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "K♣",
+    "9♠"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 6,5 bb. Ele aposta 6,5 bb (100% do pote).\nSe a sua carta vier, ele paga mais 3,5 bb com par alto ou melhor.\nSe você for all-in, ele só paga com dois pares ou melhor.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 83 combinações de mãos:\n• 47 pares fracos (57%): ATs, 77, 55\n• 15 pares altos (18%): KQs, KJs, KQo\n• 21 dois pares ou melhor (25%): QJs, TT, T9s\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 6,5 bb (100% do pote)”? Você melhora 20% das vezes, e aí ganha mais 3,5 bb em 43% delas. Resultado médio: -2,4 bb."
+  ],
+  [
+   "Pagar 6,5 bb (100% do pote)",
+   0,
+   "Você melhora 20% das vezes, e aí ganha mais 3,5 bb em 43% delas. Resultado médio: -2,4 bb."
+  ],
+  [
+   "All-in de 97,5 bb (467% do pote)",
+   0,
+   "Ele larga 75% das vezes. Quando paga, você só ganha 20%. Resultado médio: -5 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

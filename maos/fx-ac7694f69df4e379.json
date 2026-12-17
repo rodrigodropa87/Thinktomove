@@ -1,0 +1,131 @@
+{
+ "id": "fx-ac7694f69df4e379",
+ "titulo": "Torneio, 40 bb: QJo no HJ contra UTG, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 40 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "Q♦",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "4♥",
+    "3♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no HJ.\nVocê tem par de damas.\nPote de 13,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 80 combinações de mãos:\n• 30 pares fracos (38%): JJ, TT, 99 → você ganha\n• 31 pares altos (39%): AQs, KQo, KQs → ganha de 2 e perde de 28\n• 19 dois pares ou melhor (24%): 66, 55, 44 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 4,5 bb (33% do pote)”? Pagam 2 mãos piores e 47 melhores que a sua. Resultado médio: -2,5 bb."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote)",
+   3,
+   "Pagam 2 mãos piores e 47 melhores que a sua. Resultado médio: -2,5 bb."
+  ],
+  [
+   "Aposta grande: 14 bb (101% do pote)",
+   2,
+   "Pagam 0 mãos piores e 19 melhores que a sua. Resultado médio: -3,3 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}
