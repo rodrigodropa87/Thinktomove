@@ -56,7 +56,8 @@ Deno.serve(async (req: Request) => {
       await rest(`tm_prova_mod?id=eq.${ult.id}&status=eq.aberta`, { method: "PATCH", body: JSON.stringify({ status: "vencida" }) });
       ult = { ...ult, status: "vencida" };
     }
-    const proxima = ult ? Date.parse(ult.criado_em) + ESPERA : 0;
+    const admin = (await rest(`admins?select=user_id&user_id=eq.${uid}`)).length > 0; // a equipe pode testar sem esperar
+    const proxima = ult && !admin ? Date.parse(ult.criado_em) + ESPERA : 0;
     const resumo = (p: any) => p && p.status === "feita" ? { pontos: p.pontos, maximo: p.maximo, pct: p.pct, passou: p.passou, ruas: p.ruas } : null;
     const aberta = async (p: any) => ({ prova: { id: p.id, maos: (await carrega(p.maos)).map((h: any, i: number) => ({ ...p.maos[i], dados: limpa(h) })), ate: new Date(Date.parse(p.criado_em) + PRAZO).toISOString() } });
 
@@ -89,7 +90,7 @@ Deno.serve(async (req: Request) => {
         }
       }
       const fim = await rest("rpc/tm_prova_mod_fecha", { method: "POST", body: JSON.stringify({ p_id: ult.id, p_user: uid, p_pontos: pontos, p_maximo: maximo, p_ruas: ruas }) });
-      return json(req, { resultado: fim, proxima: new Date(proxima).toISOString() });
+      return json(req, { resultado: fim, revisao: H, proxima: proxima > agora ? new Date(proxima).toISOString() : null });
     }
     return json(req, { erro: "acao" }, 400);
   } catch (e) {
