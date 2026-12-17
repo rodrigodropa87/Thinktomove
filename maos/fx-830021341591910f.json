@@ -1,0 +1,124 @@
+{
+ "id": "fx-830021341591910f",
+ "titulo": "Cash game, 150 bb: ATs no BB contra UTG, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 150 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♥",
+    "7♠",
+    "J♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 15,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 81 combinações de mãos:\n• 52 pares fracos (64%): AJo, JTs, 99\n• 10 pares altos (12%): AA, KQs, KK\n• 19 dois pares ou melhor (23%): QJs, JJ, 44\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 8 bb (52% do pote)",
+   0,
+   "Ele larga 0 de 81 mãos (0%). Para dar lucro, essa aposta precisa de 34%. Resultado médio: -8 bb."
+  ],
+  [
+   "Aposta grande: 11,5 bb (74% do pote)",
+   10,
+   "Certo. Ele larga 52 de 81 mãos (64%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +5,8 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

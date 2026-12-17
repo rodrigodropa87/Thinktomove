@@ -1,0 +1,90 @@
+{
+ "id": "fx-7c4cb4ac4b129178",
+ "titulo": "Short stack, 20 bb: AKs no UTG+1 contra MP e BTN, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Short stack · Mesa de 8 · 20 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "A♣",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♠",
+    "J♣",
+    "8♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1. O MP e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8,3 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• MP: 28% sem nada, 44% com par fraco\n• BTN: 28% sem nada, 44% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 4 bb (48% do pote)”? Os dois precisam largar: 28% de 28% dá 8%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta pequena: 4 bb (48% do pote)",
+   0,
+   "Os dois precisam largar: 28% de 28% dá 8%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta grande: 12,5 bb (151% do pote)",
+   0,
+   "Os dois precisam largar: 28% de 28% dá 8%. Para dar lucro, essa aposta precisa de 60%."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

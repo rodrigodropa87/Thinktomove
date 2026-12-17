@@ -1,0 +1,108 @@
+{
+ "id": "fx-9bedbc4db9230e7f",
+ "nivel": "Médio",
+ "mesa": "Omaha 5 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♥",
+  "K♣",
+  "9♠",
+  "8♣",
+  "2♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "2♠",
+    "10♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 8.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nVocê tem dois pares, com projeto: 8 cartas completam sequência ou melhor.\nPote de 8,5 bb. Ele aposta 8,5 bb (100% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 29%\n• trinca: 11%\n• sequência: 14%\n• flush: 46%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Pagar daria -4,3 bb: você ganha só 16% das vezes e precisa de 33%."
+  ],
+  [
+   "Pagar 8,5 bb (100% do pote)",
+   2,
+   "Você ganha 16% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 33%. Resultado médio: -4,3 bb."
+  ],
+  [
+   "Aumentar o pote: 34 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 16%. Resultado médio: -21,5 bb."
+  ]
+ ],
+ "fmt": "omaha5",
+ "titulo": "Omaha 5 cartas: A♥ K♣ 9♠ 8♣ 2♦ no HJ contra BTN, o projeto paga a conta?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

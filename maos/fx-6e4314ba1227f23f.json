@@ -1,0 +1,131 @@
+{
+ "id": "fx-6e4314ba1227f23f",
+ "titulo": "Cash game, 150 bb: AQo no LJ contra UTG, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 150 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♣",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♦",
+    "2♠",
+    "7♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no LJ.\nVocê tem par de ases.\nPote de 13,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 89 combinações de mãos:\n• 48 pares fracos (54%): KK, TT, 87s → você ganha\n• 28 pares altos (31%): AQs, AJs, AKo → ganha de 14 e perde de 8\n• 13 dois pares ou melhor (15%): AA, 66, 33 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote)",
+   0,
+   "Pagam 62 mãos piores e 21 melhores que a sua. Resultado médio: +2,1 bb."
+  ],
+  [
+   "Aposta grande: 13,5 bb (100% do pote)",
+   10,
+   "Certo. Pagam 62 mãos piores e 21 melhores que a sua. Resultado médio: +6,2 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

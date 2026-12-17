@@ -1,0 +1,96 @@
+{
+ "id": "fx-8b7d198c2a7e1640",
+ "titulo": "HU torneio, 40 bb: T7s no BB contra SB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 40 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "10♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "K♦",
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 20,2 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 381 combinações de mãos:\n• 9 projetos que não vieram (2%): A2s, J4s, J6s\n• 174 pares fracos (46%): A5s, Q6o, 93s\n• 96 pares altos (25%): AKo, K3s, K6s\n• 102 dois pares ou melhor (27%): Q8o, Q9o, 95o\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 10 bb (50% do pote)”? Ele larga 9 de 381 mãos (2%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -9,3 bb."
+  ],
+  [
+   "Aposta pequena: 10 bb (50% do pote)",
+   0,
+   "Ele larga 9 de 381 mãos (2%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -9,3 bb."
+  ],
+  [
+   "Aposta grande: 20 bb (99% do pote)",
+   0,
+   "Ele larga 9 de 381 mãos (2%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -19,1 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

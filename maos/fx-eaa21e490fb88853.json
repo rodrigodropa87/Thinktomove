@@ -1,0 +1,96 @@
+{
+ "id": "fx-eaa21e490fb88853",
+ "titulo": "HU cash, 150 bb: A7s no BB contra SB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♣",
+  "7♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "4♦",
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 16 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 279 combinações de mãos:\n• 11 projetos que não vieram (4%): Q8s, 85s, 65s\n• 183 pares fracos (66%): A2o, 95o, 98o\n• 9 pares altos (3%): AA, KQs, KTs\n• 76 dois pares ou melhor (27%): KJs, JJ, 99\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 8 bb (50% do pote)",
+   0,
+   "Ele larga 11 de 279 mãos (4%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -7,1 bb."
+  ],
+  [
+   "Aposta grande: 12 bb (75% do pote)",
+   10,
+   "Certo. Ele larga 194 de 279 mãos (70%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +7,5 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

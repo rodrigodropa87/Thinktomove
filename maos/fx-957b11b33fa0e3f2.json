@@ -1,0 +1,112 @@
+{
+ "id": "fx-957b11b33fa0e3f2",
+ "titulo": "Short stack, 22 bb: 65s no BB contra LJ, o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 6 · 22 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "6♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♥",
+    "7♦",
+    "8♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu, e você pagou no BB.\nSeu projeto de sequência não veio.\nPote de 13,1 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 100 combinações de mãos:\n• 17 projetos que não vieram (17%): A6s, T9s, 65s\n• 54 pares fracos (54%): Q9s, QTs, 76s\n• 10 pares altos (10%): AKs, KJs, KTs\n• 19 dois pares ou melhor (19%): KK, 88, 22\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 4,5 bb (34% do pote)”? Ele larga 17 de 100 mãos (17%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -1,5 bb."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (34% do pote)",
+   4,
+   "Ele larga 17 de 100 mãos (17%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -1,5 bb."
+  ],
+  [
+   "Aposta grande: 10 bb (76% do pote)",
+   0,
+   "Ele larga 17 de 100 mãos (17%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: -6,1 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

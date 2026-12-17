@@ -1,0 +1,85 @@
+{
+ "id": "fx-43162a0f0126da06",
+ "titulo": "Spin & Go, 20 bb: QJs no SB contra BTN, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 20 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "3♠",
+    "8♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN abriu, e você pagou no SB.\nVocê tem projeto de flush.\nPote de 10,3 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 200 combinações de mãos:\n• 18 projetos (9%): K6s, K5s, T9s\n• 136 pares fracos (68%): K3o, Q3s, 22\n• 7 pares altos (4%): ATs, A2s, A9s\n• 39 dois pares ou melhor (20%): A8o, A3o, 88\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça. Resultado médio: +2 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (34% do pote)",
+   0,
+   "Ele larga 0 de 200 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -0,1 bb."
+  ],
+  [
+   "Aposta grande: 10,5 bb (102% do pote)",
+   10,
+   "Certo. Ele larga 136 de 200 mãos (68%). Quando paga, você ainda melhora 20%. Resultado médio: +5,6 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

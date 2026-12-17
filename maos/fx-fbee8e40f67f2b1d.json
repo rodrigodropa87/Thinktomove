@@ -1,0 +1,119 @@
+{
+ "id": "fx-fbee8e40f67f2b1d",
+ "nivel": "Médio",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♥",
+  "K♥",
+  "10♥",
+  "10♠",
+  "4♠",
+  "3♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♦",
+    "7♣",
+    "4♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "O LJ abriu, e você pagou no SB.\nNinguém apostou até o river.\nNo Omaha, você usa 2 cartas da mão e 3 da mesa.\nQual é a sua mão de verdade?",
+ "opcoes": [
+  [
+   "Um par",
+   0,
+   "Não dá para montar um par com 2 cartas da sua mão como a sua melhor mão."
+  ],
+  [
+   "Dois pares",
+   0,
+   "Não dá para montar dois pares com 2 cartas da sua mão como a sua melhor mão."
+  ],
+  [
+   "Trinca",
+   10,
+   "Certo. Você usa 10♥ 10♠ da mão com A♦ 10♣ 8♦ da mesa."
+  ],
+  [
+   "Full house",
+   0,
+   "Parece, mas não vale: para ter full house, você teria de usar 1, 3 ou 4 cartas da mão. São sempre 2."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: A♥ K♥ 10♥ 10♠ 4♠ 3♦ no SB, qual é a sua mão?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, são sempre 2 cartas da mão e 3 da mesa. Nem mais, nem menos."
+}

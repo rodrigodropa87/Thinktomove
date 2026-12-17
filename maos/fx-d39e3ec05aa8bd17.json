@@ -1,0 +1,105 @@
+{
+ "id": "fx-d39e3ec05aa8bd17",
+ "titulo": "Blind war, 60 bb: AQs no SB contra BB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Blind war · Mesa de 6 · 60 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♣",
+    "9♠",
+    "J♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 6,6 bb. Ele aposta 2 bb (30% do pote).\nSe a sua carta vier, ele paga mais 10 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 207 combinações de mãos:\n• 126 pares fracos (61%): K9s, Q4o, T9o\n• 62 pares altos (30%): J7o, JTs, J6s\n• 19 dois pares ou melhor (9%): J9s, 55, 44\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (30% do pote)",
+   10,
+   "Certo. Você melhora 20% das vezes, e aí ganha mais 10 bb em 39% delas. Resultado médio: +0,8 bb."
+  ],
+  [
+   "All-in de 56,9 bb (518% do pote)",
+   0,
+   "Ele larga 61% das vezes. Quando paga, você só ganha 20%. Resultado médio: -7,8 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

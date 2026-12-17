@@ -1,0 +1,105 @@
+{
+ "id": "fx-e1e984dd84055159",
+ "titulo": "Torneio, 60 bb: 76s no CO contra BTN, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 8 · 60 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "7♠",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♥",
+    "5♠",
+    "10♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem projeto de sequência.\nPote de 10,7 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 64 combinações de mãos:\n• 3 projetos (5%): 76s\n• 49 pares fracos (77%): ATs, 98s, 66\n• 12 dois pares ou melhor (19%): QTs, TT, 88\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça. Resultado médio: +1,9 bb. E a outra opção, “Aposta pequena: 3,5 bb (33% do pote)”? Ele larga 0 de 64 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -0,4 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (33% do pote)",
+   2,
+   "Ele larga 0 de 64 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -0,4 bb."
+  ],
+  [
+   "Aposta grande: 8 bb (75% do pote)",
+   0,
+   "Ele larga 0 de 64 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -3,4 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

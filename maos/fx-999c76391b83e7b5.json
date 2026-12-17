@@ -1,0 +1,89 @@
+{
+ "id": "fx-999c76391b83e7b5",
+ "titulo": "HU torneio, 50 bb: J8s no BB contra SB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU torneio · 1 contra 1 · 50 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "J♣",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♣",
+    "7♥",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 4,2 bb. Ele aposta 3 bb (71% do pote).\nSe a sua carta vier, ele paga mais 4 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 355 combinações de mãos:\n• 204 pares fracos (57%): K3s, T3s, T4s\n• 108 pares altos (30%): QTo, Q8o, QJo\n• 43 dois pares ou melhor (12%): Q7o, Q4s, 44\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 3 bb (71% do pote)”? Você melhora 20% das vezes, e aí ganha mais 4 bb em 43% delas. Resultado médio: -0,7 bb."
+  ],
+  [
+   "Pagar 3 bb (71% do pote)",
+   3,
+   "Você melhora 20% das vezes, e aí ganha mais 4 bb em 43% delas. Resultado médio: -0,7 bb."
+  ],
+  [
+   "All-in de 47,9 bb (440% do pote)",
+   0,
+   "Ele larga 57% das vezes. Quando paga, você só ganha 20%. Resultado médio: -7,9 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

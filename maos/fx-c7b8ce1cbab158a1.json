@@ -1,0 +1,109 @@
+{
+ "id": "fx-c7b8ce1cbab158a1",
+ "titulo": "Torneio, 50 bb: KTo no BTN contra BB, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 8 · 50 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "K♦",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "Q♥",
+    "5♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 5,7 bb. Ele aposta 3 bb (53% do pote).\nSe a sua carta vier, ele paga mais 3 bb com par alto ou melhor.\nSe você for all-in, ele só paga com dois pares ou melhor.\nA última carta te ajuda 8 em 46 vezes (17%).\nEle aposta com 142 combinações de mãos:\n• 103 pares fracos (73%): KJs, K7s, 99\n• 22 pares altos (15%): QTs, Q9s, QTo\n• 17 dois pares ou melhor (12%): QJs, 75s, 55\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 3 bb (53% do pote)",
+   0,
+   "Você melhora 17% das vezes, e aí ganha mais 3 bb em 27% delas. Resultado médio: -0,8 bb."
+  ],
+  [
+   "All-in de 47,7 bb (382% do pote)",
+   10,
+   "Certo. Ele larga 88% das vezes. Quando paga, você só ganha 17%. Resultado médio: +4,1 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

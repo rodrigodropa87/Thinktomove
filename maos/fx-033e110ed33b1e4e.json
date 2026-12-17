@@ -1,0 +1,94 @@
+{
+ "id": "fx-033e110ed33b1e4e",
+ "titulo": "Short stack, 20 bb: A9s no UTG+1 contra BB e LJ, apostar contra dois?",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "Short stack · Mesa de 8 · 20 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "A♥",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "6♣",
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1. O BB e o LJ pagaram.\nVocê não acertou a mesa.\nPote de 7,3 bb, com três jogadores. O BB deu check. O LJ fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 56% sem nada, 19% com par fraco\n• LJ: 40% sem nada, 24% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 3,5 bb (48% do pote)”? Os dois precisam largar: 56% de 40% dá 22%. Para dar lucro, essa aposta precisa de 32%."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (48% do pote)",
+   4,
+   "Os dois precisam largar: 56% de 40% dá 22%. Para dar lucro, essa aposta precisa de 32%."
+  ],
+  [
+   "Aposta grande: 11 bb (151% do pote)",
+   0,
+   "Os dois precisam largar: 75% de 64% dá 48%. Para dar lucro, essa aposta precisa de 60%."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

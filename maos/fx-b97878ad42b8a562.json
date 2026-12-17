@@ -1,0 +1,103 @@
+{
+ "id": "fx-b97878ad42b8a562",
+ "titulo": "Spin & Go, 25 bb: QJo no BTN contra SB, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "Q♦",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♠",
+    "J♦",
+    "3♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o SB pagou.\nVocê tem par de valetes.\nPote de 5,3 bb. Ele aposta 2,5 bb (47% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 60 pares altos: A8o, A5o, A6s → você perde\n• 18 dois pares ou melhor: A3s, A9o, A9s → você perde\n• 16 blefes: um terço dos sem par (KQo, KTo, QTs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 2,5 bb (47% do pote)”? Você ganha de 16 em 94 mãos (17%). Para pagar, precisa de 24%. Resultado médio: -0,7 bb."
+  ],
+  [
+   "Pagar 2,5 bb (47% do pote)",
+   4,
+   "Você ganha de 16 em 94 mãos (17%). Para pagar, precisa de 24%. Resultado médio: -0,7 bb."
+  ],
+  [
+   "Aumentar para 7,5 bb (49% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -4,9 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

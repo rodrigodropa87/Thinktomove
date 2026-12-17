@@ -1,0 +1,89 @@
+{
+ "id": "fx-872678d0eaefdaed",
+ "titulo": "HU cash, 100 bb: K8s no BB contra SB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "8♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♥",
+    "A♥",
+    "7♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 5 bb. Ele aposta 1,5 bb (30% do pote).\nSe a sua carta vier, ele paga mais 7,5 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 420 combinações de mãos:\n• 243 pares fracos (58%): J6o, J6s, T9s\n• 99 pares altos (24%): A8s, AQo, A5o\n• 78 dois pares ou melhor (19%): A6s, T6o, 66\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 1,5 bb (30% do pote)",
+   10,
+   "Certo. Você melhora 20% das vezes, e aí ganha mais 7,5 bb em 42% delas. Resultado médio: +0,7 bb."
+  ],
+  [
+   "All-in de 97,5 bb (1200% do pote)",
+   0,
+   "Ele larga 58% das vezes. Quando paga, você só ganha 20%. Resultado médio: -20,8 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

@@ -1,0 +1,105 @@
+{
+ "id": "fx-b612a28296287d4b",
+ "titulo": "6-max, 100 bb: 63s no LJ contra BTN, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "6♦",
+  "3♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♦",
+    "J♦",
+    "4♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 6,5 bb. Ele aposta 2 bb (31% do pote).\nSe a sua carta vier, ele paga mais 10 bb com par alto ou melhor.\nSe você for all-in, ele paga com tudo.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 72 combinações de mãos:\n• 47 pares fracos (65%): QJs, 88, 76s\n• 14 pares altos (19%): AQo, AQs, ATs\n• 11 dois pares ou melhor (15%): AJs, JJ, 44\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   5,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (31% do pote)",
+   10,
+   "Certo. Você melhora 20% das vezes, e aí ganha mais 10 bb em 35% delas. Resultado médio: +0,7 bb."
+  ],
+  [
+   "All-in de 97,5 bb (910% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 20%. Resultado médio: -58,1 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

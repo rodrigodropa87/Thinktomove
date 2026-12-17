@@ -1,0 +1,107 @@
+{
+ "id": "fx-b32918cb5bd3915f",
+ "titulo": "Spin & Go, 22 bb: A2s no BTN contra SB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "2♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♦",
+    "5♣",
+    "J♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o SB pagou.\nSeu projeto de flush não veio.\nPote de 8,3 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 50 combinações de mãos:\n• 3 projetos que não vieram (6%): K6s, K7s, K8s\n• 30 pares fracos (60%): A3s, A5s, KTs\n• 1 pares altos (2%): Q9s\n• 16 dois pares ou melhor (32%): QJo, QTs, 55\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote)",
+   10,
+   "Certo. Ele larga 33 de 50 mãos (66%). Para dar lucro, essa aposta precisa de 23%. Resultado médio: +4,6 bb."
+  ],
+  [
+   "Aposta grande: 12,5 bb (151% do pote)",
+   0,
+   "Ele larga 34 de 50 mãos (68%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +1,6 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

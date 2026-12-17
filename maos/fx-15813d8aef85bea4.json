@@ -1,0 +1,99 @@
+{
+ "id": "fx-15813d8aef85bea4",
+ "titulo": "Spin & Go, 22 bb: QJs no SB contra BTN, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♦",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♥",
+    "2♦",
+    "7♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN abriu, e você pagou no SB.\nSeu projeto de flush não veio.\nPote de 11,3 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 174 combinações de mãos:\n• 6 projetos que não vieram (3%): K9s, T9s, 98s\n• 31 pares fracos (18%): K5s, K4s, K2o\n• 66 pares altos (38%): KK, JJ, T7s\n• 71 dois pares ou melhor (41%): ATs, A7o, A2o\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 5,5 bb (49% do pote)”? Ele larga 6 de 174 mãos (3%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -4,9 bb."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (49% do pote)",
+   0,
+   "Ele larga 6 de 174 mãos (3%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -4,9 bb."
+  ],
+  [
+   "Aposta grande: 11,5 bb (102% do pote)",
+   0,
+   "Ele larga 37 de 174 mãos (21%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -6,7 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

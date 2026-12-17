@@ -1,0 +1,157 @@
+{
+ "id": "fx-cfbba2299f17671e",
+ "titulo": "HU cash, 100 bb: QQ no BB contra SB, três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível avançado",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "Q♥",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "6♣",
+    "9♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de damas.\nPote de 5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 729 combinações de mãos:\n• 325 sem par (45%): A5o, AQs, T2s → você ganha\n• 62 projetos (9%): T4s, 87o, 85s → você ganha\n• 185 pares fracos (25%): K6o, 95s, 97s → você ganha\n• 121 pares altos (17%): AJo, JTo, J8s → ganha de 108 e perde de 12\n• 36 dois pares ou melhor (5%): J9s, J6s, 96o → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 2,5 bb (50% do pote)",
+     0,
+     "Pagam 355 mãos piores e 48 melhores que a sua. Resultado médio: +1,1 bb."
+    ],
+    [
+     "Aposta grande: 7,5 bb (150% do pote)",
+     10,
+     "Certo. Pagam 355 mãos piores e 48 melhores que a sua. Resultado médio: +3,2 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de damas.\nPote de 20 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 404 combinações de mãos:\n• 58 projetos (14%): KQs, KTs, T3s → você ganha\n• 184 pares fracos (46%): A9o, K6o, 77 → você ganha\n• 112 pares altos (28%): KK, J7o, J8o → ganha de 99 e perde de 12\n• 50 dois pares ou melhor (12%): J6s, J4s, 44 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     4,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 10 bb (50% do pote)",
+     10,
+     "Certo. Pagam 157 mãos piores e 62 melhores que a sua. Resultado médio: +2,4 bb."
+    ],
+    [
+     "Aposta grande: 15 bb (75% do pote)",
+     5,
+     "Pagam 58 mãos piores e 50 melhores que a sua. Resultado médio: +0,3 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de damas.\nPote de 40 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 404 combinações de mãos:\n• 20 projetos que não vieram (5%): KTs, K2s, Q3s → você ganha\n• 191 pares fracos (47%): T6s, 97s, 55 → você ganha\n• 103 pares altos (25%): AA, KK, QQ → ganha de 90 e perde de 12\n• 90 dois pares ou melhor (22%): 86s, 66, 44 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 13 bb (33% do pote)",
+     0,
+     "Pagam 281 mãos piores e 102 melhores que a sua. Resultado médio: +5,8 bb."
+    ],
+    [
+     "Aposta grande: 60 bb (150% do pote)",
+     10,
+     "Certo. Pagam 281 mãos piores e 102 melhores que a sua. Resultado médio: +26,6 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  }
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-17"
+}

@@ -1,0 +1,105 @@
+{
+ "id": "fx-1479e63c909ed780",
+ "titulo": "Cash game, 200 bb: 65s no CO contra SB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 6 · 200 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "6♣",
+  "5♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "10♣",
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o SB pagou.\nVocê tem projeto de flush.\nPote de 10 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 87 combinações de mãos:\n• 5 projetos (6%): AJs, KJs\n• 43 pares fracos (49%): T9s, 99, 77\n• 27 pares altos (31%): KQo, KQs, QJs\n• 12 dois pares ou melhor (14%): QTs, 88, 44\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça. Resultado médio: +2 bb. E a outra opção, “Aposta pequena: 5 bb (50% do pote)”? Ele larga 0 de 87 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -1,1 bb."
+  ],
+  [
+   "Aposta pequena: 5 bb (50% do pote)",
+   0,
+   "Ele larga 0 de 87 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -1,1 bb."
+  ],
+  [
+   "Aposta grande: 10 bb (100% do pote)",
+   0,
+   "Ele larga 0 de 87 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -4,1 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

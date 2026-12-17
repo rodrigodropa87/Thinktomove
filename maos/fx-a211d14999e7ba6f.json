@@ -1,0 +1,105 @@
+{
+ "id": "fx-a211d14999e7ba6f",
+ "nivel": "Médio",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♦",
+  "Q♣",
+  "10♦",
+  "9♠",
+  "5♣",
+  "3♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "10♥",
+    "6♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "O LJ abriu, e você pagou no HJ.\nVocê tem dois pares, com projeto: 18 cartas completam sequência ou melhor.\nPote de 8,5 bb. Ele aposta 4,5 bb (50% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 25%\n• trinca: 12%\n• sequência: 63%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 4,5 bb (50% do pote)",
+   10,
+   "Certo. Você ganha 41% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 26%. Resultado médio: +2,7 bb."
+  ],
+  [
+   "Aumentar o pote: 22 bb",
+   3,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 41%. Resultado médio: -0,4 bb."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: A♦ Q♣ 10♦ 9♠ 5♣ 3♠ no HJ contra LJ, o projeto paga a conta?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

@@ -1,0 +1,132 @@
+{
+ "id": "fx-9ac362b9f8057202",
+ "titulo": "Short stack, 22 bb: JTs no UTG+1 contra UTG, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 9 · 22 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "J♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "4♣",
+    "A♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no UTG+1.\nVocê tem par de 10.\nPote de 12,4 bb. Ele aposta 6 bb (48% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 20 dois pares ou melhor: A5s, AA, 87s → você perde\n• 4 blefes: todos os projetos que não vieram (KJs, KQs, QJs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 6 bb (48% do pote)”? Você ganha de 4 em 24 mãos (17%). Para pagar, precisa de 25%. Resultado médio: -1,9 bb."
+  ],
+  [
+   "Pagar 6 bb (48% do pote)",
+   4,
+   "Você ganha de 4 em 24 mãos (17%). Para pagar, precisa de 25%. Resultado médio: -1,9 bb."
+  ],
+  [
+   "Aumentar para 16,9 bb (45% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -11 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

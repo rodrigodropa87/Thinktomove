@@ -1,0 +1,109 @@
+{
+ "id": "fx-0b8894abf10ac308",
+ "nivel": "Difícil",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♦",
+  "9♦",
+  "9♥",
+  "8♠",
+  "5♣",
+  "2♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♥",
+    "J♠",
+    "4♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "O CO abriu, e você pagou no BB.\nVocê tem dois pares, com projeto: 19 cartas completam sequência ou melhor.\nPote de 7,5 bb. Ele aposta 5,5 bb (75% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 65%\n• trinca: 10%\n• full house: 23%\n• quadra: 2%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   5,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 5,5 bb (75% do pote)",
+   10,
+   "Certo. Você ganha 39% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 30%. Resultado médio: +1,6 bb."
+  ],
+  [
+   "Aumentar o pote: 24 bb",
+   1,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 39%. Resultado médio: -2,6 bb."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: A♦ 9♦ 9♥ 8♠ 5♣ 2♣ no BB contra CO, o projeto paga a conta?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

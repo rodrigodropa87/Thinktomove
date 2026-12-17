@@ -1,0 +1,111 @@
+{
+ "id": "fx-33682af2619fb74d",
+ "titulo": "Blind war, 25 bb: QTo no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Blind war · Mesa de 6 · 25 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♣",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "7♦",
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de sequência não veio.\nPote de 14,6 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 259 combinações de mãos:\n• 45 projetos que não vieram (17%): Q6o, Q6s, J5s\n• 137 pares fracos (53%): Q8s, 55, 33\n• 21 pares altos (8%): K6o, KTs, KTo\n• 56 dois pares ou melhor (22%): K8o, T6s, 97s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 5 bb (34% do pote)",
+   0,
+   "Ele larga 45 de 259 mãos (17%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -1,6 bb."
+  ],
+  [
+   "Aposta grande: 11 bb (75% do pote)",
+   10,
+   "Certo. Ele larga 182 de 259 mãos (70%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +7 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

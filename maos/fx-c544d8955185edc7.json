@@ -1,0 +1,85 @@
+{
+ "id": "fx-c544d8955185edc7",
+ "titulo": "HU torneio, 20 bb: QTo no SB contra BB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU torneio · 1 contra 1 · 20 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♥",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "9♥",
+    "A♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 4,2 bb. Ele aposta 3 bb (71% do pote).\nSe a sua carta vier, ele paga mais 6,5 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\nA última carta te ajuda 8 em 46 vezes (17%).\nEle aposta com 273 combinações de mãos:\n• 177 pares fracos (65%): K3o, JTs, T9s\n• 66 pares altos (24%): A8o, A7o, A4s\n• 30 dois pares ou melhor (11%): A9o, A3o, 33\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   3,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 3 bb (71% do pote)",
+   0,
+   "Você melhora 17% das vezes, e aí ganha mais 6,5 bb em 35% delas. Resultado médio: -0,8 bb."
+  ],
+  [
+   "All-in de 17,9 bb (146% do pote)",
+   10,
+   "Certo. Ele larga 65% das vezes. Quando paga, você só ganha 17%. Resultado médio: +0,8 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

@@ -1,0 +1,106 @@
+{
+ "id": "fx-1b30fe78f49238b2",
+ "titulo": "6-max, 100 bb: 64s no HJ contra BB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "6♦",
+  "4♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 10
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♦",
+    "9♣",
+    "J♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 10.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ. O BB aumentou de novo (3-bet), e você pagou.\nVocê tem projeto de flush.\nPote de 20,5 bb. Ele aposta 10,5 bb (51% do pote).\nSe a sua carta vier, ele paga mais 31 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 39 combinações de mãos:\n• 6 pares fracos (15%): TT\n• 30 pares altos (77%): AA, QJs, JTs\n• 3 dois pares ou melhor (8%): JJ\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 10,5 bb (51% do pote)",
+   10,
+   "Certo. Você melhora 20% das vezes, e aí ganha mais 31 bb em 85% delas. Resultado médio: +2,8 bb."
+  ],
+  [
+   "All-in de 90 bb (192% do pote)",
+   0,
+   "Ele larga 15% das vezes. Quando paga, você só ganha 20%. Resultado médio: -38,2 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

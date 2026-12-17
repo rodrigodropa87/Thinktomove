@@ -1,0 +1,96 @@
+{
+ "id": "fx-eb35989442608c2f",
+ "titulo": "HU torneio, 50 bb: 86s no BB contra SB, o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 50 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "8♥",
+  "6♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♠",
+    "4♣",
+    "9♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de sequência não veio.\nPote de 20,2 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 354 combinações de mãos:\n• 43 projetos que não vieram (12%): AJs, A8s, J2s\n• 232 pares fracos (66%): A4o, 92s, 96s\n• 20 pares altos (6%): AA, KK, QTs\n• 59 dois pares ou melhor (17%): Q3s, Q7o, 33\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 6,5 bb (32% do pote)",
+   10,
+   "Certo. Ele larga 275 de 354 mãos (78%). Para dar lucro, essa aposta precisa de 24%. Resultado médio: +14,2 bb."
+  ],
+  [
+   "Aposta grande: 30,5 bb (151% do pote)",
+   4,
+   "Ele larga 295 de 354 mãos (83%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +11,8 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

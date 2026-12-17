@@ -1,0 +1,109 @@
+{
+ "id": "fx-b6d965834a6bc6ee",
+ "titulo": "Cash game, 100 bb: A5s no LJ contra CO, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 9 · 100 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♠",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "4♠",
+    "10♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o CO pagou.\nVocê tem projeto de flush.\nPote de 14,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 71 combinações de mãos:\n• 7 projetos (10%): QJs, 98s, 65s\n• 53 pares fracos (75%): 87s, 66, 33\n• 2 pares altos (3%): KQs, KJs\n• 9 dois pares ou melhor (13%): TT, 77, 44\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça. Resultado médio: +2,8 bb. E a outra opção, “Aposta pequena: 7,5 bb (52% do pote)”? Ele larga 0 de 71 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -1,7 bb."
+  ],
+  [
+   "Aposta pequena: 7,5 bb (52% do pote)",
+   0,
+   "Ele larga 0 de 71 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -1,7 bb."
+  ],
+  [
+   "Aposta grande: 22 bb (152% do pote)",
+   0,
+   "Ele larga 0 de 71 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -10,6 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

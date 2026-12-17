@@ -1,0 +1,184 @@
+{
+ "id": "fx-a171e8c9a5a997ab",
+ "titulo": "Torneio, 80 bb: JTo no UTG+1 contra MP, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "J♥",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "7♠",
+    "9♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no UTG+1, e o MP pagou.\nVocê tem projeto de sequência.\nPote de 6,8 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 8 em 47 vezes (17%).\nEle chega aqui com 92 combinações de mãos:\n• 6 sem par (7%): ATs, KJs, 65s\n• 6 projetos (7%): ATs, AJs, JTs\n• 49 pares fracos (53%): TT, 87s, 66\n• 25 pares altos (27%): AQs, KQs, QTs\n• 6 dois pares ou melhor (7%): 99, 77\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você vê a próxima carta de graça. Resultado médio: +1,2 bb. E a outra opção, “Aposta pequena: 3,5 bb (51% do pote)”? Ele larga 6 de 92 mãos (7%). Quando paga, você ainda melhora 17%. Resultado médio: -0,6 bb."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (51% do pote)",
+     1,
+     "Ele larga 6 de 92 mãos (7%). Quando paga, você ainda melhora 17%. Resultado médio: -0,6 bb."
+    ],
+    [
+     "Aposta grande: 5 bb (74% do pote)",
+     0,
+     "Ele larga 6 de 92 mãos (7%). Quando paga, você ainda melhora 17%. Resultado médio: -1,6 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no UTG+1, e o MP pagou.\nSeu projeto continua vivo.\nPote de 6,8 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 92 combinações de mãos:\n• 4 sem par (4%): KJs, 65s\n• 4 projetos (4%): KJs, JTs, 65s\n• 65 pares fracos (71%): KQs, 87s, 22\n• 4 pares altos (4%): AJs, ATs\n• 15 dois pares ou melhor (16%): AQs, AQo, 99\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Você vê a próxima carta de graça. Resultado médio: +1,2 bb."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (51% do pote)",
+     0,
+     "Ele larga 4 de 92 mãos (4%). Quando paga, você ainda melhora 17%. Resultado médio: -0,8 bb."
+    ],
+    [
+     "Aposta grande: 5 bb (74% do pote)",
+     10,
+     "Certo. Ele larga 69 de 92 mãos (75%). Quando paga, você ainda melhora 17%. Resultado médio: +4,6 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no UTG+1, e o MP pagou.\nSeu projeto de sequência não veio.\nPote de 16,8 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 88 combinações de mãos:\n• 3 projetos que não vieram (3%): KJs, JTs\n• 61 pares fracos (69%): KQs, KQo, JJ\n• 4 pares altos (5%): ATs, AJs\n• 20 dois pares ou melhor (23%): AQs, 99, 77\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 8,5 bb (51% do pote)”? Ele larga 3 de 88 mãos (3%). Para dar lucro, essa aposta precisa de 34%. Resultado médio: -7,6 bb."
+    ],
+    [
+     "Aposta pequena: 8,5 bb (51% do pote)",
+     0,
+     "Ele larga 3 de 88 mãos (3%). Para dar lucro, essa aposta precisa de 34%. Resultado médio: -7,6 bb."
+    ],
+    [
+     "Aposta grande: 17 bb (101% do pote)",
+     0,
+     "Ele larga 3 de 88 mãos (3%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -15,8 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  }
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17"
+}

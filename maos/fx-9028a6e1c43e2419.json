@@ -1,0 +1,106 @@
+{
+ "id": "fx-9028a6e1c43e2419",
+ "titulo": "Cash game, 200 bb: 74s no BTN contra LJ, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 6 · 200 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "7♦",
+  "4♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♥",
+    "Q♦",
+    "2♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 12.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu. Você aumentou de novo (3-bet) no BTN, e ele pagou.\nVocê tem projeto de flush.\nPote de 16,5 bb. Ele aposta 12,5 bb (76% do pote).\nSe a sua carta vier, ele paga mais 16,5 bb com par alto ou melhor.\nSe você for all-in, ele só paga com dois pares ou melhor.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 73 combinações de mãos:\n• 39 pares fracos (53%): KJs, TT, 88\n• 15 pares altos (21%): AKs, ATs, AKo\n• 19 dois pares ou melhor (26%): AQo, AJs, QJs\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 12,5 bb (76% do pote)”? Você melhora 20% das vezes, e aí ganha mais 16,5 bb em 47% delas. Resultado médio: -2,9 bb."
+  ],
+  [
+   "Pagar 12,5 bb (76% do pote)",
+   3,
+   "Você melhora 20% das vezes, e aí ganha mais 16,5 bb em 47% delas. Resultado médio: -2,9 bb."
+  ],
+  [
+   "All-in de 192,5 bb (434% do pote)",
+   0,
+   "Ele larga 74% das vezes. Quando paga, você só ganha 20%. Resultado médio: -8,2 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

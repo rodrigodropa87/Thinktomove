@@ -1,0 +1,82 @@
+{
+ "id": "fx-03a2fd4825db5170",
+ "titulo": "Cash game, 100 bb: A5s no LJ contra HJ e CO, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Cash game · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♣",
+  "5♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♦",
+    "10♣",
+    "6♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ. O HJ e o CO pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• HJ: 35% sem nada, 35% com par fraco\n• CO: 35% sem nada, 35% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 4,5 bb (50% do pote)”? Os dois precisam largar: 35% de 35% dá 12%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (50% do pote)",
+   0,
+   "Os dois precisam largar: 35% de 35% dá 12%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta grande: 13,5 bb (150% do pote)",
+   0,
+   "Os dois precisam largar: 35% de 35% dá 12%. Para dar lucro, essa aposta precisa de 60%."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

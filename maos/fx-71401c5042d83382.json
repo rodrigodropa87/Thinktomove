@@ -1,0 +1,192 @@
+{
+ "id": "fx-71401c5042d83382",
+ "titulo": "Torneio, 80 bb: 97s no LJ contra MP, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "9♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♦",
+    "8♠",
+    "5♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O MP abriu, e você pagou no LJ.\nVocê tem projeto de flush.\nPote de 6,8 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 9 em 47 vezes (19%).\nEle chega aqui com 150 combinações de mãos:\n• 71 sem par (47%): AQo, QJs, T9s\n• 10 projetos (7%): AQs, KTs, JTs\n• 24 pares fracos (16%): A4s, 77, 66\n• 36 pares altos (24%): 98s, 99, 87s\n• 9 dois pares ou melhor (6%): 88, 55, 44\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     1,
+     "Você vê a próxima carta de graça. Resultado médio: +1,3 bb."
+    ],
+    [
+     "Aposta pequena: 2 bb (29% do pote)",
+     10,
+     "Certo. Ele larga 71 de 150 mãos (47%). Quando paga, você ainda melhora 19%. Resultado médio: +3,3 bb."
+    ],
+    [
+     "Aposta grande: 10 bb (147% do pote)",
+     5,
+     "Ele larga 95 de 150 mãos (63%). Quando paga, você ainda melhora 19%. Resultado médio: +2,5 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O MP abriu, e você pagou no LJ.\nSeu projeto continua vivo.\nPote de 10,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 79 combinações de mãos:\n• 10 projetos (13%): AJs, AQs, QJs\n• 21 pares fracos (27%): A4s, A5s, 66\n• 36 pares altos (46%): TT, 99, 87s\n• 12 dois pares ou melhor (15%): 88, 44, 22\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você vê a próxima carta de graça. Resultado médio: +2,1 bb. E a outra opção, “Aposta pequena: 3,5 bb (32% do pote)”? Ele larga 0 de 79 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: 0 bb."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (32% do pote)",
+     3,
+     "Ele larga 0 de 79 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: 0 bb."
+    ],
+    [
+     "Aposta grande: 8 bb (74% do pote)",
+     0,
+     "Ele larga 0 de 79 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -2,8 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O MP abriu, e você pagou no LJ.\nSeu projeto de flush não veio.\nPote de 10,8 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 79 combinações de mãos:\n• 6 projetos que não vieram (8%): AKs, KTs, JTs\n• 42 pares fracos (53%): A5s, 87s, 33\n• 16 pares altos (20%): KK, KQs, QJs\n• 15 dois pares ou melhor (19%): 88, 44, 22\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     2,
+     "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+    ],
+    [
+     "Aposta pequena: 5,5 bb (51% do pote)",
+     0,
+     "Ele larga 6 de 79 mãos (8%). Para dar lucro, essa aposta precisa de 34%. Resultado médio: -4,3 bb."
+    ],
+    [
+     "Aposta grande: 11 bb (102% do pote)",
+     10,
+     "Certo. Ele larga 48 de 79 mãos (61%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: +2,2 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  }
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17"
+}
