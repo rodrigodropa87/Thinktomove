@@ -501,7 +501,8 @@ const PUB=["videos","respostas","coaches","promos","banners","perguntas","pontos
 const notaDe=uid=>{const n=(S.notas||[]).find(x=>x.id===uid);return n&&n.nota!==undefined&&n.nota!==null?+n.nota:null;};
 /* Selo de profissional: só a equipe liga, depois de conferir o lucro (Painel > membros) */
 const ehPro=uid=>!!uid&&!!(S.notas||[]).find(x=>x.id===uid&&x.verificado===true);
-const proSelo=uid=>ehPro(uid)?` <span class="badge" style="background:#f5c542;color:#120a00;border-color:#f5c542" title="Lucro conferido pela equipe ThinktoMove">🏅 Profissional verificado</span>`:"";
+const ehMod=uid=>!!uid&&!!(S.notas||[]).find(x=>x.id===uid&&x.moderador===true);
+const proSelo=uid=>(ehMod(uid)?` <span class="badge" style="background:#7fa6dc;color:#0a1220;border-color:#7fa6dc">🛡️ Moderador</span>`:"")+(ehPro(uid)?` <span class="badge" style="background:#f5c542;color:#120a00;border-color:#f5c542" title="Lucro conferido pela equipe ThinktoMove">🏅 Profissional verificado</span>`:"");
 const NIVEIS=["Iniciante","Iniciante pouco perdedor","Empatado","Algo ganhador","Ganhador","Profissional"];
 const nivelDe=n=>n===null||n===undefined?0:Math.min(6,Math.max(1,Math.floor(n)));
 const saldoVoto=x=>(+x.gostei||0)-(+x.naoGostei||0);
@@ -2530,8 +2531,8 @@ document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-ac
   catch(err){b.disabled=false;b.dataset.armed="";toast(/saldo/.test(String(err?.message))?"Saldo insuficiente.":"Não foi possível assinar agora.");render();}});
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=forum-mao]");if(!b)return;e.preventDefault();S.fmao=true;S.ftipo="mao";S.fprefill=null;render();setTimeout(()=>{const f=$("#forum-form");f?.scrollIntoView({behavior:"smooth",block:"start"});const t=$("#fq-t");if(t&&!t.value){t.value="Foi standard? ";t.focus();}},50);});
 document.addEventListener("change",async e=>{const i=e.target.closest?.("[data-nota-uid]");if(!i)return;const uid=i.dataset.notaUid;const vazio=i.value.trim()==="";const v=Math.round(Math.max(0,Math.min(6.9,+i.value||0))*10)/10;
-  if(vazio&&ehPro(uid)){toast("Esta pessoa tem o selo. Tire o selo antes de apagar o nível.");render();return;}
-  try{if(!vazio)await S.db.doc("notas/"+uid).set({...(ehPro(uid)?{verificado:true,ordem:S.notas.find(x=>x.id===uid).ordem??null}:{}),base:v,manual:true,atualizadaEm:new Date().toISOString()});else await S.db.doc("notas/"+uid).delete();toast(!vazio?`Base ${String(v).replace(".",",")} salva. Os votos somam por cima.`:"Nível removido. Volta a ser calculado pelo profit quando a pessoa salvar o perfil.");}catch{toast("Não foi possível salvar a nota.");}});
+  if(vazio&&(ehPro(uid)||ehMod(uid))){toast("Esta pessoa tem o selo. Tire o selo antes de apagar o nível.");render();return;}
+  try{if(!vazio)await S.db.doc("notas/"+uid).set({...(ehMod(uid)?{moderador:true}:{}),...(ehPro(uid)?{verificado:true,ordem:S.notas.find(x=>x.id===uid).ordem??null}:{}),base:v,manual:true,atualizadaEm:new Date().toISOString()});else await S.db.doc("notas/"+uid).delete();toast(!vazio?`Base ${String(v).replace(".",",")} salva. Os votos somam por cima.`:"Nível removido. Volta a ser calculado pelo profit quando a pessoa salvar o perfil.");}catch{toast("Não foi possível salvar a nota.");}});
 document.addEventListener("click",async e=>{const b=e.target.closest?.("[data-act=votar]");if(!b)return;
   if(!S.uid){location.hash="#conta";return;}if(!podeQuiz()){toast("Para votar no fórum, assine o plano Básico ou Total.");return;}
   b.disabled=true;try{const r=await rpc("tm_votar",{p_tipo:b.dataset.tipo,p_id:b.dataset.id,p_valor:+b.dataset.v});S.votos=S.votos||{};S.votos[b.dataset.tipo+":"+b.dataset.id]=r?.meu||0;render();}
