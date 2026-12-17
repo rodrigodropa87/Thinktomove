@@ -74,6 +74,8 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
     }
     if (!ok.length) throw new Error("sem números para " + tipo);
     const n = (r) => certas[tipo + r.i] || 0, r = ok.sort((a, b) => n(a) - n(b))[0]; certas[tipo + r.i] = n(r) + 1;
+    // Quando o certo é não apostar, o motivo está na outra opção: mostra a conta dela
+    if (r.i === 0) { const x = r.ops.slice(1).sort((a, b) => b[1] - a[1])[0]; r.ops[0][2] += ` E a outra opção, “${x[0]}”? ${x[2]}`; }
     return { ...r, opcoes: r.ops.map(([t, ev, ex]) => [t, ev === r.o[0] ? 10 : Math.max(0, Math.min(6, Math.round(7 - 22 * (r.o[0] - ev) / P))), (ev === r.o[0] ? "Certo. " : "") + ex]) };
   };
   const duas = (m) => { const b = [um([.33, .5]), um([.75, 1, 1.5])].map((x) => meio(m.pot * x)); return b[1] < m.rest * .8 && b[0] >= 1 && b[1] > b[0] ? b : null; };
@@ -171,9 +173,9 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
     m.ate = (n, ap) => { for (let i = 0; i < n; i++) { m.rua(i); if (i === n - 1) return; m.chega(); if (i < ap) m.aposta(meio(m.pot * um([.33, .5, .6]))); else m.passa(); } };
     return m;
   }
-  const fecha = (m, qs, nivel, rua) => {
+  const fecha = (m, qs, nivel, rua, tipo) => {
     const id = "mod-" + [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
-    const d = { id, titulo: "Avaliação de moderador", nivel, rua, mesa: `${m.cash ? "Cash" : "Torneio"} · Mesa de ${m.n} · ${m.S} bb`, jogadores: m.n, stacks: { "*": m.S }, blinds: [.5, 1], ante: m.ante, hero: m.hero, cartas: m.h.map(fc), acoes: m.ac, board: [] };
+    const d = { id, titulo: "Avaliação de moderador", tipo, rival: m.dois ? m.dois.join(" e ") : m.V, nivel, rua, mesa: `${m.cash ? "Cash" : "Torneio"} · Mesa de ${m.n} · ${m.S} bb`, jogadores: m.n, stacks: { "*": m.S }, blinds: [.5, 1], ante: m.ante, hero: m.hero, cartas: m.h.map(fc), acoes: m.ac, board: [] };
     const P = qs.map(([r, q]) => ({ rua: r, pergunta: q.t, detalhe: q.d, opcoes: q.opcoes }));
     return P.length > 1 ? { ...d, pergunta: "Três decisões na mesma mão.", perguntas: P } : { ...d, pergunta: P[0].pergunta, detalhe: P[0].detalhe, opcoes: P[0].opcoes };
   };
@@ -186,7 +188,7 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
     if (tipo === "projeto") { m.ate(2, 0); r = Q.projeto(m, `Você tem projeto de ${pj(C.outs)}.`, alvo, C.outs); }
     if (tipo === "semi") { m.ate(2, 1); m.chega(); r = Q.blefe(m, `Você tem projeto de ${pj(C.outs)}.`, alvo, C.outs); }
     if (tipo === "multi") { m.ate(1, 0); m.chega(); r = Q.multi(m, alvo); }
-    m.q(r); m.marca(); return fecha(m, [[m.r, r]], alvo === "M" ? "Médio" : "Difícil", m.r);
+    m.q(r); m.marca(); return fecha(m, [[m.r, r]], alvo === "M" ? "Médio" : "Difícil", m.r, tipo);
   }
   function avancada(k) {
     const dr = k % 2 === 0, C = cartas(dr ? "draw" : "forte"), m = mesa(C, false, true), qs = [];
@@ -196,7 +198,7 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
       m.q(r, i); qs.push([m.r, r]); if (i === 2) break;
       const b = r.ops[r.i][3]; if (b) m.aposta(b); else m.passa();
     }
-    m.marca(); return fecha(m, qs, "Avançado", "Mão inteira");
+    m.marca(); return fecha(m, qs, "Avançado", "Mão inteira", dr ? "projeto3" : "valor3");
   }
   const com = (fn) => { for (let t = 0; ; t++) try { return fn(); } catch (e) { if (t > 80) throw e; } };
   const tipos = () => mistura(["blefe", "valor", "catch", "projeto", "semi", "multi"]), lista = (n) => [...tipos(), ...tipos(), ...tipos()].slice(0, n), ini = ri(0, 1);

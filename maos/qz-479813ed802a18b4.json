@@ -1,0 +1,116 @@
+{
+ "id": "qz-479813ed802a18b4",
+ "titulo": "K6s no UTG+1 contra UTG: vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "K♠",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "A♠",
+    "5♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no UTG+1.\nVocê tem projeto de flush.\nPote de 13,8 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 103 combinações de mãos:\n• 2 projetos (2%): JTs, 87s\n• 53 pares fracos (51%): JJ, T9s, 77\n• 24 pares altos (23%): AKo, A4s, ATs\n• 24 dois pares ou melhor (23%): AQo, AA, 99\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Você vê a próxima carta de graça. Resultado médio: +2,7 bb."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote)",
+   0,
+   "Ele larga 0 de 103 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: 0 bb."
+  ],
+  [
+   "Aposta grande: 14 bb (101% do pote)",
+   10,
+   "Certo. Ele larga 53 de 103 mãos (51%). Quando paga, você ainda melhora 20%. Resultado médio: +4,3 bb."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

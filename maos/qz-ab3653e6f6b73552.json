@@ -1,0 +1,114 @@
+{
+ "id": "qz-ab3653e6f6b73552",
+ "titulo": "88 no BTN contra HJ: pagar ou largar a aposta no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "8♥",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "2♣",
+    "4♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ abriu, e você pagou no BTN.\nVocê tem par de 8.\nPote de 6,5 bb. Ele aposta 5 bb (77% do pote).\nEle blefa de vez em quando, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 23 dois pares ou melhor: JJ, TT, 22 → você perde\n• 39 blefes: metade dos sem par (KQo, 87s, 76s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 5 bb (77% do pote)",
+   10,
+   "Certo. Você ganha de 39 em 62 mãos (63%). Para pagar, precisa de 30%. Resultado médio: +5,4 bb."
+  ],
+  [
+   "Aumentar para 15 bb (61% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +1,7 bb."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

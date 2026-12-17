@@ -1,0 +1,111 @@
+{
+ "id": "qz-d86725492d237461",
+ "titulo": "AKs no SB contra LJ: quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 6 · 45 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♥",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "8♥",
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu, e você pagou no SB.\nVocê tem par de ases.\nPote de 29 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 132 combinações de mãos:\n• 11 projetos que não vieram (8%): QJs, JTs, 65s → você ganha\n• 61 pares fracos (46%): J9s, 87s, 77 → você ganha\n• 38 pares altos (29%): A3s, ATs, A6s → você ganha\n• 22 dois pares ou melhor (17%): A9s, AA, 88 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   3,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 9,5 bb (33% do pote)",
+   10,
+   "Certo. Pagam 93 mãos piores e 22 melhores que a sua. Resultado médio: +5,1 bb."
+  ],
+  [
+   "Aposta grande: 22 bb (76% do pote)",
+   4,
+   "Pagam 32 mãos piores e 22 melhores que a sua. Resultado médio: +1,7 bb."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

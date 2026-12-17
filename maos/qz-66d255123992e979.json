@@ -1,0 +1,100 @@
+{
+ "id": "qz-66d255123992e979",
+ "titulo": "JTo no BTN contra BB: projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash · Mesa de 6 · 120 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "J♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "K♣",
+    "3♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 5,5 bb. Ele aposta 5,5 bb (100% do pote).\nSe a sua carta vier, ele paga mais 3 bb com par alto ou melhor.\nSe você for all-in, ele paga com tudo.\nA última carta te ajuda 8 em 46 vezes (17%).\nEle aposta com 128 combinações de mãos:\n• 74 pares fracos (58%): QTs, 64s, 22\n• 38 pares altos (30%): K9o, K5s, KJo\n• 16 dois pares ou melhor (13%): KQo, 66, 33\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 5,5 bb (100% do pote)”? Você melhora 17% das vezes, e aí ganha mais 3 bb em 42% delas. Resultado médio: -2,4 bb."
+  ],
+  [
+   "Pagar 5,5 bb (100% do pote)",
+   0,
+   "Você melhora 17% das vezes, e aí ganha mais 3 bb em 42% delas. Resultado médio: -2,4 bb."
+  ],
+  [
+   "All-in de 117,5 bb (679% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 17%. Resultado médio: -75,7 bb."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

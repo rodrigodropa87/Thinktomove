@@ -1,0 +1,196 @@
+{
+ "id": "qz-7c1920acbf679a0d",
+ "titulo": "QTo no CO contra UTG+1: três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 150 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "Q♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "7♠",
+    "J♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 14
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O UTG+1 abriu, e você pagou no CO.\nVocê tem par de damas.\nPote de 6,8 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 134 combinações de mãos:\n• 31 sem par (23%): A4s, AKo, 98s → você ganha\n• 6 projetos (4%): KTs, T9s → você ganha\n• 59 pares fracos (44%): AJs, JTs, 33 → você ganha\n• 29 pares altos (22%): AQs, KQs, QTs → você perde\n• 9 dois pares ou melhor (7%): QJs, QQ, JJ → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     5,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (51% do pote)",
+     10,
+     "Certo. Pagam 65 mãos piores e 37 melhores que a sua. Resultado médio: +0,7 bb."
+    ],
+    [
+     "Aposta grande: 10 bb (147% do pote)",
+     0,
+     "Pagam 6 mãos piores e 37 melhores que a sua. Resultado médio: -2,3 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O UTG+1 abriu, e você pagou no CO.\nVocê tem par de damas.\nPote de 13,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 103 combinações de mãos:\n• 6 projetos (6%): KTs, T9s → você ganha\n• 56 pares fracos (54%): KJs, JTs, 22 → você ganha\n• 29 pares altos (28%): AQs, KQo, KQs → você perde\n• 12 dois pares ou melhor (12%): JJ, 77, 33 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     2,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 7 bb (51% do pote)",
+     5,
+     "Pagam 62 mãos piores e 40 melhores que a sua. Resultado médio: +1,5 bb."
+    ],
+    [
+     "Aposta grande: 14 bb (101% do pote)",
+     10,
+     "Certo. Pagam 62 mãos piores e 40 melhores que a sua. Resultado médio: +3 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O UTG+1 abriu, e você pagou no CO.\nVocê tem par de damas.\nPote de 41,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 103 combinações de mãos:\n• 6 projetos que não vieram (6%): KTs, T9s → você ganha\n• 53 pares fracos (51%): TT, 88, 55 → você ganha\n• 29 pares altos (28%): AQs, KK, QTs → você perde\n• 15 dois pares ou melhor (15%): JJ, 66, 33 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 14 bb (33% do pote)”? Pagam 0 mãos piores e 43 melhores que a sua. Resultado médio: -5,8 bb."
+    ],
+    [
+     "Aposta pequena: 14 bb (33% do pote)",
+     4,
+     "Pagam 0 mãos piores e 43 melhores que a sua. Resultado médio: -5,8 bb."
+    ],
+    [
+     "Aposta grande: 62,5 bb (150% do pote)",
+     2,
+     "Pagam 0 mãos piores e 15 melhores que a sua. Resultado médio: -9,1 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  }
+ ],
+ "data": "2026-12-17"
+}

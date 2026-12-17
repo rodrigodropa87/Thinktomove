@@ -1,0 +1,104 @@
+{
+ "id": "qz-6a39c4fec2cab171",
+ "titulo": "QTo no BB contra SB: vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 6 · 80 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "Q♦",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "K♠",
+    "8♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 11 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 204 combinações de mãos:\n• 33 projetos (16%): A4s, T9o, T9s\n• 97 pares fracos (48%): J9s, JTs, 87s\n• 44 pares altos (22%): AA, KQs, K7s\n• 30 dois pares ou melhor (15%): KJo, KK, 86s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça. Resultado médio: +1,9 bb. E a outra opção, “Aposta grande: 16,5 bb (150% do pote)”? Ele larga 97 de 204 mãos (48%). Quando paga, você ainda melhora 17%. Resultado médio: +0,6 bb."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (50% do pote)",
+   0,
+   "Ele larga 0 de 204 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -1,7 bb."
+  ],
+  [
+   "Aposta grande: 16,5 bb (150% do pote)",
+   4,
+   "Ele larga 97 de 204 mãos (48%). Quando paga, você ainda melhora 17%. Resultado médio: +0,6 bb."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

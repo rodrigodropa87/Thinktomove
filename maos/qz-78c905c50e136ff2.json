@@ -1,0 +1,112 @@
+{
+ "id": "qz-78c905c50e136ff2",
+ "titulo": "87s no BTN contra UTG: projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "8♣",
+  "7♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "Q♥",
+    "10♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no BTN.\nVocê tem projeto de flush.\nPote de 6,8 bb. Ele aposta 2 bb (29% do pote).\nSe a sua carta vier, ele paga mais 10 bb com par alto ou melhor.\nSe você for all-in, ele só paga com dois pares ou melhor.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 129 combinações de mãos:\n• 66 pares fracos (51%): AQs, JTs, 33\n• 21 pares altos (16%): AKs, AA, KJs\n• 42 dois pares ou melhor (33%): AJo, KTs, QQ\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (29% do pote)",
+   10,
+   "Certo. Você melhora 20% das vezes, e aí ganha mais 10 bb em 49% delas. Resultado médio: +1,1 bb."
+  ],
+  [
+   "All-in de 57,7 bb (516% do pote)",
+   0,
+   "Ele larga 67% das vezes. Quando paga, você só ganha 20%. Resultado médio: -5,1 bb."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

@@ -1,0 +1,184 @@
+{
+ "id": "qz-4c8e51cdcf5f3ae4",
+ "titulo": "QQ no BTN contra CO: três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 150 bb · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "Q♣",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "3♠",
+    "4♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 13.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O CO abriu, e você pagou no BTN.\nVocê tem par de damas.\nPote de 6,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 303 combinações de mãos:\n• 178 sem par (59%): AKo, AJo, K9s → você ganha\n• 4 projetos (1%): 65s → você ganha\n• 39 pares fracos (13%): A4s, 54s, 22 → você ganha\n• 73 pares altos (24%): AA, KTo, JTo → ganha de 60 e perde de 12\n• 9 dois pares ou melhor (3%): TT, 44, 33 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 2 bb (31% do pote)",
+     0,
+     "Pagam 103 mãos piores e 21 melhores que a sua. Resultado médio: +0,5 bb."
+    ],
+    [
+     "Aposta grande: 10 bb (154% do pote)",
+     10,
+     "Certo. Pagam 103 mãos piores e 21 melhores que a sua. Resultado médio: +2,7 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O CO abriu, e você pagou no BTN.\nVocê tem par de damas.\nPote de 26,5 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 125 combinações de mãos:\n• 36 pares fracos (29%): A3s, 99, 77 → você ganha\n• 73 pares altos (58%): QTs, JJ, T8s → ganha de 60 e perde de 12\n• 16 dois pares ou melhor (13%): 44, 33, 22 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     4,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 13,5 bb (51% do pote)",
+     10,
+     "Certo. Pagam 60 mãos piores e 28 melhores que a sua. Resultado médio: +3,5 bb."
+    ],
+    [
+     "Aposta grande: 26,5 bb (100% do pote)",
+     1,
+     "Pagam 0 mãos piores e 16 melhores que a sua. Resultado médio: -3,4 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O CO abriu, e você pagou no BTN.\nVocê tem par de damas.\nPote de 53,5 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 125 combinações de mãos:\n• 33 pares fracos (26%): A3s, A4s, 88 → você ganha\n• 64 pares altos (51%): ATs, KTo, QQ → ganha de 51 e perde de 12\n• 28 dois pares ou melhor (22%): T9s, 65s, 22 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     3,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 27 bb (50% do pote)",
+     10,
+     "Certo. Pagam 84 mãos piores e 40 melhores que a sua. Resultado médio: +9,5 bb."
+    ],
+    [
+     "Aposta grande: 40 bb (75% do pote)",
+     5,
+     "Pagam 51 mãos piores e 40 melhores que a sua. Resultado médio: +3,5 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  }
+ ],
+ "data": "2026-12-17"
+}

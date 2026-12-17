@@ -1,0 +1,111 @@
+{
+ "id": "qz-406b240c15d3e052",
+ "titulo": "ATs no LJ contra BTN: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 150 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♥",
+    "A♠",
+    "9♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de ases.\nPote de 22,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 72 combinações de mãos:\n• 2 projetos que não vieram (3%): 87s, 76s → você ganha\n• 50 pares fracos (69%): TT, T9s, 44 → você ganha\n• 2 pares altos (3%): ATs → você ganha\n• 18 dois pares ou melhor (25%): AQs, QJs, 99 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 11,5 bb (51% do pote)",
+   2,
+   "Pagam 50 mãos piores e 18 melhores que a sua. Resultado médio: +5,1 bb."
+  ],
+  [
+   "Aposta grande: 22,5 bb (100% do pote)",
+   10,
+   "Certo. Pagam 50 mãos piores e 18 melhores que a sua. Resultado médio: +10 bb."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

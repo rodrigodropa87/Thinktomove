@@ -62,7 +62,8 @@ Deno.serve(async (req: Request) => {
     const aberta = async (p: any) => ({ prova: { id: p.id, maos: (await carrega(p.maos)).map((h: any, i: number) => ({ ...p.maos[i], dados: limpa(h) })), ate: new Date(Date.parse(p.criado_em) + PRAZO).toISOString() } });
 
     if (corpo.acao === "ver") {
-      return json(req, { ...(ult?.status === "aberta" ? await aberta(ult) : {}), ultima: resumo(ult), vencida: ult?.status === "vencida",
+      const rev = ult?.status === "feita" && ult.respostas ? { id: ult.id, revisao: await carrega(ult.maos), R: ult.respostas } : {};
+      return json(req, { ...(ult?.status === "aberta" ? await aberta(ult) : {}), ...rev, ultima: resumo(ult), vencida: ult?.status === "vencida",
         proxima: proxima > agora ? new Date(proxima).toISOString() : null, passou: feitas.some((p: any) => p.passou) });
     }
     if (corpo.acao === "comecar") {
@@ -79,16 +80,18 @@ Deno.serve(async (req: Request) => {
     if (corpo.acao === "enviar") {
       if (ult?.status !== "aberta" || ult.id !== corpo.id) return json(req, { erro: "fechada" }, 409);
       const R = corpo.respostas || {}; let pontos = 0, maximo = 0; const ruas: Record<string, number[]> = {};
-      const H = await carrega(ult.maos);
+      const H = await carrega(ult.maos), limpas: Record<string, number[]> = {};
       for (const h of H) {
         const r = Array.isArray(R[h.id]) ? R[h.id] : [];
         for (const [k, q] of perguntas(h).entries()) {
           const i = r[k];
           if (!Number.isInteger(i) || (i !== -1 && !q.opcoes[i])) return json(req, { erro: "incompleta" }, 400);
+          (limpas[h.id] ??= [])[k] = i;
           const mx = Math.max(...q.opcoes.map((o: any) => +o[1])), v = i === -1 ? 0 : Math.max(0, +q.opcoes[i][1] || 0);
           const rua = String(q.rua || h.rua || "Outras"); ruas[rua] ??= [0, 0]; ruas[rua][0] += v; ruas[rua][1] += mx; pontos += v; maximo += mx;
         }
       }
+      await rest(`tm_prova_mod?id=eq.${ult.id}&status=eq.aberta`, { method: "PATCH", body: JSON.stringify({ respostas: limpas }) });
       const fim = await rest("rpc/tm_prova_mod_fecha", { method: "POST", body: JSON.stringify({ p_id: ult.id, p_user: uid, p_pontos: pontos, p_maximo: maximo, p_ruas: ruas }) });
       return json(req, { resultado: fim, revisao: H, proxima: proxima > agora ? new Date(proxima).toISOString() : null });
     }

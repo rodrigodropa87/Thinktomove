@@ -1,0 +1,93 @@
+{
+ "id": "qz-c18922a96016442f",
+ "titulo": "K5s no HJ contra CO e BTN: apostar contra dois?",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "Cash · Mesa de 9 · 120 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "K♣",
+  "5♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "A♠",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ. O CO e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• CO: 9% sem nada, 67% com par fraco\n• BTN: 9% sem nada, 67% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Você não arrisca nada."
+  ],
+  [
+   "Aposta pequena: 3 bb (33% do pote)",
+   0,
+   "Os dois precisam largar: 9% de 9% dá 1%. Para dar lucro, essa aposta precisa de 25%."
+  ],
+  [
+   "Aposta grande: 9 bb (100% do pote)",
+   10,
+   "Certo. Os dois precisam largar: 76% de 76% dá 58%. Para dar lucro, essa aposta precisa de 50%."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos."
+}

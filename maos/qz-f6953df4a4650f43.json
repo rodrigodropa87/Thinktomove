@@ -1,0 +1,81 @@
+{
+ "id": "qz-f6953df4a4650f43",
+ "titulo": "QJo no LJ contra HJ e BTN: apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 6 · 60 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "Q♥",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♦",
+    "10♠",
+    "7♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ. O HJ e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8,7 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• HJ: 26% sem nada, 43% com par fraco\n• BTN: 26% sem nada, 43% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 4,5 bb (52% do pote)”? Os dois precisam largar: 26% de 26% dá 7%. Para dar lucro, essa aposta precisa de 34%."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (52% do pote)",
+   0,
+   "Os dois precisam largar: 26% de 26% dá 7%. Para dar lucro, essa aposta precisa de 34%."
+  ],
+  [
+   "Aposta grande: 8,5 bb (98% do pote)",
+   0,
+   "Os dois precisam largar: 26% de 26% dá 7%. Para dar lucro, essa aposta precisa de 49%."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos."
+}

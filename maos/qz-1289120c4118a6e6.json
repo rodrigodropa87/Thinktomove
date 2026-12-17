@@ -1,0 +1,104 @@
+{
+ "id": "qz-1289120c4118a6e6",
+ "titulo": "K6s no SB contra HJ: projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 6 · 45 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♣",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♠",
+    "10♣",
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ abriu, e você pagou no SB.\nVocê tem projeto de flush.\nPote de 6 bb. Ele aposta 2 bb (33% do pote).\nSe a sua carta vier, ele paga mais 9 bb com par alto ou melhor.\nSe você for all-in, ele só paga com dois pares ou melhor.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 146 combinações de mãos:\n• 63 pares fracos (43%): A2s, QTs, 44\n• 48 pares altos (33%): AJo, AJs, QJs\n• 35 dois pares ou melhor (24%): J9s, T9s, 87s\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   3,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (33% do pote)",
+   10,
+   "Certo. Você melhora 20% das vezes, e aí ganha mais 9 bb em 57% delas. Resultado médio: +1 bb."
+  ],
+  [
+   "All-in de 42,7 bb (407% do pote)",
+   4,
+   "Ele larga 76% das vezes. Quando paga, você só ganha 20%. Resultado médio: +0,1 bb."
+  ]
+ ],
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}
