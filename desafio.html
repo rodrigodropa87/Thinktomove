@@ -15,7 +15,7 @@
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const PV=[["M",1,201,"🟡 Prova Médio 1"],["M",2,202,"🟡 Prova Médio 2"],["D",1,301,"🔴 Prova Difícil 1"],["D",2,302,"🔴 Prova Difícil 2"]],FIM="2026-12-17T00:00:00-03:00";
 const $=i=>document.getElementById(i);const mostra=f=>$("pv").innerHTML=PV.map(([n,p,id,t])=>`<a class="btn" href="/maos/prova.html?n=${n}&p=${p}">${f.has(id)?"✅ "+t.slice(3)+" (enviada)":t}</a>`).join("");mostra(new Set());
-if(new Date()>=new Date(FIM))$("st").textContent="Desafio encerrado. A equipe está conferindo os resultados.";
+if(new Date()>=new Date(FIM))$("st").innerHTML='Desafio encerrado. Ficou entre os 5 primeiros? <a href="/#conta">Entre na sua conta</a>: o aviso com o seu prêmio aparece no topo do site.';
 (async()=>{try{const sb=supabase.createClient("https://yvffwarzvxiniwtbqkiv.supabase.co","sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx");
 try{if(!sessionStorage.getItem("tm_vd")){sessionStorage.setItem("tm_vd","1");const r=document.referrer?new URL(document.referrer).hostname:"";sb.from("tm_eventos").insert({tipo:"visita",ref:"desafio",origem:(new URLSearchParams(location.search).get("ref")||(/thinktomove/.test(r)?"site":r)||"direto").slice(0,80),sessao:Math.random().toString(36).slice(2,12)}).then(()=>{},()=>{});}}catch{}
 const{data:{session}}=await sb.auth.getSession();const uid=session?.user?.id;if(uid)$("log").innerHTML="✅ Você está na sua conta. Pode começar.";

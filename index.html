@@ -518,7 +518,7 @@ async function boot(){
   if(!API){S.ready=true;render();return;}
   const [d,u]=await Promise.all([API.use("db"),API.use("user")]);
   S.db=d;S.user=u;
-  if(u){try{S.uid=await u.id();}catch{} try{S.editor=!!(await u.canEdit());}catch{} try{S.owner=!!(await u.isOwner());}catch{}}
+  if(u){try{S.uid=await u.id();}catch{} try{S.editor=!!(await u.canEdit());}catch{} try{S.owner=!!(await u.isOwner());}catch{} dsfVenceu().catch(()=>{});}
   if(S.editor){$("#nav-painel").hidden=false;$("#nav-aprovar").hidden=false;}
   S.assets=await API.use("assets");S.email=u?.email||"";
   if(!d){S.ready=true;render();return;}
@@ -892,6 +892,10 @@ function videoCard(v){
     <h3>${esc(v.titulo)}</h3><p class="muted small">${v.time?esc(v.time)+" · ":""}${n?`${n} pergunta${n===1?"":"s"}`:"Vídeo de estudo"}</p>
     ${sc.done?`<span class="badge g">Você fez ${sc.pts} pts · ${pctOf(sc)}%</span>`:sc.n?`<span class="badge">Em andamento: ${sc.n} de ${sc.total}</span>`:""}</a>`;
 }
+/* Desafio de testes: aviso só para os 5 vencedores, quando estão na conta */
+async function dsfVenceu(){if(!sb||!S.uid||document.getElementById("dsf-win")||Date.now()>Date.UTC(2027,1,1,3))return;const{data:L}=await sb.rpc("tm_desafio_ranking");const i=(L||[]).findIndex(u=>u.eu);if(i<0||i>4||+L[i].provas<4)return;
+  const t=`Oi! Sou ${L[i].nome}, fiquei em ${i+1}º no desafio da ThinktoMove. O meu nick na sala é: `;const a=document.createElement("a");a.id="dsf-win";a.target="_blank";a.rel="noopener";a.href="https://wa.me/5541995193521?text="+encodeURIComponent(t);
+  a.style.cssText="display:block;background:#f5c542;color:#120a00;text-align:center;font:800 16px/1.4 Inter,system-ui,sans-serif;padding:13px 16px;text-decoration:none";a.textContent=`🏆 Parabéns, você ficou em ${i+1}º no desafio! ${i===0?"Queremos conversar com você. ":""}Toque aqui e mande o seu nick no WhatsApp para receber o prêmio →`;document.getElementById("obras")?.after(a);}
 /* Ranking ao vivo do desafio de testes, dentro da aba Ranking */
 async function dsfRk(){const el=document.getElementById("dsf-rk");if(!el||!sb)return;const{data:L,error}=await sb.rpc("tm_desafio_ranking");
   el.innerHTML=error?"Não deu para abrir agora. Atualize a página.":L.length?`<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Pontos</th><th class="num">💬</th><th class="num">Provas</th></tr></thead><tbody>${L.map((u,i)=>`<tr class="${u.eu?"me":""}"><td class="pos">${i+1}</td><td>${esc(u.nome)}</td><td class="num"><b>${u.pontos}</b></td><td class="num">${u.comentarios||0}</td><td class="num">${u.provas} de 4</td></tr>`).join("")}</tbody></table>`:"Ninguém no ranking ainda. Seja o primeiro!";}
