@@ -32,7 +32,10 @@ body.video .acts,body.video .quiz,body.video .res{display:none!important}
 #seg{display:block;width:100%}
 /* Texto das perguntas: uma frase por linha e a pergunta em destaque */
 .fr{display:block;margin:0 0 10px}.fr.p{font-size:1.12em;font-weight:800;color:#fff;margin:14px 0 8px}body:not(.video) .q{font-size:18px;font-weight:500;line-height:1.5;text-align:left}body:not(.video) .op{font-size:17px;line-height:1.4;padding:14px 15px}body:not(.video) .quiz{gap:11px}
-@media(max-width:600px){body:not(.video) .q{font-size:19px;font-weight:500}body:not(.video) .op{font-size:18px}body:not(.video) .res{font-size:17px;line-height:1.6}}
+@media(max-width:600px){body:not(.video) .q{font-size:17.5px;font-weight:500}body:not(.video) .op{font-size:18px}body:not(.video) .res{font-size:17px;line-height:1.6}}
+/* Computador: letra menor e tudo mais junto */
+.fr.li{margin:0 0 5px;padding-left:15px;text-indent:-12px;font-size:.92em}
+@media(min-width:480px){body:not(.video) .q{font-size:15px;line-height:1.4}body:not(.video) .op{font-size:14.5px;padding:10px 13px}body:not(.video) .quiz{gap:7px}body:not(.video) .res{font-size:14.5px}.fr{margin-bottom:5px}.fr.p{margin:8px 0 4px}.rel b{font-size:20px}}
 .prova #re{display:none!important}
 .rel{width:min(95vw,420px);margin:6px 0 4px;display:none;font-weight:800;font-size:15px;text-align:center;color:#d8a6ff}.rel.on{display:block}.rel b{font-size:24px;font-variant-numeric:tabular-nums}.rel i{display:block;height:8px;border-radius:9px;background:#b026ff;margin-top:5px;transform-origin:left}.rel.dec{color:#e6ff00}.rel.dec i{background:#e6ff00}.rel.fim{color:#ff5c74}.rel.fim i{background:#ff3b55}</style></head><body>
 <a class="top" href="/">Thinkto<span>Move</span></a>
@@ -81,19 +84,20 @@ const RK="AKQJT98765432";
 function grade(rg){if(!rg||!rg.maos)return"";const on=new Set(rg.maos);let h=`<div class="rgw"><b>${esc(rg.titulo||"Range")}</b><div class="rg">`;
  for(let i=0;i<13;i++)for(let j=0;j<13;j++){const a=RK[i],b=RK[j];const k=i===j?a+a:i<j?a+b+"s":b+a+"o";h+=`<i class="${on.has(k)?"on":""}${H.cartasCls===k?" me":""}">${k}</i>`;}
  return h+`</div>${rg.nota?`<small>${esc(rg.nota)}</small>`:""}</div>`;}
-function steps(){const S=[];let maxTo=H.blinds[1];const temQ=H.acoes.some(a=>a.q!==undefined);let lastP=-1;if(!temQ)H.acoes.forEach((a,i)=>{if(a.a==="pensa")lastP=i});
+function steps(){const S=[];let maxTo=H.blinds[1],pos=0;const temQ=H.acoes.some(a=>a.q!==undefined);let lastP=-1;if(!temQ)H.acoes.forEach((a,i)=>{if(a.a==="pensa")lastP=i});
  S.push([1200,()=>{log(H.fama?`${nome(H.hero)} tem ${H.cartas.join(" ")}`:`Hero ${H.hero} com ${H.cartas.join(" ")}`)}]);
  H.acoes.forEach((a,ai)=>{
-  if(a.rua){S.push([1300,()=>{newStreet();maxTo=0;const cs=a.cartas||[];cs.forEach(c=>$("board").insertAdjacentHTML("beforeend",card(c)));act();log(`${a.rua}: ${cs.join(" ")}`)}]);return;}
+  if(a.rua){S.push([1300,()=>{newStreet();maxTo=0;pos=1;const cs=a.cartas||[];cs.forEach(c=>$("board").insertAdjacentHTML("beforeend",card(c)));act();log(`${a.rua}: ${cs.join(" ")}`)}]);return;}
   const p=a.p;
   if(a.a==="fold"){S.push([700,()=>{act(p);log(`${nome(p)} folda`)}],[500,()=>{const s=seatEl(p);s.classList.add("out");s.querySelector(".cards").innerHTML=""}]);}
   else if(a.a==="check")S.push([900,()=>{act(p);log(`${nome(p)} dá check`)}]);
   else if(a.a==="pensa"){const qi=prm.has("rep")?-1:(a.q!==undefined?a.q:(ai===lastP?0:-1));S.push([1300,()=>{act(p);log(`${nome(p)} pensa bastante... 🤔`)}]);if(qi>=0)S.push(Object.assign([500,()=>pergunta(qi)],{q:1}));}
   else if(a.a==="mostra")S.push([1400,()=>{act(p);seatEl(p).querySelector(".cards").innerHTML=a.cartas.map(card).join("");log(`${nome(p)} mostra ${a.cartas.join(" ")}`)}]);
   else S.push([1300,()=>{act(p);let to;if(a.a==="allin")to=inv[p]+st[p];else if(a.a==="call")to=Math.min(maxTo,inv[p]+st[p]);else to=a.to;
+   const pct=pos&&a.a!=="call"&&to>maxTo?` (${Math.round(100*(to-maxTo)/(potv+maxTo-inv[p]))}% do pote)`:"";/* aposta em bb e em % do pote */
    if(a.a!=="call")maxTo=Math.max(maxTo,to);put(p,to);
    const txt=a.a==="allin"||st[p]<=0?(a.a==="call"?"paga o all-in":"vai ALL-IN: "+f(inv[p])+" bb!"):a.a==="call"?"paga "+f(to)+" bb":a.a==="bet"?"aposta "+f(to)+" bb":"aumenta para "+f(to)+" bb";
-   log(`${nome(p)} ${txt}`)}]);
+   log(`${nome(p)} ${txt}${pct}`)}]);
  });
  S.push([1100,()=>{act();log(`Pote: ${f(potv)} bb`+(H.fim?` · ${esc(H.fim)}`:""))}]);
  S.push([300,()=>fimMao()]);return S;}
@@ -106,7 +110,7 @@ function relogio(Q,acabou){const el=$("rel"),tx=el.firstChild,br=el.lastChild,pa
  const tic=()=>{const s=(Date.now()-t0)/1000;if(s>=ler+DEC){para();acabou();return;}const d=s>=ler,r=d?ler+DEC-s:ler-s,n=Math.ceil(r);el.className="rel on"+(d?" dec":"")+(d&&n<=5?" fim":"");const h=SEG?`⏱️ <b>${n}</b> segundos`:d?`⏱️ Decida: <b>${n}</b>`:`📖 Leia com calma: <b>${n}</b>`;if(tx.innerHTML!==h)tx.innerHTML=h;br.style.transform=`scaleX(${r/(d?DEC:ler)})`;};
  const iv=setInterval(tic,200);const para=()=>{clearInterval(iv);el.className="rel";};tic();return para;}
 /* Quebra o texto em frases, uma por linha; a frase com "?" ganha destaque */
-const frases=(s,dest)=>prm.has("video")?esc(s):String(s||"").split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú"“])/).map(x=>`<span class="fr${dest&&/\?$/.test(x)?" p":""}">${esc(x)}</span>`).join("");
+const frases=(s,dest)=>prm.has("video")?esc(s):String(s||"").split(/\n/.test(s)?/\n/:/(?<=[.!?])\s+(?=[A-ZÀ-Ú"“])/).map(x=>`<span class="fr${/^•/.test(x)?" li":""}${dest&&/\?$/.test(x)?" p":""}">${esc(x)}</span>`).join("");
 function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return;const n=PQ().length;
  return new Promise(ok=>{const q=$("quiz"),r=$("res"),hq=$("q");r.classList.remove("on");
  hq.innerHTML=`${n>1?`<span class="qn">${esc(Q.rua||"")}${SEG?"":` · pergunta ${qi+1} de ${n}`}</span><br>`:""}${frases(Q.pergunta,1)}${prm.has("video")?" 🤔<br>":""}<span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>`;hq.classList.add("on");if(prm.has("video")&&!prm.has("fit"))setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),300);
