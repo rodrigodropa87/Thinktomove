@@ -1134,6 +1134,28 @@ function videoForm(coach){const canFile=!!S.assets;
     <button class="btn grad" type="submit" style="justify-self:start">Enviar para aprovação</button><p class="status"></p>
     <p class="tiny" style="margin:0">Vídeo maior que ${VLIM_MB} MB? Suba no YouTube como <b>não listado</b> ou no Google Drive com acesso por link, e cole o link acima.</p>
   </form>`;}
+/* Gravar resposta pelo celular: qualidade ajustada para 20 minutos caberem em 50 MB */
+const GRAV_MIN=20;
+const gravTxt=id=>{const b=S.gravado?.[id];return b?`✅ Gravação pronta: ${b.type.startsWith("audio")?"áudio":"vídeo"} de ${esc(b.tempo||"")} (${(b.size/1048576).toFixed(1).replace(".",",")} MB). Agora escolha o preço e envie.`:"";};
+async function gravar(tipo,id){
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){toast("Este navegador não grava. Grave com o celular e anexe o arquivo.");return;}
+  const vid=tipo==="video";let st;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:vid?{facingMode:"user",width:{ideal:640},height:{ideal:480},frameRate:{ideal:20,max:24}}:false});}
+  catch{toast(vid?"Libere a câmera e o microfone para gravar.":"Libere o microfone para gravar.");return;}
+  const mt=(vid?["video/mp4","video/webm;codecs=vp9,opus","video/webm"]:["audio/mp4","audio/webm;codecs=opus","audio/webm"]).find(t=>MediaRecorder.isTypeSupported(t))||"";
+  const d=document.createElement("dialog");d.setAttribute("aria-label","Gravar resposta");d.innerHTML=`<div class="in" style="display:grid;gap:12px"><b style="font-size:20px">${vid?"🎥 Gravar vídeo":"🎙️ Gravar áudio"}</b><div data-g="tela">${vid?`<video autoplay muted playsinline style="width:100%;max-height:50vh;border-radius:12px;background:#000"></video>`:""}</div><b data-g="t" style="font-size:34px;text-align:center">0:00</b><p class="small muted" data-g="m" style="margin:0;text-align:center">Toque em Começar. O limite é de ${GRAV_MIN} minutos.</p><div class="acts" style="justify-content:center"><button type="button" class="btn grad" data-g="ok">● Começar</button><button type="button" class="btn ghost" data-g="x">Cancelar</button></div></div>`;
+  document.body.append(d);d.showModal();const g=k=>d.querySelector(`[data-g="${k}"]`);const v=d.querySelector("video");if(v)v.srcObject=st;
+  let rec=null,partes=[],bytes=0,ini=0,seg=0,tm=0,arq=null,urlv="",fechou=false;const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+  const solta=()=>{clearInterval(tm);st.getTracks().forEach(t=>t.stop());};
+  const fecha=()=>{if(fechou)return;fechou=true;if(rec&&rec.state!=="inactive"){rec.onstop=null;rec.stop();}solta();if(urlv)URL.revokeObjectURL(urlv);d.close();d.remove();};
+  const para=()=>{if(rec&&rec.state!=="inactive")rec.stop();};
+  const comeca=()=>{partes=[];bytes=0;seg=0;rec=new MediaRecorder(st,{...(mt?{mimeType:mt}:{}),audioBitsPerSecond:vid?40000:64000,...(vid?{videoBitsPerSecond:250000}:{})});
+    rec.ondataavailable=e=>{if(!e.data.size)return;partes.push(e.data);bytes+=e.data.size;if(bytes>VLIM*.95)para();};
+    rec.onstop=()=>{solta();const tp=(rec.mimeType||mt||(vid?"video/webm":"audio/webm")).split(";")[0];arq=new File(partes,"resposta."+(tp.includes("mp4")?(vid?"mp4":"m4a"):"webm"),{type:tp});arq.tempo=fmt(seg);
+      urlv=URL.createObjectURL(arq);g("tela").innerHTML=vid?`<video controls playsinline src="${urlv}" style="width:100%;max-height:50vh;border-radius:12px;background:#000"></video>`:`<audio controls src="${urlv}" style="width:100%"></audio>`;g("m").textContent="Ouça antes de usar. Se não gostou, cancele e grave de novo.";g("ok").textContent="✅ Usar esta gravação";};
+    rec.start(1000);ini=Date.now();g("ok").textContent="■ Parar";g("m").textContent="Gravando… não saia desta tela.";tm=setInterval(()=>{seg=(Date.now()-ini)/1000;g("t").textContent=fmt(seg);if(seg>=GRAV_MIN*60)para();},250);};
+  g("ok").onclick=()=>{if(arq){(S.gravado||(S.gravado={}))[id]=arq;fecha();const x=document.querySelector(`[data-grav-st="${CSS.escape(id)}"]`);if(x)x.innerHTML=gravTxt(id);}else if(rec)para();else try{comeca();}catch{toast("Não deu para gravar aqui. Grave com o celular e anexe o arquivo.");fecha();}};
+  g("x").onclick=fecha;d.addEventListener("cancel",e=>{e.preventDefault();if(!rec||rec.state==="inactive")fecha();});}
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-grav]");if(b){e.preventDefault();gravar(b.dataset.grav,b.dataset.id);}});
 const VLIM_MB=50,VLIM=VLIM_MB*1048576,VLIM_TXT=`Arquivos até ${VLIM_MB} MB. Vídeos maiores: use o link abaixo.`;
 
 /* --- Fórum --- */
@@ -1181,17 +1203,18 @@ V.forum=()=>{
     return `<article class="panel qa fq-it" data-s="${esc((q.titulo+" "+(q.texto||"")+" "+q.categoria).toLowerCase())}"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
       <h3>${esc(q.titulo)}</h3>${blobUrl(q.videoArq)?`<video class="player" controls playsinline preload="metadata" src="${esc(blobUrl(q.videoArq))}"></video>`:""}${safeUrl(q.videoLink)?`<p class="small"><a href="${esc(safeUrl(q.videoLink))}" target="_blank" rel="noopener">🎬 Ver o vídeo da mão</a></p>`:""}${q.mao?replayerHTML("q-"+q.id,q.mao,q.titulo)+`<div class="acts">${btnLink(q.id)}</div>`:""}${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
       ${votoBtns("pergunta",q)}
-      ${ans.map(r=>{if(r.tipo==="comentario")return comentHTML(r);const link=safeUrl(r.url);const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta em vídeo de ${esc(r.autorNome||"jogador")}${proSelo(r.autor)}${nt!==null?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="price">${+r.preco?tmf(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
+      ${ans.map(r=>{if(r.tipo==="comentario")return comentHTML(r);const link=safeUrl(r.url);const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta de ${esc(r.autorNome||"jogador")}${proSelo(r.autor)}${nt!==null?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="price">${+r.preco?tmf(r.preco):"Grátis"}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
         ${votoBtns("resposta",r)}
         ${!+r.preco&&link?`<a class="btn sm" href="${esc(link)}" target="_blank" rel="noopener">Assistir resposta</a>`:!+r.preco?"":!S.uid?`<a class="btn sm ghost" href="#conta">Entre para comprar com TM Money</a>`:(S.editor||r.autor===S.uid||S.desbl?.has(r.id)||(S.conta?.vitalicio&&!ehPro(S.uid)))?`<button class="btn sm" type="button" data-act="tm-ver" data-id="${esc(r.id)}">Assistir resposta</button>`:`<button class="btn sm grad" type="button" data-act="tm-comprar" data-id="${esc(r.id)}" data-preco="${+r.preco}">Comprar por ${tmf(r.preco)}</button>`}</div>`;}).join("")}
       ${S.editor&&(S.owner||q.autor===S.uid)?`<div class="acts"><button class="btn sm danger" data-act="del-pergunta" data-id="${esc(q.id)}">Remover pergunta</button></div>`:""}
       <details class="cm-forum"><summary style="cursor:pointer;font-weight:800">💬 Comentar com observações</summary><div style="margin-top:12px">${comentForm(q)}</div></details>
       <div class="acts"><a class="btn sm ghost" href="#mao">🃏 Contar uma mão sobre isso</a></div>
-      <details><summary>Responder em vídeo</summary>
+      <details><summary>🎙️ Responder em áudio ou vídeo</summary>
         <form data-form="resposta" data-id="${esc(q.id)}" style="margin-top:12px">
-          <p class="small muted" style="margin:0">Responda em vídeo: cole o link <b>ou</b> anexe o arquivo do vídeo. Depois, coloque o valor que você quer para assistir à sua resposta.</p>
+          <p class="small muted" style="margin:0">Grave aqui mesmo pelo celular, até ${GRAV_MIN} minutos. Você pode dar quantas respostas quiser e escolhe o preço de cada uma.</p>
+          ${S.assets&&S.uid?`<div class="acts"><button type="button" class="btn grad" data-grav="audio" data-id="${esc(q.id)}">🎙️ Gravar áudio</button><button type="button" class="btn grad" data-grav="video" data-id="${esc(q.id)}">🎥 Gravar vídeo</button></div><p class="small" data-grav-st="${esc(q.id)}" style="margin:0">${gravTxt(q.id)}</p><p class="tiny" style="margin:0">Já tem pronto? Anexe o arquivo ou cole o link.</p>`:`<p class="small"><a href="#conta">Entre na sua conta</a> para gravar.</p>`}
           <div class="two"><div class="fld"><label for="r-u-${esc(q.id)}">Link do vídeo (YouTube, Drive...)</label><input id="r-u-${esc(q.id)}" name="url" type="url" placeholder="https://youtube.com/..."></div>
-          ${S.assets&&S.uid?`<div class="fld"><label for="r-f-${esc(q.id)}">Ou anexe o vídeo (até 50 MB)</label><input id="r-f-${esc(q.id)}" name="arquivo" type="file" accept="video/*"></div>`:""}</div>
+          ${S.assets&&S.uid?`<div class="fld"><label for="r-f-${esc(q.id)}">Anexar áudio ou vídeo (até 50 MB)</label><input id="r-f-${esc(q.id)}" name="arquivo" type="file" accept="video/*,audio/*"></div>`:""}</div>
           ${`<div class="fld" style="max-width:280px"><label for="r-p-${esc(q.id)}">Valor para assistir à resposta (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"><span class="tiny">Deixe 0 para uma resposta grátis. Moderadores vitalícios assistem de graça.</span></div>`}
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
           <button class="btn sm neo" type="submit" style="justify-self:start">💬 Enviar resposta</button><p class="status"></p>
@@ -2976,11 +2999,11 @@ document.addEventListener("submit",async e=>{
         await sendInbox(kind,d);live().reset();say({team:"Pedido recebido. A equipe vai falar com você.",plataforma:"Proposta recebida. Respondemos em breve.",academy:"Candidatura recebida. Nos vemos no Discord.","clube-aovivo":"Recebemos! A equipe confere e manda para o Shark Nest colocar na grade.","clube-app":"Recebemos! A equipe confere e coloca o seu clube na página.","torneio-mente":"Recebemos! A equipe confere e coloca o seu torneio na grade."}[kind]||"Mensagem enviada.");break;
       case "coach-pedido": await sendInbox(kind,{...d,coach:f.dataset.coach});live().reset();say("Pedido enviado. A equipe faz a ponte com o coach.");break;
       case "resposta": { if(!podeQuiz()){say(semPlanoForum);break;} const q=S.perguntas.find(x=>x.id===f.dataset.id);const mn=String(d.minuto||"").trim().slice(0,8);
-        { const fe=f.querySelector("input[type=file]");const file=fe?.files?.[0];
-          if(file){if(file.size>VLIM){say("O vídeo tem mais de 50 MB. Envie pelo YouTube (pode ser não listado) e cole o link.");break;}
-            say("Enviando o vídeo…");try{d.url=(await S.assets.upload(file)).url;}catch{say("Não foi possível enviar o vídeo. Tente de novo ou cole um link.");break;}}
-          if(!safeUrl(d.url)){say("Cole o link do vídeo (começando com https://) ou anexe o arquivo.");break;} }
-        await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});live().reset();say("Resposta enviada para aprovação."); break;}
+        { const fe=f.querySelector("input[type=file]");const file=fe?.files?.[0]||S.gravado?.[f.dataset.id];
+          if(file){if(file.size>VLIM){say("O arquivo tem mais de 50 MB. Envie pelo YouTube (pode ser não listado) e cole o link.");break;}
+            say("Enviando a resposta… não feche a página.");try{d.url=(await S.assets.upload(file)).url;}catch{say("Não foi possível enviar. Tente de novo ou cole um link.");break;}}
+          if(!safeUrl(d.url)){say("Grave a resposta, anexe o arquivo ou cole um link que comece com https://");break;} delete d.arquivo; }
+        await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});if(S.gravado)delete S.gravado[f.dataset.id];live().reset();{const x=document.querySelector(`[data-grav-st="${CSS.escape(f.dataset.id)}"]`);if(x)x.textContent="";}say("Resposta enviada para aprovação."); break;}
       case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
         if(!file&&!safeUrl(d.url)){say("Escolha um arquivo ou cole um link que comece com https://");break;}
         if(!String(d.titulo||"").trim())d.titulo=file?String(file.name).replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").slice(0,140):"Vídeo da comunidade";
