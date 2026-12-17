@@ -1212,9 +1212,8 @@ V.forum=()=>{
       <details><summary>🎙️ Responder em áudio ou vídeo</summary>
         <form data-form="resposta" data-id="${esc(q.id)}" style="margin-top:12px">
           <p class="small muted" style="margin:0">Grave aqui mesmo pelo celular, até ${GRAV_MIN} minutos. Você pode dar quantas respostas quiser e escolhe o preço de cada uma.</p>
-          ${S.assets&&S.uid?`<div class="acts"><button type="button" class="btn grad" data-grav="audio" data-id="${esc(q.id)}">🎙️ Gravar áudio</button><button type="button" class="btn grad" data-grav="video" data-id="${esc(q.id)}">🎥 Gravar vídeo</button></div><p class="small" data-grav-st="${esc(q.id)}" style="margin:0">${gravTxt(q.id)}</p><p class="tiny" style="margin:0">Já tem pronto? Anexe o arquivo ou cole o link.</p>`:`<p class="small"><a href="#conta">Entre na sua conta</a> para gravar.</p>`}
-          <div class="two"><div class="fld"><label for="r-u-${esc(q.id)}">Link do vídeo (YouTube, Drive...)</label><input id="r-u-${esc(q.id)}" name="url" type="url" placeholder="https://youtube.com/..."></div>
-          ${S.assets&&S.uid?`<div class="fld"><label for="r-f-${esc(q.id)}">Anexar áudio ou vídeo (até 50 MB)</label><input id="r-f-${esc(q.id)}" name="arquivo" type="file" accept="video/*,audio/*"></div>`:""}</div>
+          ${S.assets&&S.uid?`<div class="acts"><button type="button" class="btn grad" data-grav="audio" data-id="${esc(q.id)}">🎙️ Gravar áudio</button><button type="button" class="btn grad" data-grav="video" data-id="${esc(q.id)}">🎥 Gravar vídeo</button></div><p class="small" data-grav-st="${esc(q.id)}" style="margin:0">${gravTxt(q.id)}</p><p class="tiny" style="margin:0">Já tem pronto? Anexe o arquivo aqui embaixo.</p>`:`<p class="small"><a href="#conta">Entre na sua conta</a> para gravar.</p>`}
+          ${S.assets&&S.uid?`<div class="fld"><label for="r-f-${esc(q.id)}">Anexar áudio ou vídeo (até 50 MB)</label><input id="r-f-${esc(q.id)}" name="arquivo" type="file" accept="video/*,audio/*"></div>`:""}
           ${`<div class="fld" style="max-width:280px"><label for="r-p-${esc(q.id)}">Valor para assistir à resposta (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"><span class="tiny">Deixe 0 para uma resposta grátis. Moderadores vitalícios assistem de graça.</span></div>`}
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
           <button class="btn sm neo" type="submit" style="justify-self:start">💬 Enviar resposta</button><p class="status"></p>
@@ -3000,9 +2999,9 @@ document.addEventListener("submit",async e=>{
       case "coach-pedido": await sendInbox(kind,{...d,coach:f.dataset.coach});live().reset();say("Pedido enviado. A equipe faz a ponte com o coach.");break;
       case "resposta": { if(!podeQuiz()){say(semPlanoForum);break;} const q=S.perguntas.find(x=>x.id===f.dataset.id);const mn=String(d.minuto||"").trim().slice(0,8);
         { const fe=f.querySelector("input[type=file]");const file=fe?.files?.[0]||S.gravado?.[f.dataset.id];
-          if(file){if(file.size>VLIM){say("O arquivo tem mais de 50 MB. Envie pelo YouTube (pode ser não listado) e cole o link.");break;}
-            say("Enviando a resposta… não feche a página.");try{d.url=(await S.assets.upload(file)).url;}catch{say("Não foi possível enviar. Tente de novo ou cole um link.");break;}}
-          if(!safeUrl(d.url)){say("Grave a resposta, anexe o arquivo ou cole um link que comece com https://");break;} delete d.arquivo; }
+          if(file){if(file.size>VLIM){say("O arquivo tem mais de 50 MB. Grave pelo botão aqui do site: ele deixa o vídeo leve, e cabem 20 minutos.");break;}
+            say("Enviando a resposta… não feche a página.");try{d.url=(await S.assets.upload(file)).url;}catch{say("Não foi possível enviar. Confira a internet e tente de novo.");break;}}
+          if(!safeUrl(d.url)){say("Grave a sua resposta ou anexe o arquivo.");break;} delete d.arquivo; }
         await sendInbox("resposta",{...d,preco:+d.preco||0,perguntaId:f.dataset.id,pergunta:q?.titulo||"",nome:S.membro?.nick||S.membro?.nome||""});if(S.gravado)delete S.gravado[f.dataset.id];live().reset();{const x=document.querySelector(`[data-grav-st="${CSS.escape(f.dataset.id)}"]`);if(x)x.textContent="";}say("Resposta enviada para aprovação."); break;}
       case "enviar-video": { const file=$("#ev-file")?.files?.[0]||S.pendingFile;
         if(!file&&!safeUrl(d.url)){say("Escolha um arquivo ou cole um link que comece com https://");break;}
