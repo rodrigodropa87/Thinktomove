@@ -18,7 +18,8 @@ window.videoProva=function(el,V){
  function passo(n){if(!toca)return;pos=Math.min(TOT,pos+(n-ult)/1000);ult=n;if(pos>=TOT){toca=false;desenha();fimCb?.();return;}desenha();requestAnimationFrame(passo);}
  const play=()=>{if(toca){toca=false;desenha();return;}if(pos>=TOT)pos=0;toca=true;ult=performance.now();requestAnimationFrame(passo);};
  bt.onclick=c.onclick=play;rg.oninput=()=>{pos=+rg.value;if(!toca)desenha();};desenha();document.fonts?.ready.then(desenha);
- return{pode:!!(window.MediaRecorder&&c.captureStream),
+ return{/* minuto e pergunta que estão na tela */agora(){let i=-1;Q.forEach((q,j)=>{if(q.t<=pos)i=j;});if(toca){toca=false;desenha();}return`[${tx.textContent}${i>=0&&pos<TOT-FIM?` · pergunta ${i+1}`:""}]`;},
+  pode:!!(window.MediaRecorder&&c.captureStream),
   /* grava o próprio vídeo enquanto ele toca (leva o tempo do vídeo) */
   grava(aviso){return new Promise((ok,no)=>{const tipo=["video/mp4","video/webm;codecs=vp9","video/webm"].find(m=>MediaRecorder.isTypeSupported(m));if(!tipo)return no();const P=[],r=new MediaRecorder(c.captureStream(30),{mimeType:tipo,videoBitsPerSecond:25e5});r.ondataavailable=e=>e.data.size&&P.push(e.data);const iv=setInterval(()=>aviso(Math.ceil(TOT-pos)),500);r.onstop=()=>{clearInterval(iv);fimCb=null;ok(new File(P,"minha-prova-thinktomove."+(tipo.includes("mp4")?"mp4":"webm"),{type:tipo.split(";")[0]}));};r.onerror=()=>{clearInterval(iv);no();};toca=false;pos=0;fimCb=()=>setTimeout(()=>r.stop(),300);r.start(1000);play();});}};
 };

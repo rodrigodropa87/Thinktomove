@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conte sua mão · ThinktoMove</title><script src="/naipes.js" defer></script>
+<title>Conte sua mão · ThinktoMove</title><script src="/naipes.js" defer></script><script src="/contesta.js"></script>
 <meta property="og:title" content="Conte sua mão · ThinktoMove"><meta property="og:description" content="Veja a mão, responda o quiz e compare com o comentário da ThinktoMove."><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
@@ -123,6 +123,7 @@ function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return
   const bi=O.findIndex(o=>o[1]===best),acertou=O[i][1]===best;
   r.innerHTML=`<b>${acertou?"✅ Boa!":"Quase."} Você fez ${O[i][1]} de ${best} pontos.</b> ${esc(O[i][2]||"")}<br><br><b style="color:#c77dff">💬 ThinktoMove</b><br>A nossa resposta: <b>${esc(O[bi][0])}</b>. ${acertou?"":esc(O[bi][2]||"")} <div style="margin-top:12px">${frases(Q.comentario)}</div>
   ${Q.range?`<div style="margin-top:10px">${acertou?"🎁 <b>Prêmio por acertar:</b>":"📊 <b>Veja o range:</b>"}${grade(Q.range)}</div>`:""}
+  ${botaoContesta(H,Q,i)}
   ${qi<n-1||H.acoes.length?`<button class="btn" id="seg" style="margin-top:12px">▶ Continuar a mão</button>`:""}`;r.classList.add("on");
   const sg=$("seg");if(sg)sg.onclick=()=>{q.classList.remove("on");hq.classList.remove("on");r.classList.remove("on");ok()};else ok();});});}
 function fimMao(){if(PROVA)parent.postMessage({tm:"fim",id:H.id},"*");}
