@@ -30,6 +30,9 @@ body.video .acts,body.video .quiz,body.video .res{display:none!important}
 /* Leitura no celular: pergunta em texto normal, alinhada à esquerda, e botão em linha própria */
 @media(max-width:600px){body:not(.video) .table{margin-bottom:22px}body:not(.video) .q{font-size:17px;font-weight:600;line-height:1.5;text-align:left}body:not(.video) .op{padding:13px 14px;font-size:16px;line-height:1.35}body:not(.video) .res{font-size:16px;line-height:1.55}.prova .table,.prova .log,.prova .q,.prova .quiz{width:min(95vw,420px)}}
 #seg{display:block;width:100%}
+/* Texto das perguntas: uma frase por linha e a pergunta em destaque */
+.fr{display:block;margin:0 0 10px}.fr.p{font-size:1.12em;font-weight:800;color:#fff;margin:14px 0 8px}body:not(.video) .q{font-size:18px;font-weight:500;line-height:1.5;text-align:left}body:not(.video) .op{font-size:17px;line-height:1.4;padding:14px 15px}body:not(.video) .quiz{gap:11px}
+@media(max-width:600px){body:not(.video) .q{font-size:19px;font-weight:500}body:not(.video) .op{font-size:18px}body:not(.video) .res{font-size:17px;line-height:1.6}}
 .prova #re{display:none!important}
 .rel{width:min(95vw,420px);margin:6px 0 4px;display:none;font-weight:800;font-size:15px;text-align:center;color:#d8a6ff}.rel.on{display:block}.rel b{font-size:24px;font-variant-numeric:tabular-nums}.rel i{display:block;height:8px;border-radius:9px;background:#b026ff;margin-top:5px;transform-origin:left}.rel.dec{color:#e6ff00}.rel.dec i{background:#e6ff00}.rel.fim{color:#ff5c74}.rel.fim i{background:#ff3b55}</style></head><body>
 <a class="top" href="/">Thinkto<span>Move</span></a>
@@ -102,9 +105,11 @@ const DECIDE=15;
 function relogio(Q,acabou){const el=$("rel"),tx=el.firstChild,br=el.lastChild,pal=[Q.pergunta,...Q.opcoes.map(o=>o[0])].join(" ").split(/\s+/).length,ler=Math.min(45,Math.max(5,Math.ceil(pal/3.5))),t0=Date.now();
  const tic=()=>{const s=(Date.now()-t0)/1000;if(s>=ler+DECIDE){para();acabou();return;}const d=s>=ler,r=d?ler+DECIDE-s:ler-s,n=Math.ceil(r);el.className="rel on"+(d?" dec":"")+(d&&n<=5?" fim":"");const h=d?`⏱️ Decida: <b>${n}</b>`:`📖 Leia com calma: <b>${n}</b>`;if(tx.innerHTML!==h)tx.innerHTML=h;br.style.transform=`scaleX(${r/(d?DECIDE:ler)})`;};
  const iv=setInterval(tic,200);const para=()=>{clearInterval(iv);el.className="rel";};tic();return para;}
+/* Quebra o texto em frases, uma por linha; a frase com "?" ganha destaque */
+const frases=(s,dest)=>prm.has("video")?esc(s):String(s||"").split(/(?<=[.!?])\s+(?=[A-ZÀ-Ú"“])/).map(x=>`<span class="fr${dest&&/\?$/.test(x)?" p":""}">${esc(x)}</span>`).join("");
 function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return;const n=PQ().length;
  return new Promise(ok=>{const q=$("quiz"),r=$("res"),hq=$("q");r.classList.remove("on");
- hq.innerHTML=`${n>1?`<span class="qn">${esc(Q.rua||"")} · pergunta ${qi+1} de ${n}</span><br>`:""}${esc(Q.pergunta)} 🤔<br><span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>`;hq.classList.add("on");if(prm.has("video")&&!prm.has("fit"))setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),300);
+ hq.innerHTML=`${n>1?`<span class="qn">${esc(Q.rua||"")} · pergunta ${qi+1} de ${n}</span><br>`:""}${frases(Q.pergunta,1)}${prm.has("video")?" 🤔<br>":""}<span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>`;hq.classList.add("on");if(prm.has("video")&&!prm.has("fit"))setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),300);
  const O=Q.opcoes,best=Math.max(...O.map(o=>o[1]));const ord=O.map((o,i)=>i).sort(()=>Math.random()-.5);
  q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEFGH"[k]}</b>${esc(O[i][0])}<span class="pt"></span></button>`).join("");q.classList.add("on");
  const para=PROVA?relogio(Q,()=>{RES[qi]=-1;conta();q.querySelectorAll(".op").forEach(x=>x.disabled=true);log("⏱️ O tempo acabou. Esta pergunta ficou sem resposta.");parent.postMessage({tm:"resp",id:H.id,q:qi,i:-1,pior:O.reduce((m,o,k)=>o[1]<O[m][1]?k:m,0)},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},1800);}):()=>{};
@@ -112,7 +117,7 @@ function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return
   if(PROVA){parent.postMessage({tm:"resp",id:H.id,q:qi,i},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},700);return;}
   q.querySelectorAll(".op").forEach(x=>{const o=O[+x.dataset.i];x.querySelector(".pt").textContent=o[1]+" pts";if(o[1]===best)x.classList.add("best")});
   const bi=O.findIndex(o=>o[1]===best),acertou=O[i][1]===best;
-  r.innerHTML=`<b>${acertou?"✅ Boa!":"Quase."} Você fez ${O[i][1]} de ${best} pontos.</b> ${esc(O[i][2]||"")}<br><br><b style="color:#c77dff">💬 ThinktoMove</b><br>A nossa resposta: <b>${esc(O[bi][0])}</b>. ${acertou?"":esc(O[bi][2]||"")} ${esc(Q.comentario||"")}
+  r.innerHTML=`<b>${acertou?"✅ Boa!":"Quase."} Você fez ${O[i][1]} de ${best} pontos.</b> ${esc(O[i][2]||"")}<br><br><b style="color:#c77dff">💬 ThinktoMove</b><br>A nossa resposta: <b>${esc(O[bi][0])}</b>. ${acertou?"":esc(O[bi][2]||"")} <div style="margin-top:12px">${frases(Q.comentario)}</div>
   ${Q.range?`<div style="margin-top:10px">${acertou?"🎁 <b>Prêmio por acertar:</b>":"📊 <b>Veja o range:</b>"}${grade(Q.range)}</div>`:""}
   ${qi<n-1||H.acoes.length?`<button class="btn" id="seg" style="margin-top:12px">▶ Continuar a mão</button>`:""}`;r.classList.add("on");
   const sg=$("seg");if(sg)sg.onclick=()=>{q.classList.remove("on");hq.classList.remove("on");r.classList.remove("on");ok()};else ok();});});}

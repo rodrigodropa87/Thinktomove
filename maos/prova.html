@@ -20,8 +20,9 @@ const NVS={A:["Avançado","🟣",500],F:["Fácil","🟢",100],M:["Médio","🟡"
 async function ranking(){const{data}=await sb.from("tm_provas").select("nome,pontos,maximo").eq("prova",PID).order("pontos",{ascending:false}).order("created_at").limit(50);
  $("rk").innerHTML=data&&data.length?`<table>${data.map((r,i)=>`<tr><td>${i<3?["🥇","🥈","🥉"][i]:i+1+"º"} ${esc(r.nome)}</td><td>${r.pontos}/${r.maximo}</td></tr>`).join("")}</table>`:"<p>Ninguém fez esta prova ainda. Seja o primeiro!</p>";}
 const DSF_IDS={"201": ["f007-kqo-co-14", "r001-ajo-lj-53", "t003-qq-utg-16", "p005-t8s-btn-14", "f005-66-hj-48"], "202": ["r011-a9o-mp-19", "t011-k7o-bb-24", "f012-kjs-co-57", "f014-ako-utg-40", "p013-kjs-btn-bounty-28"], "301": ["r002-k8o-bb-47", "f006-a9o-btn-18", "aq-utg", "r012-66-sb-50", "t005-ako-co-53"], "302": ["r015-kts-hj-valor-100", "cl-4868-287", "p011-a5s-squeeze-sb-100", "r017-jts-co-blefe-100", "cl-4868-253"]},DSF=DSF_IDS[PID]&&Date.now()<Date.UTC(2026,11,17,3)?DSF_IDS[PID]:null;if(DSF)$("dsf").hidden=false;
-let atual=0,AK="";/* AK: no desafio, guarda a primeira resposta de cada pergunta */
+let PROX="",atual=0,AK="";/* AK: no desafio, guarda a primeira resposta de cada pergunta */
 async function init(){const L=await (await fetch("lista.json?v="+Date.now())).json();const L2=L.filter(m=>!(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil"||m.oculta)),LN=NV?L2.filter(m=>m.nivel===NV[0]):L2,TAM=5,ABERTO=Date.now()<Date.UTC(2026,11,17,3),RES=new Set(Object.values(DSF_IDS).flat()),LIV=ABERTO?LN.filter(m=>!RES.has(m.id)):LN,PP=ABERTO&&(NK==="M"||NK==="D")?P-2:P,ids=SEM?SEM.escolhe(L2,new Set(Object.values(DSF_IDS).flat())):DSF?DSF.map(id=>({id})):LIV.slice((PP-1)*TAM,PP*TAM);
+ PROX=NV&&LIV.length>=(PP+1)*TAM?`<a class="btn" href="?n=${NK}&p=${P+1}">Próxima prova →</a>`:`<a class="btn" href="?n=${NK==="M"?"D":NK==="D"?"A":"M"}">Fazer uma prova ${NK==="M"?"difícil":NK==="D"?"avançada":"média"} →</a>`;
  $("h").textContent=`🏆 ${PNOME}`;document.title=PNOME+" · ThinktoMove";
  if(DSF){const{data:{session}}=await sb.auth.getSession();
   if(!session){$("d").textContent="";$("box").innerHTML='<div class="card" style="border-color:#e6ff00"><b>Entre na sua conta para começar.</b><p>Esta prova vale prêmio, então os pontos precisam ficar no seu nome. É grátis.</p><a class="btn" style="background:#e6ff00;color:#120a00" id="ent" href="/#conta">Entrar ou criar conta</a><p>Depois de entrar, você volta sozinho para esta prova.</p></div>';$("ent").onclick=()=>{try{localStorage.setItem("tm_volta",JSON.stringify([location.pathname+location.search,Date.now()]));}catch{}};ranking();return;}
@@ -66,6 +67,7 @@ async function fim(){if(DSF)return fimDSF();
  const{data:{session}}=await sb.auth.getSession();
  $("box").innerHTML=`<div class="card"><h2 style="margin:0">Você fez ${pts} de ${max} pontos</h2>${session?`<p>Escolha o nome que vai aparecer no ranking:</p>
 <input id="nm" maxlength="40" placeholder="O seu @ do Instagram"><button class="btn" id="env">Enviar para o ranking</button><p id="st"></p>`:`<p>Para entrar no ranking, <a href="/#conta">entre na sua conta</a> e faça a prova de novo.</p>`}</div>
+ <div class="card"><b>Quer continuar?</b><p>Tem mais mãos esperando por você.</p>${PROX} <a href="/maos/" style="display:inline-block;margin:12px 0 0 8px">Ver todas as mãos</a></div>
  <h2 style="margin-top:24px">📝 Resumo da prova${erros.length?` · ${erros.length} para rever`:""}</h2>
  ${erros.length?erros.map(([h,k,Q,qi,a])=>{const best=Math.max(...Q.opcoes.map(o=>o[1]));return `<div class="card"><b>Mão ${k+1}${PQ(h).length>1?` · ${esc(Q.rua||"")} (pergunta ${qi+1})`:""}: ${esc(h.titulo)}</b> · <a href="mao.html?m=${encodeURIComponent(h.id)}" target="_blank">ver a mão de novo</a>
  <p style="margin:6px 0">${esc(Q.pergunta)}</p>
