@@ -37,7 +37,7 @@ const carrega = async (maos: any[]) => {
   return maos.map((m) => { const d = M.get(m.id); if (!d) throw new Error("falta " + m.id); return d; });
 };
 // deno-lint-ignore no-explicit-any
-const limpa = (h: any) => { const s = (q: any) => ({ ...q, opcoes: q.opcoes.map((o: any) => [o[0], 0, ""]) }); return h.perguntas ? { ...h, perguntas: h.perguntas.map(s) } : s(h); };
+const limpa = (h: any) => { const s = ({ detalhe: _, ...q }: any) => ({ ...q, opcoes: q.opcoes.map((o: any) => [o[0], 0, ""]) }); return h.perguntas ? { ...h, perguntas: h.perguntas.map(s) } : s(h); };
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors(req) });
