@@ -36,6 +36,16 @@ export function projeto(h, b) {
 /* Mãos com que o big blind (ou o botão) paga um raise antes do flop */
 const BASE = "22 33 44 55 66 77 88 99 A2s A3s A4s A5s A6s A7s A8s A9s ATs K9s KTs KJs Q9s QTs QJs J9s JTs T8s T9s 98s 97s 87s 76s 65s 54s AJo ATo KQo KJo QJo JTo".split(" ");
 const LARGA = [...BASE, ..."K5s K6s K7s K8s Q8s J8s T7s 86s 75s 64s A9o A8o A7o KTo QTo K9o T9o 98o".split(" ")];
+/* Mãos de cada situação: quem abre cedo tem mãos mais fortes; quem só paga não tem AA nem KK, porque aumentaria de novo */
+const L_ = (s) => s.split(" ");
+const PAGA = L_("22 33 44 55 66 77 88 99 TT JJ AQs AJs ATs KQs KJs QJs QTs JTs T9s 98s 87s 76s 65s AQo KQo");
+const CEDO = L_("22 33 44 55 66 77 88 99 TT JJ QQ KK AA AKs AQs AJs ATs A5s A4s KQs KJs KTs QJs QTs JTs T9s 98s 87s AKo AQo AJo KQo");
+const MEIO = [...CEDO, ...L_("A9s A8s A7s A6s A3s A2s K9s Q9s J9s 76s 65s 54s ATo KJo QJo")];
+const TARDE = [...MEIO, ...L_("K8s K7s K6s K5s Q8s J8s T8s 97s 86s 75s A9o A8o A7o KTo QTo JTo T9o")];
+const PAGA3 = L_("77 88 99 TT JJ QQ AKs AQs AJs ATs KQs KJs QJs JTs T9s 98s AKo AQo KQo");
+const TRES = L_("TT JJ QQ KK AA AKs AQs AJs A5s A4s KQs KJs QJs JTs 76s AKo AQo");
+const faixa = (pos, papel, rival) => papel === "abriu" ? (["UTG", "UTG+1", "MP"].includes(pos) ? CEDO : ["LJ", "HJ"].includes(pos) ? MEIO : TARDE) : pos === "BB" ? (["CO", "BTN", "SB"].includes(rival) ? LARGA : BASE) : PAGA;
+const POSF = ["SB", "BB", "UTG", "UTG+1", "MP", "LJ", "HJ", "CO", "BTN"]; // ordem de quem fala depois do flop
 const abre = (nome) => { const a = RK.indexOf(nome[0]), b = RK.indexOf(nome[1]), L = []; for (let s = 0; s < 4; s++) for (let t = 0; t < 4; t++) if (a === b ? s < t : nome[2] === "s" ? s === t : s !== t) L.push([a * 4 + s, b * 4 + t, nome]); return L; };
 const monta = (L, mortas) => L.flatMap(abre).filter((c) => !mortas.includes(c[0]) && !mortas.includes(c[1]));
 /* Grupos: nada, proj (projeto), fraco (par abaixo da maior carta da mesa), alto (par com a maior carta, ou acima), forte (dois pares ou melhor) */
@@ -84,13 +94,13 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
     // Blefe no river e semi-blefe no flop e no turn: p = chance de melhorar na próxima carta
     blefe: (m, t0, alvo, outs = 0, n = 46) => { const G = conta(m.vil, m.h, m.b), T = soma(G, ORD), p = outs / n, txt = linhas(G, 0, rotulos(m)); return tenta(outs ? "semi" : "blefe", alvo, m.pot, () => {
       const P = m.pot, bs = duas(m), pf = PERFIL[um(Object.keys(PERFIL))]; if (!bs) return;
-      return { bet: 0, t: `${t0}\nPote de ${f(P)} bb. Ele deu check.${outs ? `\nA próxima carta te ajuda ${outs} em ${n} vezes (${pc(p)}).` : "\nVocê só ganha se ele largar."}\nEle chega aqui com ${T} combinações de mãos:\n${txt}\n${semPar(m)}\n${pf.t}\nO que você faz?`,
+      return { bet: 0, t: `${m.hist}\n${t0}\nPote de ${f(P)} bb. ${m.vez}${outs ? `\nA próxima carta te ajuda ${outs} em ${n} vezes (${pc(p)}).` : "\nVocê só ganha se ele largar."}\nEle chega aqui com ${T} combinações de mãos:\n${txt}\n${semPar(m)}\n${pf.t}\nO que você faz?`,
         ops: [["Dar check", p * P, outs ? `Você vê a próxima carta de graça. Resultado médio: ${sg(p * P)} bb.` : "Sem par, você não ganha no fim da mão. Resultado médio: 0."],
           ...bs.map((b, i) => { const F = soma(G, i ? pf.G : pf.S) / T, ev = F * P + (1 - F) * (p * (P + b) - (1 - p) * b); return [opA(b, P, i), ev, `Ele larga ${soma(G, i ? pf.G : pf.S)} de ${T} mãos (${pc(F)}).${outs ? ` Quando paga, você ainda melhora ${pc(p)}.` : ` Para dar lucro, essa aposta precisa de ${pc(b / (P + b))}.`} Resultado médio: ${sg(ev)} bb.`, b]; })] };
     }); },
     valor: (m, t0, alvo) => { const G = conta(m.vil, m.h, m.b), T = soma(G, ORD), txt = linhas(G, 1, rotulos(m)); return tenta("valor", alvo, m.pot, () => {
       const P = m.pot, bs = duas(m), pf = PERFIL[um(Object.keys(PERFIL))]; if (!bs) return;
-      return { bet: 0, t: `${t0}\nPote de ${f(P)} bb. Ele deu check.\nEle chega aqui com ${T} combinações de mãos:\n${txt}\n${semPar(m)}\n${pf.t}${m.r === "River" ? "" : "\nConte só o dinheiro desta aposta."}\nO que você faz?`,
+      return { bet: 0, t: `${m.hist}\n${t0}\nPote de ${f(P)} bb. ${m.vez}\nEle chega aqui com ${T} combinações de mãos:\n${txt}\n${semPar(m)}\n${pf.t}${m.r === "River" ? "" : "\nConte só o dinheiro desta aposta."}\nO que você faz?`,
         ops: [["Dar check", 0, "Nenhuma ficha a mais entra no pote agora."], ...bs.map((b, i) => { const pg = ORD.filter((g) => !(i ? pf.G : pf.S).includes(g)), g = soma(G, pg, "g"), p = soma(G, pg, "p"), ev = b * (g - p) / T;
           return [opA(b, P, i), ev, `Pagam ${g} mãos piores e ${p} melhores que a sua. Resultado médio: ${sg(ev)} bb.`, b]; })] };
     }); },
@@ -98,20 +108,20 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
       const P = m.pot, b = meio(P * um([.33, .5, .75, 1, 1.5])), al = Math.min(m.rest, meio(b * 3)), parte = um([1, .5, 1 / 3]), w = Math.round(G.nada.n * parte), A = { alto: G.alto, forte: G.forte }, so = um([["forte"], ["alto", "forte"]]);
       const g = so.reduce((s, k) => s + A[k].g, 0), p = so.reduce((s, k) => s + A[k].p, 0), T = w + g + p; if (b < 1 || b >= m.rest * .8 || !w || p < 2) return;
       const C = { alto: "pares altos", forte: "dois pares ou melhor" }, evc = (w + g) / T * (P + b) - p / T * b, evr = (w + g) / T * (P + b) - p / T * al;
-      return { bet: b, t: `${t0}\nPote de ${f(P)} bb. Ele aposta ${f(b)} bb (${pp(b, P)}% do pote).\nEle só aposta assim com estas mãos:\n${so.filter((k) => A[k].n).map((k) => `• ${A[k].g + A[k].p} ${C[k]}: ${ex(A[k])} → ${A[k].g ? `você ganha de ${A[k].g} e perde de ${A[k].p}` : "você perde"}`).join("\n")}\n• ${w} blefes: ${parte === 1 ? "todos os" : parte === .5 ? "metade dos" : "um terço dos"} ${m.pagou ? "projetos que não vieram" : "sem par"} (${ex(G.nada)}) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?`,
+      return { bet: b, t: `${m.hist}\n${t0}\nPote de ${f(P)} bb. Ele aposta ${f(b)} bb (${pp(b, P)}% do pote).\nEle só aposta assim com estas mãos:\n${so.filter((k) => A[k].n).map((k) => `• ${A[k].g + A[k].p} ${C[k]}: ${ex(A[k])} → ${A[k].g ? `você ganha de ${A[k].g} e perde de ${A[k].p}` : "você perde"}`).join("\n")}\n• ${w} blefes: ${parte === 1 ? "todos os" : parte === .5 ? "metade dos" : "um terço dos"} ${m.pagou ? "projetos que não vieram" : "sem par"} (${ex(G.nada)}) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?`,
         ops: [["Foldar", 0, "Você não perde mais nada. Resultado médio: 0."], [`Pagar ${f(b)} bb (${pp(b, P)}% do pote)`, evc, `Você ganha de ${w + g} em ${T} mãos (${pc((w + g) / T)}). Para pagar, precisa de ${pc(b / (P + 2 * b))}. Resultado médio: ${sg(evc)} bb.`],
           [`Aumentar para ${f(al)} bb (${pp(al - b, P + 2 * b)}% do pote)`, evr, `As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: ${sg(evr)} bb.`]] };
     }); },
     projeto: (m, t0, alvo, outs) => { const G = conta(m.vil, m.h, m.b); return tenta("projeto", alvo, m.pot, () => {
       const P = m.pot, b = meio(P * um([.33, .5, .75, 1])), p = outs / 46, al = m.rest, gs = ["fraco", "alto", "forte"], T = soma(G, gs), L = um([[], ["fraco"], ["fraco", "alto"]]), z = meio(P * um([.5, 1, 1.5])); if (b < 1 || z > al - b || !T) return;
       const F = soma(G, L) / T, q = (G.alto.n + G.forte.n) / T, evc = p * (P + b + q * z) - (1 - p) * b, evr = F * (P + b) + (1 - F) * (p * (P + al) - (1 - p) * al);
-      return { bet: b, t: `${t0}\nPote de ${f(P)} bb. Ele aposta ${f(b)} bb (${pp(b, P)}% do pote).\nA última carta te ajuda ${outs} em 46 vezes (${pc(p)}).\nEle aposta com ${T} combinações de mãos:\n${gs.filter((g) => G[g].n).map((g) => `• ${G[g].n} ${ROT[g]} (${pc(G[g].n / T)}): ${ex(G[g])}`).join("\n")}\nSe a sua carta vier, ele paga mais ${f(z)} bb com par alto ou melhor.\nSe você for all-in, ${L.length === 2 ? "ele só paga com dois pares ou melhor" : L.length ? "ele larga os pares fracos" : "ele paga com tudo"}.\nO que você faz?`,
+      return { bet: b, t: `${m.hist}\n${t0}\nPote de ${f(P)} bb. Ele aposta ${f(b)} bb (${pp(b, P)}% do pote).\nA última carta te ajuda ${outs} em 46 vezes (${pc(p)}).\nEle aposta com ${T} combinações de mãos:\n${gs.filter((g) => G[g].n).map((g) => `• ${G[g].n} ${ROT[g]} (${pc(G[g].n / T)}): ${ex(G[g])}`).join("\n")}\nSe a sua carta vier, ele paga mais ${f(z)} bb com par alto ou melhor.\nSe você for all-in, ${L.length === 2 ? "ele só paga com dois pares ou melhor" : L.length ? "ele larga os pares fracos" : "ele paga com tudo"}.\nO que você faz?`,
         ops: [["Foldar", 0, "Você não perde mais nada. Resultado médio: 0."], [`Pagar ${f(b)} bb (${pp(b, P)}% do pote)`, evc, `Você melhora ${pc(p)} das vezes, e aí ganha mais ${f(z)} bb em ${pc(q)} delas. Resultado médio: ${sg(evc)} bb.`],
           [`All-in de ${f(al)} bb (${pp(al - b, P + 2 * b)}% do pote)`, evr, `Ele larga ${pc(F)} das vezes. Quando paga, você só ganha ${pc(p)}. Resultado médio: ${sg(evr)} bb.`]] };
     }); },
-    multi: (m, alvo) => { const A = conta(monta(um([BASE, LARGA]), [...m.h, ...m.b]), m.h, m.b), B = conta(monta(um([BASE, LARGA]), [...m.h, ...m.b]), m.h, m.b), s = (G, g) => Math.round(100 * soma(G, g) / soma(G, ORD)) / 100; return tenta("multi", alvo, m.pot, () => {
+    multi: (m, alvo) => { const A = conta(monta(faixa(m.dois[0], "pagou", m.hero), [...m.h, ...m.b]), m.h, m.b), B = conta(monta(faixa(m.dois[1], "pagou", m.hero), [...m.h, ...m.b]), m.h, m.b), s = (G, g) => Math.round(100 * soma(G, g) / soma(G, ORD)) / 100; return tenta("multi", alvo, m.pot, () => {
       const P = m.pot, bs = duas(m), x = [s(A, ["nada"]), s(A, ["fraco"])], y = [s(B, ["nada"]), s(B, ["fraco"])], gr = rf() < .6; if (!bs) return;
-      return { bet: 0, t: `Você não acertou a mesa.\nPote de ${f(P)} bb, com três jogadores. O big blind deu check, e o botão fala depois de você.\nO que cada um costuma ter nesta mesa:\n• Big blind: ${pc(x[0])} sem nada, ${pc(x[1])} com par fraco\n• Botão: ${pc(y[0])} sem nada, ${pc(y[1])} com par fraco\nSem nada, eles largam qualquer aposta.\n${gr ? "Com par fraco, pagam a pequena e largam a grande." : "Com qualquer par, pagam as duas apostas."}\nSe alguém pagar, você perde a aposta.\nO que você faz?`,
+      return { bet: 0, t: `Você abriu no ${m.hero}. O ${m.dois[0]} e o ${m.dois[1]} pagaram.\nVocê não acertou a mesa.\nPote de ${f(P)} bb, com três jogadores. ${m.vez}\nO que cada um costuma ter nesta mesa:\n• ${m.dois[0]}: ${pc(x[0])} sem nada, ${pc(x[1])} com par fraco\n• ${m.dois[1]}: ${pc(y[0])} sem nada, ${pc(y[1])} com par fraco\nSem nada, eles largam qualquer aposta.\n${gr ? "Com par fraco, pagam a pequena e largam a grande." : "Com qualquer par, pagam as duas apostas."}\nSe alguém pagar, você perde a aposta.\nO que você faz?`,
         ops: [["Dar check", 0, "Você não arrisca nada."], ...bs.map((b, i) => { const u = i && gr ? 1 : 0, a = x[0] + u * x[1], c = y[0] + u * y[1], F = a * c, ev = F * P - (1 - F) * b; return [opA(b, P, i), ev, `Os dois precisam largar: ${pc(a)} de ${pc(c)} dá ${pc(F)}. Para dar lucro, essa aposta precisa de ${pc(b / (P + b))}.`, b]; })] };
     }); },
   };
@@ -132,17 +142,33 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
     throw new Error("sem cartas");
   }
   const nome = (h, b) => { const v = forca([...h, ...b]), k = cat(v), R = v - k * 2 ** 20; return k === 1 ? `par de ${NM[Math.floor(R / 4096)]}` : k === 2 ? `dois pares: ${NM[Math.floor(R / 256)]} e ${NM[Math.floor(R / 16) % 16]}` : k === 3 ? `trinca de ${NM[Math.floor(R / 256)]}` : "uma mão forte"; };
+  /* Escolhe quem enfrenta quem. Nenhuma dupla se repete na prova, e os blinds aparecem em no máximo 5 mãos (o big blind, em 3) */
+  const duplas = new Set(); let bbs = 0, sbs = 0;
   function mesa(C, tres, fundo) {
-    const n = um([6, 9]), L = n === 6 ? P6 : P9, cash = rf() < .5, S = fundo ? um([100, 150]) : um(cash ? [100, 120, 150] : [45, 60, 80]), ante = cash ? 0 : .1, op = cash ? 2.5 : 2.2;
-    const hero = um(L.slice(0, tres ? -3 : -2)), vs = tres ? ["BTN", "BB"] : ["BB"];
-    const ac = L.map((p) => p === hero ? { p, a: "raise", to: op } : vs.includes(p) ? { p, a: "call" } : { p, a: "fold" });
-    const m = { n, S, cash, ante, hero, ac, h: C.h, todas: C.b, b: [], pot: r2(n * ante + .5 + op * (1 + vs.length)), rest: r2(S - ante - op), vil: monta(um([BASE, LARGA]), [...C.h, ...C.b]), pagou: false };
+    const n = um([6, 9, 9]), L = n === 6 ? P6 : P9, cash = rf() < .5, S = fundo ? um([100, 150]) : um(cash ? [100, 120, 150] : [45, 60, 80]), ante = cash ? 0 : .1, op = cash ? 2.5 : 2.2;
+    let i, j, k = -1; for (let z = 0; ; z++) {
+      i = ri(0, L.length - (tres ? 3 : 2)); j = ri(i + 1, L.length - 1); if (tres) { k = ri(i + 1, L.length - 1); if (k === j) continue; if (k < j) [j, k] = [k, j]; }
+      const D = [L[i], L[j], L[k]], bb = D.includes("BB"), sb = D.includes("SB"); if (z < 400 && (duplas.has(L[i] + L[j]) || (bb && bbs >= 3) || (sb && sbs >= 3) || ((bb || sb) && (bbs + sbs >= 5 || rf() < .6)))) continue; break;
+    }
+    const A = L[i], B = L[j], heroAbre = tres || rf() < .5, tri = !tres && !fundo && S >= 80 && rf() < .25, hero = heroAbre ? A : B, V = heroAbre ? B : A;
+    const para = tri ? meio(op * (POSF.indexOf(B) > POSF.indexOf(A) ? 3 : 4)) : op, dentro = tres ? [A, B, L[k]] : [A, B];
+    const ac = L.map((p) => p === A ? { p, a: "raise", to: op } : p === B && tri ? { p, a: "raise", to: para } : dentro.includes(p) ? { p, a: "call" } : { p, a: "fold" }); if (tri) ac.push({ p: A, a: "call" });
+    const antes = POSF.indexOf(V) < POSF.indexOf(hero);
+    const m = { n, S, cash, ante, hero, V, ac, h: C.h, todas: C.b, b: [], pot: r2(n * ante + para * dentro.length + (dentro.includes("SB") ? 0 : .5) + (dentro.includes("BB") ? 0 : 1)), rest: r2(S - ante - para), pagou: false };
+    m.dois = tres ? [B, L[k]].sort((x, y) => POSF.indexOf(x) - POSF.indexOf(y)) : null;
+    m.marca = () => { duplas.add(A + B); if (dentro.includes("BB")) bbs++; if (dentro.includes("SB")) sbs++; };
+    m.vil = monta(tri ? (heroAbre ? TRES : PAGA3) : faixa(V, heroAbre ? "pagou" : "abriu", hero), [...C.h, ...C.b]);
+    m.hist = tri ? (heroAbre ? `Você abriu no ${A}. O ${B} aumentou de novo (3-bet), e você pagou.` : `O ${A} abriu. Você aumentou de novo (3-bet) no ${B}, e ele pagou.`) : heroAbre ? `Você abriu no ${A}, e o ${B} pagou.` : `O ${A} abriu, e você pagou no ${B}.`;
+    if (tres) { const x = m.dois.filter((p) => POSF.indexOf(p) < POSF.indexOf(hero)), y = m.dois.filter((p) => !x.includes(p)); m.vez = `${x.length ? `${x.length > 1 ? `O ${x[0]} e o ${x[1]} deram` : `O ${x[0]} deu`} check. ` : "Você fala primeiro. "}${y.length && x.length ? `O ${y[0]} fala depois de você.` : ""}`.trim(); m.primeiros = x; }
+    else { m.vez = antes ? "Ele deu check." : "Você fala primeiro."; m.primeiros = antes ? [V] : []; }
     m.rua = (i) => { m.r = ["Flop", "Turn", "River"][i]; m.b = C.b.slice(0, 3 + i); ac.push({ rua: m.r, cartas: (i ? [C.b[2 + i]] : m.b).map(fc) }); };
     m.x = (p) => ac.push({ p, a: "check" });
+    m.chega = () => m.primeiros.forEach(m.x); // quem fala antes do hero dá check
+    m.passa = () => { m.x(hero); if (!antes) m.x(V); }; // ninguém aposta nesta rua
     /* Ele pagou: quem não tinha nada já largou */
-    m.aposta = (b) => { ac.push({ p: hero, a: "bet", to: b }, { p: "BB", a: "call" }); m.pot = r2(m.pot + 2 * b); m.rest = r2(m.rest - b); m.vil = m.vil.filter((c) => grupo(c, m.b) !== "nada"); m.pagou = true; };
-    m.q = (r, i) => { if (r.bet) ac.push({ p: "BB", a: "bet", to: r.bet }); ac.push({ p: hero, a: "pensa", ...(i === undefined ? {} : { q: i }) }); };
-    m.ate = (n, ap) => { for (let i = 0; i < n; i++) { m.rua(i); if (i === n - 1) return; m.x("BB"); if (i < ap) m.aposta(meio(m.pot * um([.33, .5, .6]))); else m.x(hero); } };
+    m.aposta = (b) => { ac.push({ p: hero, a: "bet", to: b }, { p: V, a: "call" }); m.pot = r2(m.pot + 2 * b); m.rest = r2(m.rest - b); m.vil = m.vil.filter((c) => grupo(c, m.b) !== "nada"); m.pagou = true; };
+    m.q = (r, i) => { if (r.bet) { if (!antes) m.x(hero); ac.push({ p: V, a: "bet", to: r.bet }); } ac.push({ p: hero, a: "pensa", ...(i === undefined ? {} : { q: i }) }); };
+    m.ate = (n, ap) => { for (let i = 0; i < n; i++) { m.rua(i); if (i === n - 1) return; m.chega(); if (i < ap) m.aposta(meio(m.pot * um([.33, .5, .6]))); else m.passa(); } };
     return m;
   }
   const fecha = (m, qs, nivel, rua) => {
@@ -154,23 +180,23 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
   const pj = (o) => o === 9 ? "flush" : "sequência";
   function simples(tipo, alvo) {
     const C = cartas({ valor: "forte", catch: "medio", multi: "nada" }[tipo] || "draw"), m = mesa(C, tipo === "multi"); let r;
-    if (tipo === "blefe") { m.ate(3, ri(1, 2)); m.x("BB"); r = Q.blefe(m, `Seu projeto de ${pj(C.outs)} não veio.`, alvo); }
-    if (tipo === "valor") { m.ate(3, ri(1, 2)); m.x("BB"); r = Q.valor(m, `Você tem ${nome(m.h, m.b)}.`, alvo); }
+    if (tipo === "blefe") { m.ate(3, ri(1, 2)); m.chega(); r = Q.blefe(m, `Seu projeto de ${pj(C.outs)} não veio.`, alvo); }
+    if (tipo === "valor") { m.ate(3, ri(1, 2)); m.chega(); r = Q.valor(m, `Você tem ${nome(m.h, m.b)}.`, alvo); }
     if (tipo === "catch") { m.ate(3, ri(0, 1)); r = Q.catch(m, `Você tem ${nome(m.h, m.b)}.`, alvo); }
     if (tipo === "projeto") { m.ate(2, 0); r = Q.projeto(m, `Você tem projeto de ${pj(C.outs)}.`, alvo, C.outs); }
-    if (tipo === "semi") { m.ate(2, 1); m.x("BB"); r = Q.blefe(m, `Você tem projeto de ${pj(C.outs)}.`, alvo, C.outs); }
-    if (tipo === "multi") { m.ate(1, 0); m.x("BB"); r = Q.multi(m, alvo); }
-    m.q(r); return fecha(m, [[m.r, r]], alvo === "M" ? "Médio" : "Difícil", m.r);
+    if (tipo === "semi") { m.ate(2, 1); m.chega(); r = Q.blefe(m, `Você tem projeto de ${pj(C.outs)}.`, alvo, C.outs); }
+    if (tipo === "multi") { m.ate(1, 0); m.chega(); r = Q.multi(m, alvo); }
+    m.q(r); m.marca(); return fecha(m, [[m.r, r]], alvo === "M" ? "Médio" : "Difícil", m.r);
   }
   function avancada(k) {
     const dr = k % 2 === 0, C = cartas(dr ? "draw" : "forte"), m = mesa(C, false, true), qs = [];
     for (let i = 0; i < 3; i++) {
-      m.rua(i); m.x("BB"); const tem = () => `Você tem ${nome(m.h, m.b)}.`;
+      m.rua(i); m.chega(); const tem = () => `Você tem ${nome(m.h, m.b)}.`;
       const r = !dr ? Q.valor(m, tem(), "A") : i < 2 ? Q.blefe(m, i ? "Seu projeto continua vivo." : `Você tem projeto de ${pj(C.outs)}.`, "A", C.outs, 47 - i) : Q.blefe(m, `Seu projeto de ${pj(C.outs)} não veio.`, "A");
       m.q(r, i); qs.push([m.r, r]); if (i === 2) break;
-      const b = r.ops[r.i][3]; if (b) m.aposta(b); else m.x(m.hero);
+      const b = r.ops[r.i][3]; if (b) m.aposta(b); else m.passa();
     }
-    return fecha(m, qs, "Avançado", "Mão inteira");
+    m.marca(); return fecha(m, qs, "Avançado", "Mão inteira");
   }
   const com = (fn) => { for (let t = 0; ; t++) try { return fn(); } catch (e) { if (t > 80) throw e; } };
   const tipos = () => mistura(["blefe", "valor", "catch", "projeto", "semi", "multi"]), lista = (n) => [...tipos(), ...tipos(), ...tipos()].slice(0, n), ini = ri(0, 1);
