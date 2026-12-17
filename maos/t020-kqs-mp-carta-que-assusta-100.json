@@ -1,0 +1,121 @@
+{
+ "id": "t020-kqs-mp-carta-que-assusta-100",
+ "titulo": "Turn: cai um ás e você não tem nada. Apostar de novo? (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-17",
+ "rua": "Turn",
+ "mesa": "Cash · Mesa de 9 · 100 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "MP",
+ "cartas": [
+  "K♠",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♥",
+    "5♦",
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Pote de 9,5 bb e o big blind deu check. Ele tem 89 combos: 58 são pares sem ás (99, 77, 66, 44, 33, pares de 8 e de 5) e 31 têm ás ou trinca. Contra 7 bb, ele folda os 58. Contra 2,5 bb, paga com tudo. O que você faz?",
+ "opcoes": [
+  [
+   "Apostar 7 bb",
+   10,
+   "Certo. Ele folda 65% das vezes, e você só precisa de 42% (7 ÷ 16,5). O blefe rende 3,7 bb na média."
+  ],
+  [
+   "Dar check",
+   4,
+   "Você tem só 8% de chance de ganhar no fim. Dar check é quase entregar o pote."
+  ],
+  [
+   "Apostar 2,5 bb",
+   2,
+   "Barato demais para assustar: ele paga com qualquer par e você continua sem nada."
+  ],
+  [
+   "Ir all-in com 95,5 bb",
+   0,
+   "Para ganhar 9,5 você arrisca 95,5. Precisaria dar certo 91% das vezes."
+  ]
+ ],
+ "comentario": "O ás é uma carta que combina mais com quem aumentou antes do flop. Conte quantas mãos dele ficaram com medo."
+}

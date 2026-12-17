@@ -1,0 +1,216 @@
+{
+ "id": "av14-87s-bb-melhor-mao-que-piora-200",
+ "titulo": "87 no big blind com 200 bb: a melhor mão que deixou de ser a melhor (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-17",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 200 bb · 3 jogadores no flop · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "8♦",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "5♥",
+    "4♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 28
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 45
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "mostra",
+   "cartas": [
+    "A♣",
+    "A♦"
+   ]
+  }
+ ],
+ "board": [],
+ "pergunta": "Sequência pronta no flop, muitas fichas e dois adversários. No river a mesa dobra. E agora?",
+ "fim": "Hero ganha 161,5 bb com a sequência",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você tem a melhor mão possível. O HJ apostou 6 bb e o botão pagou: pote de 21,5. O HJ tem pares de 77 para cima, trincas, AK e AQ. Restam 197 bb. O que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 28 bb",
+     10,
+     "Certo. Você tem 89% de equidade contra o HJ. Com 200 bb, o pote precisa crescer já no flop."
+    ],
+    [
+     "Só pagar 6 bb",
+     5,
+     "Esconde a mão, mas um 7, um 8 ou uma carta repetida esfria a ação ou piora a sua mão."
+    ],
+    [
+     "Aumentar para 13 bb",
+     5,
+     "Cresce pouco, e as trincas pagam barato para tentar o full house."
+    ],
+    [
+     "Ir all-in com 197 bb",
+     2,
+     "Quase 10 vezes o pote. Os pares altos foldam, e são eles que pagam a sua conta."
+    ]
+   ],
+   "comentario": "Com muita ficha e a melhor mão, faça as contas de trás para a frente: pote grande no river começa com aumento no flop."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Só o HJ pagou. Turn K♥, pote de 71,5 bb, restam 169. Ele tem 33 combos e você ganha de 30. Contra 45 bb ele folda QQ e JJ e paga com 21. Contra 20 bb, paga com tudo. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 45 bb",
+     10,
+     "Certo. 21 combos pagando 45 é mais do que 33 pagando 20. E as trincas pagam caro para tentar o full house."
+    ],
+    [
+     "Apostar 20 bb",
+     6,
+     "Todos pagam, mas entra menos dinheiro no pote: 20 bb por combo, contra 29 na média da aposta de 45."
+    ],
+    [
+     "Dar check",
+     2,
+     "As trincas ganham uma carta de graça para virar full house."
+    ],
+    [
+     "Ir all-in com 169 bb",
+     4,
+     "Mais que o dobro do pote. Os ases podem foldar, e eles são 6 dos combos que pagam."
+    ]
+   ],
+   "comentario": "Na frente de 30 em 33 combos, a hora de cobrar é agora. No river pode cair uma carta ruim."
+  },
+  {
+   "rua": "River",
+   "pergunta": "River 4♠: a mesa dobrou. Pote de 161,5 bb, restam 124. Ele tem 19 combos: 10 agora ganham de você (full house ou quadra), 6 são AA e 3 empatam. Contra aposta, AA paga no máximo 40 bb. O que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você não é mais o favorito: 10 combos ganham de você e só 6 perdem. Aposta nenhuma ganha dinheiro."
+    ],
+    [
+     "Apostar 40 bb",
+     4,
+     "Pagam 10 combos melhores e só 6 piores. Você perde mais vezes do que ganha."
+    ],
+    [
+     "Ir all-in com 124 bb",
+     0,
+     "AA folda. Só paga quem empata ou ganha."
+    ]
+   ],
+   "comentario": "A sua mão é a mesma do flop. Quem mudou foi a mesa. Conte de novo a cada carta."
+  }
+ ]
+}

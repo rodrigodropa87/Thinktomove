@@ -1,0 +1,128 @@
+{
+ "id": "r020-ajs-utg-aposta-pequena-100",
+ "titulo": "River: par de valete falando primeiro, check ou aposta pequena? (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-17",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 100 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG",
+ "cartas": [
+  "A♦",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "8♦",
+    "4♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 9
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O pote tem 32,5 bb e você fala primeiro. O botão tem 36 combos: 21 perdem de você (KJ, J10, J9, 10-10, 99 e A8) e 15 ganham (QJ, Q10, sequência com 10-9 e trincas). Contra 8 bb ele paga com tudo. Contra 24 bb, só KJ paga entre as piores. Se você der check, as piores dão check também. O que você faz?",
+ "opcoes": [
+  [
+   "Apostar 8 bb",
+   10,
+   "Certo. As 21 mãos piores pagam e as 15 melhores também. Na média, você ganha 1,3 bb a mais do que com o check. Se ele aumentar, folde."
+  ],
+  [
+   "Dar check",
+   6,
+   "Não é ruim, mas as 21 mãos piores veem as cartas de graça. Você deixa dinheiro na mesa."
+  ],
+  [
+   "Apostar 24 bb",
+   2,
+   "Grande demais: pagam 15 mãos melhores e só 2 piores."
+  ],
+  [
+   "Ir all-in com 84,5 bb",
+   0,
+   "Nenhuma mão pior paga."
+  ]
+ ],
+ "comentario": "Mão média falando primeiro pede aposta pequena: ela cobra das piores e custa pouco contra as melhores."
+}

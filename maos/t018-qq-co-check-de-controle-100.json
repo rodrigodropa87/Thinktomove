@@ -1,0 +1,109 @@
+{
+ "id": "t018-qq-co-check-de-controle-100",
+ "titulo": "Turn: QQ com um rei na mesa, apostar de novo ou segurar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-17",
+ "rua": "Turn",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♠",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "7♠",
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O pote tem 9,1 bb e o big blind deu check. Ele tem 66 combos: 36 com um rei (KJ ou pior) e 30 que perdem de você (10-10, 99, 88 e pares de 7). Contra 3 bb ele paga com tudo. Contra 6,5 bb ele paga com os reis, 10-10 e 99. O que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Nenhuma aposta ganha dinheiro aqui: quem paga tem rei na maioria das vezes. Com o check o pote fica pequeno, e você ainda ganha de 30 dos 66 combos."
+  ],
+  [
+   "Apostar 3 bb",
+   5,
+   "Todo mundo paga, mas são 36 reis contra 30 mãos piores. Você perde um pouco em cada aposta."
+  ],
+  [
+   "Apostar 6,5 bb",
+   2,
+   "Só 48 combos pagam: 36 ganham de você e 12 perdem. É pagar para quem está na frente."
+  ],
+  [
+   "Ir all-in com 95,7 bb",
+   0,
+   "As mãos piores foldam. Sobra quem tem rei."
+  ]
+ ],
+ "comentario": "Antes de apostar, pergunte: quem paga é pior do que eu? Se a resposta é não, dê check. Check também é jogada."
+}

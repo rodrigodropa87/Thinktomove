@@ -1,0 +1,121 @@
+{
+ "id": "r019-109s-btn-aumento-por-valor-100",
+ "titulo": "River: ele aposta pouco e você tem a sequência. Quanto aumentar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-17",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "10♠",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "8♦",
+    "3♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você tem a melhor mão possível. O HJ apostou 6 bb num pote de 20,5. Ele tem 52 combos: 36 com par bom (AQ, KQ, KK e AA) e 16 de AK sem nada. Os pares bons pagam aumento de até 24 bb. Contra o all-in, só 3 combos de AA pagam. O que você faz?",
+ "opcoes": [
+  [
+   "Aumentar para 24 bb",
+   10,
+   "Certo. 36 combos pagam mais 18 bb: rende 12,5 bb a mais na média."
+  ],
+  [
+   "Aumentar para 14 bb",
+   6,
+   "Os mesmos 36 combos pagam, mas só mais 8 bb: rende 5,5 bb na média. Faltou coragem."
+  ],
+  [
+   "Ir all-in com 90,5 bb",
+   4,
+   "Só 3 combos pagam. Rende 4,9 bb na média, menos da metade do aumento para 24."
+  ],
+  [
+   "Só pagar 6 bb",
+   0,
+   "Nenhuma mão ganha da sua. Só pagar é deixar dinheiro na mesa."
+  ]
+ ],
+ "comentario": "Com a melhor mão, procure o maior valor que as mãos médias ainda pagam."
+}

@@ -1,0 +1,214 @@
+{
+ "id": "av13-aqs-lj-projeto-maximo-3way-50",
+ "titulo": "AQ de copas contra dois: do projeto ao flush mais alto (50 bb)",
+ "nivel": "Avançado",
+ "data": "2026-12-17",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 50 bb · ante 0,1 · 3 jogadores no flop · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "A♥",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "5♥",
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "LJ",
+   "a": "allin"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "mostra",
+   "cartas": [
+    "5♠",
+    "5♦"
+   ]
+  }
+ ],
+ "board": [],
+ "pergunta": "Você não tem par, só um projeto muito forte. Como jogar o flop, o turn e o river?",
+ "fim": "Hero ganha 103,4 bb com flush de ás",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Pote de 8 bb, dois adversários. O cutoff tem 58 combos: pares de 66 a JJ, pares de 9, trincas e outros projetos de copas. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 4,5 bb",
+     10,
+     "Certo. Mesmo sem par, você tem 51% de equidade contra o cutoff. E ainda pode ganhar na hora se os dois foldarem."
+    ],
+    [
+     "Dar check",
+     5,
+     "Vê a carta de graça, mas perde a chance de ganhar já e deixa o pote pequeno para quando o flush vier."
+    ],
+    [
+     "Ir all-in com 47,7 bb",
+     1,
+     "Quase 6 vezes o pote. As mãos fracas foldam e as trincas pagam: contra elas você só tem 25%."
+    ],
+    [
+     "Apostar 1 bb",
+     3,
+     "Ninguém folda por 1 bb, e o pote quase não cresce."
+    ]
+   ],
+   "comentario": "Projeto de flush com o ás e mais uma carta alta vale tanto quanto um par. Jogue na frente."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Só o cutoff pagou. Turn K♠, pote de 17 bb, 57 combos. Contra uma aposta de 10 bb ou um all-in, ele folda 24 (66, 77, 88, 10-9 e 98) e paga com 33. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 10 bb",
+     10,
+     "Certo. Ele folda 42% das vezes, e a aposta sozinha só precisa de 37% (10 ÷ 27). Quando ele paga, você ainda tem 34% de acertar."
+    ],
+    [
+     "Dar check",
+     5,
+     "Você tem 34% de equidade e vê o river se ele também der check. Mas abre mão dos 24 combos que foldariam."
+    ],
+    [
+     "Ir all-in com 43,2 bb",
+     3,
+     "Foldam os mesmos 24 combos que foldariam por 10 bb. Você arrisca quatro vezes mais pelo mesmo prêmio."
+    ]
+   ],
+   "comentario": "É um blefe com plano B: se ele não folda, 9 copas e alguns pares ainda salvam você."
+  },
+  {
+   "rua": "River",
+   "pergunta": "River 4♥: você tem o flush mais alto possível. Pote de 37 bb, restam 33,2. Ele tem 33 combos. Contra 12 bb paga com todos. Contra o all-in, paga com 18: flushes menores, trincas e K9. O que você faz?",
+   "opcoes": [
+    [
+     "Ir all-in com 33,2 bb",
+     10,
+     "Certo. 18 combos pagando 33,2 rendem 18 bb na média. Os 33 pagando 12 rendem só 12 bb."
+    ],
+    [
+     "Apostar 12 bb",
+     6,
+     "Todos pagam, mas cada um paga pouco: 12 bb na média, contra 18 do all-in."
+    ],
+    [
+     "Dar check para ele apostar",
+     2,
+     "A terceira copa assusta. Quem tem trinca ou K9 dá check também, e você não ganha mais nada."
+    ]
+   ],
+   "comentario": "Com a melhor mão, não pergunte só quem paga. Multiplique: quantos pagam vezes quanto pagam."
+  }
+ ]
+}

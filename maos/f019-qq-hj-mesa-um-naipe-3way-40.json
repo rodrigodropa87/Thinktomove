@@ -1,0 +1,102 @@
+{
+ "id": "f019-qq-hj-mesa-um-naipe-3way-40",
+ "titulo": "Flop: QQ numa mesa toda de espadas, contra dois (40 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-17",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 9 · 40 bb · ante 0,1 · 3 jogadores no flop · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "Q♥",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "6♠",
+    "3♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Pote de 8 bb e você não tem espadas. Cada adversário chega com uns 96 combos: 26 já ganham de você (flush, trinca e dois pares). Contra 2,5 bb, todos pagam. Contra 7 bb, só pagam essas 26 mãos e o ás de espadas (mais 10 combos). O que você faz?",
+ "opcoes": [
+  [
+   "Apostar 2,5 bb",
+   10,
+   "Certo. Você está na frente de 70 dos 96 combos e tem 54% de equidade contra cada um. Os pares piores pagam, e quem tem uma espada não vê a carta de graça."
+  ],
+  [
+   "Dar check",
+   6,
+   "Evita um pote grande, mas qualquer espada no turn estraga a sua mão. E foi de graça."
+  ],
+  [
+   "Apostar 7 bb",
+   3,
+   "Os pares piores foldam. Dos 36 combos que pagam, 26 já ganham de você."
+  ],
+  [
+   "Ir all-in com 37,7 bb",
+   0,
+   "Só paga quem já ganhou ou tem o ás de espadas."
+  ]
+ ],
+ "comentario": "Mesa de um naipe só pede aposta pequena: as mãos boas já estão prontas, e aposta grande só chama quem ganha de você."
+}

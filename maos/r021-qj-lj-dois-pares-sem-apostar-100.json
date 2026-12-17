@@ -1,0 +1,128 @@
+{
+ "id": "r021-qj-lj-dois-pares-sem-apostar-100",
+ "titulo": "River: dois pares e quatro cartas para a sequência na mesa (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-17",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "Q♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "J♠",
+    "5♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 9
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Pote de 31,5 bb e o big blind deu check. Com um K ou um 8, ele tem sequência. Ele tem 50 combos: 29 sequências, 13 de dois pares piores e 8 de um par só. Contra 12 bb, as sequências e os dois pares pagam. O que você faz?",
+ "opcoes": [
+  [
+   "Dar check e mostrar",
+   10,
+   "Certo. Você ganha de 21 dos 50 combos (42%) sem arriscar mais nada."
+  ],
+  [
+   "Apostar 12 bb",
+   3,
+   "Pagam 29 sequências e só 13 mãos piores. Você perde, na média, 4 bb."
+  ],
+  [
+   "Apostar 30 bb",
+   1,
+   "Os dois pares piores foldam. Só a sequência paga."
+  ],
+  [
+   "Ir all-in com 84,5 bb",
+   0,
+   "Nenhuma sequência folda aqui."
+  ]
+ ],
+ "comentario": "Sua mão era ótima até o river. Valor não é ter mão bonita: é ser pago por mão pior."
+}

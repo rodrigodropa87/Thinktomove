@@ -1,0 +1,217 @@
+{
+ "id": "av15-qjs-btn-pagar-para-tomar-60",
+ "titulo": "QJ no botão: pagar o flop com um plano e tomar o pote depois (60 bb)",
+ "nivel": "Avançado",
+ "data": "2026-12-17",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · ante 0,1 · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "Q♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "6♣",
+    "3♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 17
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você errou o flop, mas fala por último. Quando pagar, quando apostar e até onde ir?",
+ "fim": "Hero leva o pote de 24,8 bb sem mostrar",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Pote de 6,8 bb e o cutoff apostou 2. Ele aposta assim com quase tudo: 133 combos, e 54 ainda não têm par. Você tem duas cartas acima da mesa e fala por último. O que você faz?",
+   "opcoes": [
+    [
+     "Pagar 2 bb",
+     10,
+     "Certo. Você precisa de 19% (2 ÷ 10,8) e tem 26% de equidade. E, se ele desistir no turn, o pote pode ser seu."
+    ],
+    [
+     "Aumentar para 8 bb",
+     4,
+     "Pode funcionar, mas quem tem par de 10 ou mais não folda, e você gasta 8 bb sem ter nada."
+    ],
+    [
+     "Foldar",
+     4,
+     "O preço é bom demais para foldar: 2 bb para disputar 10,8."
+    ],
+    [
+     "Ir all-in com 57,7 bb",
+     0,
+     "Só paga quem ganha de você."
+    ]
+   ],
+   "comentario": "Pagar sem ter par só faz sentido com três coisas: preço bom, falar por último e um plano para o turn."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Turn 9♥: agora um K ou um 8 dá sequência. Pote de 10,8 bb e o cutoff deu check. Ele tem 78 combos: 38 sem par, que foldam contra 7 bb, e 40 com algum par, que pagam. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 7 bb",
+     10,
+     "Certo. Ele folda 49% das vezes, e você só precisa de 39% (7 ÷ 17,8). Se ele pagar, você ainda tem 8 cartas para a sequência."
+    ],
+    [
+     "Dar check",
+     5,
+     "Vê o river de graça, mas deixa os 38 combos sem par de ás ou rei na mão continuarem vivos."
+    ],
+    [
+     "Apostar 2 bb",
+     3,
+     "Por 2 bb, quem tem ás ainda paga para ver mais uma carta."
+    ],
+    [
+     "Ir all-in com 55,7 bb",
+     1,
+     "Cinco vezes o pote. Arrisca demais para ganhar 10,8."
+    ]
+   ],
+   "comentario": "O check dele foi o sinal do plano. É agora que o call do flop dá lucro."
+  },
+  {
+   "rua": "River",
+   "pergunta": "River 2♦: a sequência não veio. Pote de 24,8 bb, e ele deu check. Dos 40 combos, 19 são pares de 10, que pagam qualquer aposta, e 21 são pares menores (77, 88 e pares de 9), que foldam contra 17 bb ou mais. Contra 5 bb, ninguém folda. O que você faz?",
+   "opcoes": [
+    [
+     "Apostar 17 bb",
+     10,
+     "Certo. Ele folda 52% das vezes, e você só precisa de 41% (17 ÷ 41,8). Rende cerca de 5 bb na média."
+    ],
+    [
+     "Dar check e desistir",
+     4,
+     "Com dama alta você perde de todos os 40 combos. O check nunca ganha este pote."
+    ],
+    [
+     "Apostar 5 bb",
+     1,
+     "Ninguém folda. São 5 bb jogadas fora."
+    ],
+    [
+     "Ir all-in com 48,7 bb",
+     2,
+     "Foldam os mesmos 21 combos. Agora você precisaria de 66% e só tem 52%."
+    ]
+   ],
+   "comentario": "No blefe, use a menor aposta que faz a mão média foldar. Mais do que isso é risco sem prêmio."
+  }
+ ]
+}
