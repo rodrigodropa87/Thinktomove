@@ -1,0 +1,101 @@
+{
+ "id": "fx-9ba692bbcf7d59e2",
+ "titulo": "6-max, 100 bb: QJo no BTN contra LJ, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "Q♥",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "7♠",
+    "K♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu, e você pagou no BTN.\nVocê tem projeto de sequência.\nPote de 6,5 bb. Ele aposta 3,5 bb (54% do pote).\nSe a sua carta vier, ele paga mais 6,5 bb com par alto ou melhor.\nSe você for all-in, ele paga com tudo.\nA última carta te ajuda 8 em 46 vezes (17%).\nEle aposta com 127 combinações de mãos:\n• 74 pares fracos (58%): JTs, T9s, 87s\n• 39 pares altos (31%): AKs, AKo, KQs\n• 14 dois pares ou melhor (11%): KK, TT, 44\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 3,5 bb (54% do pote)”? Você melhora 17% das vezes, e aí ganha mais 6,5 bb em 42% delas. Resultado médio: -0,7 bb."
+  ],
+  [
+   "Pagar 3,5 bb (54% do pote)",
+   5,
+   "Você melhora 17% das vezes, e aí ganha mais 6,5 bb em 42% delas. Resultado médio: -0,7 bb."
+  ],
+  [
+   "All-in de 97,5 bb (696% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 17%. Resultado médio: -62,5 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

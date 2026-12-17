@@ -1,0 +1,109 @@
+{
+ "id": "fx-e0af4ff59296630b",
+ "nivel": "Médio",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♥",
+  "K♥",
+  "J♥",
+  "10♦",
+  "7♠",
+  "5♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♥",
+    "K♦",
+    "J♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "O LJ abriu, e você pagou no SB.\nVocê tem dois pares, com projeto: 18 cartas completam sequência ou melhor.\nPote de 8 bb. Ele aposta 4 bb (50% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 70%\n• trinca: 30%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 4 bb (50% do pote)",
+   2,
+   "Você ganha 63% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 25%. Resultado médio: +6,2 bb."
+  ],
+  [
+   "Aumentar o pote: 20 bb",
+   10,
+   "Certo. Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 63%. Resultado médio: +10,5 bb."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: A♥ K♥ J♥ 10♦ 7♠ 5♣ no SB contra LJ, o projeto paga a conta?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

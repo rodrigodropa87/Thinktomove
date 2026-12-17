@@ -1,0 +1,128 @@
+{
+ "id": "fx-4ebdbde85985d845",
+ "titulo": "Cash game, 150 bb: 65s no MP contra CO, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 150 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "MP",
+ "cartas": [
+  "6♠",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♥",
+    "7♣",
+    "10♦"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no MP. O CO aumentou de novo (3-bet), e você pagou.\nSeu projeto de sequência não veio.\nPote de 27,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 29 combinações de mãos:\n• 23 pares fracos (79%): QQ, JTs, 76s\n• 6 dois pares ou melhor (21%): AA, TT\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 9 bb (33% do pote)",
+   0,
+   "Ele larga 0 de 29 mãos (0%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -9 bb."
+  ],
+  [
+   "Aposta grande: 41,5 bb (151% do pote)",
+   10,
+   "Certo. Ele larga 23 de 29 mãos (79%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +13,2 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

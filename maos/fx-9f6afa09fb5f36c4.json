@@ -1,0 +1,108 @@
+{
+ "id": "fx-9f6afa09fb5f36c4",
+ "titulo": "HU torneio, 50 bb: QTo no SB contra BB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 50 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♠",
+    "Q♥",
+    "J♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: damas e 10.\nPote de 20,2 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 369 combinações de mãos:\n• 146 pares fracos (40%): T4s, 44, 33 → você ganha\n• 72 pares altos (20%): K2s, K5s, K8s → você ganha\n• 151 dois pares ou melhor (41%): KJs, QJs, 96s → ganha de 27 e perde de 120\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 10 bb (50% do pote)",
+   3,
+   "Pagam 245 mãos piores e 120 melhores que a sua. Resultado médio: +3,4 bb."
+  ],
+  [
+   "Aposta grande: 20 bb (99% do pote)",
+   10,
+   "Certo. Pagam 245 mãos piores e 120 melhores que a sua. Resultado médio: +6,8 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

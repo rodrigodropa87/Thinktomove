@@ -1,0 +1,107 @@
+{
+ "id": "fx-9aa411278de56031",
+ "titulo": "Spin & Go, 25 bb: 66 no SB contra BB, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "6♦",
+  "6♥"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "A♦",
+    "K♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 6.\nPote de 4,3 bb. Ele aposta 2 bb (47% do pote).\nEle blefa pouco, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 78 dois pares ou melhor: K8o, K7s, 97s → você perde\n• 35 blefes: um terço dos sem par (QJs, Q3s, Q6s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (47% do pote)",
+   10,
+   "Certo. Você ganha de 35 em 113 mãos (31%). Para pagar, precisa de 24%. Resultado médio: +0,6 bb."
+  ],
+  [
+   "Aumentar para 6 bb (48% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -2,2 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

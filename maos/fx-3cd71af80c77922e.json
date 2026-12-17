@@ -1,0 +1,105 @@
+{
+ "id": "fx-3cd71af80c77922e",
+ "titulo": "Blind war, 50 bb: K5s no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Blind war · Mesa de 8 · 50 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♣",
+  "5♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♣",
+    "9♦",
+    "7♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 10,8 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 190 combinações de mãos:\n• 11 projetos (6%): A6s, Q2s, Q3s\n• 150 pares fracos (79%): A9s, K4o, Q9s\n• 12 pares altos (6%): QTs, JTs, T6s\n• 17 dois pares ou melhor (9%): T9o, T7s, T9s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça. Resultado médio: +2,1 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (32% do pote)",
+   0,
+   "Ele larga 0 de 190 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: 0 bb."
+  ],
+  [
+   "Aposta grande: 16 bb (148% do pote)",
+   10,
+   "Certo. Ele larga 150 de 190 mãos (79%). Quando paga, você ainda melhora 20%. Resultado médio: +6,9 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

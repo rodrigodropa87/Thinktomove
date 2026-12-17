@@ -1,0 +1,93 @@
+{
+ "id": "fx-5aac374645eaa157",
+ "titulo": "Spin & Go, 25 bb: K6s no BB contra SB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "6♥"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "8♦",
+    "Q♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 8,3 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 219 combinações de mãos:\n• 20 projetos (9%): AJs, A5s, JTs\n• 91 pares fracos (42%): JJ, TT, 99\n• 78 pares altos (36%): Q9o, Q9s, QJo\n• 30 dois pares ou melhor (14%): Q8o, QQ, 77\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça. Resultado médio: +1,6 bb."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote)",
+   1,
+   "Ele larga 91 de 219 mãos (42%). Quando paga, você ainda melhora 20%. Resultado médio: +3,5 bb."
+  ],
+  [
+   "Aposta grande: 8,5 bb (102% do pote)",
+   10,
+   "Certo. Ele larga 169 de 219 mãos (77%). Quando paga, você ainda melhora 20%. Resultado médio: +5,6 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

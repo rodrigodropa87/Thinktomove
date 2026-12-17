@@ -1,0 +1,69 @@
+{
+ "id": "fx-8c7728616d4c9ce5",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Short stack · Mesa de 8 · 20 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "10♥",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ aumenta para 2 bb, e você fala no SB.\nTodos têm 20 bb. Pote de 4,3 bb.\nO HJ larga demais contra all-in.\nAll-in ou fold?\nO HJ aumenta com 24% das mãos. Contra all-in, ele paga com: 66+, ATs+, KQs, ATo+. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 59% das vezes, e você leva 4,3 bb sem mostrar. Quando alguém paga, você ganha 30% das vezes. Resultado médio: -0,3 bb."
+  ],
+  [
+   "All-in de 20 bb",
+   5,
+   "Todos largam 59% das vezes, e você leva 4,3 bb sem mostrar. Quando alguém paga, você ganha 30% das vezes. Resultado médio: -0,3 bb."
+  ]
+ ],
+ "fmt": "short",
+ "titulo": "Short stack, 20 bb: T8o no SB contra HJ, all-in por cima do aumento?",
+ "data": "2026-12-17",
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+}

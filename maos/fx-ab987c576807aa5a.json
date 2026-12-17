@@ -1,0 +1,117 @@
+{
+ "id": "fx-ab987c576807aa5a",
+ "titulo": "Torneio, 60 bb: A9s no UTG contra LJ, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG",
+ "cartas": [
+  "A♥",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "K♦",
+    "6♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "UTG",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG, e o LJ pagou.\nVocê tem projeto de flush.\nPote de 6,8 bb. Ele aposta 5 bb (74% do pote).\nSe a sua carta vier, ele paga mais 7 bb com par alto ou melhor.\nSe você for all-in, ele paga com tudo.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 75 combinações de mãos:\n• 49 pares fracos (65%): AJs, 99, 87s\n• 12 pares altos (16%): KQs, KQo\n• 14 dois pares ou melhor (19%): JJ, 76s, 66\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 5 bb (74% do pote)”? Você melhora 20% das vezes, e aí ganha mais 7 bb em 35% delas. Resultado médio: -1,2 bb."
+  ],
+  [
+   "Pagar 5 bb (74% do pote)",
+   3,
+   "Você melhora 20% das vezes, e aí ganha mais 7 bb em 35% delas. Resultado médio: -1,2 bb."
+  ],
+  [
+   "All-in de 57,7 bb (314% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 20%. Resultado médio: -33,8 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

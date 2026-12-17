@@ -1,0 +1,124 @@
+{
+ "id": "fx-ab2819b6cb1bce42",
+ "titulo": "Short stack, 25 bb: AQo no CO contra SB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 6 · 25 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "A♥",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♠",
+    "A♣",
+    "9♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o SB pagou.\nVocê tem par de ases.\nPote de 15,6 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 63 combinações de mãos:\n• 42 pares fracos (67%): T9s, 88, 66 → você ganha\n• 8 pares altos (13%): AQo, ATs, AQs → você ganha\n• 13 dois pares ou melhor (21%): JJ, 99, 22 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 5 bb (32% do pote)",
+   10,
+   "Certo. Pagam 44 mãos piores e 13 melhores que a sua. Resultado médio: +2,5 bb."
+  ],
+  [
+   "Aposta grande: 11,5 bb (74% do pote)",
+   1,
+   "Pagam 2 mãos piores e 13 melhores que a sua. Resultado médio: -2 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

@@ -1,0 +1,81 @@
+{
+ "id": "fx-96d67cb6dd14230f",
+ "titulo": "HU cash, 100 bb: KTs no BB contra SB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "Q♦",
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 10 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 347 combinações de mãos:\n• 9 projetos (3%): KTs, KTo\n• 161 pares fracos (46%): J9s, TT, 55\n• 108 pares altos (31%): AA, Q6o, Q9o\n• 69 dois pares ou melhor (20%): Q2s, Q8o, T9s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça. Resultado médio: +1,7 bb. E a outra opção, “Aposta grande: 15 bb (150% do pote)”? Ele larga 161 de 347 mãos (46%). Quando paga, você ainda melhora 17%. Resultado médio: +0,3 bb."
+  ],
+  [
+   "Aposta pequena: 5 bb (50% do pote)",
+   0,
+   "Ele larga 0 de 347 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -1,5 bb."
+  ],
+  [
+   "Aposta grande: 15 bb (150% do pote)",
+   4,
+   "Ele larga 161 de 347 mãos (46%). Quando paga, você ainda melhora 17%. Resultado médio: +0,3 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

@@ -1,0 +1,108 @@
+{
+ "id": "fx-a6969a19433c51df",
+ "titulo": "Spin & Go, 25 bb: 77 no SB contra BTN, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "7♣",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♦",
+    "6♣",
+    "Q♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 12.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN abriu, e você pagou no SB.\nVocê tem par de 7.\nPote de 8,3 bb. Ele aposta 12,5 bb (151% do pote).\nEle blefa de vez em quando, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 78 dois pares ou melhor: K9s, JTo, JTs → você perde\n• 8 blefes: metade dos projetos que não vieram (T8s, T8o) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 12,5 bb (151% do pote)”? Você ganha de 8 em 86 mãos (9%). Para pagar, precisa de 38%. Resultado médio: -9,4 bb."
+  ],
+  [
+   "Pagar 12,5 bb (151% do pote)",
+   0,
+   "Você ganha de 8 em 86 mãos (9%). Para pagar, precisa de 38%. Resultado médio: -9,4 bb."
+  ],
+  [
+   "Aumentar para 21,4 bb (27% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -17,5 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

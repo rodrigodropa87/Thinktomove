@@ -1,0 +1,119 @@
+{
+ "id": "fx-af79d2ad3ce07bff",
+ "titulo": "Cash game, 200 bb: 96s no LJ contra BTN, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 6 · 200 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "9♥",
+  "6♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "6♠",
+    "4♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de 6.\nPote de 6,5 bb. Ele aposta 10 bb (154% do pote).\nEle blefa muito, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 30 pares altos: AQs, KQs, QTs → você perde\n• 12 dois pares ou melhor: 77, 76s, 66 → você perde\n• 22 blefes: todos os sem par (KJs, JTs, T9s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 10 bb (154% do pote)”? Você ganha de 22 em 64 mãos (34%). Para pagar, precisa de 38%. Resultado médio: -0,9 bb."
+  ],
+  [
+   "Pagar 10 bb (154% do pote)",
+   4,
+   "Você ganha de 22 em 64 mãos (34%). Para pagar, precisa de 38%. Resultado médio: -0,9 bb."
+  ],
+  [
+   "Aumentar para 30 bb (75% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -14 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

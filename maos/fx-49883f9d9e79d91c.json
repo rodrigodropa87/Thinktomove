@@ -1,0 +1,104 @@
+{
+ "id": "fx-49883f9d9e79d91c",
+ "titulo": "HU torneio, 40 bb: K9s no BB contra SB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 40 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♣",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♥",
+    "4♣",
+    "K♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de reis.\nPote de 7,2 bb. Ele aposta 5,5 bb (76% do pote).\nEle blefa muito, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 69 dois pares ou melhor: K3o, KK, 44 → você perde\n• 16 blefes: todos os projetos que não vieram (76s, 76o) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 5,5 bb (76% do pote)”? Você ganha de 16 em 85 mãos (19%). Para pagar, precisa de 30%. Resultado médio: -2,1 bb."
+  ],
+  [
+   "Pagar 5,5 bb (76% do pote)",
+   1,
+   "Você ganha de 16 em 85 mãos (19%). Para pagar, precisa de 30%. Resultado médio: -2,1 bb."
+  ],
+  [
+   "Aumentar para 16,5 bb (60% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -11 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

@@ -1,0 +1,192 @@
+{
+ "id": "fx-fe61e26d42e8c455",
+ "titulo": "Torneio, 60 bb: J8s no BTN contra CO, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "J♠",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♦",
+    "10♥",
+    "3♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O CO abriu, e você pagou no BTN.\nVocê tem projeto de sequência.\nPote de 6,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nA próxima carta te ajuda 8 em 47 vezes (17%).\nEle chega aqui com 306 combinações de mãos:\n• 147 sem par (48%): AKs, A8s, 65s\n• 18 projetos (6%): QJs, QJo, 87s\n• 55 pares fracos (18%): A9o, 98s, 44\n• 68 pares altos (22%): AA, KK, QQ\n• 18 dois pares ou melhor (6%): TT, T9o, T9s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Você vê a próxima carta de graça. Resultado médio: +1,2 bb."
+    ],
+    [
+     "Aposta pequena: 2 bb (29% do pote)",
+     4,
+     "Ele larga 202 de 306 mãos (66%). Quando paga, você ainda melhora 17%. Resultado médio: +4,4 bb."
+    ],
+    [
+     "Aposta grande: 10 bb (147% do pote)",
+     10,
+     "Certo. Ele larga 270 de 306 mãos (88%). Quando paga, você ainda melhora 17%. Resultado médio: +5,4 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O CO abriu, e você pagou no BTN.\nSeu projeto continua vivo.\nPote de 26,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 159 combinações de mãos:\n• 18 projetos (11%): QJo, QJs, J8s\n• 52 pares fracos (33%): J9s, 98s, 44\n• 68 pares altos (43%): KK, QQ, JTs\n• 21 dois pares ou melhor (13%): T9o, TT, T9s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você vê a próxima carta de graça. Resultado médio: +4,7 bb. E a outra opção, “Aposta pequena: 9 bb (34% do pote)”? Ele larga 0 de 159 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -1,2 bb."
+    ],
+    [
+     "Aposta pequena: 9 bb (34% do pote)",
+     2,
+     "Ele larga 0 de 159 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -1,2 bb."
+    ],
+    [
+     "Aposta grande: 27 bb (101% do pote)",
+     0,
+     "Ele larga 0 de 159 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -12,9 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O CO abriu, e você pagou no BTN.\nSeu projeto de sequência não veio.\nPote de 26,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 159 combinações de mãos:\n• 18 projetos que não vieram (11%): QJo, J8s, 87s\n• 49 pares fracos (31%): Q9s, 97s, 66\n• 68 pares altos (43%): AA, QTs, JTs\n• 24 dois pares ou melhor (15%): T9o, T9s, 33\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+    ],
+    [
+     "Aposta pequena: 13,5 bb (50% do pote)",
+     0,
+     "Ele larga 67 de 159 mãos (42%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: +3,5 bb."
+    ],
+    [
+     "Aposta grande: 27 bb (101% do pote)",
+     10,
+     "Certo. Ele larga 135 de 159 mãos (85%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: +18,7 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  }
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17"
+}

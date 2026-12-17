@@ -1,0 +1,117 @@
+{
+ "id": "fx-4fcd3262a24fd345",
+ "nivel": "Difícil",
+ "mesa": "Omaha 4 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "K♠",
+  "J♠",
+  "9♥",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♣",
+    "Q♠",
+    "10♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "O HJ abriu, e você pagou no BTN.\nVocê tem sequência.\nPote de 8,5 bb. Ele aposta 6,5 bb (75% do pote).\nEle só aposta com trinca ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• trinca: 27%\n• sequência: 19%\n• full house: 51%\n• quadra: 2%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   5,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 6,5 bb (75% do pote)",
+   10,
+   "Certo. Você ganha 37% das vezes. Para pagar, precisa de 30%. Resultado médio: +1,4 bb."
+  ],
+  [
+   "Aumentar o pote: 28 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 37%. Resultado médio: -4,2 bb."
+  ]
+ ],
+ "fmt": "omaha4",
+ "titulo": "Omaha 4 cartas: K♠ J♠ 9♥ 7♦ no BTN contra HJ, sua mão é boa o bastante?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, todo mundo tem mais combinações. Mão que é ótima no Hold'em vira só uma mão média."
+}

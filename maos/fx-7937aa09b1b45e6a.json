@@ -1,0 +1,101 @@
+{
+ "id": "fx-7937aa09b1b45e6a",
+ "titulo": "6-max, 100 bb: AQs no HJ contra LJ, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♥",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♥",
+    "8♠",
+    "K♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu, e você pagou no HJ.\nVocê tem projeto de flush.\nPote de 6,5 bb. Ele aposta 6,5 bb (100% do pote).\nSe a sua carta vier, ele paga mais 10 bb com par alto ou melhor.\nSe você for all-in, ele paga com tudo.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 127 combinações de mãos:\n• 79 pares fracos (62%): QJs, 87s, 33\n• 27 pares altos (21%): AKo, KTs, KQs\n• 21 dois pares ou melhor (17%): KJo, JJ, 88\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 6,5 bb (100% do pote)”? Você melhora 20% das vezes, e aí ganha mais 10 bb em 38% delas. Resultado médio: -1,9 bb."
+  ],
+  [
+   "Pagar 6,5 bb (100% do pote)",
+   0,
+   "Você melhora 20% das vezes, e aí ganha mais 10 bb em 38% delas. Resultado médio: -1,9 bb."
+  ],
+  [
+   "All-in de 97,5 bb (467% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 20%. Resultado médio: -58,1 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

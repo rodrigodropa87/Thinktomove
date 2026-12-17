@@ -1,0 +1,104 @@
+{
+ "id": "fx-22c1ccd9e6b9465f",
+ "nivel": "Médio",
+ "mesa": "Omaha 5 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "K♣",
+  "J♥",
+  "9♥",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♣",
+    "7♣",
+    "J♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 8.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "O LJ abriu, e você pagou no BTN.\nVocê tem um par, com projeto: 15 cartas completam sequência ou melhor.\nPote de 8,5 bb. Ele aposta 8,5 bb (100% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 73%\n• trinca: 28%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   3,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 8,5 bb (100% do pote)",
+   10,
+   "Certo. Você ganha 46% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 33%. Resultado médio: +3,2 bb."
+  ],
+  [
+   "Aumentar o pote: 34 bb",
+   5,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 46%. Resultado médio: +1,2 bb."
+  ]
+ ],
+ "fmt": "omaha5",
+ "titulo": "Omaha 5 cartas: A♣ K♣ J♥ 9♥ 6♦ no BTN contra LJ, o projeto paga a conta?",
+ "data": "2026-12-17",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

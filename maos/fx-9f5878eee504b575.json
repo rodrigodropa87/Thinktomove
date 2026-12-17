@@ -1,0 +1,97 @@
+{
+ "id": "fx-9f5878eee504b575",
+ "titulo": "Blind war, 60 bb: A6s no SB contra BB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Blind war · Mesa de 6 · 60 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♦",
+    "5♣",
+    "4♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 13,6 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 214 combinações de mãos:\n• 71 projetos (33%): A6o, KTs, J7s\n• 78 pares fracos (36%): A3s, K3o, J4s\n• 17 pares altos (8%): Q2s, QTs, Q6s\n• 48 dois pares ou melhor (22%): Q5s, Q4s, 55\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça. Resultado médio: +2,4 bb. E a outra opção, “Aposta grande: 13,5 bb (99% do pote)”? Ele larga 78 de 214 mãos (36%). Quando paga, você ainda melhora 17%. Resultado médio: +0,9 bb."
+  ],
+  [
+   "Aposta pequena: 7 bb (51% do pote)",
+   0,
+   "Ele larga 0 de 214 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -2,2 bb."
+  ],
+  [
+   "Aposta grande: 13,5 bb (99% do pote)",
+   5,
+   "Ele larga 78 de 214 mãos (36%). Quando paga, você ainda melhora 17%. Resultado médio: +0,9 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

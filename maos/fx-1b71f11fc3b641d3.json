@@ -1,0 +1,117 @@
+{
+ "id": "fx-1b71f11fc3b641d3",
+ "titulo": "Cash game, 150 bb: 98s no SB contra MP, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 9 · 150 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "9♥",
+  "8♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "J♦",
+    "6♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no SB.\nVocê tem projeto de sequência.\nPote de 6 bb. Ele aposta 2 bb (33% do pote).\nSe a sua carta vier, ele paga mais 9 bb com par alto ou melhor.\nSe você for all-in, ele paga com tudo.\nA última carta te ajuda 8 em 46 vezes (17%).\nEle aposta com 79 combinações de mãos:\n• 32 pares fracos (41%): 88, 55, 44\n• 35 pares altos (44%): AJo, QJs, JTs\n• 12 dois pares ou melhor (15%): JJ, 66, 22\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   5,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (33% do pote)",
+   10,
+   "Certo. Você melhora 17% das vezes, e aí ganha mais 9 bb em 59% delas. Resultado médio: +0,7 bb."
+  ],
+  [
+   "All-in de 147,5 bb (1455% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 17%. Resultado médio: -95,2 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

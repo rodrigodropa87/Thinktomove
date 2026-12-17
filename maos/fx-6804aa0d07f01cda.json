@@ -1,0 +1,156 @@
+{
+ "id": "fx-6804aa0d07f01cda",
+ "titulo": "HU cash, 100 bb: A2s no BB contra SB, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível avançado",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♥",
+  "2♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "J♥",
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 9 em 47 vezes (19%).\nEle chega aqui com 743 combinações de mãos:\n• 359 sem par (48%): A7o, Q7s, T7o\n• 55 projetos (7%): K7s, T3s, T5s\n• 173 pares fracos (23%): K6s, 98s, 22\n• 120 pares altos (16%): QQ, QJo, J4o\n• 36 dois pares ou melhor (5%): JJ, 86s, 66\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     1,
+     "Você vê a próxima carta de graça. Resultado médio: +1 bb."
+    ],
+    [
+     "Aposta pequena: 1,5 bb (30% do pote)",
+     10,
+     "Certo. Ele larga 359 de 743 mãos (48%). Quando paga, você ainda melhora 19%. Resultado médio: +2,4 bb."
+    ],
+    [
+     "Aposta grande: 5 bb (100% do pote)",
+     2,
+     "Ele larga 359 de 743 mãos (48%). Quando paga, você ainda melhora 19%. Resultado médio: +1,3 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto continua vivo.\nPote de 8 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 384 combinações de mãos:\n• 32 projetos (8%): K7s, Q7s, 94s\n• 172 pares fracos (45%): A6s, T8o, 76o\n• 111 pares altos (29%): AJo, QQ, J9s\n• 69 dois pares ou melhor (18%): J5o, 85s, 86o\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você vê a próxima carta de graça. Resultado médio: +1,6 bb. E a outra opção, “Aposta pequena: 2,5 bb (31% do pote)”? Ele larga 0 de 384 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: 0 bb."
+    ],
+    [
+     "Aposta pequena: 2,5 bb (31% do pote)",
+     3,
+     "Ele larga 0 de 384 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: 0 bb."
+    ],
+    [
+     "Aposta grande: 12 bb (150% do pote)",
+     0,
+     "Ele larga 0 de 384 mãos (0%). Quando paga, você ainda melhora 20%. Resultado médio: -5,7 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 8 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 384 combinações de mãos:\n• 10 projetos que não vieram (3%): K3s, T4s, 94s\n• 243 pares fracos (63%): K8s, JTo, 22\n• 15 pares altos (4%): KQs, Q7s, Q3s\n• 116 dois pares ou melhor (30%): QQ, Q5s, 55\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+    ],
+    [
+     "Aposta pequena: 4 bb (50% do pote)",
+     10,
+     "Certo. Ele larga 253 de 384 mãos (66%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: +3,9 bb."
+    ],
+    [
+     "Aposta grande: 12 bb (150% do pote)",
+     2,
+     "Ele larga 268 de 384 mãos (70%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +2 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  }
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-17"
+}

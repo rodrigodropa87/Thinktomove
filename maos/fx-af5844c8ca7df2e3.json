@@ -1,0 +1,197 @@
+{
+ "id": "fx-af5844c8ca7df2e3",
+ "titulo": "Torneio, 50 bb: ATo no HJ contra UTG, três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 50 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "A♦",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♠",
+    "5♥",
+    "10♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 10.5
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O UTG abriu, e você pagou no HJ.\nVocê tem dois pares: ases e 10.\nPote de 6,8 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 113 combinações de mãos:\n• 23 sem par (20%): KQo, QJs, 87s → você ganha\n• 61 pares fracos (54%): KK, JTs, 77 → você ganha\n• 22 pares altos (19%): AKo, AKs, A4s → você ganha\n• 7 dois pares ou melhor (6%): AA, TT, 55 → ganha de 1 e perde de 5\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (51% do pote)",
+     10,
+     "Certo. Pagam 84 mãos piores e 5 melhores que a sua. Resultado médio: +2,4 bb."
+    ],
+    [
+     "Aposta grande: 10 bb (147% do pote)",
+     4,
+     "Pagam 23 mãos piores e 5 melhores que a sua. Resultado médio: +1,6 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O UTG abriu, e você pagou no HJ.\nVocê tem dois pares: ases e 10.\nPote de 13,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 90 combinações de mãos:\n• 56 pares fracos (62%): QQ, 88, 22 → você ganha\n• 16 pares altos (18%): AJs, A4s, AJo → você ganha\n• 18 dois pares ou melhor (20%): AKs, AKo, ATs → ganha de 3 e perde de 14\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 4,5 bb (33% do pote)",
+     1,
+     "Pagam 75 mãos piores e 14 melhores que a sua. Resultado médio: +3,1 bb."
+    ],
+    [
+     "Aposta grande: 10,5 bb (76% do pote)",
+     10,
+     "Certo. Pagam 75 mãos piores e 14 melhores que a sua. Resultado médio: +7,1 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O UTG abriu, e você pagou no HJ.\nVocê tem dois pares: ases e 10.\nPote de 34,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 90 combinações de mãos:\n• 44 pares fracos (49%): T9s, 88, 66 → você ganha\n• 2 pares altos (2%): A4s → você ganha\n• 44 dois pares ou melhor (49%): ATs, JJ, 55 → ganha de 4 e perde de 39\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 11,5 bb (33% do pote)”? Pagam 6 mãos piores e 39 melhores que a sua. Resultado médio: -4,2 bb."
+    ],
+    [
+     "Aposta pequena: 11,5 bb (33% do pote)",
+     4,
+     "Pagam 6 mãos piores e 39 melhores que a sua. Resultado médio: -4,2 bb."
+    ],
+    [
+     "Aposta grande: 26 bb (75% do pote)",
+     1,
+     "Pagam 4 mãos piores e 39 melhores que a sua. Resultado médio: -10,1 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  }
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17"
+}

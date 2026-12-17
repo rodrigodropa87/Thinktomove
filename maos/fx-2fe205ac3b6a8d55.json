@@ -1,0 +1,94 @@
+{
+ "id": "fx-2fe205ac3b6a8d55",
+ "titulo": "Cash game, 200 bb: AQs no UTG+1 contra LJ e BTN, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Cash game · Mesa de 9 · 200 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG+1",
+ "cartas": [
+  "A♠",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "K♣",
+    "8♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1. O LJ e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• LJ: 19% sem nada, 58% com par fraco\n• BTN: 19% sem nada, 58% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   1,
+   "Você não arrisca nada."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (50% do pote)",
+   0,
+   "Os dois precisam largar: 19% de 19% dá 4%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta grande: 7 bb (78% do pote)",
+   10,
+   "Certo. Os dois precisam largar: 77% de 77% dá 59%. Para dar lucro, essa aposta precisa de 44%."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

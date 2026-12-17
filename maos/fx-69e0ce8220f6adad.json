@@ -1,0 +1,123 @@
+{
+ "id": "fx-69e0ce8220f6adad",
+ "titulo": "Short stack, 20 bb: T7s no UTG+1 contra HJ, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 9 · 20 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "10♦",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♠",
+    "2♦",
+    "9♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1, e o HJ pagou.\nSeu projeto de flush não veio.\nPote de 14,4 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 54 combinações de mãos:\n• 3 projetos que não vieram (6%): AQs, AJs, QJs\n• 36 pares fracos (67%): JJ, T9s, 55\n• 2 pares altos (4%): KQs, KJs\n• 13 dois pares ou melhor (24%): 99, 65s, 44\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 7 bb (49% do pote)",
+   0,
+   "Ele larga 3 de 54 mãos (6%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -5,8 bb."
+  ],
+  [
+   "Aposta grande: 11 bb (76% do pote)",
+   10,
+   "Certo. Ele larga 39 de 54 mãos (72%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +7,3 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

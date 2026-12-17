@@ -1,0 +1,81 @@
+{
+ "id": "fx-c7208da84bf07db9",
+ "titulo": "HU torneio, 20 bb: AJs no BB contra SB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU torneio · 1 contra 1 · 20 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "9♣",
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 7,2 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nA próxima carta te ajuda 9 em 46 vezes (20%).\nEle chega aqui com 387 combinações de mãos:\n• 66 projetos (17%): Q3s, QTo, T4s\n• 222 pares fracos (57%): A6s, J8o, 85s\n• 18 pares altos (5%): AA, KQs, K2s\n• 81 dois pares ou melhor (21%): K8o, K9o, K9s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça. Resultado médio: +1,4 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (49% do pote)",
+   10,
+   "Certo. Ele larga 222 de 387 mãos (57%). Quando paga, você ainda melhora 20%. Resultado médio: +3,8 bb."
+  ],
+  [
+   "Aposta grande: 11 bb (153% do pote)",
+   3,
+   "Ele larga 240 de 387 mãos (62%). Quando paga, você ainda melhora 20%. Resultado médio: +2,5 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

@@ -1,0 +1,102 @@
+{
+ "id": "fx-ad8121992c18dccf",
+ "titulo": "Cash game, 200 bb: AQo no CO contra BTN, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 6 · 200 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♥",
+    "J♦",
+    "10♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 8.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO. O BTN aumentou de novo (3-bet), e você pagou.\nVocê tem projeto de sequência.\nPote de 33,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nA próxima carta te ajuda 8 em 46 vezes (17%).\nEle chega aqui com 40 combinações de mãos:\n• 12 projetos (30%): AQo, AQs, KQs\n• 20 pares altos (50%): KK, QJs, QQ\n• 8 dois pares ou melhor (20%): JTs, JJ, TT\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   3,
+   "Você vê a próxima carta de graça. Resultado médio: +5,8 bb."
+  ],
+  [
+   "Aposta pequena: 17 bb (51% do pote)",
+   0,
+   "Ele larga 0 de 40 mãos (0%). Quando paga, você ainda melhora 17%. Resultado médio: -5,3 bb."
+  ],
+  [
+   "Aposta grande: 25 bb (75% do pote)",
+   10,
+   "Certo. Ele larga 20 de 40 mãos (50%). Quando paga, você ainda melhora 17%. Resultado médio: +11,5 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-17",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

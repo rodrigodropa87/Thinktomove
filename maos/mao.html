@@ -15,7 +15,7 @@ h1{font-size:24px;margin:6px 16px 2px;text-align:center}.sub{color:rgba(255,255,
 .seat.hero .box{border-color:#c77dff;box-shadow:0 0 14px rgba(199,125,255,.6)}.seat.act .box{border-color:#4ade80;box-shadow:0 0 14px rgba(74,222,128,.6)}
 .seat.out{opacity:.35}.seat b{display:block;font-size:13px}.seat .st{color:#d8a6ff;font-weight:700}
 .cards{display:flex;justify-content:center;gap:3px;margin-bottom:4px;min-height:44px}
-.card{width:32px;height:44px;border-radius:5px;background:#fff;color:#111;font-weight:900;font-size:15px;display:grid;place-items:center;line-height:1}.card.r{color:#d11}.card.back{background:linear-gradient(135deg,#b026ff,#5b1a99);border:2px solid #fff}
+.card{width:32px;height:44px;border-radius:5px;background:#fff;color:#111;font-weight:900;font-size:15px;display:grid;place-items:center;line-height:1}.card.r{color:#d11}.cards.om .card+.card{margin-left:-15px}.cards.om .card.back+.card.back{margin-left:-27px}.cards.om .card{box-shadow:-1px 0 2px rgba(0,0,0,.45);justify-items:start;place-items:center start;padding-left:2px;font-size:12px}.hero .cards.om{gap:2px;margin-left:-60px;margin-right:-60px}.hero .cards.om .card{width:29px;flex:none;font-size:14px;padding-left:0;place-items:center}.hero .cards.om .card+.card{margin-left:0}.card.back{background:linear-gradient(135deg,#b026ff,#5b1a99);border:2px solid #fff}
 .bet{position:absolute;transform:translate(-50%,-50%);background:#b026ff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800;white-space:nowrap}
 .log{width:min(92vw,420px);min-height:56px;background:rgba(176,38,255,.12);border:2px solid rgba(176,38,255,.5);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:600;text-align:center}
 .q{width:min(92vw,420px);margin:12px 0 6px;font-size:20px;font-weight:900;text-align:center;opacity:0;transition:opacity .6s}.q.on{opacity:1}
@@ -63,9 +63,9 @@ function layout(){const n=H.jogadores,L=POS[n];const hi=L.indexOf(H.hero);seats=
   seats[p]={x,y,bx:50+(x-50)*0.55,by:50+(y-50)*0.55};});}
 function build(){if(H.fama)t.style.margin="64px auto 46px";t.querySelectorAll(".seat,.bet").forEach(e=>e.remove());$("board").innerHTML="";st={};inv={};potv=0;
  POS[H.jogadores].forEach(p=>{const s=seats[p];const d=document.createElement("div");d.className="seat"+(p===H.hero?" hero":"");d.dataset.p=p;d.style.left=s.x+"%";d.style.top=s.y+"%";
-  const cs=p===H.hero?H.cartas.map(card).join(""):card()+card();
+  const cs=p===H.hero?H.cartas.map(card).join(""):card().repeat(H.cartas.length);
   st[p]=(H.stacks&&(H.stacks[p]??H.stacks["*"]))||25;inv[p]=0;
-  d.innerHTML=`${boneco(p)}<div class="cards">${cs}</div><div class="box"><b${H.fama?' style="font-size:11px"':""}>${H.fama?esc(H.nicks[p]):p===H.hero?"Hero ("+p+")":p}</b>${!H.fama&&H.nicks&&H.nicks[p]?`<i class="nk">${esc(H.nicks[p])}</i>`:""}<span class="st"></span></div>`;t.appendChild(d);});
+  d.innerHTML=`${boneco(p)}<div class="cards${H.cartas.length>2?" om":""}">${cs}</div><div class="box"><b${H.fama?' style="font-size:11px"':""}>${H.fama?esc(H.nicks[p]):p===H.hero?"Hero ("+p+")":p}</b>${!H.fama&&H.nicks&&H.nicks[p]?`<i class="nk">${esc(H.nicks[p])}</i>`:""}<span class="st"></span></div>`;t.appendChild(d);});
  POS[H.jogadores].forEach(p=>show(p));}
 const seatEl=p=>t.querySelector(`.seat[data-p="${p}"]`);
 function show(p){seatEl(p).querySelector(".st").textContent=st[p]<=0?"all-in":f(st[p])+" bb"}

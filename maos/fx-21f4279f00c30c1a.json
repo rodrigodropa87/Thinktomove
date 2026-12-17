@@ -1,0 +1,117 @@
+{
+ "id": "fx-21f4279f00c30c1a",
+ "titulo": "Blind war, 80 bb: 96s no SB contra BB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Blind war · Mesa de 9 · 80 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "9♠",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "3♠",
+    "J♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 6,9 bb. Ele aposta 3,5 bb (51% do pote).\nSe a sua carta vier, ele paga mais 10,5 bb com par alto ou melhor.\nSe você for all-in, ele só paga com dois pares ou melhor.\nA última carta te ajuda 9 em 46 vezes (20%).\nEle aposta com 230 combinações de mãos:\n• 118 pares fracos (51%): J7o, J8o, 22\n• 75 pares altos (33%): Q9o, QTs, Q2s\n• 37 dois pares ou melhor (16%): Q3s, Q5s, 33\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   2,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 3,5 bb (51% do pote)",
+   3,
+   "Você melhora 20% das vezes, e aí ganha mais 10,5 bb em 49% delas. Resultado médio: +0,2 bb."
+  ],
+  [
+   "All-in de 76,9 bb (528% do pote)",
+   10,
+   "Certo. Ele larga 84% das vezes. Quando paga, você só ganha 20%. Resultado médio: +1,4 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

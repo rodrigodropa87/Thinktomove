@@ -45,7 +45,7 @@ const TARDE = [...MEIO, ...L_("K8s K7s K6s K5s Q8s J8s T8s 97s 86s 75s A9o A8o A
 const PAGA3 = L_("77 88 99 TT JJ QQ AKs AQs AJs ATs KQs KJs QJs JTs T9s 98s AKo AQo KQo");
 const TRES = L_("TT JJ QQ KK AA AKs AQs AJs A5s A4s KQs KJs QJs JTs 76s AKo AQo");
 const faixa = (pos, papel, rival) => papel === "abriu" ? (["UTG", "UTG+1", "MP"].includes(pos) ? CEDO : ["LJ", "HJ"].includes(pos) ? MEIO : TARDE) : pos === "BB" ? (["CO", "BTN", "SB"].includes(rival) ? LARGA : BASE) : PAGA;
-const POSF = ["SB", "BB", "UTG", "UTG+1", "MP", "LJ", "HJ", "CO", "BTN"]; // ordem de quem fala depois do flop
+const POSG = ["SB", "BB", "UTG", "UTG+1", "MP", "LJ", "HJ", "CO", "BTN"]; // ordem de quem fala depois do flop
 const abre = (nome) => { const a = RK.indexOf(nome[0]), b = RK.indexOf(nome[1]), L = []; for (let s = 0; s < 4; s++) for (let t = 0; t < 4; t++) if (a === b ? s < t : nome[2] === "s" ? s === t : s !== t) L.push([a * 4 + s, b * 4 + t, nome]); return L; };
 const monta = (L, mortas) => L.flatMap(abre).filter((c) => !mortas.includes(c[0]) && !mortas.includes(c[1]));
 /* Grupos: nada, proj (projeto), fraco (par abaixo da maior carta da mesa), alto (par com a maior carta, ou acima), forte (dois pares ou melhor) */
@@ -63,7 +63,8 @@ const PERFIL = {
 };
 const ESC = { M: [.2, 1.5], D: [.1, .2], A: [.1, .9] }; // diferença mínima entre a melhor opção e a segunda, em potes
 
-export function geraProva(nM = 7, nD = 7, nA = 2) {
+/* F (opcional, usado só pelo treino) = formato da mesa: ver tools/maos/formatos.mjs. Sem F, tudo fica como na Avaliação de moderador */
+export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
   const certas = {};
   const tenta = (tipo, alvo, P, fn) => {
     const [lo, hi] = ESC[alvo], ok = [];
@@ -147,19 +148,21 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
   /* Escolhe quem enfrenta quem. Nenhuma dupla se repete na prova, e os blinds aparecem em no máximo 5 mãos (o big blind, em 3) */
   const duplas = new Set(); let bbs = 0, sbs = 0;
   function mesa(C, tres, fundo) {
-    const n = um([6, 9, 9]), L = n === 6 ? P6 : P9, cash = rf() < .5, S = fundo ? um([100, 150]) : um(cash ? [100, 120, 150] : [45, 60, 80]), ante = cash ? 0 : .1, op = cash ? 2.5 : 2.2;
+    const n = um(F ? F.n : [6, 9, 9]), L = P9.slice(9 - n).map((p, i) => n === 3 && i === 0 ? "BTN" : p), cash = F ? F.cash : rf() < .5, S = F ? um(F.S) : fundo ? um([100, 150]) : um(cash ? [100, 120, 150] : [45, 60, 80]), ante = cash ? 0 : .1, op = F?.op || (cash ? 2.5 : 2.2);
+    const POSF = n === 2 ? ["BB", "SB"] : POSG; // no 1 contra 1, o small blind é o botão e fala por último depois do flop
     let i, j, k = -1; for (let z = 0; ; z++) {
       i = ri(0, L.length - (tres ? 3 : 2)); j = ri(i + 1, L.length - 1); if (tres) { k = ri(i + 1, L.length - 1); if (k === j) continue; if (k < j) [j, k] = [k, j]; }
       const D = [L[i], L[j], L[k]], bb = D.includes("BB"), sb = D.includes("SB"); if (z < 400 && (duplas.has(L[i] + L[j]) || (bb && bbs >= 3) || (sb && sbs >= 3) || ((bb || sb) && (bbs + sbs >= 5 || rf() < .6)))) continue; break;
     }
-    const A = L[i], B = L[j], heroAbre = tres || rf() < .5, tri = !tres && !fundo && S >= 80 && rf() < .25, hero = heroAbre ? A : B, V = heroAbre ? B : A;
+    if (F?.par) [i, j] = F.par.map((p) => L.indexOf(p));
+    const A = L[i], B = L[j], heroAbre = tres || rf() < .5, tri = !tres && !fundo && !F?.semTri && S >= 80 && rf() < .25, hero = heroAbre ? A : B, V = heroAbre ? B : A;
     const para = tri ? meio(op * (POSF.indexOf(B) > POSF.indexOf(A) ? 3 : 4)) : op, dentro = tres ? [A, B, L[k]] : [A, B];
     const ac = L.map((p) => p === A ? { p, a: "raise", to: op } : p === B && tri ? { p, a: "raise", to: para } : dentro.includes(p) ? { p, a: "call" } : { p, a: "fold" }); if (tri) ac.push({ p: A, a: "call" });
     const antes = POSF.indexOf(V) < POSF.indexOf(hero);
     const m = { n, S, cash, ante, hero, V, ac, h: C.h, todas: C.b, b: [], pot: r2(n * ante + para * dentro.length + (dentro.includes("SB") ? 0 : .5) + (dentro.includes("BB") ? 0 : 1)), rest: r2(S - ante - para), pagou: false };
     m.dois = tres ? [B, L[k]].sort((x, y) => POSF.indexOf(x) - POSF.indexOf(y)) : null;
     m.marca = () => { duplas.add(A + B); if (dentro.includes("BB")) bbs++; if (dentro.includes("SB")) sbs++; };
-    m.vil = monta(tri ? (heroAbre ? TRES : PAGA3) : faixa(V, heroAbre ? "pagou" : "abriu", hero), [...C.h, ...C.b]);
+    m.vil = monta(tri ? (heroAbre ? TRES : PAGA3) : (F?.faixa || faixa)(V, heroAbre ? "pagou" : "abriu", hero), [...C.h, ...C.b]);
     m.hist = tri ? (heroAbre ? `Você abriu no ${A}. O ${B} aumentou de novo (3-bet), e você pagou.` : `O ${A} abriu. Você aumentou de novo (3-bet) no ${B}, e ele pagou.`) : heroAbre ? `Você abriu no ${A}, e o ${B} pagou.` : `O ${A} abriu, e você pagou no ${B}.`;
     if (tres) { const x = m.dois.filter((p) => POSF.indexOf(p) < POSF.indexOf(hero)), y = m.dois.filter((p) => !x.includes(p)); m.vez = `${x.length ? `${x.length > 1 ? `O ${x[0]} e o ${x[1]} deram` : `O ${x[0]} deu`} check. ` : "Você fala primeiro. "}${y.length && x.length ? `O ${y[0]} fala depois de você.` : ""}`.trim(); m.primeiros = x; }
     else { m.vez = antes ? "Ele deu check." : "Você fala primeiro."; m.primeiros = antes ? [V] : []; }
@@ -175,7 +178,7 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
   }
   const fecha = (m, qs, nivel, rua, tipo) => {
     const id = "mod-" + [...crypto.getRandomValues(new Uint8Array(8))].map((x) => x.toString(16).padStart(2, "0")).join("");
-    const d = { id, titulo: "Avaliação de moderador", tipo, rival: m.dois ? m.dois.join(" e ") : m.V, nivel, rua, mesa: `${m.cash ? "Cash" : "Torneio"} · Mesa de ${m.n} · ${m.S} bb`, jogadores: m.n, stacks: { "*": m.S }, blinds: [.5, 1], ante: m.ante, hero: m.hero, cartas: m.h.map(fc), acoes: m.ac, board: [] };
+    const d = { id, titulo: "Avaliação de moderador", tipo, rival: m.dois ? m.dois.join(" e ") : m.V, nivel, rua, mesa: F ? `${F.nome} · ${m.n === 2 ? "1 contra 1" : `Mesa de ${m.n}`} · ${m.S} bb` : `${m.cash ? "Cash" : "Torneio"} · Mesa de ${m.n} · ${m.S} bb`, jogadores: m.n, stacks: { "*": m.S }, blinds: [.5, 1], ante: m.ante, hero: m.hero, cartas: m.h.map(fc), acoes: m.ac, board: [] };
     const P = qs.map(([r, q]) => ({ rua: r, pergunta: q.t, detalhe: q.d, opcoes: q.opcoes }));
     return P.length > 1 ? { ...d, pergunta: "Três decisões na mesma mão.", perguntas: P } : { ...d, pergunta: P[0].pergunta, detalhe: P[0].detalhe, opcoes: P[0].opcoes };
   };
@@ -201,6 +204,6 @@ export function geraProva(nM = 7, nD = 7, nA = 2) {
     m.marca(); return fecha(m, qs, "Avançado", "Mão inteira", dr ? "projeto3" : "valor3");
   }
   const com = (fn) => { for (let t = 0; ; t++) try { return fn(); } catch (e) { if (t > 80) throw e; } };
-  const tipos = () => mistura(["blefe", "valor", "catch", "projeto", "semi", "multi"]), lista = (n) => [...tipos(), ...tipos(), ...tipos()].slice(0, n), ini = ri(0, 1);
+  const tipos = () => mistura(["blefe", "valor", "catch", "projeto", "semi", ...(F?.semMulti ? [] : ["multi"])]), lista = (n) => [...tipos(), ...tipos(), ...tipos()].slice(0, n), ini = ri(0, 1);
   return mistura([...lista(nM).map((t) => com(() => simples(t, "M"))), ...lista(nD).map((t) => com(() => simples(t, "D"))), ...Array.from({ length: nA }, (_, i) => com(() => avancada(i + ini)))]);
 }
