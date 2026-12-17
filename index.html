@@ -1185,12 +1185,13 @@ const FTIPOS={pergunta:"Pergunta",mao:"Conte sua mão: foi standard?",correcao:"
 const ABERTO=new Set(["mao","observacao","contesta"]);
 const contestaHTML=c=>{const k=s=>String(s||"").split(" ").filter(Boolean).map(esc).join(" ");return `<div class="panel" style="display:grid;gap:8px"><p class="small" style="margin:0"><b>${esc(c.rua)}</b> · no ${esc(c.hero)} com ${k(c.cartas)}${c.mesa?` · Mesa ${k(c.mesa)}`:""}</p><details><summary style="cursor:pointer;font-weight:700">Ver a situação completa</summary><p class="small" style="white-space:pre-line">${esc(c.pergunta)}</p></details><p style="margin:0">✋ <b>Respondeu:</b> ${esc(c.sua)}</p><p style="margin:0">🤖 <b>A resposta do site:</b> ${esc(c.certa)}</p><p class="small muted" style="margin:0"><b>Por quê:</b> ${esc(c.porque)}</p>${/^[a-z0-9-]+$/.test(c.maoId||"")?`<p class="small" style="margin:0"><a href="/maos/mao.html?m=${esc(c.maoId)}">▶ Jogar esta mão</a></p>`:""}<p style="margin:0"><b>Quem tem razão?</b> Comente aqui embaixo.</p></div>`;};
 const catSelect=(id,name,sel,all)=>`<select id="${id}" ${name?`name="${name}"`:""}>${all?`<option value="Todas" ${sel==="Todas"?"selected":""}>Todos os temas</option>`:""}${CAT_GROUPS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(c=>`<option ${c===sel?"selected":""}>${esc(c)}</option>`).join("")}</optgroup>`).join("")}</select>`;
-V.forum=()=>{
+/* #duvida-<id> abre uma pergunta só, com o link próprio dela */
+V.forum=so=>{
   const base=S.perguntas.filter(q=>!q.mao?.sdQuiz);
   const nResp=q=>S.respostas.filter(r=>r.perguntaId===q.id).length;
   const cnt=c=>base.filter(q=>q.categoria===c).length;
   const grp=CAT_GROUPS.find(g=>g[1].includes(S.flt.forum));
-  const qs=base.filter(q=>(S.flt.forum==="Todas"||q.categoria===S.flt.forum)&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)&&(S.flt.forumSt==="Todas"||(S.flt.forumSt==="Sem resposta"?!nResp(q):!!nResp(q)))).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
+  const qs=so?base.filter(q=>q.id===so):base.filter(q=>(S.flt.forum==="Todas"||q.categoria===S.flt.forum)&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)&&(S.flt.forumSt==="Todas"||(S.flt.forumSt==="Sem resposta"?!nResp(q):!!nResp(q)))).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
   const membro=!!S.membro;const abrir=!!(S.fprefill||S.ftipo);
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Fórum RPG</span><h2>A biblioteca de dúvidas de poker</h2>
@@ -1648,6 +1649,9 @@ document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=cm-i
 document.addEventListener("click",e=>{const b=e.target.closest?.("[data-act=cm-agora],[data-act=cm-seek]");if(!b)return;e.preventDefault();const p=document.querySelector(".tmL:not(.mini) video.player");
  if(b.dataset.act==="cm-agora"){const inp=b.closest("form")?.querySelector("[name=minuto]");if(p&&inp)inp.value=minTxt(p.currentTime);else toast("Dê play no vídeo primeiro.");return;}
  if(p){const[a,c]=String(b.dataset.t).split(":").map(Number);p.currentTime=(c===undefined?a:a*60+c)||0;p.play?.();p.scrollIntoView({behavior:"smooth",block:"center"});}});
+V.duvida=id=>{const d=document.createElement("div");d.innerHTML=V.forum(id);const a=d.querySelector("article.qa"),vz=d.querySelector(".stack > .stack .empty");
+ const cm=a&&a.querySelector("details.cm-forum");if(cm)cm.setAttribute("open","");
+ return `<section class="band"><div class="wrap stack"><div class="head"><span class="eyebrow">Fórum RPG</span><h2>Responda esta dúvida</h2></div>${a?a.outerHTML:vz?(S.ready?`<div class="empty">Esta dúvida não existe mais.</div>`:vz.outerHTML):""}<div class="acts"><a class="btn ghost" href="#forum">← Ver todas as dúvidas</a></div></div></section>`;};
 V.disc=id=>`<section class="band"><div class="wrap stack"><div class="head"><span class="eyebrow">Discussão da mão</span><h2>O que você faria nessa mão?</h2><p class="muted small" style="margin:0">Comente a sua visão. As opiniões de quem tem mais profit e mais votos ficam no topo.</p></div>
  <div class="acts"><a class="btn ghost" href="/maos/mao.html?m=${encodeURIComponent(id.replace(/^mao-/,""))}">← Voltar para a mão</a></div>${discHTML(id,"Quiz de mão")}</div></section>`;
 /* --- Dicionário do poker --- */
@@ -2868,6 +2872,8 @@ function render(){
   else if(h.startsWith("coach-")) html=V.coach(h.slice(6));
   else if(h.startsWith("mao-")) html=V.maoUma(h.slice(4));
   else if(h.startsWith("disc-")) html=V.disc(h.slice(5));
+  else if(h.startsWith("duvida-")) html=V.duvida(h.slice(7));
+  else if(h.startsWith("aprenda-")){const k=APR.findIndex(x=>x.k===h.slice(8));if(k>=0)aprA().i=k;history.replaceState(null,"","#aprenda");return render();}
   else html=(V[h]||V.inicio)();
   // keep form values typed so far across live re-renders
   const app=$("#app");const keep={};app.querySelectorAll("input[id],textarea[id],select[id]").forEach(el=>{if(el.id.startsWith("hb-")||el.name==="tipoPost"||el.name==="quem")return;if(el.type!=="file"&&el.type!=="radio"){if(el.tagName==="SELECT"||el.value!==el.defaultValue)keep[el.id]=el.value;}else if(el.type==="radio"&&el.checked)keep["r:"+el.name+":"+el.value]=1;});
