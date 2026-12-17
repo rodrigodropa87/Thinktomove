@@ -438,7 +438,7 @@ async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({emai
 
 /* ---------- ajuda: "Clique aqui para entender esta aba" ---------- */
 const AJUDA={
- inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove: principalmente poker, com jogos da mente e parcerias com os esportes da mente.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Nunca jogou? Comece pelo curso. Já joga? Faça uma prova. Tem dúvida numa mão? Conte a mão.","O botão roxo abre o curso no tema certo para você. As outras partes estão em \"Ver o resto do site\".","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
+ inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove: principalmente poker, com jogos da mente e parcerias com os esportes da mente.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Nunca jogou? Comece pelo curso. Já joga? Faça uma prova. Tem dúvida numa mão? Conte a mão.","O botão roxo abre o curso no tema certo para você. Já joga? Desça até Médio ou Avançado.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
  mente:["Esportes da Mente","Todos os jogos de tabuleiro e de estratégia na ThinktoMove, numa aba só.",["Escolha uma modalidade para ver o que vem por aí.","Cada uma vai ter vídeos, quizzes de lances, material de estudo e comunidade.","Federações e clubes podem pedir para fazer parte."]],
  xadrez:["Xadrez","O espaço do xadrez na ThinktoMove.",["Em breve: partidas comentadas que viram quiz, aulas e estudo.","Ache o melhor lance, acerte e suba no ranking.","Federações e clubes de xadrez podem pedir para fazer parte."]],
  go:["Go","O espaço do Go na ThinktoMove.",["Em breve: vídeos, problemas para resolver e estudo.","Federações e clubes de Go podem pedir para fazer parte."]],
@@ -778,35 +778,35 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
       <p class="sub" style="color:var(--ink);font-weight:600">${APR.length} temas curtos, com vídeo e quiz. Você não precisa saber nada.</p>
       <div class="acts"><a class="btn grad" href="#aprenda" data-apr-ir="${px}" style="font-size:19px;padding:18px 26px">${cta}</a></div>
       ${nf?aprBarra(nf):`<p class="small muted" style="margin:0">Para assistir e fazer o quiz, não precisa criar conta.</p>`}
-      <p class="small" style="margin:0">Já sabe jogar? <a href="/maos/">Faça uma prova de 5 mãos</a>.</p>
+      <div style="display:grid;gap:8px"><b class="small">Já sabe jogar? Vá direto ao seu nível:</b><div class="acts" style="margin:0"><button type="button" class="btn ghost" data-nivel="nv-medio">🟡 Médio</button><button type="button" class="btn ghost" data-nivel="nv-avancado">🟣 Avançado</button></div></div>
     </div>
     ${aprComo()}
   </div>
-  <div class="panel" style="gap:12px;border-color:#b026ff"><h2 style="margin:0">O que você vai aprender</h2><p class="muted" style="margin:0">Toque em um tema para abrir. O melhor é seguir a ordem.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px">${APR.map((x,j)=>`<a class="chip" href="#aprenda" data-apr-ir="${j}" style="font:600 15px/1.35 Inter,system-ui,sans-serif;justify-content:flex-start;text-align:left;white-space:normal;text-decoration:none;padding:11px 14px">${ft.includes(x.k)?"✅":"▶️"} ${j+1}. ${esc(x.t)}</a>`).join("")}</div></div>
+  <details class="panel" style="border-color:#b026ff"><summary style="cursor:pointer;font-weight:800;font-size:19px">Ver os ${APR.length} temas do curso</summary><p class="muted" style="margin:12px 0">Toque em um tema para abrir. O melhor é seguir a ordem.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px">${APR.map((x,j)=>`<a class="chip" href="#aprenda" data-apr-ir="${j}" style="font:600 15px/1.35 Inter,system-ui,sans-serif;justify-content:flex-start;text-align:left;white-space:normal;text-decoration:none;padding:11px 14px">${ft.includes(x.k)?"✅":"▶️"} ${j+1}. ${esc(x.t)}</a>`).join("")}</div></details>
   <button type="button" id="recado-b" class="panel" style="display:flex;flex-direction:row;align-items:center;gap:16px;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%;border-color:#b026ff">
     <span style="position:relative;flex:none;width:96px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000 url(/media/recado-thinktomove.jpg) center/cover"><span aria-hidden="true" style="position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:#e6ff00;color:#120a00;display:grid;place-items:center;font-size:18px;padding-left:3px">▶</span></span>
     <span style="display:grid;gap:6px"><b style="font-size:20px;line-height:1.2">Um recado da ThinktoMove</b><span class="muted">Menos de 1 minuto, com som.</span><span style="color:#c77dff;font-weight:700">Assistir ao vídeo →</span></span></button>
-  <details class="panel" id="caminho" style="scroll-margin-top:110px"><summary style="cursor:pointer;font-weight:800;font-size:18px">Ver o resto do site: provas, vídeos, fórum e ferramentas</summary><div class="stack" style="margin-top:14px">
-  ${bloco("eco","Por onde eu começo?","Escolha a frase que combina com você.",[
-    ["#aprenda","🌱","Nunca joguei ou sei pouco","Um curso grátis: vídeo curto, quiz e o passo seguinte já escolhido. No fim, você faz a sua primeira prova.","Começar o curso"],
-    ["/maos/","🎯","Já jogo e quero melhorar","Provas de 5 mãos com flop, turn e river. Cada resposta vale pontos e vem com a conta.","Fazer uma prova"],
-    ["#mao","🃏","Fiquei na dúvida numa mão","Conte falando, com botões ou anexando o arquivo. Ela vira replay e vídeo, e a comunidade comenta.","Contar a minha mão"]])}
-  ${bloco("eco-estudo","Para estudar","No seu ritmo, sem palavra complicada.",[
-    ["#videos","🎥","Move do Mestre Quiz","O vídeo para na decisão e você joga junto.","Jogar"],
-    ["#review","📺","Vídeos","Sessões, aulas e torneios. Você assiste aqui mesmo, sem sair do site.","Assistir"],
-    ["#analise","🔍","Análise grátis","Mande o seu torneio. A equipe analisa 5 por semana.","Mandar o meu"],
-    ["#dicionario","📖","Dicionário do poker","As palavras do jogo explicadas para quem está começando.","Consultar"]])}
-  ${bloco("eco-junto","Para jogar e conversar","Poker se aprende mais rápido em grupo.",[
-    ["#forum","💬","Fórum RPG","Mande a sua dúvida e responda as dos outros. O site ajuda você a explicar bem.","Entrar no fórum"],
-    ["#academy","🦈","Academy","A nossa comunidade no Discord: conversa, revisão de mãos e o time.","Conhecer"],
+  ${bloco("nv-iniciante","🌱 Iniciante","Para quem nunca jogou ou sabe pouco.",[
+    ["#aprenda","🎓","Aprenda a jogar poker","Curso grátis: vídeo curto e quiz em cada tema.","Abrir o curso"],
+    ["#dicionario","📖","Dicionário do poker","Não entendeu uma palavra? Procure aqui.","Consultar"],
+    ["#forum","💬","Fórum RPG","Leia dúvidas já respondidas ou mande a sua.","Ver as dúvidas"],
+    ["#review","📺","Vídeos","Aulas, sessões e torneios para assistir no site.","Assistir"]])}
+  ${bloco("nv-medio","🟡 Médio","Para quem já conhece as regras e quer decidir melhor.",[
+    ["/maos/","🏆","Provas","Você vê 5 mãos, escolhe a jogada e ganha pontos. No fim, a conta de cada erro.","Fazer uma prova"],
+    ["/maos/prova.html?n=S","🗓️","Prova da semana","Cinco mãos misturadas. O ranking recomeça toda segunda.","Jogar a desta semana"],
+    ["#videos","🎥","Move do Mestre Quiz","O vídeo para na hora da decisão e você responde.","Jogar"],
+    ["#mao","🃏","Conte sua mão","Fale a sua mão ou anexe o arquivo. Ela vira um replay para a comunidade comentar.","Contar a minha mão"]])}
+  ${bloco("nv-avancado","🟣 Avançado","Para quem joga sempre e quer estudar a fundo.",[
+    ["/maos/prova.html?n=A&p=1","🧠","Provas avançadas","A mesma mão no flop, no turn e no river, com os números.","Começar"],
+    ["#ferramentas","📊","Calculadoras e conversor","Chance de ganhar, conta do pote e arquivo de mão que vira replay.","Usar agora"],
+    ["#analise","🔍","Análise grátis","Mande o arquivo do seu torneio. A equipe analisa 5 por semana.","Mandar o meu"],
+    ["#maxx","⏰","MAXX","Programa para Windows: avisa antes de fechar a inscrição e arruma as mesas. Teste grátis de 7 dias.","Conhecer"]])}
+  ${bloco("eco-junto","Comunidade e parceiros","Para jogar e conversar com outras pessoas.",[
+    ["#academy","🎓","Academy","A nossa comunidade no Discord: conversa e revisão de mãos.","Conhecer"],
+    ["#ranking","🏆","Ranking","Veja quem acerta mais nos quizzes.","Ver o ranking"],
     ["#pirata","🏴‍☠️","Elite Pirata","O torneio de toda quarta que vira uma aventura com ranking.","Entrar para a tripulação"],
-    ["#ranking","🏆","Ranking","Quem mais acerta nos quizzes sobe.","Ver o ranking"]])}
-  ${bloco("eco-ferr","Ferramentas e parceiros","O que ajuda na hora de jogar.",[
-    ["#ferramentas","🛠️","Ferramentas grátis","Conversor de mãos, chance de ganhar e calculadora do pote.","Usar agora"],
-    ["#maxx","⏰","MAXX","Avisa antes de fechar a inscrição e arruma as mesas. Teste grátis de 7 dias.","Conhecer"],
     ["#investir","🦈","Shark Nest","A grade de poker ao vivo do Brasil, no site do nosso parceiro.","Abrir"]])}
-  </div></details>
   ${bannerSo("topo")}
   <div class="panel" style="gap:12px">
     <h2 style="margin:0">${LIVRE()?"🎁 Tudo grátis até 1º de fevereiro":"Planos"}</h2>
@@ -1542,6 +1542,7 @@ const aprProx=()=>{const f=aprFeitos(),n=APR.findIndex(x=>!f.includes(x.k));retu
 const aprBarra=n=>`<div style="display:grid;gap:6px"><b class="small">Você concluiu ${n} de ${APR.length} temas</b><div role="progressbar" aria-label="Temas concluídos" aria-valuemin="0" aria-valuemax="${APR.length}" aria-valuenow="${n}" style="height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;width:${n/APR.length*100}%;background:linear-gradient(90deg,#b026ff,#c77dff)"></div></div></div>`;
 const aprComo=()=>`<div class="panel" style="gap:12px"><b style="font-size:19px">Como funciona cada tema</b><ol class="flow">${[["Assista ao vídeo","É curto. Pode pausar e voltar quando quiser."],["Responda ao quiz","São 3 ou 4 perguntas. Vale a primeira resposta, e a explicação aparece na hora."],["Ganhe o ✅ e siga","Respondeu tudo? O tema fica concluído e o botão do próximo aparece."],["Ficou com dúvida? Pergunte","O botão amarelo fica embaixo do vídeo. Só para comentar você precisa de uma conta grátis."]].map(([t,d],k)=>`<li><span class="n">${k+1}</span><div><b>${t}</b><span>${d}</span></div></li>`).join("")}</ol><p class="small muted" style="margin:0">🏅 Concluiu os ${APR.length} temas? Você ganha o selo do curso e faz a sua primeira prova.</p></div>`;
 document.addEventListener("click",e=>{const a=e.target.closest?.("[data-apr-ir]");if(!a)return;aprA().i=+a.dataset.aprIr;tmEv("aula",APR[+a.dataset.aprIr].k);},true);
+document.addEventListener("click",e=>{const b=e.target.closest?.("[data-nivel]");if(b)document.getElementById(b.dataset.nivel)?.scrollIntoView({behavior:"smooth",block:"start"});});
 const aprNota=()=>{const R=aprA().resp;let c=0,n=0;for(const m of APR)m.quiz.forEach((q,k)=>{const x=R[m.k]?.[k];if(x===undefined)return;n++;if(x===q[2])c++;});return {c,n};};
 const aprSrc=k=>{const o=S.config?.["apr_"+k];return o?(blobUrl(o)?{v:blobUrl(o)}:safeUrl(o)?{l:safeUrl(o)}:{v:"/media/aprenda/"+k+".mp4"}):{v:"/media/aprenda/"+k+".mp4"};};
 const aprSelo=()=>`<div style="display:grid;gap:8px;padding:16px;border-radius:14px;border:2px solid #f5c542;background:rgba(245,197,66,.12)"><b style="font-size:20px">🏅 Curso completo! Você concluiu os ${APR.length} temas.</b>${aprNota().n?`<p style="margin:0"><b>Sua nota: ${aprNota().c} de ${aprNota().n}</b> na primeira resposta.</p>`:""}<p class="small" style="margin:0">Agora é hora de jogar: são 5 mãos, e cada resposta vale pontos.</p><p class="small" style="margin:0"><b>🎓 Continue na Academy.</b> É a nossa comunidade no Discord, com conversa e revisão de mãos.</p><div class="acts"><a class="btn neo" href="/maos/prova.html?n=M&p=1" style="font-size:17px">🏆 Começar a primeira prova</a><a class="btn ghost" href="#academy">🎓 Quero entrar na Academy</a><a class="btn ghost" href="/maos/">Ver todas as provas</a></div></div>`;
