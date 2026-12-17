@@ -310,7 +310,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#coaches">Coaches</a>
     <a href="#mao">Conte sua mão</a>
     <a href="#forum">Fórum RPG</a>
-    <a href="/maos/moderador.html">🛡️ Seja moderador</a>
+    <a href="/maos/moderador.html">🛡️ Avaliação de moderador</a>
     <a href="#review">Vídeos</a>
     <a href="#academy">Academy</a>
     <a href="#investir">Shark Nest</a>
@@ -812,7 +812,7 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
     ["#mao","🃏","Conte sua mão","Fale a sua mão ou anexe o arquivo. Ela vira um replay para a comunidade comentar.","Contar a minha mão"]])}
   ${bloco("nv-avancado","🟣 Avançado","Para quem joga sempre e quer estudar a fundo.",[
     ["/maos/prova.html?n=A&p=1","🧠","Provas avançadas","A mesma mão no flop, no turn e no river, com os números.","Começar"],
-    ["/maos/moderador.html","🛡️","Seja moderador","20 perguntas sorteadas, nota mínima de 80%. Quem passa pode cobrar pelas respostas.","Você passa?"],
+    ["/maos/moderador.html","🛡️","Avaliação de moderador","20 perguntas inéditas. Acertou 80%? Vira moderador e ganha o plano Básico vitalício.","Você passa?"],
     ["#ferramentas","📊","Calculadoras e conversor","Chance de ganhar, conta do pote e arquivo de mão que vira replay.","Usar agora"],
     ["#analise","🔍","Análise grátis","Mande o arquivo do seu torneio. A equipe analisa 5 por semana.","Mandar o meu"],
     ["#maxx","⏰","MAXX","Programa para Windows: avisa antes de fechar a inscrição e arruma as mesas. Teste grátis de 7 dias.","Conhecer"]])}
@@ -1227,7 +1227,7 @@ V.forum=()=>{
           <p class="small muted" style="margin:0">Grave aqui mesmo pelo celular, até ${GRAV_MIN} minutos. Você pode dar quantas respostas quiser e escolhe o preço de cada uma.</p>
           ${S.assets&&S.uid?`<div class="acts"><button type="button" class="btn grad" data-grav="audio" data-id="${esc(q.id)}">🎙️ Gravar áudio</button><button type="button" class="btn grad" data-grav="video" data-id="${esc(q.id)}">🎥 Gravar vídeo</button></div><p class="small" data-grav-st="${esc(q.id)}" style="margin:0">${gravTxt(q.id)}</p><p class="tiny" style="margin:0">Já tem pronto? Anexe o arquivo aqui embaixo.</p>`:`<p class="small"><a href="#conta">Entre na sua conta</a> para gravar.</p>`}
           ${S.assets&&S.uid?`<div class="fld"><label for="r-f-${esc(q.id)}">Anexar áudio ou vídeo (até 50 MB)</label><input id="r-f-${esc(q.id)}" name="arquivo" type="file" accept="video/*,audio/*"></div>`:""}
-          ${podeCobrar()?`<div class="fld" style="max-width:280px"><label for="r-p-${esc(q.id)}">Seu preço por esta resposta (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"><span class="tiny">1 TM Money = R$ 1. ${LIVRE()?"Escolha o preço agora: ele só começa a valer em 1º de fevereiro. Até lá, todo mundo assiste de graça e não há taxa. ":""}80% de cada venda é seu. Deixe 0 para uma resposta sempre grátis.</span></div>`:`<p class="small" style="margin:0">A sua resposta será grátis. Quer cobrar por ela? <a href="/maos/moderador.html">Passe na prova de moderador</a>.</p>`}
+          ${podeCobrar()?`<div class="fld" style="max-width:280px"><label for="r-p-${esc(q.id)}">Seu preço por esta resposta (TM Money)</label><input id="r-p-${esc(q.id)}" name="preco" type="number" min="0" step="0.5" value="0"><span class="tiny">1 TM Money = R$ 1. ${LIVRE()?"Escolha o preço agora: ele só começa a valer em 1º de fevereiro. Até lá, todo mundo assiste de graça e não há taxa. ":""}80% de cada venda é seu. Deixe 0 para uma resposta sempre grátis.</span></div>`:`<p class="small" style="margin:0">A sua resposta será grátis. Quer cobrar por ela? <a href="/maos/moderador.html">Passe na Avaliação de moderador</a>.</p>`}
           <div class="fld"><label for="r-s-${esc(q.id)}">Resumo da sua resposta</label><textarea id="r-s-${esc(q.id)}" name="resumo" maxlength="800"></textarea></div>
           <button class="btn sm neo" type="submit" style="justify-self:start">💬 Enviar resposta</button><p class="status"></p>
         </form></details>`:""}
