@@ -300,8 +300,8 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 <header><div class="nav">
   <a class="logo" href="#inicio"><svg class="mark" width="34" height="34" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="#0a0710" stroke="#b026ff" stroke-width="6"/><circle cx="60" cy="60" r="48" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="12 25.7"/><g stroke="#c77dff" stroke-width="4" fill="none"><path d="M42 50 L60 40 L78 52 L68 74 L50 72 Z M60 40 L60 60 L78 52 M60 60 L50 72 M60 60 L68 74 M42 50 L60 60"/></g><g fill="#fff"><circle cx="42" cy="50" r="5"/><circle cx="60" cy="40" r="5"/><circle cx="78" cy="52" r="5"/><circle cx="68" cy="74" r="5"/><circle cx="50" cy="72" r="5"/></g><circle cx="60" cy="60" r="8" fill="#b026ff"/></svg><span>Thinkto<b>Move</b></span></a>
   <nav aria-label="Principal" id="mainnav">
+    <a href="#aprenda">🎓 Aprenda a jogar poker</a>
     <a href="#sobre">Sobre</a>
-    <a href="#aprenda">Aprenda a jogar poker</a>
     <a href="#videos">Move do Mestre Quiz</a>
     <a href="#analise">Análise grátis</a>
     <a href="#team-quiz">Team Quiz</a>
@@ -438,7 +438,7 @@ async function entrarEmail(email){const{error}=await sb.auth.signInWithOtp({emai
 
 /* ---------- ajuda: "Clique aqui para entender esta aba" ---------- */
 const AJUDA={
- inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove: principalmente poker, com jogos da mente e parcerias com os esportes da mente.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Nunca jogou? Comece pelo curso. Já joga? Faça uma prova. Tem dúvida numa mão? Conte a mão.","Embaixo tem um quadro para cada parte do site, com um resumo.","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
+ inicio:["Página inicial","Bem-vindo ao ecossistema ThinktoMove: principalmente poker, com jogos da mente e parcerias com os esportes da mente.",["Veja a mão, pense no que deve ser feito, acerte e suba no ranking.","Nunca jogou? Comece pelo curso. Já joga? Faça uma prova. Tem dúvida numa mão? Conte a mão.","O botão roxo abre o curso no tema certo para você. As outras partes estão em \"Ver o resto do site\".","Crie a sua conta em Entrar para participar dos quizzes, do fórum e do ranking."]],
  mente:["Esportes da Mente","Todos os jogos de tabuleiro e de estratégia na ThinktoMove, numa aba só.",["Escolha uma modalidade para ver o que vem por aí.","Cada uma vai ter vídeos, quizzes de lances, material de estudo e comunidade.","Federações e clubes podem pedir para fazer parte."]],
  xadrez:["Xadrez","O espaço do xadrez na ThinktoMove.",["Em breve: partidas comentadas que viram quiz, aulas e estudo.","Ache o melhor lance, acerte e suba no ranking.","Federações e clubes de xadrez podem pedir para fazer parte."]],
  go:["Go","O espaço do Go na ThinktoMove.",["Em breve: vídeos, problemas para resolver e estudo.","Federações e clubes de Go podem pedir para fazer parte."]],
@@ -487,7 +487,7 @@ const AJUDA={
  afiliados:["Quer se tornar um afiliado?","Jogue US$ 250 em torneios e ganhe US$ 50.",["Crie a conta pelo nosso link ou QR Code.","Faça o depósito e jogue US$ 250 em torneios.","Completou? Você ganha US$ 50 da ThinktoMove."]],
  conta:["Minha conta","O seu perfil, o seu plano e a sua carteira de TM Money.",["Preencha nome, nick, Instagram, WhatsApp e a sua chave PIX.","Informe torneios e lucro para ganhar o seu nível de pensamento.","Compre TM Money pelo PIX, assine o Básico ou o Total e peça saques, pagos todo dia 25."]],
  painel:["Painel","A área da equipe.",["Aprove vídeos, perguntas, respostas e pedidos.","Cuide dos membros, planos, níveis, saques, coaches, parceiros e do leilão.","Só a equipe vê esta página."]],
- aprenda:["Aprenda a jogar poker","O curso do zero, em temas curtos: um vídeo, um quiz e uma discussão em cada um.",["Escolha o tema na lista.","Assista o vídeo curto.","Responda o quiz. Acertou? O tema fica com ✅.","Comente o que achou e marque o minuto do vídeo.","Tudo grátis."]],
+ aprenda:["Aprenda a jogar poker","O curso do zero, em temas curtos: um vídeo, um quiz e uma discussão em cada um.",["O site já abre no próximo tema que falta. Para trocar, use a lista \"Todos os temas\".","Assista ao vídeo curto.","Responda ao quiz. Vale a primeira resposta. Respondeu tudo? O tema fica com ✅.","Ficou com dúvida? Use o botão amarelo e diga o minuto do vídeo.","Concluiu todos? Você ganha o selo 🏅 e faz a primeira prova."]],
  dicionario:["Dicionário do poker","As palavras do poker explicadas de um jeito simples.",["Procure a palavra na lista.","Em qualquer página do site, as palavras com sublinhado pontilhado têm explicação: toque nelas."]],
  aprovar:["Vídeos para aprovar","Os envios que esperam a sua aprovação.",["Assista e confira cada envio.","Aprove para publicar ou recuse.","Nada aparece para o público antes da aprovação."]]};
 function ajudaKey(){const h=(location.hash||"#inicio").slice(1);if(h.startsWith("video-"))return "video";if(h.startsWith("mao-"))return "mao";if(h.startsWith("coach-"))return "coach";return AJUDA[h]?h:"inicio";}
@@ -769,32 +769,25 @@ const tmNum=()=>{const n=S.nMaos;if(n===undefined){S.nMaos=0;fetch("/maos/lista.
   return [[APR.length,"temas no curso grátis"],[S.nMaos||0,"mãos com quiz"],[S.videos.length,"vídeos"]].filter(x=>x[0]>0);};
 V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scroll-margin-top:110px;margin-top:10px"><h2 style="margin:0">${t}</h2><p class="muted" style="margin:0">${d}</p></div>
   <div class="grid eco">${L.map(([h,i,tt,dd,c])=>`<a class="panel tile" href="${h}"><span class="eco-i" aria-hidden="true">${i}</span><h3 style="margin:0">${tt}</h3><p class="muted small" style="margin:0">${dd}</p><span class="small" style="color:#c77dff;font-weight:700">${c} →</span></a>`).join("")}</div>`;
+  const ft=aprFeitos(),nf=APR.filter(x=>ft.includes(x.k)).length,px=aprProx(),cta=nf===0?"🎓 Começar o curso grátis":nf<APR.length?`▶️ Continuar: tema ${px+1}`:"🏅 Rever o curso";
   return `<section class="band"><div class="wrap stack">
   <div class="hero">
     <div class="head" style="gap:18px">
-      <span class="eyebrow">ThinktoMove · feito para quem está começando</span>
-      <h1>Aprenda poker tomando decisões.</h1>
-      <p class="sub" style="color:var(--ink);font-weight:600">Veja a mão, pense no que deve ser feito, acerte e suba no ranking.</p>
-      <p class="sub">Aqui você não só assiste. Você escolhe a jogada, vê os pontos e entende a conta, explicada de um jeito simples.</p>
-      <div class="acts"><a class="btn grad" href="#aprenda" style="font-size:18px;padding:16px 24px">🎓 Começar do zero, grátis</a><a class="btn ghost" href="/maos/" style="font-size:17px;padding:15px 22px">🏆 Já jogo: fazer uma prova</a></div>
-      <p class="small" style="margin:0"><b>Think together. Grow together.</b></p>
+      <span class="eyebrow">Curso grátis para quem está começando</span>
+      <h1>Aprenda a jogar poker do zero.</h1>
+      <p class="sub" style="color:var(--ink);font-weight:600">${APR.length} temas curtos, com vídeo e quiz. Você não precisa saber nada.</p>
+      <div class="acts"><a class="btn grad" href="#aprenda" data-apr-ir="${px}" style="font-size:19px;padding:18px 26px">${cta}</a></div>
+      ${nf?aprBarra(nf):`<p class="small muted" style="margin:0">Para assistir e fazer o quiz, não precisa criar conta.</p>`}
+      <p class="small" style="margin:0">Já sabe jogar? <a href="/maos/">Faça uma prova de 5 mãos</a>.</p>
     </div>
-    <div class="panel" style="gap:12px"><span class="eyebrow">O que já tem aqui</span>
-      <div style="display:grid;gap:10px">${tmNum().map(([n,t])=>`<div style="display:flex;align-items:baseline;gap:12px"><b style="font-size:40px;line-height:1;color:#c77dff;min-width:64px">${n}</b><span>${t}</span></div>`).join("")}</div>
-      <p class="small muted" style="margin:0">Entram mãos e vídeos novos toda semana.</p></div>
+    ${aprComo()}
   </div>
+  <div class="panel" style="gap:12px;border-color:#b026ff"><h2 style="margin:0">O que você vai aprender</h2><p class="muted" style="margin:0">Toque em um tema para abrir. O melhor é seguir a ordem.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:8px">${APR.map((x,j)=>`<a class="chip" href="#aprenda" data-apr-ir="${j}" style="font:600 15px/1.35 Inter,system-ui,sans-serif;justify-content:flex-start;text-align:left;white-space:normal;text-decoration:none;padding:11px 14px">${ft.includes(x.k)?"✅":"▶️"} ${j+1}. ${esc(x.t)}</a>`).join("")}</div></div>
   <button type="button" id="recado-b" class="panel" style="display:flex;flex-direction:row;align-items:center;gap:16px;text-align:left;color:inherit;font:inherit;cursor:pointer;width:100%;border-color:#b026ff">
     <span style="position:relative;flex:none;width:96px;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:#000 url(/media/recado-thinktomove.jpg) center/cover"><span aria-hidden="true" style="position:absolute;inset:0;margin:auto;width:44px;height:44px;border-radius:50%;background:#e6ff00;color:#120a00;display:grid;place-items:center;font-size:18px;padding-left:3px">▶</span></span>
     <span style="display:grid;gap:6px"><b style="font-size:20px;line-height:1.2">Um recado da ThinktoMove</b><span class="muted">Menos de 1 minuto, com som.</span><span style="color:#c77dff;font-weight:700">Assistir ao vídeo →</span></span></button>
-  <div class="panel" id="caminho" style="gap:14px;border-color:#b026ff;scroll-margin-top:110px"><span class="eyebrow">Para quem está começando</span><h2 style="margin:0">Do zero ao avançado</h2>
-    <p class="muted" style="margin:0">Você não precisa saber nada de poker. O caminho é este, e começar é grátis.</p>
-    <ol class="flow">
-      <li><span class="n">1</span><div><b><a href="#aprenda">Faça o curso</a></b><span>Vídeos curtos, do primeiro passo até as decisões difíceis, com quiz em cada tema. Quem completa ganha o selo 🏅.</span></div></li>
-      <li><span class="n">2</span><div><b><a href="/maos/">Faça as provas</a></b><span>Comece pelas médias, passe para as difíceis e termine nas avançadas. Cada resposta vem com a conta explicada.</span></div></li>
-      <li><span class="n">3</span><div><b><a href="#forum">Tire dúvidas e mostre o seu jogo</a></b><span>Conte as suas mãos, participe do fórum, mande um torneio para análise e suba no ranking.</span></div></li>
-      <li><span class="n">4</span><div><b><a href="#academy">Participe da Academy</a></b><span>A nossa comunidade no Discord: conversa, revisão de mãos e gente estudando junto.</span></div></li></ol>
-    <p class="tiny" style="margin:0">Conteúdo para maiores de 18 anos.</p>
-    <div class="acts"><a class="btn grad" href="#aprenda">Começar o curso</a></div></div>
+  <details class="panel" id="caminho" style="scroll-margin-top:110px"><summary style="cursor:pointer;font-weight:800;font-size:18px">Ver o resto do site: provas, vídeos, fórum e ferramentas</summary><div class="stack" style="margin-top:14px">
   ${bloco("eco","Por onde eu começo?","Escolha a frase que combina com você.",[
     ["#aprenda","🌱","Nunca joguei ou sei pouco","Um curso grátis: vídeo curto, quiz e o passo seguinte já escolhido. No fim, você faz a sua primeira prova.","Começar o curso"],
     ["/maos/","🎯","Já jogo e quero melhorar","Provas de 5 mãos com flop, turn e river. Cada resposta vale pontos e vem com a conta.","Fazer uma prova"],
@@ -813,6 +806,7 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
     ["#ferramentas","🛠️","Ferramentas grátis","Conversor de mãos, chance de ganhar e calculadora do pote.","Usar agora"],
     ["#maxx","⏰","MAXX","Avisa antes de fechar a inscrição e arruma as mesas. Teste grátis de 7 dias.","Conhecer"],
     ["#investir","🦈","Shark Nest","A grade de poker ao vivo do Brasil, no site do nosso parceiro.","Abrir"]])}
+  </div></details>
   ${bannerSo("topo")}
   <div class="panel" style="gap:12px">
     <h2 style="margin:0">${LIVRE()?"🎁 Tudo grátis até 1º de fevereiro":"Planos"}</h2>
@@ -1541,8 +1535,13 @@ function aprMarca(k){try{const f=new Set(aprFeitos());f.add(k);localStorage.setI
 /* Tabelas de apoio dos temas (ranking das mãos, 10 melhores mãos, mesa e posições) */
 let APRX={};{let ped=0;const p=()=>{if(ped||!/^#aprenda/.test(location.hash))return;ped=1;fetch("/media/aprenda/extra.json").then(r=>r.json()).then(j=>{APRX=j;if(/^#aprenda/.test(location.hash))render();const s=document.createElement("script");s.src="/audio.js";document.head.append(s);}).catch(()=>{ped=0;});};addEventListener("hashchange",p);setTimeout(p,0);}
 /* Quiz do curso: vale só a primeira resposta, guardada por conta neste aparelho */
-function aprA(){const A=S.apr||(S.apr={i:0,resp:{}}),u=S.uid||"v";if(A.u!==u){const le=x=>{try{return JSON.parse(localStorage.getItem("apr2-resp:"+x)||"{}")||{};}catch{return {};}};const v=le("v"),meu=u==="v"?v:le(u);A.resp=u==="v"?{...meu,...A.resp}:{...v,...meu};A.u=u;aprGuarda();if(u!=="v")try{localStorage.removeItem("apr2-resp:v");}catch{}}return A;}
+function aprA(){const A=S.apr||(S.apr={i:aprProx(),resp:{}}),u=S.uid||"v";if(A.u!==u){const le=x=>{try{return JSON.parse(localStorage.getItem("apr2-resp:"+x)||"{}")||{};}catch{return {};}};const v=le("v"),meu=u==="v"?v:le(u);A.resp=u==="v"?{...meu,...A.resp}:{...v,...meu};A.u=u;aprGuarda();if(u!=="v")try{localStorage.removeItem("apr2-resp:v");}catch{}}return A;}
 function aprGuarda(){try{localStorage.setItem("apr2-resp:"+(S.apr.u||"v"),JSON.stringify(S.apr.resp));}catch{}}
+/* Primeiro tema que falta; barra de progresso; explicação do curso */
+const aprProx=()=>{const f=aprFeitos(),n=APR.findIndex(x=>!f.includes(x.k));return n<0?0:n;};
+const aprBarra=n=>`<div style="display:grid;gap:6px"><b class="small">Você concluiu ${n} de ${APR.length} temas</b><div role="progressbar" aria-label="Temas concluídos" aria-valuemin="0" aria-valuemax="${APR.length}" aria-valuenow="${n}" style="height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden"><div style="height:100%;width:${n/APR.length*100}%;background:linear-gradient(90deg,#b026ff,#c77dff)"></div></div></div>`;
+const aprComo=()=>`<div class="panel" style="gap:12px"><b style="font-size:19px">Como funciona cada tema</b><ol class="flow">${[["Assista ao vídeo","É curto. Pode pausar e voltar quando quiser."],["Responda ao quiz","São 3 ou 4 perguntas. Vale a primeira resposta, e a explicação aparece na hora."],["Ganhe o ✅ e siga","Respondeu tudo? O tema fica concluído e o botão do próximo aparece."],["Ficou com dúvida? Pergunte","O botão amarelo fica embaixo do vídeo. Só para comentar você precisa de uma conta grátis."]].map(([t,d],k)=>`<li><span class="n">${k+1}</span><div><b>${t}</b><span>${d}</span></div></li>`).join("")}</ol><p class="small muted" style="margin:0">🏅 Concluiu os ${APR.length} temas? Você ganha o selo do curso e faz a sua primeira prova.</p></div>`;
+document.addEventListener("click",e=>{const a=e.target.closest?.("[data-apr-ir]");if(!a)return;aprA().i=+a.dataset.aprIr;tmEv("aula",APR[+a.dataset.aprIr].k);},true);
 const aprNota=()=>{const R=aprA().resp;let c=0,n=0;for(const m of APR)m.quiz.forEach((q,k)=>{const x=R[m.k]?.[k];if(x===undefined)return;n++;if(x===q[2])c++;});return {c,n};};
 const aprSrc=k=>{const o=S.config?.["apr_"+k];return o?(blobUrl(o)?{v:blobUrl(o)}:safeUrl(o)?{l:safeUrl(o)}:{v:"/media/aprenda/"+k+".mp4"}):{v:"/media/aprenda/"+k+".mp4"};};
 const aprSelo=()=>`<div style="display:grid;gap:8px;padding:16px;border-radius:14px;border:2px solid #f5c542;background:rgba(245,197,66,.12)"><b style="font-size:20px">🏅 Curso completo! Você concluiu os ${APR.length} temas.</b>${aprNota().n?`<p style="margin:0"><b>Sua nota: ${aprNota().c} de ${aprNota().n}</b> na primeira resposta.</p>`:""}<p class="small" style="margin:0">Agora é hora de jogar: são 5 mãos, e cada resposta vale pontos.</p><p class="small" style="margin:0"><b>🎓 Continue na Academy.</b> É a nossa comunidade no Discord, com conversa e revisão de mãos.</p><div class="acts"><a class="btn neo" href="/maos/prova.html?n=M&p=1" style="font-size:17px">🏆 Começar a primeira prova</a><a class="btn ghost" href="#academy">🎓 Quero entrar na Academy</a><a class="btn ghost" href="/maos/">Ver todas as provas</a></div></div>`;
@@ -1558,14 +1557,15 @@ V.aprenda=()=>{const feitos=new Set(aprFeitos()),A=aprA();const i=Math.min(A.i,A
    <div class="fld"><label for="apr-f">Arquivo do vídeo</label><input id="apr-f" type="file" accept="video/*"></div>
    <div class="fld"><label for="apr-l">Ou link</label><input id="apr-l" type="url" placeholder="https://youtube.com/..."></div>
    <div class="acts"><button class="btn sm grad" type="submit">Salvar o regravado</button>${S.config?.["apr_"+m.k]?`<button type="button" class="btn sm ghost" data-act="apr-volta" data-k="${esc(m.k)}">Voltar ao vídeo antigo</button>`:""}</div><p class="status"></p></form></details>`:"";
- const quiz=`<div class="panel" style="gap:10px;padding:16px;border-color:rgba(176,38,255,.6)"><b>🧠 Quiz do tema</b><p class="small" style="margin:0"><b>Vale só a primeira resposta.</b> Assista ao vídeo antes de tocar.</p>${m.quiz.map((q,k)=>`<div style="display:grid;gap:6px"><span class="small"><b>${k+1}.</b> ${esc(q[0])}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${q[1].map((o,j)=>`<button type="button" class="chip" style="font:600 14px/1.3 Inter,system-ui,sans-serif;white-space:normal;text-align:left" data-act="apr-r" data-k="${k}" data-j="${j}" aria-pressed="${r[k]===j}" ${r[k]!==undefined?"disabled":""}>${r[k]!==undefined&&j===q[2]?"✅ ":r[k]===j?"❌ ":""}${esc(o)}</button>`).join("")}</div>${r[k]!==undefined?`<p class="small muted" style="margin:0">${esc(q[3])}</p>`:""}</div>`).join("")}
+ const quiz=`<div class="panel" style="gap:10px;padding:16px;border-color:rgba(176,38,255,.6)"><b>2. Responda ao quiz</b><p class="small" style="margin:0"><b>Vale só a primeira resposta.</b> Toque na opção que você acha certa. A explicação aparece na hora.</p>${m.quiz.map((q,k)=>`<div style="display:grid;gap:6px"><span class="small"><b>${k+1}.</b> ${esc(q[0])}</span><div style="display:flex;flex-wrap:wrap;gap:6px">${q[1].map((o,j)=>`<button type="button" class="chip" style="font:600 14px/1.3 Inter,system-ui,sans-serif;white-space:normal;text-align:left" data-act="apr-r" data-k="${k}" data-j="${j}" aria-pressed="${r[k]===j}" ${r[k]!==undefined?"disabled":""}>${r[k]!==undefined&&j===q[2]?"✅ ":r[k]===j?"❌ ":""}${esc(o)}</button>`).join("")}</div>${r[k]!==undefined?`<p class="small muted" style="margin:0">${esc(q[3])}</p>`:""}</div>`).join("")}
   ${tudo?`<p style="margin:0"><b>Você acertou ${ac} de ${m.quiz.length}.</b> ${ac>=meta?"Tema concluído! 🏆":"Tema concluído. Assista de novo ao trecho do que errou: a explicação está embaixo de cada pergunta."}</p><div class="acts">${i<APR.length-1?`<button type="button" class="btn grad" data-act="apr-mod" data-i="${i+1}">Próximo tema →</button>`:(()=>{const f=APR.findIndex(x=>!feitos.has(x.k));return f>=0?`<button type="button" class="btn grad" data-act="apr-mod" data-i="${f}">Fazer o tema que falta: ${esc(APR[f].t)}</button>`:"";})()}</div>${APR.every(x=>feitos.has(x.k))?aprSelo():""}`:""}</div>`;
  return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Curso GL Ultra · ThinktoMove</span><h2>Aprenda a jogar poker</h2>
-  <p class="lead">${APR.length} temas curtos. Cada um tem um vídeo, um quiz e um espaço para você comentar e trocar ideia com a comunidade. Grátis para todos.</p>
+  <p class="lead">${APR.length} temas curtos. Em cada um: vídeo, quiz e espaço para dúvidas. É grátis e você não precisa saber nada.</p>
   <p class="small" style="margin:0">Com estudo e disciplina, o poker pode virar um complemento de renda. Não é garantido, e o caminho começa por aprender certo.</p>
-  <p class="small muted" style="margin:0">Você concluiu ${APR.filter(x=>feitos.has(x.k)).length} de ${APR.length}.${APR.every(x=>feitos.has(x.k))?"":" Complete todos e ganhe o selo 🏅 do curso."}</p>${APR.every(x=>feitos.has(x.k))&&!tudo?aprSelo():""}</div>
-  <div class="cols apr" style="align-items:start"><div class="stack" style="gap:12px"><span class="badge">${esc(m.nivel)} · tema ${i+1} de ${APR.length}</span><h3 style="margin:0">${esc(m.t)}</h3><p class="muted small" style="margin:0">${esc(m.r)}</p>${video}${APRX[m.k]||""}${APR_COR[m.k]&&!S.config?.["apr_"+m.k]?`<p class="note small" style="margin:0"><b>✏️ Correção:</b> ${esc(APR_COR[m.k])}</p>`:""}<button type="button" class="btn neo" data-act="cm-ir" style="justify-self:start">💬 Comentar ou tirar dúvida</button>${adm}${quiz}${discHTML("apr-"+m.k,m.t)}</div><div class="stack" style="gap:6px"><b>Todos os temas</b>${lista}</div></div>
+  ${aprBarra(APR.filter(x=>feitos.has(x.k)).length)}<p class="small muted" style="margin:0">O seu progresso fica guardado neste aparelho.</p>
+  <details><summary style="cursor:pointer;font-weight:700">❓ Como funciona</summary><div style="margin-top:10px">${aprComo()}</div></details>${APR.every(x=>feitos.has(x.k))&&!tudo?aprSelo():""}</div>
+  <div class="cols apr" style="align-items:start"><div class="stack" style="gap:12px"><span class="badge">${esc(m.nivel)} · tema ${i+1} de ${APR.length}</span><h3 style="margin:0">${esc(m.t)}</h3><p class="muted small" style="margin:0">${esc(m.r)}</p><b>1. Assista ao vídeo</b>${video}${APRX[m.k]||""}${APR_COR[m.k]&&!S.config?.["apr_"+m.k]?`<p class="note small" style="margin:0"><b>✏️ Correção:</b> ${esc(APR_COR[m.k])}</p>`:""}<button type="button" class="btn neo" data-act="cm-ir" style="justify-self:start">💬 Comentar ou tirar dúvida</button>${adm}${quiz}${discHTML("apr-"+m.k,m.t)}</div><div class="stack" style="gap:6px"><b>Todos os temas</b>${lista}</div></div>
  </div></section>`;};
 document.addEventListener("click",e=>{if(e.target.closest?.("[data-act=metr-atualiza]")){S.metr=null;render();}});
 document.addEventListener("click",e=>{const a=e.target.closest?.("a[data-af]");if(a)tmEv("clique_afiliado",a.dataset.af||a.hostname);},true);
@@ -1586,7 +1586,7 @@ const minTxt=s=>{s=Math.max(0,Math.floor(+s||0));return Math.floor(s/60)+":"+Str
 function discHTML(tid,titulo){const cs=(S.respostas||[]).filter(r=>r.perguntaId===tid&&r.tipo==="comentario").sort((a,b)=>forcaResp(b)-forcaResp(a)||saldoVoto(b)-saldoVoto(a)||String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));
  const lista=cs.filter(r=>!(Array.isArray(S.config?.convidados)&&S.config.convidados.includes(r.autor))).map(r=>{const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>${esc(r.autorNome||"Jogador")}${nt!==null?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="tiny">${fmtDate(r.aprovadaEm)}</span></div>${r.minuto?`<button type="button" class="btn sm ghost" data-act="cm-seek" data-t="${esc(r.minuto)}" style="justify-self:start">⏱️ ${esc(r.minuto)}</button>`:""}<p style="margin:0;white-space:pre-line">${esc(r.texto||"")}</p>${votoBtns("resposta",r)}</div>`;}).join("");
  const tit=`<b>💬 Deixe seu comentário</b>`;
- const form=!S.uid?`<div class="note small" style="display:grid;gap:8px">${tit}: ${LIVRE()?"é grátis, só precisa de uma conta.":"só membros do plano Básico (R$ 20 por mês) ou Total comentam."}<a class="btn sm neo" href="#conta" style="justify-self:start">💬 Entrar para comentar</a></div>`
+ const form=!S.uid?`<div class="note small" style="display:grid;gap:8px">${tit}<span>${LIVRE()?"É grátis, só precisa de uma conta.":"Só membros do plano Básico (R$ 20 por mês) ou Total comentam."}</span><a class="btn sm neo" href="#conta" style="justify-self:start">💬 Entrar para comentar</a></div>`
   :!podeQuiz()&&!(S.config?.convidados||[]).includes(S.uid)?`<div class="note small">${tit}: comentar é para membros do plano <b>Básico (R$ 20 por mês)</b> ou <b>Total</b>. <a href="#conta">Ver planos</a></div>`
   :`<form class="stack" data-form="comentario" data-id="${esc(tid)}" data-titulo="${esc(titulo||"")}" style="gap:8px">${tit}<div class="two"><div class="fld"><label for="cmm-${esc(tid)}">Em qual minuto? (opcional)</label><div class="acts" style="margin:0"><input id="cmm-${esc(tid)}" name="minuto" maxlength="8" placeholder="Ex.: 3:25" style="max-width:110px"><button type="button" class="btn sm neo" data-act="cm-agora">⏱️ Pegar o minuto do vídeo</button></div></div></div>
    <div class="fld"><label for="cmt-${esc(tid)}">O que você acha? O que você faria?</label><textarea id="cmt-${esc(tid)}" name="texto" required minlength="2" maxlength="1500" rows="3" placeholder="Ex.: no 3:25 eu daria fold, porque o range dele aqui é muito forte…"></textarea></div><button class="btn sm neo" type="submit" style="justify-self:start">💬 Enviar comentário</button><p class="status"></p></form>`;
