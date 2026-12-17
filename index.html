@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ThinktoMove</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%20120%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2256%22%20fill%3D%22%230a0710%22%20stroke%3D%22%23b026ff%22%20stroke-width%3D%226%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2248%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20stroke-dasharray%3D%2212%2025.7%22/%3E%3Cpath%20d%3D%22M42%2050%20L60%2040%20L78%2052%20L68%2074%20L50%2072%20Z%22%20stroke%3D%22%23c77dff%22%20stroke-width%3D%225%22%20fill%3D%22none%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2260%22%20r%3D%2210%22%20fill%3D%22%23b026ff%22/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -907,7 +908,7 @@ async function dsfVenceu(){if(!sb||!S.uid||document.getElementById("dsf-win")||D
 async function dsfRk(){const el=document.getElementById("dsf-rk");if(!el||!sb)return;const{data:L,error}=await sb.rpc("tm_desafio_ranking");
   el.innerHTML=error?"Não deu para abrir agora. Atualize a página.":L.length?`<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Pontos</th><th class="num">💬</th><th class="num">Provas</th></tr></thead><tbody>${L.map((u,i)=>`<tr class="${u.eu?"me":""}"><td class="pos">${i+1}</td><td>${esc(u.nome)}</td><td class="num"><b>${u.pontos}</b></td><td class="num">${u.comentarios||0}</td><td class="num">${u.provas} de 4</td></tr>`).join("")}</tbody></table>`:"Ninguém no ranking ainda. Seja o primeiro!";}
 setInterval(()=>{if(!document.hidden)dsfRk();},30000);
-function dsfBox(){setTimeout(dsfRk,0);return `<div class="panel"><h3>🏆 Desafio de testes</h3><p class="muted small">Encerrado em 16/12. A equipe está conferindo os resultados.</p><div id="dsf-rk" class="tblw">Carregando…</div><p><b>Quer jogar agora?</b> Toda segunda tem prova nova, e o ranking recomeça.</p><p><a class="btn" href="/maos/prova.html?n=S">🗓️ Fazer a prova da semana</a></p></div><h3 style="margin:0">Ranking dos vídeos</h3>`;}
+function dsfBox(){setTimeout(dsfRk,0);return `<div class="panel"><h3>🏆 Desafio de testes</h3><p class="muted small">Encerrado em 16/12. Este é o resultado final.</p><div id="dsf-rk" class="tblw">Carregando…</div><p><b>Quer jogar agora?</b> Toda segunda tem prova nova, e o ranking recomeça.</p><p><a class="btn" href="/maos/prova.html?n=S">🗓️ Fazer a prova da semana</a></p></div><h3 style="margin:0">Ranking dos vídeos</h3>`;}
 function rankingTable(){
   const dur=S.flt.ranking||"Geral";const rows=rankingRows(dur);
   const vazio=dur==="Geral"?"Ninguém pontuou ainda. Assim que alguém completar um Move do Mestre Quiz, o ranking começa a aparecer aqui.":`Ninguém completou um vídeo de ${dur} ainda.`;
