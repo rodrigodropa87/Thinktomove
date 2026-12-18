@@ -1,6 +1,6 @@
 /* Tabela de combos: as mãos que o adversário ainda pode ter em cada street, no estilo do Equilab.
    Uso: combosHTML(mao, indiceDaPergunta, fim). fim=false durante a prova: mostra a tabela sem contar vitórias nem o número de cada mão.
-   As faixas e os grupos são os MESMOS de supabase/functions/tm-prova-mod/gera.js e tools/maos/formatos.mjs. Mudou lá, mude aqui. */
+   As faixas e os grupos são os MESMOS de supabase/functions/tm-prova-mod/gera.js e maos/formatos-nucleo.js. Mudou lá, mude aqui. */
 (()=>{
 const RK = "23456789TJQKA", NP = "♠♥♦♣";
 const reta = (m) => { for (let h = 12; h >= 4; h--) if ((m >> (h - 4) & 31) === 31) return h; return (m & 4111) === 4111 ? 3 : -1; };

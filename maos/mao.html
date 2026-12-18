@@ -37,7 +37,9 @@ body.video .acts,body.video .quiz,body.video .res{display:none!important}
 .fr.li{margin:0 0 5px;padding-left:15px;text-indent:-12px;font-size:.92em}
 @media(min-width:480px){body:not(.video) .q{font-size:15px;line-height:1.4}body:not(.video) .op{font-size:14.5px;padding:10px 13px}body:not(.video) .quiz{gap:7px}body:not(.video) .res{font-size:14.5px}.fr{margin-bottom:5px}.fr.p{margin:8px 0 4px}.rel b{font-size:20px}}
 .prova #re{display:none!important}
-.rel{width:min(95vw,420px);margin:6px 0 4px;display:none;font-weight:800;font-size:15px;text-align:center;color:#d8a6ff}.rel.on{display:block}.rel b{font-size:24px;font-variant-numeric:tabular-nums}.rel i{display:block;height:8px;border-radius:9px;background:#b026ff;margin-top:5px;transform-origin:left}.rel.dec{color:#e6ff00}.rel.dec i{background:#e6ff00}.rel.fim{color:#ff5c74}.rel.fim i{background:#ff3b55}</style></head><body>
+.rel{width:min(95vw,420px);margin:6px 0 4px;display:none;font-weight:800;font-size:15px;text-align:center;color:#d8a6ff}.rel.on{display:block}.rel b{font-size:24px;font-variant-numeric:tabular-nums}.rel i{display:block;height:8px;border-radius:9px;background:#b026ff;margin-top:5px;transform-origin:left}.rel.dec{color:#e6ff00}.rel.dec i{background:#e6ff00}.rel.fim{color:#ff5c74}.rel.fim i{background:#ff3b55}
+/* Pré-grind: só a mão e a pergunta */
+.estudo .spd,.estudo .acts{display:none!important}</style></head><body>
 <a class="top" href="/">Thinkto<span>Move</span></a>
 <h1 id="h1">Conte sua mão</h1><p class="sub" id="sub"></p>
 <div class="table" id="t"><div class="felt"></div><div class="pot"><small>POTE</small><span id="pot"></span></div><div class="board" id="board"></div></div>
@@ -48,9 +50,9 @@ body.video .acts,body.video .quiz,body.video .res{display:none!important}
 <div class="acts"><button class="btn" id="re">▶ Ver de novo</button><a class="btn g" href="/maos/">Mais mãos</a><a class="btn" id="disc" href="/#forum" style="background:#e6ff00;color:#0a0612;box-shadow:0 0 14px rgba(230,255,0,.75)">💬 Comentar ou tirar dúvida</a></div>
 <div class="foot">thinktomove.com.br · @thinktomove</div>
 <script>
-setTimeout(()=>{const a=document.getElementById("disc"),m=(new URLSearchParams(location.search).get("m")||"").replace(/[^a-z0-9-]/gi,"");if(a&&m)a.href="/#disc-mao-"+m;},0);
+setTimeout(()=>{const a=document.getElementById("disc"),m=(new URLSearchParams(location.search).get("m")||"").replace(/[^a-z0-9-]/gi,"");if(a&&m&&!/[?&]local/.test(location.search))a.href="/#disc-mao-"+m;},0);
 const POS={2:["SB","BB"],3:["BTN","SB","BB"],4:["CO","BTN","SB","BB"],5:["HJ","CO","BTN","SB","BB"],6:["LJ","HJ","CO","BTN","SB","BB"],7:["MP","LJ","HJ","CO","BTN","SB","BB"],8:["UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"],9:["UTG","UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"]};
-const prm=new URLSearchParams(location.search);const ID=(prm.get("m")||"").replace(/[^a-z0-9-]/gi,"");if(prm.has("video"))document.body.classList.add("video");if(prm.has("prova"))document.body.classList.add("prova");if(prm.has("fit"))document.body.classList.add("fit");if(prm.has("land"))document.body.classList.add("land");
+const prm=new URLSearchParams(location.search);const ID=(prm.get("m")||"").replace(/[^a-z0-9-]/gi,"");if(prm.has("video"))document.body.classList.add("video");if(prm.has("prova"))document.body.classList.add("prova");if(prm.has("estudo"))document.body.classList.add("estudo");if(prm.has("fit"))document.body.classList.add("fit");if(prm.has("land"))document.body.classList.add("land");
 const $=i=>document.getElementById(i),t=$("t");
 const f=n=>String(+(+n).toFixed(1)).replace(".",",");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -117,7 +119,7 @@ function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return
  const O=Q.opcoes,best=Math.max(...O.map(o=>o[1]));const ord=O.map((o,i)=>i).sort(()=>Math.random()-.5);
  q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEFGH"[k]}</b>${esc(O[i][0])}<span class="pt"></span></button>`).join("");q.classList.add("on");
  /* Tabela de combos para estudar antes de responder; na Avaliação de moderador ela só aparece na correção */
- $("cbx").innerHTML=prm.has("video")||prm.has("local")&&PROVA?"":combosHTML(H,qi,false);
+ $("cbx").innerHTML=prm.has("video")||prm.has("local")&&PROVA&&!prm.has("estudo")?"":combosHTML(H,qi,false);
  const para=PROVA?relogio(Q,()=>{RES[qi]=-1;conta();$("cbx").innerHTML="";q.querySelectorAll(".op").forEach(x=>x.disabled=true);log("⏱️ O tempo acabou. Esta pergunta ficou sem resposta.");parent.postMessage({tm:"resp",id:H.id,q:qi,i:-1,pior:O.reduce((m,o,k)=>o[1]<O[m][1]?k:m,0)},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},1800);}):()=>{};
  q.querySelectorAll(".op").forEach(b=>b.onclick=()=>{para();const i=+b.dataset.i;RES[qi]=i;conta();$("cbx").innerHTML="";q.querySelectorAll(".op").forEach(x=>x.disabled=true);b.classList.add("pick");
   if(PROVA){parent.postMessage({tm:"resp",id:H.id,q:qi,i},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},700);return;}
@@ -137,7 +139,7 @@ async function play(){const my=++RUN;RES=[];["q","quiz","res"].forEach(i=>$(i).c
  for(const [d,fn] of SS){await dorme(d/SPD);if(my!==RUN)return;const r=fn();if(r&&r.then)await r;if(my!==RUN)return;}}
 $("re").onclick=play;
 let SPD=1;try{SPD=+localStorage.getItem("tm_spd")||1}catch(e){}
-const spdUI=()=>document.querySelectorAll("#spd button").forEach(b=>b.classList.toggle("on",+b.dataset.v===SPD));spdUI();
+if(+prm.get("v")>0)SPD=Math.min(20,+prm.get("v"));const spdUI=()=>document.querySelectorAll("#spd button").forEach(b=>b.classList.toggle("on",+b.dataset.v===SPD));spdUI();
 $("spd").onclick=e=>{const b=e.target.closest("button");if(!b)return;SPD=+b.dataset.v;try{localStorage.setItem("tm_spd",SPD)}catch(e){}spdUI();};
 if(PROVA&&window.ResizeObserver){document.documentElement.style.height=document.body.style.height="auto";document.body.style.minHeight="0";new ResizeObserver(()=>parent.postMessage({tm:"h",h:Math.ceil(document.body.offsetHeight)},"*")).observe(document.body);}
 (prm.has("local")?Promise.resolve(JSON.parse(localStorage.getItem("tm_mao_preview")||"null")):fetch(ID+".json?v="+Date.now()).then(r=>r.json())).then(h=>{if(!h)throw 0;H=h;if(h.cartas){const c=h.cartas.map(x=>x.slice(0,-1).replace("10","T"));const[a,b]=c;const i1=RK.indexOf(a),i2=RK.indexOf(b);const su=h.cartas[0].slice(-1)===h.cartas[1].slice(-1);H.cartasCls=a===b?a+a:(i1<i2?a+b:b+a)+(su?"s":"o");}document.title=h.titulo+" · ThinktoMove";$("h1").textContent=h.titulo;$("sub").textContent=h.mesa||"";layout();play();})

@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pré-grind: 50 perguntas antes de abrir as mesas · ThinktoMove</title><script src="/naipes.js" defer></script><script src="/contesta.js"></script><script src="/combos.js?v=1"></script>
+<meta name="description" content="Escolha o jogo: torneio, turbo, deep stack, KO, Sit & Go, Spin, cash ou Omaha. Receba 50 perguntas novas para treinar antes de jogar. Grátis.">
+<meta property="og:title" content="Vai grindar hoje? Faça o seu pré-grind"><meta property="og:description" content="50 perguntas novas, feitas para o jogo que você vai jogar. Grátis."><meta property="og:image" content="https://thinktomove.com.br/ig/36-pre-grind.jpg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 80% 0%,rgba(176,38,255,.35),transparent 70%),#05030a;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:24px 16px 70px}.top{font-weight:800;font-size:22px;color:#fff;text-decoration:none}.top span,a{color:#c77dff}h1{font-size:34px;line-height:1.1;margin:18px 0 8px}h2{font-size:20px;margin:26px 0 10px}p{color:rgba(255,255,255,.85);margin:8px 0}small{color:rgba(255,255,255,.7)}
+.card{border:2px solid rgba(176,38,255,.5);background:rgba(176,38,255,.08);border-radius:14px;padding:14px;margin:14px 0}.btn{display:inline-block;border:0;border-radius:999px;padding:14px 20px;font:800 16px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer;margin:4px 6px 4px 0}.btn.g{background:none;border:2px solid rgba(255,255,255,.4)}.btn.neo{background:#e6ff00;color:#120a00}.btn[disabled]{opacity:.45;cursor:default}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px}.op button{text-align:left;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;border-radius:14px;padding:12px;font:inherit;cursor:pointer;min-height:56px}.op button b{display:block;font-size:17px;line-height:1.25}.op button span{font-size:13.5px;line-height:1.3;color:rgba(255,255,255,.72);display:block;margin-top:3px}.op button[aria-pressed=true]{border-color:#e6ff00;background:rgba(230,255,0,.1)}.op.tres{grid-template-columns:repeat(3,1fr)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}#go{width:100%;font-size:19px;padding:18px;margin:24px 0 6px}
+.barra{height:10px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}.barra i{display:block;height:100%;background:linear-gradient(90deg,#b026ff,#c77dff)}.nota{font-size:64px;font-weight:900;line-height:1;margin:6px 0}.lin{margin:12px 0}.lin div:first-child{display:flex;justify-content:space-between;gap:12px}
+.alt{border-left:4px solid rgba(255,255,255,.2);padding:6px 10px;margin:8px 0}.alt.s{border-color:#3ddc84}.alt.n{border-color:#ff4d6d}
+@media(max-width:600px){.jogo{padding:12px 8px;margin:10px -8px}.tmfb-b{position:static!important;display:block;margin:0 auto 24px;transform:none!important;padding:10px 18px!important;writing-mode:horizontal-tb!important;border:2px solid #fff3c4!important;border-radius:20px!important}}</style></head><body><main>
+<a class="top" href="/">Thinkto<span>Move</span></a><div id="tela"><h1>Carregando…</h1></div></main>
+<script type="module">
+import { JOGOS, TEMA, DICA, gera } from "/maos/pregrind-gera.js";
+const $=i=>document.getElementById(i),T=$("tela"),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),br=s=>esc(s).replace(/\n/g,"<br>");
+const KEY="tm_pregrind",PQ=h=>h.perguntas?.length?h.perguntas:[h],le=(k)=>{try{return JSON.parse(localStorage.getItem(k)||"null");}catch{return null;}};
+let E={jogo:"texas",formato:"torneio",om:4,n:50},S=null,fr=null,motor=null,espera=false;
+const pf=le("tm_pregrind_pref");if(pf&&JOGOS[pf.jogo]?.f[pf.formato])E={...E,...pf};
+{const q=new URLSearchParams(location.search),j=q.get("jogo");if(j==="omaha"||j==="texas"){E.jogo=j;E.formato=Object.keys(JOGOS[j].f)[0];}const f=q.get("f");if(JOGOS[E.jogo].f[f])E.formato=f;}
+const salva=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch{}};
+const feita=h=>(S.R[h.id]||[]).filter(x=>Number.isInteger(x)).length>=PQ(h).length,respondidas=()=>S.H.reduce((s,h)=>s+(S.R[h.id]||[]).filter(x=>Number.isInteger(x)).length,0);
+const nomeJogo=()=>(S.jogo==="omaha"?`Omaha ${S.om} cartas, `:"")+JOGOS[S.jogo].f[S.formato][1];
+
+/* ---------- Escolha do jogo ---------- */
+function escolha(){fr=null;const f=JOGOS[E.jogo].f;if(!f[E.formato])E.formato=Object.keys(f)[0];const b=(g,v,on,t,s)=>`<button type="button" data-g="${g}" data-v="${v}" aria-pressed="${on}"><b>${t}</b>${s?`<span>${s}</span>`:""}</button>`;
+ const ab=S&&!S.fim&&S.H.length?`<div class="card" style="border-color:#e6ff00"><b>Você parou no meio: ${esc(nomeJogo())}</b><p>${respondidas()} de ${S.n} perguntas respondidas.</p><button class="btn neo" id="volta">Continuar</button></div>`:"";
+ T.innerHTML=`<h1>O que você vai jogar hoje?</h1><p>Você escolhe o jogo. A gente cria uma prova só para ele, com as situações que você vai encontrar na mesa.</p>${ab}
+ <h2>1. Jogo</h2><div class="op">${Object.entries(JOGOS).map(([k,J])=>b("jogo",k,k===E.jogo,J.nome)).join("")}</div>
+ ${E.jogo==="omaha"?`<div class="op tres" style="margin-top:10px">${[4,5,6].map(k=>b("om",k,k===E.om,k+" cartas")).join("")}</div>`:""}
+ <h2>2. Formato</h2><div class="op">${Object.entries(f).map(([k,[e,n,d]])=>b("formato",k,k===E.formato,e+" "+esc(n),esc(d))).join("")}</div>
+ <h2>3. Quantas perguntas?</h2><div class="op tres">${[[50,"Completo"],[25,"Metade"],[10,"Com pressa"]].map(([n,d])=>b("n",n,n===E.n,n,d)).join("")}</div>
+ <button class="btn neo" id="go">Começar o pré-grind</button><p><small>As perguntas são criadas na hora: cada pré-grind é novo. Até 2 minutos para cada uma. Dá para parar e continuar depois. Só para maiores de 18 anos.</small></p>`;
+ T.querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>{const g=x.dataset.g;E[g]=g==="n"||g==="om"?+x.dataset.v:x.dataset.v;const y=scrollY;escolha();scrollTo(0,y);T.querySelector(`[data-g="${g}"][data-v="${x.dataset.v}"]`).focus({preventScroll:true});});
+ if($("volta"))$("volta").onclick=()=>{liga();jogo();};$("go").onclick=comeca;}
+function comeca(){try{localStorage.setItem("tm_pregrind_pref",JSON.stringify(E));}catch{}S={...E,H:[],R:{},k:0,pronta:false,fim:false};liga();jogo();}
+
+/* ---------- Motor: cria as perguntas enquanto a pessoa joga ---------- */
+function liga(){motor?.terminate?.();motor=null;if(S.pronta)return;
+ const falta=S.n-S.H.reduce((s,h)=>s+PQ(h).length,0);if(falta<=0){S.pronta=true;return;}
+ const minha=S;let pular=S.H.length;/* voltou de uma pausa: as partes já feitas são puladas */
+ const chega=m=>{if(S!==minha)return;if(pular>0){pular--;return;}S.H.push(m);salva();if(espera){espera=false;jogo();}},acaba=()=>{if(S!==minha)return;S.pronta=true;salva();if(espera){espera=false;jogo();}};
+ const aqui=async()=>{try{for await(const m of gera(minha.jogo,minha.formato,minha.n,minha.om)){if(S!==minha)return;chega(m);await new Promise(r=>setTimeout(r,60));}acaba();}catch{if(S.H.length)acaba();else T.innerHTML="<h1>Não deu para criar a prova.</h1><p>Atualize a página e tente de novo.</p>";}};
+ try{const w=new Worker("/maos/pregrind-worker.js",{type:"module"});motor=w;let veio=false;w.onmessage=e=>{veio=true;if(e.data.m)chega(e.data.m);else if(e.data.fim)acaba();else if(S.H.length)acaba();else aqui();};w.onerror=()=>{w.terminate();if(!veio)aqui();else acaba();};w.postMessage(minha);}catch{aqui();}}
+
+/* ---------- Jogo ---------- */
+function jogo(){S.k=S.H.findIndex(h=>!feita(h));const ja=respondidas();
+ if(S.k<0){if(S.pronta)return resultado();espera=true;fr=null;T.innerHTML=`<h1>Embaralhando…</h1><p>Criando ${ja?"a próxima pergunta":"as suas perguntas"}. Leva alguns segundos.</p>`;return;}
+ const h=S.H[S.k],novo=S.k===0||S.H[S.k-1].bloco!==h.bloco;try{localStorage.setItem("tm_mao_preview",JSON.stringify(h));}catch{}
+ T.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:12px"><b id="pn">Pergunta ${ja+1} de ${S.n}</b><small>${esc(nomeJogo())}</small></div><div class="barra" style="margin:8px 0 12px"><i style="width:${100*ja/S.n}%"></i></div>
+ <b style="color:#e6ff00;font-size:19px">${esc(h.bloco)}</b>${novo?`<p style="margin:2px 0 0">${esc(h.dica)}</p>`:""}
+ <div class="card jogo"><iframe id="fr" src="/maos/mao.html?local=1&prova=1&estudo=1&v=7" title="A mão e a pergunta" style="width:100%;height:760px;border:0;border-radius:12px;background:#05030a;display:block"></iframe><p id="av" role="status" style="margin:6px 4px 0"></p></div>
+ <button class="btn g" id="para">Pausar</button>${ja?`<button class="btn g" id="cab">Terminar e ver a correção</button>`:""}`;
+ fr=$("fr");scrollTo(0,0);$("para").onclick=()=>{salva();escolha();scrollTo(0,0);};if($("cab"))$("cab").onclick=resultado;}
+addEventListener("message",e=>{if(!fr||e.source!==fr.contentWindow)return;const d=e.data||{},h=S.H[S.k];if(d.tm==="h")fr.style.height=Math.max(420,d.h+10)+"px";
+ if(d.tm==="resp"&&d.id===h.id){const r=S.R[h.id]||(S.R[h.id]=[]);if(!Number.isInteger(r[d.q]))r[d.q]=d.i;salva();$("pn").textContent=`Pergunta ${Math.min(respondidas()+1,S.n)} de ${S.n}`;
+  if(feita(h)){const este=fr;$("av").textContent="Resposta salva.";setTimeout(()=>{if(fr===este)jogo();},d.i<0?1800:800);}}});
+
+/* ---------- Resultado: nota, o que revisar e a correção de tudo ---------- */
+function resultado(){motor?.terminate?.();fr=null;espera=false;S.fim=true;salva();
+ const L=[];S.H.forEach(h=>PQ(h).forEach((q,i)=>{const a=(S.R[h.id]||[])[i];if(Number.isInteger(a))L.push({h,q,i,a,p:q.opcoes[a]?q.opcoes[a][1]:0,ok:q.opcoes[a]?.[1]===10});}));
+ if(!L.length){escolha();return;}const pct=Math.floor(10*L.reduce((s,x)=>s+x.p,0)/L.length),certas=L.filter(x=>x.ok).length;
+ const soma=f=>{const G=new Map();L.forEach(x=>{const g=G.get(f(x))||[0,0,0];g[0]+=x.p;g[1]+=10;g[2]+=x.ok?0:1;G.set(f(x),g);});return[...G];},B=soma(x=>x.h.bloco),R=soma(x=>x.h.tipo).filter(x=>x[1][2]).sort((a,b)=>(b[1][1]-b[1][0])-(a[1][1]-a[1][0])).slice(0,3);
+ T.innerHTML=`<h1>Pré-grind feito</h1><div class="card"><b>${esc(nomeJogo())}</b><div class="nota">${pct}%</div><p>Você acertou a melhor jogada em ${certas} de ${L.length}.</p>${B.map(([n,[a,b]])=>`<div class="lin"><div><span>${esc(n)}</span><b>${Math.floor(100*a/b)}%</b></div><div class="barra"><i style="width:${100*a/b}%"></i></div></div>`).join("")}</div>
+ ${R.length?`<div class="card" style="border-color:#e6ff00"><h2 style="margin:0 0 6px">Leia antes de abrir a mesa</h2>${R.map(([t,g])=>`<p><b style="color:#e6ff00">${esc(TEMA[t]||t)}</b> <small>(${g[2]} ${g[2]===1?"erro":"erros"})</small><br>${esc(DICA[t]||"")}</p>`).join("")}</div>`:""}
+ <p><button class="btn neo" id="novo">Fazer outro, com perguntas novas</button><button class="btn" id="zap">Compartilhar</button><a class="btn g" href="/#forum">💬 Fórum RPG</a></p><p id="st" role="status"></p>
+ <h2 id="cor">Correção completa</h2><div class="op"><button type="button" id="f1" aria-pressed="true"><b>O que errei (${L.length-certas})</b></button><button type="button" id="f2" aria-pressed="false"><b>Todas (${L.length})</b></button></div><div id="lista"></div>`;
+ const uma=(x,n)=>{const {h,q,i,a,ok}=x,O=q.opcoes,b=O.findIndex(o=>o[1]===10),lim=s=>br(String(s).replace(/^Certo\. /,"")),ruas=h.acoes.filter(y=>y.rua).slice(0,h.perguntas?i+1:9).map(y=>y.cartas.join(" ")).join(" · ");
+  return `<div class="card" style="border-color:${ok?"#3ddc84":"#ff4d6d"}"><b>${ok?"✅":"❌"} Pergunta ${n+1}</b> · ${esc(TEMA[h.tipo]||"")}<br><small>${esc(h.mesa)}</small><p><b>A sua mão:</b> ${esc(h.cartas.join(" "))} no ${esc(h.hero)}${ruas?` · <b>Mesa:</b> ${esc(ruas)}`:""}</p><p>${br(q.pergunta)}</p>${a<0?`<p style="color:#ff8c9d"><b>⏱️ O tempo acabou nesta pergunta.</b></p>`:""}
+  ${[b,...O.map((_,j)=>j).filter(j=>j!==b).sort((c,d)=>(d===a)-(c===a))].map(j=>`<div class="alt${j===b?" s":j===a?" n":""}"><b>${j===b?j===a?"✅ Correta, e você acertou: ":"✅ Correta: ":j===a?"❌ A sua: ":""}${esc(O[j][0])}</b> <small>(${+O[j][1]} de 10)</small><br>${j===b?"<b>Por quê:</b> ":""}${lim(O[j][2])}</div>`).join("")}
+  ${DICA[h.tipo]?`<p><b style="color:#c77dff">Para lembrar:</b> ${esc(DICA[h.tipo])}</p>`:""}${combosHTML(h,i,true)}${botaoContesta(h,q,a)}</div>`;};
+ const lista=t=>{const V=L.map((x,n)=>[x,n]).filter(([x])=>t||!x.ok);$("lista").innerHTML=V.length?V.map(([x,n])=>uma(x,n)).join(""):"<p>Você acertou todas. Toque em “Todas” para ler o porquê de cada uma.</p>";$("f1").setAttribute("aria-pressed",!t);$("f2").setAttribute("aria-pressed",t);};lista(false);$("f1").onclick=()=>lista(false);$("f2").onclick=()=>lista(true);
+ $("novo").onclick=()=>{escolha();scrollTo(0,0);};$("zap").onclick=async()=>{const t=`Fiz o meu pré-grind de ${nomeJogo()}: ${pct}%. Faz o seu antes de abrir as mesas:`,url="https://thinktomove.com.br/pregrind.html";try{if(navigator.share){await navigator.share({text:t,url});return;}await navigator.clipboard.writeText(t+" "+url);$("st").textContent="Texto copiado.";}catch(e){if(e?.name!=="AbortError")$("st").textContent="Não deu para compartilhar neste aparelho.";}};
+ scrollTo(0,0);}
+
+S=le(KEY);if(S&&(!S.H||!JOGOS[S.jogo]?.f[S.formato]))S=null;escolha();
+</script><script src="/fb.js" defer></script></body></html>
