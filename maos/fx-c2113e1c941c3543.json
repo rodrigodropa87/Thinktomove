@@ -1,0 +1,118 @@
+{
+ "id": "fx-c2113e1c941c3543",
+ "nivel": "Médio",
+ "mesa": "Omaha 5 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "J♦",
+  "J♠",
+  "9♠",
+  "2♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "J♥",
+    "8♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "Você abriu no BTN, e o BB pagou.\nVocê tem sequência.\nPote de 7,5 bb. Ele aposta 4 bb (50% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 34%\n• trinca: 14%\n• sequência: 52%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 4 bb (50% do pote)",
+   2,
+   "Você ganha 61% das vezes. Para pagar, precisa de 26%. Resultado médio: +5,5 bb."
+  ],
+  [
+   "Aumentar o pote: 19,5 bb",
+   10,
+   "Certo. Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 61%. Resultado médio: +9 bb."
+  ]
+ ],
+ "fmt": "omaha5",
+ "titulo": "Omaha 5 cartas: A♦ J♦ J♠ 9♠ 2♠ no BTN contra BB, sua mão é boa o bastante?",
+ "data": "2026-12-18",
+ "comentario": "No Omaha, todo mundo tem mais combinações. Mão que é ótima no Hold'em vira só uma mão média."
+}

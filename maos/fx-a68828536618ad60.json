@@ -1,0 +1,117 @@
+{
+ "id": "fx-a68828536618ad60",
+ "titulo": "Short stack, 22 bb: K7s no CO contra SB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 9 · 22 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "K♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♠",
+    "6♣",
+    "J♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o SB pagou.\nVocê tem projeto de flush.\nPote de 11,9 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 84 combinações de mãos:\n• 17 projetos (20%): KQo, KQs, 98s\n• 41 pares fracos (49%): ATs, 76s, 44\n• 9 pares altos (11%): AJs, KJs, QJs\n• 17 dois pares ou melhor (20%): JJ, TT, 55\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   5,
+   "Você vê a próxima carta de graça e fica na frente 28% das vezes. Resultado médio: +3,3 bb."
+  ],
+  [
+   "Aposta pequena: 4 bb (34% do pote)",
+   1,
+   "Ele larga 0 de 84 mãos (0%). Quando paga, você ainda fica na frente 28% das vezes. Resultado médio: +1,5 bb."
+  ],
+  [
+   "Aposta grande: 12 bb (101% do pote)",
+   10,
+   "Certo. Ele larga 41 de 84 mãos (49%). Quando paga, você ainda fica na frente 26% das vezes. Resultado médio: +4,5 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-18",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

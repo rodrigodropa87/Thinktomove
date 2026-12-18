@@ -1,0 +1,123 @@
+{
+ "id": "qz-3bc8f38cfbb3e2ea",
+ "titulo": "AA no UTG contra HJ: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 100 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG",
+ "cartas": [
+  "A♥",
+  "A♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♦",
+    "Q♥",
+    "J♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG, e o HJ pagou.\nVocê tem par de ases.\nPote de 21,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 84 combinações de mãos:\n• 46 pares fracos (55%): T9s, 87s, 55 → você ganha\n• 18 pares altos (21%): AQo, AQs, KQo → você ganha\n• 20 dois pares ou melhor (24%): TT, 77, 66 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 7 bb (33% do pote)",
+   0,
+   "Pagam 64 mãos piores e 20 melhores que a sua. Resultado médio: +3,7 bb."
+  ],
+  [
+   "Aposta grande: 32,5 bb (151% do pote)",
+   10,
+   "Certo. Pagam 64 mãos piores e 20 melhores que a sua. Resultado médio: +17 bb."
+  ]
+ ],
+ "data": "2026-12-18",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

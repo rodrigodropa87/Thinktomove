@@ -1,0 +1,85 @@
+{
+ "id": "fx-053b7017d414f07b",
+ "titulo": "Spin & Go, 20 bb: QTo no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 20 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♠",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "9♥",
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 7,3 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 190 combinações de mãos:\n• 21 projetos (11%): QTs, T8o, T8s\n• 89 pares fracos (47%): A2s, K9s, K9o\n• 62 pares altos (33%): KJs, JTs, J3s\n• 18 dois pares ou melhor (9%): J9s, 55, 22\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 30% das vezes. Resultado médio: +2,2 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (48% do pote)",
+   0,
+   "Ele larga 89 de 190 mãos (47%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: +4 bb."
+  ],
+  [
+   "Aposta grande: 5,5 bb (75% do pote)",
+   10,
+   "Certo. Ele larga 151 de 190 mãos (79%). Quando paga, você ainda fica na frente 45% das vezes. Resultado médio: +6,4 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-18",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

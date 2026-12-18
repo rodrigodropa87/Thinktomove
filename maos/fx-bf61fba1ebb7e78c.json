@@ -1,0 +1,105 @@
+{
+ "id": "fx-bf61fba1ebb7e78c",
+ "nivel": "Médio",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "K♣",
+  "Q♠",
+  "J♦",
+  "9♣",
+  "3♦",
+  "2♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "6♣",
+    "5♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "Você abriu no LJ, e o BB pagou.\nVocê tem um par, com projeto: 12 cartas completam sequência ou melhor.\nPote de 7,5 bb. Ele aposta 7,5 bb (100% do pote).\nEle só aposta com trinca ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• trinca: 13%\n• sequência: 48%\n• full house: 37%\n• quadra: 3%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Pagar daria -5 bb: você ganha só 11% das vezes e precisa de 33%."
+  ],
+  [
+   "Pagar 7,5 bb (100% do pote)",
+   0,
+   "Você ganha 11% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 33%. Resultado médio: -5 bb."
+  ],
+  [
+   "Aumentar o pote: 30 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 11%. Resultado médio: -22,6 bb."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: K♣ Q♠ J♦ 9♣ 3♦ 2♥ no LJ contra BB, o projeto paga a conta?",
+ "data": "2026-12-18",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

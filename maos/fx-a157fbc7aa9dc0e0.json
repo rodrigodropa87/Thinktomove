@@ -1,0 +1,117 @@
+{
+ "id": "fx-a157fbc7aa9dc0e0",
+ "titulo": "Cash game, 100 bb: A2s no BB contra MP, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 9 · 100 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "2♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "K♣",
+    "8♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 5,5 bb. Ele aposta 4 bb (73% do pote).\nSe você melhorar e passar na frente, ele paga mais 5,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 24% das vezes.\nEle aposta com 93 combinações de mãos:\n• 48 pares fracos (52%): JJ, 87s, 55\n• 30 pares altos (32%): AKo, KQo, KTs\n• 15 dois pares ou melhor (16%): 98s, 88, 66\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   1,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 4 bb (73% do pote)",
+   0,
+   "Você ganha 24% das vezes. Em 10% das vezes, ganha ainda mais 5,5 bb. Resultado médio: -0,2 bb."
+  ],
+  [
+   "Aumentar para 14 bb (74% do pote)",
+   10,
+   "Certo. Ele larga 52% das vezes. Quando paga, você só ganha 21%. Resultado médio: +1,6 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-18",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

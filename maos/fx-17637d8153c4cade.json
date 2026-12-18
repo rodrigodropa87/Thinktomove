@@ -1,0 +1,104 @@
+{
+ "id": "fx-17637d8153c4cade",
+ "titulo": "HU torneio, 50 bb: 99 no SB contra BB, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 50 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "9♥",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♥",
+    "K♣",
+    "A♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 9.\nPote de 8,2 bb. Ele aposta 2,5 bb (30% do pote).\nEle blefa de vez em quando, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 50 pares altos: A8o, A4s, A3s → você perde\n• 57 dois pares ou melhor: A7s, K7s, 22 → você perde\n• 9 blefes: metade dos projetos que não vieram (Q4s, J4s, J9s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 2,5 bb (30% do pote)”? Você ganha de 9 em 116 mãos (8%). Para pagar, precisa de 19%. Resultado médio: -1,5 bb."
+  ],
+  [
+   "Pagar 2,5 bb (30% do pote)",
+   3,
+   "Você ganha de 9 em 116 mãos (8%). Para pagar, precisa de 19%. Resultado médio: -1,5 bb."
+  ],
+  [
+   "Aumentar para 7,5 bb (38% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -6,1 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-18",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

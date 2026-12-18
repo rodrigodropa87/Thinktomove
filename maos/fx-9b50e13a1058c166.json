@@ -1,0 +1,184 @@
+{
+ "id": "fx-9b50e13a1058c166",
+ "titulo": "Cash game, 100 bb: AKs no UTG+1 contra CO, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Cash game · Mesa de 9 · 100 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG+1",
+ "cartas": [
+  "A♦",
+  "K♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "2♦",
+    "8♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♠"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no UTG+1, e o CO pagou.\nVocê tem projeto de flush.\nPote de 6,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 47 completam o seu projeto (19%).\nEle chega aqui com 100 combinações de mãos:\n• 36 sem par (36%): AJs, AQs, KQo\n• 3 projetos (3%): QJs, 76s, 65s\n• 35 pares fracos (35%): 99, 98s, 33\n• 17 pares altos (17%): ATs, JTs, JJ\n• 9 dois pares ou melhor (9%): TT, 88, 22\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Você vê a próxima carta de graça e fica na frente 54% das vezes. Resultado médio: +3,5 bb."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (54% do pote)",
+     5,
+     "Ele larga 71 de 100 mãos (71%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: +4,9 bb."
+    ],
+    [
+     "Aposta grande: 10 bb (154% do pote)",
+     10,
+     "Certo. Ele larga 88 de 100 mãos (88%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +5,6 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no UTG+1, e o CO pagou.\nSeu projeto continua vivo.\nPote de 26,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 64 combinações de mãos:\n• 1 projetos (2%): QJs\n• 34 pares fracos (53%): 87s, 76s, 65s\n• 17 pares altos (27%): QTs, JJ, JTs\n• 12 dois pares ou melhor (19%): TT, 88, 66\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você vê a próxima carta de graça e fica na frente 30% das vezes. Resultado médio: +8 bb. E a outra opção, “Aposta pequena: 13,5 bb (51% do pote)”? Ele larga 0 de 64 mãos (0%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: +2,6 bb."
+    ],
+    [
+     "Aposta pequena: 13,5 bb (51% do pote)",
+     3,
+     "Ele larga 0 de 64 mãos (0%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: +2,6 bb."
+    ],
+    [
+     "Aposta grande: 20 bb (75% do pote)",
+     0,
+     "Ele larga 0 de 64 mãos (0%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: 0 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no UTG+1, e o CO pagou.\nSeu projeto de flush não veio.\nPote de 26,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 64 combinações de mãos:\n• 1 projetos que não vieram (2%): QJs\n• 19 pares fracos (30%): 65s, 55, 44\n• 14 pares altos (22%): ATs, QTs, JJ\n• 30 dois pares ou melhor (47%): TT, 87s, 88\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     3,
+     "Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,4 bb."
+    ],
+    [
+     "Aposta pequena: 13,5 bb (51% do pote)",
+     2,
+     "Ele larga 20 de 64 mãos (31%). Para dar lucro, essa aposta precisa de 34%. Resultado médio: -1 bb."
+    ],
+    [
+     "Aposta grande: 20 bb (75% do pote)",
+     10,
+     "Certo. Ele larga 34 de 64 mãos (53%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +4,7 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  }
+ ],
+ "fmt": "cash",
+ "data": "2026-12-18"
+}

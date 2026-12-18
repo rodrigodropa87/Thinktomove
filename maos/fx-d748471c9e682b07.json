@@ -1,0 +1,111 @@
+{
+ "id": "fx-d748471c9e682b07",
+ "titulo": "6-max, 100 bb: QTs no CO contra BTN, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♦",
+    "8♠",
+    "5♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BTN pagou.\nSeu projeto de flush não veio.\nPote de 10,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 72 combinações de mãos:\n• 4 projetos que não vieram (6%): 76s\n• 43 pares fracos (60%): KJs, TT, 33\n• 11 pares altos (15%): AQs, AQo, ATs\n• 14 dois pares ou melhor (19%): AJs, JJ, 55\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   1,
+   "Ninguém aposta mais, e você ganha 6% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,6 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (33% do pote)",
+   0,
+   "Ele larga 4 de 72 mãos (6%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -2,7 bb."
+  ],
+  [
+   "Aposta grande: 10,5 bb (100% do pote)",
+   10,
+   "Certo. Ele larga 47 de 72 mãos (65%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: +3,2 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-18",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

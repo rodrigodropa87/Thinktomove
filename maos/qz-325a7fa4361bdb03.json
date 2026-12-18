@@ -1,0 +1,184 @@
+{
+ "id": "qz-325a7fa4361bdb03",
+ "titulo": "JJ no UTG contra UTG+1: três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 9 · 150 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG",
+ "cartas": [
+  "J♦",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♣",
+    "7♠",
+    "9♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem par de valetes.\nPote de 6,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 94 combinações de mãos:\n• 34 sem par (36%): AQo, KQo, QTs → você ganha\n• 39 pares fracos (41%): 44, 33, 22 → você ganha\n• 12 pares altos (13%): T9s, TT, 98s → você ganha\n• 9 dois pares ou melhor (10%): 99, 77, 55 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (54% do pote)",
+     2,
+     "Pagam 51 mãos piores e 9 melhores que a sua. Resultado médio: +1,6 bb."
+    ],
+    [
+     "Aposta grande: 6,5 bb (100% do pote)",
+     10,
+     "Certo. Pagam 51 mãos piores e 9 melhores que a sua. Resultado médio: +2,9 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem par de valetes.\nPote de 19,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 60 combinações de mãos:\n• 51 pares fracos (85%): 76s, 33, 22 → você ganha\n• 9 dois pares ou melhor (15%): 99, 77, 55 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 10 bb (51% do pote)",
+     10,
+     "Certo. Pagam 51 mãos piores e 9 melhores que a sua. Resultado médio: +7 bb."
+    ],
+    [
+     "Aposta grande: 19,5 bb (100% do pote)",
+     0,
+     "Pagam 0 mãos piores e 9 melhores que a sua. Resultado médio: -2,9 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem trinca de valetes.\nPote de 39,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 60 combinações de mãos:\n• 51 pares fracos (85%): 66, 44, 22 → você ganha\n• 9 dois pares ou melhor (15%): 99, 77, 55 → você ganha\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 20 bb (51% do pote)",
+     10,
+     "Certo. Pagam 60 mãos piores e 0 melhores que a sua. Resultado médio: +20 bb."
+    ],
+    [
+     "Aposta grande: 59,5 bb (151% do pote)",
+     1,
+     "Pagam 9 mãos piores e 0 melhores que a sua. Resultado médio: +8,9 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  }
+ ],
+ "data": "2026-12-18"
+}

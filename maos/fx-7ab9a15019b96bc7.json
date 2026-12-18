@@ -1,0 +1,127 @@
+{
+ "id": "fx-7ab9a15019b96bc7",
+ "titulo": "Torneio, 60 bb: 88 no BTN contra UTG+1, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 8 · 60 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "8♣",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "8♥",
+    "9♠"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG+1 abriu, e você pagou no BTN.\nVocê tem trinca de 8.\nPote de 10,7 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 98 combinações de mãos:\n• 45 pares fracos (46%): QQ, T9s, 44 → você ganha\n• 36 pares altos (37%): AKs, KQs, KQo → você ganha\n• 17 dois pares ou melhor (17%): 99, 87s, 33 → ganha de 7 e perde de 10\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   3,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (51% do pote)",
+   10,
+   "Certo. Pagam 43 mãos piores e 10 melhores que a sua. Resultado médio: +1,9 bb."
+  ],
+  [
+   "Aposta grande: 8 bb (75% do pote)",
+   3,
+   "Pagam 7 mãos piores e 10 melhores que a sua. Resultado médio: -0,2 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-18",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

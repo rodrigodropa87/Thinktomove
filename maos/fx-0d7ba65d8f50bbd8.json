@@ -1,0 +1,107 @@
+{
+ "id": "fx-0d7ba65d8f50bbd8",
+ "titulo": "Spin & Go, 25 bb: TT no BTN contra BB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "10♣",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "A♠",
+    "J♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o BB pagou.\nVocê tem trinca de 10.\nPote de 9,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 232 combinações de mãos:\n• 102 pares fracos (44%): J8o, J5s, T8o → você ganha\n• 69 pares altos (30%): A3s, A2s, A5s → você ganha\n• 61 dois pares ou melhor (26%): A9o, KQo, J9o → ganha de 33 e perde de 28\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 3 bb (31% do pote)",
+   0,
+   "Pagam 204 mãos piores e 28 melhores que a sua. Resultado médio: +2,3 bb."
+  ],
+  [
+   "Aposta grande: 10 bb (102% do pote)",
+   10,
+   "Certo. Pagam 204 mãos piores e 28 melhores que a sua. Resultado médio: +7,6 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-18",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

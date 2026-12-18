@@ -1,0 +1,126 @@
+{
+ "id": "r022-55-sb-full-deixe-ele-apostar-limp",
+ "titulo": "River: full house no SB em pote de limp. Apostar ou deixar ele apostar? (cash)",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote de limp · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "5♦",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♠",
+    "5♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "pergunta": "O BTN só pagou 1 bb (limp), e você completou no SB.\nVocê tem full house: três 5 e dois 8.\nEle apostou no flop e no turn, e você pagou. Pote de 15 bb. Você fala primeiro.\nEle chega aqui com 93 combinações de mãos:\n• 44 com um rei (47%): KTo, K9s, K7o\n• 30 trincas de 8 (32%): A8o, 98s, 87o\n• 17 projetos de flush que não vieram (18%): duas cartas de espadas\n• 2 full houses maiores que o seu (2%): K8s\nPor que estas mãos? Com AK, KQ ou AA, ele teria aumentado antes do flop.\nComo ele joga: com um rei, paga até metade do pote, mas não aposta. Com trinca ou mais, paga sempre. Se você der check, ele aposta 10 bb com trinca ou mais e com os projetos que não vieram.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check e aumentar para 30 bb se ele apostar 10 bb",
+   10,
+   "Certo. Os 17 projetos que não vieram dão 10 bb cada, e as 30 trincas pagam 30 bb. Você só perde para 2 mãos. Resultado médio: +10,9 bb além do pote."
+  ],
+  [
+   "Apostar 7,5 bb (50% do pote)",
+   5,
+   "Pagam 74 mãos piores e 2 melhores. Os projetos que não vieram largam, e as trincas pagam pouco. Resultado médio: +5,8 bb."
+  ],
+  [
+   "Apostar 15 bb (100% do pote)",
+   4,
+   "Os reis e os projetos largam. Pagam 30 trincas e 2 mãos melhores. Resultado médio: +4,5 bb."
+  ]
+ ],
+ "comentario": "Antes de apostar, pergunte: ele aposta por mim? Contra quem aposta muito, o check com mão forte pode ganhar mais. Contra quem só paga, aposte você.",
+ "data": "2026-12-18",
+ "blinds": [
+  0.5,
+  1
+ ],
+ "board": []
+}

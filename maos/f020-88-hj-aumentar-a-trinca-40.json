@@ -1,0 +1,102 @@
+{
+ "id": "f020-88-hj-aumentar-a-trinca-40",
+ "titulo": "Flop: trinca de 8, você deu check e o BTN apostou (40 bb)",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 9 · 40 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "8♥",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "6♠",
+    "2♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nVocê tem trinca de 8. Deu check para ele apostar, e ele apostou.\nPote de 6,8 bb. Ele aposta 4,5 bb (66% do pote).\nEle aposta com 101 combinações de mãos:\n• 57 sem nada (56%): AQ, KQ, KJs\n• 27 pares (27%): 99, 77, A8s\n• 11 projetos (11%): duas cartas de espadas, T9s\n• 6 trincas menores (6%): 66, 22\nPor que estas mãos? Ele só pagou antes do flop, então quase nunca tem AA, KK ou QQ.\nSem nada, ele larga qualquer aumento. Com par ou projeto, paga 16 bb, mas larga um all-in.\nO que você faz?",
+ "opcoes": [
+  [
+   "Pagar 4,5 bb (66% do pote)",
+   3,
+   "Você ganha 93% das vezes, mas o pote fica pequeno: 15,8 bb. Resultado médio, sem novas apostas: +10,1 bb."
+  ],
+  [
+   "Aumentar para 16 bb (73% do pote)",
+   10,
+   "Certo. Ele larga 57 de 101 mãos (56%), e você leva 11,3 bb. As outras 44 pagam, e você ganha 87% das vezes contra elas. Resultado médio: +14,1 bb, e ainda sobram 21,7 bb para ganhar depois."
+  ],
+  [
+   "All-in de 37,7 bb (210% do pote)",
+   5,
+   "Só as 6 trincas menores pagam. Os pares e os projetos, que pagariam 16 bb, largam. Resultado médio: +13 bb."
+  ]
+ ],
+ "comentario": "Dar check e depois aumentar chama check-raise. Com mão forte, escolha um aumento que as mãos piores ainda pagam.",
+ "data": "2026-12-18",
+ "blinds": [
+  0.5,
+  1
+ ],
+ "board": []
+}

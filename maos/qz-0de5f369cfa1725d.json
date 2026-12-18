@@ -1,0 +1,122 @@
+{
+ "id": "qz-0de5f369cfa1725d",
+ "titulo": "AKo no HJ contra BTN: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "A♣",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "K♣",
+    "9♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nVocê tem par de reis.\nPote de 10,8 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 89 combinações de mãos:\n• 5 projetos que não vieram (6%): 87s, 76s, 65s → você ganha\n• 63 pares fracos (71%): AQo, 98s, 77 → você ganha\n• 2 pares altos (2%): KJs → você ganha\n• 19 dois pares ou melhor (21%): KQs, 99, 44 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   1,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (51% do pote)",
+   10,
+   "Certo. Pagam 65 mãos piores e 19 melhores que a sua. Resultado médio: +2,8 bb."
+  ],
+  [
+   "Aposta grande: 8 bb (74% do pote)",
+   0,
+   "Pagam 2 mãos piores e 19 melhores que a sua. Resultado médio: -1,5 bb."
+  ]
+ ],
+ "data": "2026-12-18",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

@@ -1,0 +1,97 @@
+{
+ "id": "qz-4e1cf082c3a315c4",
+ "titulo": "KTo no CO contra BB e BTN: apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "K♠",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "8♦",
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO. O BB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O BTN fala depois de você.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• BB: 48% sem nada, 31% com par fraco\n• BTN: 12% sem nada, 54% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 4 bb (50% do pote)”? Os dois precisam largar: 48% de 12% dá 6%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta pequena: 4 bb (50% do pote)",
+   0,
+   "Os dois precisam largar: 48% de 12% dá 6%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta grande: 6 bb (75% do pote)",
+   0,
+   "Os dois precisam largar: 48% de 12% dá 6%. Para dar lucro, essa aposta precisa de 43%."
+  ]
+ ],
+ "data": "2026-12-18",
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos."
+}

@@ -1,0 +1,127 @@
+{
+ "id": "fx-0313add028ec04a6",
+ "titulo": "Cash game, 150 bb: JJ no BTN contra MP, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 150 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "J♦",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♣",
+    "9♣",
+    "3♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no BTN.\nVocê tem par de valetes.\nPote de 6,5 bb. Ele aposta 10 bb (154% do pote).\nEle blefa muito, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 39 pares altos: AKo, AKs, ATs → você perde\n• 21 dois pares ou melhor: AA, JTs, 88 → você perde\n• 28 blefes: todos os sem par (KTs, QTs, QJs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 10 bb (154% do pote)”? Você ganha de 28 em 88 mãos (32%). Para pagar, precisa de 38%. Resultado médio: -1,6 bb."
+  ],
+  [
+   "Pagar 10 bb (154% do pote)",
+   2,
+   "Você ganha de 28 em 88 mãos (32%). Para pagar, precisa de 38%. Resultado médio: -1,6 bb."
+  ],
+  [
+   "Aumentar para 30 bb (75% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -15,2 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-18",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

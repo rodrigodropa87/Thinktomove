@@ -1,0 +1,108 @@
+{
+ "id": "fx-725898eab18bf99d",
+ "titulo": "Spin & Go, 22 bb: 66 no SB contra BB, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "6♦",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♦",
+    "8♦",
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 6.\nPote de 7,3 bb. Ele aposta 2,5 bb (34% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 42 pares altos: A2o, A6s, A3o → você perde\n• 46 dois pares ou melhor: A5o, A4o, 55 → você perde\n• 10 blefes: um terço dos projetos que não vieram (K3s, K7s, Q3s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 2,5 bb (34% do pote)”? Você ganha de 10 em 98 mãos (10%). Para pagar, precisa de 20%. Resultado médio: -1,2 bb."
+  ],
+  [
+   "Pagar 2,5 bb (34% do pote)",
+   3,
+   "Você ganha de 10 em 98 mãos (10%). Para pagar, precisa de 20%. Resultado médio: -1,2 bb."
+  ],
+  [
+   "Aumentar para 7,5 bb (41% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -5,7 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-18",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

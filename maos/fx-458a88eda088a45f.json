@@ -1,0 +1,105 @@
+{
+ "id": "fx-458a88eda088a45f",
+ "titulo": "Torneio, 50 bb: 98s no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 8 · 50 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "9♠",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "3♦",
+    "J♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 8,2 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 147 combinações de mãos:\n• 20 projetos (14%): ATs, QTs, T7s\n• 73 pares fracos (50%): A5s, J9s, 99\n• 37 pares altos (25%): K9o, KTo, K7s\n• 17 dois pares ou melhor (12%): K5s, KJs, 33\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 23% das vezes. Resultado médio: +1,9 bb."
+  ],
+  [
+   "Aposta pequena: 4 bb (49% do pote)",
+   2,
+   "Ele larga 73 de 147 mãos (50%). Quando paga, você ainda fica na frente 21% das vezes. Resultado médio: +3,8 bb."
+  ],
+  [
+   "Aposta grande: 6 bb (73% do pote)",
+   10,
+   "Certo. Ele larga 110 de 147 mãos (75%). Quando paga, você ainda fica na frente 23% das vezes. Resultado médio: +5,8 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-18",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

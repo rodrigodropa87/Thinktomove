@@ -1,0 +1,97 @@
+{
+ "id": "fx-7ea15b2db37e297f",
+ "titulo": "6-max, 150 bb: A7s no LJ contra HJ, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♣",
+  "7♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "6♥",
+    "4♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o HJ pagou.\nVocê tem projeto de flush.\nPote de 13,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 63 combinações de mãos:\n• 3 projetos (5%): KQs, QTs, T9s\n• 36 pares fracos (57%): 65s, 33, 22\n• 12 pares altos (19%): AJs, KJs, QJs\n• 12 dois pares ou melhor (19%): JJ, 66, 44\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 33% das vezes. Resultado médio: +4,5 bb."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote)",
+   5,
+   "Ele larga 36 de 63 mãos (57%). Quando paga, você ainda fica na frente 33% das vezes. Resultado médio: +9 bb."
+  ],
+  [
+   "Aposta grande: 13,5 bb (100% do pote)",
+   10,
+   "Certo. Ele larga 48 de 63 mãos (76%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +10,4 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-18",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

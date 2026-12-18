@@ -1,0 +1,89 @@
+{
+ "id": "fx-d53336ec5ee40281",
+ "titulo": "HU cash, 150 bb: AJs no SB contra BB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "2♠",
+    "3♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 11 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 192 combinações de mãos:\n• 11 projetos (6%): T6s, 96s, 86s\n• 126 pares fracos (66%): A2o, QTs, QJs\n• 6 pares altos (3%): K4s, K5s, K9s\n• 49 dois pares ou melhor (26%): K3s, Q2s, 22\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 34% das vezes. Resultado médio: +3,8 bb. E a outra opção, “Aposta pequena: 5,5 bb (50% do pote)”? Ele larga 0 de 192 mãos (0%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +2 bb."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (50% do pote)",
+   4,
+   "Ele larga 0 de 192 mãos (0%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +2 bb."
+  ],
+  [
+   "Aposta grande: 8,5 bb (77% do pote)",
+   2,
+   "Ele larga 0 de 192 mãos (0%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +1,1 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-18",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

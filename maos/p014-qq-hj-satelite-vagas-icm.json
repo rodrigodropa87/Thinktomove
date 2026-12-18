@@ -1,0 +1,57 @@
+{
+ "id": "p014-qq-hj-satelite-vagas-icm",
+ "titulo": "QQ no HJ em um satélite: 6 jogadores e 5 vagas iguais (ICM)",
+ "nivel": "Avançado",
+ "rua": "Pré-flop",
+ "mesa": "Satélite · Mesa de 6 · 5 vagas iguais · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "LJ": 1.5,
+  "HJ": 14,
+  "CO": 16,
+  "BTN": 20,
+  "SB": 30,
+  "BB": 35
+ },
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "Q♠",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "pergunta": "É um satélite: sobraram 6 jogadores, e os 5 primeiros ganham o mesmo prêmio, uma vaga.\nO LJ só tem 1,5 bb e largou. Você tem 14 bb no HJ. Os quatro depois de você têm mais fichas.\nPote de 2,1 bb.\nTodos jogam com muito cuidado: só entram com TT, JJ, QQ, KK, AA e AK, e entram de all-in.\nSão 41 combinações em 1.225 (3% para cada um). Juntando os quatro, alguém tem uma dessas 13% das vezes.\nPor que tão poucas? Porque ninguém quer sair a um lugar da vaga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   7,
+   "Muito perto da melhor. Com 14 bb, e alguém com 1,5 bb, você ganha a vaga 94,3% das vezes sem arriscar nada."
+  ],
+  [
+   "Aumentar para 2 bb (95% do pote) e largar se alguém for all-in",
+   10,
+   "Certo. Em 87% das vezes todos largam. Nas outras, você perde só 2 bb e continua vivo. Sua chance de vaga fica em 95%."
+  ],
+  [
+   "All-in de 13,9 bb (662% do pote)",
+   0,
+   "Leva o mesmo pote que o aumento pequeno. Mas, quando alguém paga, você ganha só 52% das vezes e pode sair sem nada. Sua chance de vaga cai para 89,8%."
+  ]
+ ],
+ "comentario": "No satélite, dobrar as fichas não dobra o prêmio: a vaga é uma só. Por isso até QQ pode fugir de um all-in. A conta usa o ICM, que transforma fichas em chance de vaga.",
+ "data": "2026-12-18",
+ "blinds": [
+  0.5,
+  1
+ ],
+ "board": []
+}

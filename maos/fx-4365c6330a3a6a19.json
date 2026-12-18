@@ -1,0 +1,188 @@
+{
+ "id": "fx-4365c6330a3a6a19",
+ "titulo": "Blind war, 60 bb: A7s no BB contra SB, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Blind war · Mesa de 8 · 60 bb · Nível avançado",
+ "jogadores": 8,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♦",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "5♠",
+    "9♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 6,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 47 completam o seu projeto (19%).\nEle chega aqui com 448 combinações de mãos:\n• 240 sem par (54%): AKo, K8s, Q7o\n• 25 projetos (6%): K6s, K2s, QTo\n• 93 pares fracos (21%): A5o, K9o, 33\n• 72 pares altos (16%): AA, QQ, J7s\n• 18 dois pares ou melhor (4%): J9s, 99, 55\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Você vê a próxima carta de graça e fica na frente 56% das vezes. Resultado médio: +3,8 bb."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (51% do pote)",
+     3,
+     "Ele larga 333 de 448 mãos (74%). Quando paga, você ainda fica na frente 36% das vezes. Resultado médio: +5,4 bb."
+    ],
+    [
+     "Aposta grande: 7 bb (103% do pote)",
+     10,
+     "Certo. Ele larga 405 de 448 mãos (90%). Quando paga, você ainda fica na frente 54% das vezes. Resultado médio: +6,6 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto continua vivo.\nPote de 20,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 208 combinações de mãos:\n• 23 projetos (11%): K3s, QTs, T8s\n• 92 pares fracos (44%): A5s, K9o, K5o\n• 72 pares altos (35%): AJo, KK, J8o\n• 21 dois pares ou melhor (10%): JJ, 99, 44\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você vê a próxima carta de graça e fica na frente 32% das vezes. Resultado médio: +6,6 bb. E a outra opção, “Aposta pequena: 7 bb (34% do pote)”? Ele larga 0 de 208 mãos (0%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: +4 bb."
+    ],
+    [
+     "Aposta pequena: 7 bb (34% do pote)",
+     4,
+     "Ele larga 0 de 208 mãos (0%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: +4 bb."
+    ],
+    [
+     "Aposta grande: 21 bb (101% do pote)",
+     0,
+     "Ele larga 0 de 208 mãos (0%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: -1,1 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 20,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 208 combinações de mãos:\n• 5 projetos que não vieram (2%): K6s, K3s, Q6s\n• 96 pares fracos (46%): A9o, K5s, 77\n• 63 pares altos (30%): KJo, QJs, QJo\n• 44 dois pares ou melhor (21%): J9s, JJ, T9s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,5 bb."
+    ],
+    [
+     "Aposta pequena: 7 bb (34% do pote)",
+     3,
+     "Ele larga 101 de 208 mãos (49%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: +6,5 bb."
+    ],
+    [
+     "Aposta grande: 31 bb (149% do pote)",
+     10,
+     "Certo. Ele larga 164 de 208 mãos (79%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +9,8 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  }
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-18"
+}

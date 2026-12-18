@@ -1,0 +1,111 @@
+{
+ "id": "f021-tt-co-squeeze-pago-100",
+ "titulo": "Flop: TT no CO, seu squeeze foi pago e veio um valete (cash)",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "Cash · Mesa de 9 · 100 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "10♠",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 12
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "6♦",
+    "2♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "pergunta": "O UTG+1 abriu e o MP pagou. Você aumentou para 12 bb no CO (isso chama squeeze), e só o MP pagou.\nVocê tem par de 10, e a mesa tem um valete.\nPote de 28 bb. Ele deu check.\nEle chega aqui com 52 combinações de mãos:\n• 20 sem par (38%): AQo, AQs, KQs\n• 18 pares menores que o seu (35%): 99, 88, 77\n• 13 mãos melhores (25%): AJs, KJs, QJs, JTs, JJ\n• 1 igual à sua (2%): TT\nPor que estas mãos? Com AA, KK, QQ ou AK, ele teria aumentado antes, em vez de só pagar.\nSem par, ele larga qualquer aposta. Com par menor, paga só a aposta pequena. Com valete, paga tudo.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   5,
+   "Você ganha 63% das vezes, mas AQ e KQ veem mais cartas de graça e viram o jogo 26% das vezes. Resultado médio: +17,6 bb."
+  ],
+  [
+   "Apostar 9 bb (32% do pote)",
+   10,
+   "Certo. As 20 mãos sem par largam, e 18 pares piores ainda pagam. Quando ele paga, você ganha 56% das vezes. Resultado médio: +21 bb."
+  ],
+  [
+   "Apostar 28 bb (100% do pote)",
+   3,
+   "Os pares piores largam. Das 13 que pagam, você quase não ganha (6%). Resultado médio: +15,3 bb."
+  ],
+  [
+   "All-in de 88 bb (314% do pote)",
+   0,
+   "Só mão melhor paga, e você arrisca tudo. Resultado médio: +2,2 bb."
+  ]
+ ],
+ "comentario": "Com mão média, aposta pequena faz dois trabalhos: tira quem não tem nada e ainda é paga por mãos piores.",
+ "data": "2026-12-18",
+ "blinds": [
+  0.5,
+  1
+ ],
+ "board": []
+}

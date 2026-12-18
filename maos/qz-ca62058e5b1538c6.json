@@ -1,0 +1,172 @@
+{
+ "id": "qz-ca62058e5b1538c6",
+ "titulo": "T8s no SB contra BB: três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "10♦",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "8♠",
+    "K♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: 10 e 8.\nPote de 5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 234 combinações de mãos:\n• 68 sem par (29%): A7o, A6s, A3s → você ganha\n• 24 projetos (10%): QJo, J9s, 97s → você ganha\n• 92 pares fracos (39%): A8s, QTo, J8s → você ganha\n• 41 pares altos (18%): K6s, K5s, KJo → você ganha\n• 9 dois pares ou melhor (4%): KTs, T8s, 88 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 2,5 bb (50% do pote)",
+     10,
+     "Certo. Pagam 157 mãos piores e 8 melhores que a sua. Resultado médio: +1,6 bb."
+    ],
+    [
+     "Aposta grande: 4 bb (80% do pote)",
+     4,
+     "Pagam 65 mãos piores e 8 melhores que a sua. Resultado médio: +1 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: 10 e 8.\nPote de 10 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 166 combinações de mãos:\n• 8 projetos (5%): J9s, 97s → você ganha\n• 121 pares fracos (73%): K9o, JTs, 22 → você ganha\n• 37 dois pares ou melhor (22%): ATs, KTo, T8s → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     3,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (35% do pote)",
+     10,
+     "Certo. Pagam 129 mãos piores e 36 melhores que a sua. Resultado médio: +2 bb."
+    ],
+    [
+     "Aposta grande: 15 bb (150% do pote)",
+     0,
+     "Pagam 8 mãos piores e 36 melhores que a sua. Resultado médio: -2,5 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: 10 e 8.\nPote de 17 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 166 combinações de mãos:\n• 4 projetos que não vieram (2%): J9s → você ganha\n• 115 pares fracos (69%): K5s, T7s, 44 → você ganha\n• 47 dois pares ou melhor (28%): KTo, K8s, 88 → ganha de 1 e perde de 45\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 8,5 bb (50% do pote)”? Pagam 1 mãos piores e 45 melhores que a sua. Resultado médio: -2,3 bb."
+    ],
+    [
+     "Aposta pequena: 8,5 bb (50% do pote)",
+     4,
+     "Pagam 1 mãos piores e 45 melhores que a sua. Resultado médio: -2,3 bb."
+    ],
+    [
+     "Aposta grande: 13 bb (76% do pote)",
+     3,
+     "Pagam 1 mãos piores e 45 melhores que a sua. Resultado médio: -3,4 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  }
+ ],
+ "data": "2026-12-18"
+}
