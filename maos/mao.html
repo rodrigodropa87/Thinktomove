@@ -104,16 +104,16 @@ function steps(){const S=[];let maxTo=H.blinds[1],pos=0;const temQ=H.acoes.some(
 let RES=[],CONTOU=0;
 /* Conta 1 vez por abertura que alguém respondeu a mão (sem nome nem dado pessoal) */
 function conta(){if(CONTOU||!/thinktomove/.test(location.hostname))return;CONTOU=1;const k="sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx";fetch("https://yvffwarzvxiniwtbqkiv.supabase.co/rest/v1/tm_eventos",{method:"POST",keepalive:true,headers:{apikey:k,Authorization:"Bearer "+k,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({tipo:"quiz_mao",ref:ID,origem:PROVA?"prova":"mao",sessao:Math.random().toString(36).slice(2,12)})}).catch(()=>{});}
-/* Relógio das provas: tempo de leitura conforme o tamanho do texto e depois 15 segundos para decidir */
-const DECIDE=15,SEG=Math.min(120,+prm.get("seg")||0);/* ?seg=35: um relógio só, com o tempo total da pergunta */
-function relogio(Q,acabou){const el=$("rel"),tx=el.firstChild,br=el.lastChild,pal=[Q.pergunta,...Q.opcoes.map(o=>o[0])].join(" ").split(/\s+/).length,ler=SEG?0:Math.min(45,Math.max(5,Math.ceil(pal/3.5))),DEC=SEG||DECIDE,t0=Date.now();
- const tic=()=>{const s=(Date.now()-t0)/1000;if(s>=ler+DEC){para();acabou();return;}const d=s>=ler,r=d?ler+DEC-s:ler-s,n=Math.ceil(r);el.className="rel on"+(d?" dec":"")+(d&&n<=5?" fim":"");const h=SEG?`⏱️ <b>${n}</b> segundos`:d?`⏱️ Decida: <b>${n}</b>`:`📖 Leia com calma: <b>${n}</b>`;if(tx.innerHTML!==h)tx.innerHTML=h;br.style.transform=`scaleX(${r/(d?DEC:ler)})`;};
+/* Relógio das provas: 2 minutos por pergunta, para ler, pensar e responder */
+const SEG=120;
+function relogio(Q,acabou){const el=$("rel"),tx=el.firstChild,br=el.lastChild,t0=Date.now();
+ const tic=()=>{const s=(Date.now()-t0)/1000;if(s>=SEG){para();acabou();return;}const r=SEG-s,n=Math.ceil(r);el.className="rel on dec"+(n<=10?" fim":"");const h=`⏱️ <b>${Math.floor(n/60)}:${String(n%60).padStart(2,"0")}</b>`;if(tx.innerHTML!==h)tx.innerHTML=h;br.style.transform=`scaleX(${r/SEG})`;};
  const iv=setInterval(tic,200);const para=()=>{clearInterval(iv);el.className="rel";};tic();return para;}
 /* Quebra o texto em frases, uma por linha; a frase com "?" ganha destaque */
 const frases=(s,dest)=>prm.has("video")?esc(s):String(s||"").split(/\n/.test(s)?/\n/:/(?<=[.!?])\s+(?=[A-ZÀ-Ú"“])/).map(x=>`<span class="fr${/^•/.test(x)?" li":""}${dest&&/\?$/.test(x)?" p":""}">${esc(x)}</span>`).join("");
 function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return;const n=PQ().length;
  return new Promise(ok=>{const q=$("quiz"),r=$("res"),hq=$("q");r.classList.remove("on");
- hq.innerHTML=`${n>1?`<span class="qn">${esc(Q.rua||"")}${SEG?"":` · pergunta ${qi+1} de ${n}`}</span><br>`:""}${frases(Q.pergunta,1)}${prm.has("video")?" 🤔<br>":""}<span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>`;hq.classList.add("on");if(prm.has("video")&&!prm.has("fit"))setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),300);
+ hq.innerHTML=`${n>1?`<span class="qn">${esc(Q.rua||"")}${PROVA&&prm.has("local")?"":` · pergunta ${qi+1} de ${n}`}</span><br>`:""}${frases(Q.pergunta,1)}${prm.has("video")?" 🤔<br>":""}<span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>`;hq.classList.add("on");if(prm.has("video")&&!prm.has("fit"))setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),300);
  const O=Q.opcoes,best=Math.max(...O.map(o=>o[1]));const ord=O.map((o,i)=>i).sort(()=>Math.random()-.5);
  q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEFGH"[k]}</b>${esc(O[i][0])}<span class="pt"></span></button>`).join("");q.classList.add("on");
  const para=PROVA?relogio(Q,()=>{RES[qi]=-1;conta();q.querySelectorAll(".op").forEach(x=>x.disabled=true);log("⏱️ O tempo acabou. Esta pergunta ficou sem resposta.");parent.postMessage({tm:"resp",id:H.id,q:qi,i:-1,pior:O.reduce((m,o,k)=>o[1]<O[m][1]?k:m,0)},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},1800);}):()=>{};

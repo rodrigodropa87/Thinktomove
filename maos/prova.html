@@ -31,7 +31,7 @@ async function init(){const L=await (await fetch("lista.json?v="+Date.now())).js
  if(ids.length<TAM){$("d").textContent=`A ${PNOME} abre quando tivermos ${TAM} mãos${NV?" desse nível":""}. Faltam ${TAM-ids.length}.`;ranking();return;}
  M=await Promise.all(ids.map(m=>fetch(m.id+".json?v="+Date.now()).then(r=>r.json())));
  $("d").textContent=DSF?"Vale só a primeira resposta de cada pergunta. Pense antes de tocar.":SEM?"São 5 mãos: 2 médias, 2 difíceis e 1 avançada. Vale um envio por pessoa. Na segunda-feira entra outra prova e o ranking recomeça.":"";
- if(!DSF)$("d").insertAdjacentHTML("beforeend",`${SEM?"<br><br>":""}⏱️ <b>Tem relógio:</b> primeiro o tempo para ler a pergunta, depois 15 segundos para decidir. Pode responder antes. Se o tempo acabar, a pergunta vale zero.`);
+ if(!DSF)$("d").insertAdjacentHTML("beforeend",`${SEM?"<br><br>":""}⏱️ <b>Tem relógio:</b> você tem 2 minutos para pensar e responder cada pergunta. Pode responder antes. Se o tempo acabar, a pergunta vale zero. No fim, você vê a correção de todas.`);
  if(SEM){const{data:{session}}=await sb.auth.getSession();if(!session){$("d").insertAdjacentHTML("afterend",`<p id="ent2">Quer aparecer no ranking? <a href="/#conta">Entre na sua conta</a> antes de começar. É grátis.</p>`);$("ent2").onclick=()=>{try{localStorage.setItem("tm_volta",JSON.stringify([location.pathname+location.search,Date.now()]));}catch{}};}}
  if(DSF){const feita=k=>(ans[k]||[]).filter(x=>x!==undefined&&x!==null).length>=PQ(M[k]).length;while(atual<M.length&&feita(atual))atual++;if(atual>=M.length){atual=M.length-1;fim();ranking();return;}}
  mostra();ranking();}
@@ -41,6 +41,9 @@ function grade(rg,me){if(!rg||!rg.maos)return"";const on=new Set(rg.maos);let h=
  return h+`</div>${rg.nota?`<small style="opacity:.75">${esc(rg.nota)}</small>`:""}</div>`;}
 const PQ=h=>h.perguntas&&h.perguntas.length?h.perguntas:[{pergunta:h.pergunta,opcoes:h.opcoes||[],comentario:h.comentario,range:h.range}];
 const cls=h=>{if(!h.cartas)return"";const c=h.cartas.map(x=>x.slice(0,-1).replace("10","T"));const[a,b]=c;const i1=RK.indexOf(a),i2=RK.indexOf(b);const su=h.cartas[0].slice(-1)===h.cartas[1].slice(-1);return a===b?a+a:(i1<i2?a+b:b+a)+(su?"s":"o");};
+const br=s=>esc(s||"").replace(/\n/g,"<br>");
+/* Cartas que já estavam na mesa quando a pergunta qi apareceu */
+const mesaDe=(h,qi)=>{const L=[],A=h.acoes||[],t=A.some(a=>a.q!==undefined);let ult=-1;A.forEach((a,i)=>{if(a.a==="pensa")ult=i;});for(let i=0;i<A.length;i++){const a=A[i];if(a.rua)L.push((a.cartas||[]).join(" "));if(t?a.q===qi:i===ult)break;}return L.join(" · ");};
 let fr=null;
 window.addEventListener("message",e=>{if(!fr||e.source!==fr.contentWindow)return;const d=e.data||{};const k=atual;
  if(d.tm==="h")fr.style.height=Math.max(500,d.h+10)+"px";
@@ -48,7 +51,7 @@ window.addEventListener("message",e=>{if(!fr||e.source!==fr.contentWindow)return
  if(d.tm==="fim"){const n=PQ(M[k]).length,ok=(ans[k]||[]).filter(x=>x!==undefined&&x!==null).length>=n;$("prox").disabled=!ok;$("aviso").textContent=ok?"":"Responda todas as perguntas da mão.";}});
 function mostra(){const h=M[atual],k=atual;const n=PQ(h).length;
  $("box").innerHTML=`<div class="card"><b>Mão ${k+1} de ${M.length}</b>${n>1?` · <span style="color:#c77dff">${n} perguntas nesta mão</span>`:""}
- <iframe id="fr" src="mao.html?m=${encodeURIComponent(h.id)}&prova=1" title="A mão" style="width:100%;height:760px;border:0;border-radius:12px;margin:8px 0;background:#05030a"></iframe>
+ <iframe id="fr" src="mao.html?m=${encodeURIComponent(h.id)}&prova=1&seg=120" title="A mão" style="width:100%;height:760px;border:0;border-radius:12px;margin:8px 0;background:#05030a"></iframe>
  <p id="aviso" style="margin:4px 0;opacity:.75">As perguntas aparecem durante a mão. Responda e siga.</p>
  <button class="btn" id="prox" style="margin-top:10px" disabled>${k<M.length-1?`Ir para a mão ${k+2} →`:"Ver o meu resultado →"}</button></div>`;
  fr=$("fr");
@@ -62,18 +65,18 @@ async function fimDSF(){
   $("box").innerHTML=`<div class="card"><h2 style="margin:0">✅ Enviado: ${pts} de ${max} pontos</h2><p>As respostas certas abrem na quinta, 17/12, para ninguém copiar.</p><a class="btn" href="/desafio.html">Ver o ranking e a próxima prova</a></div>`;ranking();};
  scrollTo({top:0,behavior:"smooth"});}
 async function fim(){if(DSF)return fimDSF();
- let pts=0,max=0;const erros=[];
- M.forEach((h,k)=>PQ(h).forEach((Q,qi)=>{const b=Math.max(...Q.opcoes.map(o=>o[1]));const a=(ans[k]||[])[qi];const v=Q.opcoes[a]?Q.opcoes[a][1]:0;max+=b;pts+=v;if(v<b)erros.push([h,k,Q,qi,a]);}));
+ let pts=0,max=0,erros=0;const todas=[];
+ M.forEach((h,k)=>PQ(h).forEach((Q,qi)=>{const b=Math.max(...Q.opcoes.map(o=>o[1]));const a=(ans[k]||[])[qi];const v=Q.opcoes[a]?Q.opcoes[a][1]:0;max+=b;pts+=v;if(v<b)erros++;todas.push([h,k,Q,qi,a,v===b]);}));
  const{data:{session}}=await sb.auth.getSession();
- $("box").innerHTML=`<div class="card"><h2 style="margin:0">Você fez ${pts} de ${max} pontos</h2>${session?`<p>Escolha o nome que vai aparecer no ranking:</p>
+ $("box").innerHTML=`<div class="card"><h2 style="margin:0">Você fez ${pts} de ${max} pontos</h2><p><a class="btn" href="#cor">📝 Ver a correção completa</a></p>${session?`<p>Escolha o nome que vai aparecer no ranking:</p>
 <input id="nm" maxlength="40" placeholder="O seu @ do Instagram"><button class="btn" id="env">Enviar para o ranking</button><p id="st"></p>`:`<p>Para entrar no ranking, <a href="/#conta">entre na sua conta</a> e faça a prova de novo.</p>`}</div>
  <div class="card" style="border-color:#e6ff00"><h2 style="margin:0">🎬 O vídeo da sua prova</h2><p>Veja cada mão: o que você respondeu, qual era a resposta e por quê.</p><div id="vp"></div><button class="btn" id="vb" hidden style="margin-top:12px">⬇️ Baixar o vídeo</button><p id="vs" role="status"></p><p><a href="/#forum">💬 Comentar no Fórum RPG</a></p></div>
  <div class="card"><b>Quer continuar?</b><p>Tem mais mãos esperando por você.</p>${PROX} <a href="/maos/" style="display:inline-block;margin:12px 0 0 8px">Ver todas as mãos</a></div>
- <h2 style="margin-top:24px">📝 Resumo da prova${erros.length?` · ${erros.length} para rever`:""}</h2>
- ${erros.length?erros.map(([h,k,Q,qi,a])=>{const best=Math.max(...Q.opcoes.map(o=>o[1]));return `<div class="card"><b>Mão ${k+1}${PQ(h).length>1?` · ${esc(Q.rua||"")} (pergunta ${qi+1})`:""}: ${esc(h.titulo)}</b> · <a href="mao.html?m=${encodeURIComponent(h.id)}" target="_blank">ver a mão de novo</a>
- <p style="margin:6px 0">${esc(Q.pergunta)}</p>
- ${a===-1?`<p style="margin:6px 0;color:#ff8c9d"><b>⏱️ O tempo acabou nesta pergunta.</b></p>`:""}${Q.opcoes.map((o,i)=>`<div style="border-left:4px solid ${o[1]===best?"#3ddc84":i===a?"#ff4d6d":"rgba(255,255,255,.2)"};padding:6px 10px;margin:8px 0"><b>${o[1]===best?"✅ Correta: ":i===a?"❌ A sua: ":""}${esc(o[0])}</b> <span style="opacity:.7">(${o[1]} pts)</span><br><span style="color:rgba(255,255,255,.8)">${esc(o[2]||"")}</span></div>`).join("")}
- ${Q.comentario?`<p><b style="color:#c77dff">💬 ThinktoMove:</b> ${esc(Q.comentario)}</p>`:""}${Q.range?grade(Q.range,cls(h)):""}${botaoContesta(h,Q,a)}</div>`;}).join(""):`<p>Você acertou todas! 🏆</p>`}`;
+ <h2 id="cor" style="margin-top:24px">📝 Correção: as ${todas.length} respostas, uma por uma</h2><p>${erros?`Você acertou ${todas.length-erros} de ${todas.length}. Veja a resposta certa e o porquê de cada uma.`:"Você acertou todas! 🏆 Veja o porquê de cada uma."}</p>
+ ${todas.map(([h,k,Q,qi,a,ok])=>{const best=Math.max(...Q.opcoes.map(o=>o[1]));return `<div class="card" style="border-color:${ok?"#3ddc84":"#ff4d6d"}"><b>${ok?"✅":"❌"} Mão ${k+1}${PQ(h).length>1?` · ${esc(Q.rua||"")} (pergunta ${qi+1})`:""}: ${esc(h.titulo)}</b> · <a href="mao.html?m=${encodeURIComponent(h.id)}" target="_blank">ver a mão de novo</a>
+ <p style="margin:8px 0"><b>A mão:</b> ${esc((h.cartas||[]).join(" "))} no ${esc(h.hero)}${mesaDe(h,qi)?` · <b>Mesa:</b> ${esc(mesaDe(h,qi))}`:""}</p><p style="margin:6px 0">${br(Q.pergunta)}</p>
+ ${a===-1?`<p style="margin:6px 0;color:#ff8c9d"><b>⏱️ O tempo acabou nesta pergunta.</b></p>`:""}${Q.opcoes.map((o,i)=>`<div style="border-left:4px solid ${o[1]===best?"#3ddc84":i===a?"#ff4d6d":"rgba(255,255,255,.2)"};padding:6px 10px;margin:8px 0"><b>${o[1]===best?i===a?"✅ Correta, e você acertou: ":"✅ Correta: ":i===a?"❌ A sua: ":""}${esc(o[0])}</b> <span style="opacity:.7">(${o[1]} pts)</span><br><span style="color:rgba(255,255,255,.8)">${o[1]===best&&o[2]?"<b>Por quê:</b> ":""}${br(o[1]===best?String(o[2]||"").replace(/^Certo[.:] +/,""):o[2])}</span></div>`).join("")}
+ ${Q.comentario?`<p><b style="color:#c77dff">💬 A explicação completa:</b><br>${br(Q.comentario)}</p>`:""}${Q.range?grade(Q.range,cls(h)):""}${botaoContesta(h,Q,a)}</div>`;}).join("")}`;
  {const R={};M.forEach((h,k)=>R[h.id]=ans[k]||[]);const v=videoProva($("vp"),{nome:"A sua prova",pct:Math.floor(100*pts/max),titulo:SEM?"Prova da semana":NV?"Prova "+NV[0]:"Prova",H:M,R});if(v.pode){$("vb").hidden=false;$("vb").onclick=async()=>{$("vb").disabled=true;try{const a=await v.grava(s=>{$("vs").textContent=`Gravando: faltam ${s} segundos. Deixe esta tela aberta.`;});const l=document.createElement("a");l.href=URL.createObjectURL(a);l.download=a.name;l.click();$("vs").textContent="✅ Vídeo baixado.";}catch{$("vs").textContent="Não deu para gravar neste aparelho.";}$("vb").disabled=false;};}}
  if(session)$("env").onclick=async()=>{const nome=$("nm").value.trim();if(!nome)return;const{error}=await sb.from("tm_provas").insert({prova:PID,nome,pontos:pts,maximo:max});
   $("st").textContent=error?(String(error.message).includes("duplicate")?"Você já enviou um resultado nesta prova.":"Não deu para enviar. Tente de novo."):"Resultado enviado! Boa sorte.";if(!error)ranking();};
