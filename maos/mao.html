@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conte sua mão · ThinktoMove</title><script src="/naipes.js" defer></script><script src="/contesta.js"></script>
+<title>Conte sua mão · ThinktoMove</title><script src="/naipes.js" defer></script><script src="/contesta.js"></script><script src="/combos.js?v=1"></script>
 <meta property="og:title" content="Conte sua mão · ThinktoMove"><meta property="og:description" content="Veja a mão, responda o quiz e compare com o comentário da ThinktoMove."><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
@@ -43,7 +43,7 @@ body.video .acts,body.video .quiz,body.video .res{display:none!important}
 <div class="table" id="t"><div class="felt"></div><div class="pot"><small>POTE</small><span id="pot"></span></div><div class="board" id="board"></div></div>
 <div class="log" id="log">Carregando a mão...</div>
 <div class="q" id="q"></div>
-<div class="rel" id="rel"><span></span><i></i></div><div class="quiz" id="quiz"></div><div class="res" id="res"></div>
+<div class="rel" id="rel"><span></span><i></i></div><div class="quiz" id="quiz"></div><div id="cbx"></div><div class="res" id="res"></div>
 <div class="spd" id="spd" role="group" aria-label="Velocidade"><span>Velocidade</span><button data-v="1">1x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div>
 <div class="acts"><button class="btn" id="re">▶ Ver de novo</button><a class="btn g" href="/maos/">Mais mãos</a><a class="btn" id="disc" href="/#forum" style="background:#e6ff00;color:#0a0612;box-shadow:0 0 14px rgba(230,255,0,.75)">💬 Comentar ou tirar dúvida</a></div>
 <div class="foot">thinktomove.com.br · @thinktomove</div>
@@ -116,19 +116,21 @@ function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return
  hq.innerHTML=`${n>1?`<span class="qn">${esc(Q.rua||"")}${PROVA&&prm.has("local")?"":` · pergunta ${qi+1} de ${n}`}</span><br>`:""}${frases(Q.pergunta,1)}${prm.has("video")?" 🤔<br>":""}<span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>`;hq.classList.add("on");if(prm.has("video")&&!prm.has("fit"))setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),300);
  const O=Q.opcoes,best=Math.max(...O.map(o=>o[1]));const ord=O.map((o,i)=>i).sort(()=>Math.random()-.5);
  q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEFGH"[k]}</b>${esc(O[i][0])}<span class="pt"></span></button>`).join("");q.classList.add("on");
- const para=PROVA?relogio(Q,()=>{RES[qi]=-1;conta();q.querySelectorAll(".op").forEach(x=>x.disabled=true);log("⏱️ O tempo acabou. Esta pergunta ficou sem resposta.");parent.postMessage({tm:"resp",id:H.id,q:qi,i:-1,pior:O.reduce((m,o,k)=>o[1]<O[m][1]?k:m,0)},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},1800);}):()=>{};
- q.querySelectorAll(".op").forEach(b=>b.onclick=()=>{para();const i=+b.dataset.i;RES[qi]=i;conta();q.querySelectorAll(".op").forEach(x=>x.disabled=true);b.classList.add("pick");
+ /* Tabela de combos para estudar antes de responder; na Avaliação de moderador ela só aparece na correção */
+ $("cbx").innerHTML=prm.has("video")||prm.has("local")&&PROVA?"":combosHTML(H,qi,false);
+ const para=PROVA?relogio(Q,()=>{RES[qi]=-1;conta();$("cbx").innerHTML="";q.querySelectorAll(".op").forEach(x=>x.disabled=true);log("⏱️ O tempo acabou. Esta pergunta ficou sem resposta.");parent.postMessage({tm:"resp",id:H.id,q:qi,i:-1,pior:O.reduce((m,o,k)=>o[1]<O[m][1]?k:m,0)},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},1800);}):()=>{};
+ q.querySelectorAll(".op").forEach(b=>b.onclick=()=>{para();const i=+b.dataset.i;RES[qi]=i;conta();$("cbx").innerHTML="";q.querySelectorAll(".op").forEach(x=>x.disabled=true);b.classList.add("pick");
   if(PROVA){parent.postMessage({tm:"resp",id:H.id,q:qi,i},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},700);return;}
   q.querySelectorAll(".op").forEach(x=>{const o=O[+x.dataset.i];x.querySelector(".pt").textContent=o[1]+" pts";if(o[1]===best)x.classList.add("best")});
   const bi=O.findIndex(o=>o[1]===best),acertou=O[i][1]===best;
   r.innerHTML=`<b>${acertou?"✅ Boa!":"Quase."} Você fez ${O[i][1]} de ${best} pontos.</b> ${esc(O[i][2]||"")}<br><br><b style="color:#c77dff">💬 ThinktoMove</b><br>A nossa resposta: <b>${esc(O[bi][0])}</b>. ${acertou?"":esc(O[bi][2]||"")} <div style="margin-top:12px">${frases(Q.comentario)}</div>
   ${Q.range?`<div style="margin-top:10px">${acertou?"🎁 <b>Prêmio por acertar:</b>":"📊 <b>Veja o range:</b>"}${grade(Q.range)}</div>`:""}
-  ${botaoContesta(H,Q,i)}
+  ${prm.has("video")?"":combosHTML(H,qi,true)}${botaoContesta(H,Q,i)}
   ${qi<n-1||H.acoes.length?`<button class="btn" id="seg" style="margin-top:12px">▶ Continuar a mão</button>`:""}`;r.classList.add("on");
   const sg=$("seg");if(sg)sg.onclick=()=>{q.classList.remove("on");hq.classList.remove("on");r.classList.remove("on");ok()};else ok();});});}
 function fimMao(){if(PROVA)parent.postMessage({tm:"fim",id:H.id},"*");}
 let RUN=0;const dorme=ms=>new Promise(r=>setTimeout(r,ms));
-async function play(){const my=++RUN;RES=[];["q","quiz","res"].forEach(i=>$(i).classList.remove("on"));build();
+async function play(){const my=++RUN;RES=[];["q","quiz","res"].forEach(i=>$(i).classList.remove("on"));$("cbx").innerHTML="";build();
  const [sb,bb]=H.blinds,L=POS[H.jogadores];put("SB",sb);put("BB",bb);
  if(H.ante){L.forEach(p=>{st[p]-=H.ante;potv+=H.ante;show(p)});$("pot").textContent=f(potv)+" bb";}
  const SS=steps();if(prm.get("dur")){let tot=0;for(const x of SS){tot+=x[0];if(x.q)break;}SPD=tot/(+prm.get("dur")*1000);}
