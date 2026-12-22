@@ -1,0 +1,102 @@
+{
+ "id": "fx-a3e5a4dad8972fb0",
+ "titulo": "6-max, 100 bb: AJs no HJ contra CO, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♣",
+    "3♦",
+    "2♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ. O CO aumentou de novo (3-bet), e você pagou.\nVocê tem projeto de flush.\nPote de 36,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 29 combinações de mãos:\n• 1 projetos (3%): 76s\n• 12 pares fracos (41%): A4s, JJ, TT\n• 10 pares altos (34%): AA, KK, KQs\n• 6 dois pares ou melhor (21%): A5s, QQ\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 33% das vezes. Resultado médio: +11,9 bb."
+  ],
+  [
+   "Aposta pequena: 18,5 bb (51% do pote)",
+   1,
+   "Ele larga 12 de 29 mãos (41%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: +17,3 bb."
+  ],
+  [
+   "Aposta grande: 36,5 bb (100% do pote)",
+   10,
+   "Certo. Ele larga 22 de 29 mãos (76%). Quando paga, você ainda fica na frente 31% das vezes. Resultado médio: +27 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

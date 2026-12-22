@@ -1,0 +1,180 @@
+{
+ "id": "fx-481037f1a2c9219a",
+ "titulo": "Torneio, 40 bb: 75s no CO contra BTN, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 8 · 40 bb · Nível avançado",
+ "jogadores": 8,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "7♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♥",
+    "J♦",
+    "4♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 6,7 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 47 completam o seu projeto (19%).\nEle chega aqui com 101 combinações de mãos:\n• 36 sem par (36%): KQo, 98s, 87s\n• 9 projetos (9%): QTs, T9s, 65s\n• 36 pares fracos (36%): 77, 66, 55\n• 11 pares altos (11%): AJs, KJs, QJs\n• 9 dois pares ou melhor (9%): JJ, 44, 33\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     4,
+     "Você vê a próxima carta de graça e fica na frente 32% das vezes. Resultado médio: +2,1 bb."
+    ],
+    [
+     "Aposta pequena: 2 bb (30% do pote)",
+     10,
+     "Certo. Ele larga 36 de 101 mãos (36%). Quando paga, você ainda fica na frente 29% das vezes. Resultado médio: +3,1 bb."
+    ],
+    [
+     "Aposta grande: 6,5 bb (97% do pote)",
+     3,
+     "Ele larga 36 de 101 mãos (36%). Quando paga, você ainda fica na frente 29% das vezes. Resultado médio: +1,9 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no CO, e o BTN pagou.\nSeu projeto continua vivo.\nPote de 10,7 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 65 combinações de mãos:\n• 6 projetos (9%): ATs, T9s, 98s\n• 44 pares fracos (68%): 99, 66, 22\n• 3 pares altos (5%): AQs, KQs, QTs\n• 12 dois pares ou melhor (18%): QJs, 44, 33\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você vê a próxima carta de graça e fica na frente 28% das vezes. Resultado médio: +3 bb. E a outra opção, “Aposta pequena: 3,5 bb (33% do pote)”? Ele larga 0 de 65 mãos (0%). Quando paga, você ainda fica na frente 28% das vezes. Resultado médio: +1,5 bb."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (33% do pote)",
+     4,
+     "Ele larga 0 de 65 mãos (0%). Quando paga, você ainda fica na frente 28% das vezes. Resultado médio: +1,5 bb."
+    ],
+    [
+     "Aposta grande: 8 bb (75% do pote)",
+     0,
+     "Ele larga 0 de 65 mãos (0%). Quando paga, você ainda fica na frente 28% das vezes. Resultado médio: -0,5 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no CO, e o BTN pagou.\nSeu projeto de flush não veio.\nPote de 10,7 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 65 combinações de mãos:\n• 4 projetos que não vieram (6%): 98s, 65s\n• 44 pares fracos (68%): AJs, 99, 88\n• 17 dois pares ou melhor (26%): KQs, JJ, 44\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Ninguém aposta mais, e você ganha 5% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,5 bb. E a outra opção, “Aposta pequena: 3,5 bb (33% do pote)”? Ele larga 4 de 65 mãos (6%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -2,6 bb."
+    ],
+    [
+     "Aposta pequena: 3,5 bb (33% do pote)",
+     1,
+     "Ele larga 4 de 65 mãos (6%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -2,6 bb."
+    ],
+    [
+     "Aposta grande: 16 bb (150% do pote)",
+     0,
+     "Ele larga 4 de 65 mãos (6%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: -14,4 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  }
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-22"
+}

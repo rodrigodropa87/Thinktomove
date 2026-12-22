@@ -1,0 +1,89 @@
+{
+ "id": "fx-0c0bb13091f19b97",
+ "titulo": "HU cash, 100 bb: AJs no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "8♠",
+    "7♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 11 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 262 combinações de mãos:\n• 8 projetos (3%): Q2s, Q9s, T4s\n• 122 pares fracos (47%): T8o, 97s, 96s\n• 84 pares altos (32%): K9o, K3o, KTo\n• 48 dois pares ou melhor (18%): K8s, K8o, T9o\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 29% das vezes. Resultado médio: +3,1 bb."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (50% do pote)",
+   1,
+   "Ele larga 122 de 262 mãos (47%). Quando paga, você ainda fica na frente 26% das vezes. Resultado médio: +5,3 bb."
+  ],
+  [
+   "Aposta grande: 8,5 bb (77% do pote)",
+   10,
+   "Certo. Ele larga 206 de 262 mãos (79%). Quando paga, você ainda fica na frente 27% das vezes. Resultado médio: +8,4 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

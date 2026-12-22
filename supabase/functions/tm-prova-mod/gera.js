@@ -159,13 +159,14 @@ export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
     const POSF = n === 2 ? ["BB", "SB"] : POSG; // no 1 contra 1, o small blind é o botão e fala por último depois do flop
     const mao = RK[C.h[0] >> 2] + RK[C.h[1] >> 2] + (C.h[0] >> 2 === C.h[1] >> 2 ? "" : (C.h[0] & 3) === (C.h[1] & 3) ? "s" : "o");
     const joga = (pos, papel, rival) => (F?.faixa || faixa)(pos, papel, rival).includes(mao); // o hero só entra com mãos que aquela posição joga
+    const pode3 = !tres && !fundo && !F?.semTri && S >= 80, so3 = (B, A) => pode3 && TRES.includes(mao) && !joga(B, "pagou", A); // mão forte demais para só pagar: aumenta de novo
     let i, j, k = -1; for (let z = 0; ; z++) {
       i = ri(0, L.length - (tres ? 3 : 2)); j = ri(i + 1, L.length - 1); if (tres) { k = ri(i + 1, L.length - 1); if (k === j) continue; if (k < j) [j, k] = [k, j]; }
-      const D = [L[i], L[j], L[k]], bb = D.includes("BB"), sb = D.includes("SB"); if (z < 600 && !F?.par && !joga(L[i], "abriu", L[j]) && (tres || !joga(L[j], "pagou", L[i]))) continue; if (z < 400 && (duplas.has(L[i] + L[j]) || (bb && bbs >= 3) || (sb && sbs >= 3) || ((bb || sb) && (bbs + sbs >= 5 || rf() < .6)))) continue; break;
+      const D = [L[i], L[j], L[k]], bb = D.includes("BB"), sb = D.includes("SB"); if (z < 600 && !F?.par && !joga(L[i], "abriu", L[j]) && (tres || (!joga(L[j], "pagou", L[i]) && !so3(L[j], L[i])))) continue; if (z < 400 && (duplas.has(L[i] + L[j]) || (bb && bbs >= 3) || (sb && sbs >= 3) || ((bb || sb) && (bbs + sbs >= 5 || rf() < .6)))) continue; break;
     }
     if (F?.par) [i, j] = F.par.map((p) => L.indexOf(p));
-    const A = L[i], B = L[j], jA = joga(A, "abriu", B), jB = joga(B, "pagou", A); if (!jA && (tres || !jB)) throw new Error("mão fora da faixa");
-    const heroAbre = tres || (jA && jB ? rf() < .5 : jA), tri = !tres && !fundo && !F?.semTri && S >= 80 && (heroAbre ? PAGA3 : TRES).includes(mao) && rf() < .35, hero = heroAbre ? A : B, V = heroAbre ? B : A;
+    const A = L[i], B = L[j], jA = joga(A, "abriu", B), s3 = !tres && so3(B, A), jB = s3 || joga(B, "pagou", A); if (!jA && (tres || !jB)) throw new Error("mão fora da faixa");
+    const heroAbre = tres || (jA && jB ? rf() < .5 : jA), tri = (!heroAbre && s3) || (pode3 && (heroAbre ? PAGA3 : TRES).includes(mao) && rf() < .35), hero = heroAbre ? A : B, V = heroAbre ? B : A;
     const para = tri ? meio(op * (POSF.indexOf(B) > POSF.indexOf(A) ? 3 : 4)) : op, dentro = tres ? [A, B, L[k]] : [A, B];
     const ac = L.map((p) => p === A ? { p, a: "raise", to: op } : p === B && tri ? { p, a: "raise", to: para } : dentro.includes(p) ? { p, a: "call" } : { p, a: "fold" }); if (tri) ac.push({ p: A, a: "call" });
     const antes = POSF.indexOf(V) < POSF.indexOf(hero);

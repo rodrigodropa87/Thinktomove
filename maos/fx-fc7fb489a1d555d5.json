@@ -1,0 +1,117 @@
+{
+ "id": "fx-fc7fb489a1d555d5",
+ "titulo": "Cash game, 200 bb: T9s no CO contra UTG, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 9 · 200 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "10♠",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "6♠",
+    "2♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no CO.\nVocê tem projeto de flush.\nPote de 10,5 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 71 combinações de mãos:\n• 8 projetos (11%): A4s, AQs, 87s\n• 42 pares fracos (59%): A5s, JJ, 88\n• 9 pares altos (13%): AA, AKs, KJs\n• 12 dois pares ou melhor (17%): 66, 55, 22\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   1,
+   "Você vê a próxima carta de graça e fica na frente 26% das vezes. Resultado médio: +2,7 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (33% do pote)",
+   0,
+   "Ele larga 0 de 71 mãos (0%). Quando paga, você ainda fica na frente 26% das vezes. Resultado médio: +1 bb."
+  ],
+  [
+   "Aposta grande: 8 bb (76% do pote)",
+   10,
+   "Certo. Ele larga 42 de 71 mãos (59%). Quando paga, você ainda fica na frente 22% das vezes. Resultado médio: +5,4 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

@@ -1,0 +1,110 @@
+{
+ "id": "fx-980465ee1b6e94d8",
+ "titulo": "6-max, 150 bb: AQs no BB contra SB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♦",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "4♣",
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu. Você aumentou de novo (3-bet) no BB, e ele pagou.\nVocê tem projeto de flush.\nPote de 25 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 36 combinações de mãos:\n• 2 projetos (6%): JTs, T9s\n• 30 pares fracos (83%): TT, 99, 77\n• 1 pares altos (3%): KJs\n• 3 dois pares ou melhor (8%): 88\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 34% das vezes. Resultado médio: +8,5 bb."
+  ],
+  [
+   "Aposta pequena: 12,5 bb (50% do pote)",
+   0,
+   "Ele larga 0 de 36 mãos (0%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +4,4 bb."
+  ],
+  [
+   "Aposta grande: 37,5 bb (150% do pote)",
+   10,
+   "Certo. Ele larga 30 de 36 mãos (83%). Quando paga, você ainda fica na frente 41% das vezes. Resultado médio: +21,3 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

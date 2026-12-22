@@ -1,0 +1,93 @@
+{
+ "id": "fx-449f5c3a9d321a9b",
+ "titulo": "Spin & Go, 25 bb: K5s no BB contra BTN, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♥",
+    "2♣",
+    "J♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 4,8 bb. Ele aposta 5 bb (104% do pote).\nSe você melhorar e passar na frente, ele paga mais 5 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 25% das vezes.\nEle aposta com 252 combinações de mãos:\n• 144 pares fracos (57%): T7s, 55, 33\n• 84 pares altos (33%): QJs, J7s, J9s\n• 24 dois pares ou melhor (10%): JTo, JTs, 22\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 5 bb (104% do pote)”? Você ganha 25% das vezes. Em 10% das vezes, ganha ainda mais 5 bb. Resultado médio: -0,8 bb."
+  ],
+  [
+   "Pagar 5 bb (104% do pote)",
+   3,
+   "Você ganha 25% das vezes. Em 10% das vezes, ganha ainda mais 5 bb. Resultado médio: -0,8 bb."
+  ],
+  [
+   "Aumentar para 17,5 bb (84% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 25%. Resultado médio: -7,5 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

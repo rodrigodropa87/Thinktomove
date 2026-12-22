@@ -1,0 +1,97 @@
+{
+ "id": "qz-2de6fb3384a7bdab",
+ "titulo": "A8s no HJ contra BB e CO: apostar contra dois?",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "A♠",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "4♠",
+    "3♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ. O BB e o CO pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O CO fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 45% sem nada, 23% com par fraco\n• CO: 44% sem nada, 35% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   3,
+   "Você não arrisca nada."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (31% do pote)",
+   2,
+   "Os dois precisam largar: 45% de 44% dá 20%. Para dar lucro, essa aposta precisa de 24%."
+  ],
+  [
+   "Aposta grande: 6 bb (75% do pote)",
+   10,
+   "Certo. Os dois precisam largar: 68% de 79% dá 54%. Para dar lucro, essa aposta precisa de 43%."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos."
+}

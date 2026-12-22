@@ -1,0 +1,108 @@
+{
+ "id": "fx-db324266ad6b91e1",
+ "titulo": "HU cash, 150 bb: KQs no SB contra BB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♣",
+  "Q♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "2♣",
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de damas.\nPote de 17 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 248 combinações de mãos:\n• 13 projetos que não vieram (5%): A3s, K6s, K3s → você ganha\n• 130 pares fracos (52%): KJo, J8o, J8s → você ganha\n• 52 pares altos (21%): Q7s, Q8s, Q9s → você ganha\n• 53 dois pares ou melhor (21%): JTo, J5s, T5s → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (32% do pote)",
+   0,
+   "Pagam 178 mãos piores e 53 melhores que a sua. Resultado médio: +2,8 bb."
+  ],
+  [
+   "Aposta grande: 25,5 bb (150% do pote)",
+   10,
+   "Certo. Pagam 178 mãos piores e 53 melhores que a sua. Resultado médio: +12,9 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

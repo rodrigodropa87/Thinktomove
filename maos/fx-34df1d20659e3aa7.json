@@ -1,0 +1,89 @@
+{
+ "id": "fx-34df1d20659e3aa7",
+ "titulo": "Spin & Go, 20 bb: T9s no BTN contra SB, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 20 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "10♣",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "7♦",
+    "3♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o SB pagou.\nVocê tem projeto de sequência.\nPote de 5,3 bb. Ele aposta 1,5 bb (28% do pote).\nSe você melhorar e passar na frente, ele paga mais 8 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 19% das vezes.\nEle aposta com 87 combinações de mãos:\n• 12 pares fracos (14%): K8s, K7s, 55\n• 54 pares altos (62%): AJo, A2s, A6s\n• 21 dois pares ou melhor (24%): A7o, A8s, A7s\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   2,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 1,5 bb (28% do pote)",
+   10,
+   "Certo. Você ganha 19% das vezes. Em 15% das vezes, ganha ainda mais 8 bb. Resultado médio: +1,3 bb."
+  ],
+  [
+   "Aumentar para 5,5 bb (48% do pote)",
+   0,
+   "Ele larga 14% das vezes. Quando paga, você só ganha 18%. Resultado médio: -1,3 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

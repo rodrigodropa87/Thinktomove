@@ -1,0 +1,106 @@
+{
+ "id": "fx-96986424bf5acc39",
+ "titulo": "6-max, 150 bb: T9s no HJ contra BB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "10♠",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 10
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♥",
+    "4♠",
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 15.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ. O BB aumentou de novo (3-bet), e você pagou.\nVocê tem projeto de sequência.\nPote de 20,5 bb. Ele aposta 15,5 bb (76% do pote).\nSe você melhorar e passar na frente, ele paga mais 31 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 18% das vezes.\nEle aposta com 59 combinações de mãos:\n• 24 pares fracos (41%): JJ, TT, 76s\n• 30 pares altos (51%): AQs, AKs, AKo\n• 5 dois pares ou melhor (8%): A4s, AA\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 15,5 bb (76% do pote)”? Você ganha 18% das vezes. Em 11% das vezes, ganha ainda mais 31 bb. Resultado médio: -2,8 bb."
+  ],
+  [
+   "Pagar 15,5 bb (76% do pote)",
+   4,
+   "Você ganha 18% das vezes. Em 11% das vezes, ganha ainda mais 31 bb. Resultado médio: -2,8 bb."
+  ],
+  [
+   "Aumentar para 54,5 bb (76% do pote)",
+   3,
+   "Ele larga 41% das vezes. Quando paga, você só ganha 18%. Resultado médio: -3,9 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

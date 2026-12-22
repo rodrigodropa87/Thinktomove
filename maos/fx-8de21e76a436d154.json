@@ -1,0 +1,85 @@
+{
+ "id": "fx-8de21e76a436d154",
+ "titulo": "Spin & Go, 25 bb: AKs no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♥",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♥",
+    "2♣",
+    "7♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 9,3 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 145 combinações de mãos:\n• 11 projetos (8%): Q3s, Q4s, J5s\n• 113 pares fracos (78%): A2o, J6s, 33\n• 15 pares altos (10%): J9s, T9s, 98s\n• 6 dois pares ou melhor (4%): T8s, 97s, 22\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 34% das vezes. Resultado médio: +3,1 bb."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (48% do pote)",
+   0,
+   "Ele larga 0 de 145 mãos (0%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +1,7 bb."
+  ],
+  [
+   "Aposta grande: 7 bb (75% do pote)",
+   10,
+   "Certo. Ele larga 113 de 145 mãos (78%). Quando paga, você ainda fica na frente 46% das vezes. Resultado médio: +8,1 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

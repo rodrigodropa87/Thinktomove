@@ -1,0 +1,66 @@
+{
+ "id": "pb02-ako-btn-3bet-100",
+ "titulo": "AK no BTN contra o HJ: qual é o plano antes do flop? (cash 100 bb)",
+ "nivel": "Médio",
+ "data": "2026-12-22",
+ "rua": "Pré-flop",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ aumentou para 2,5 bb. Você tem AK no BTN, com 100 bb.\nO que você faz?",
+ "opcoes": [
+  [
+   "Aumentar para 8 bb",
+   10,
+   "Certo. AQ, AJ e KQ pagam e estão dominados por você. E você ganha o pote na hora quando ele larga."
+  ],
+  [
+   "Pagar 2,5 bb",
+   5,
+   "Não é um desastre, mas você deixa os blinds entrarem barato e perde valor contra AQ e KQ."
+  ],
+  [
+   "All-in de 100 bb",
+   2,
+   "Arrisca 100 bb para ganhar 4 bb. Quem paga costuma ter AA, KK ou QQ."
+  ],
+  [
+   "Foldar",
+   0,
+   "AK é uma das melhores mãos do jogo. Largar aqui é jogar dinheiro fora."
+  ]
+ ],
+ "comentario": "Ter um ás e um rei na mão deixa AA e KK mais raros na mão dele. Isso ajuda o seu 3-bet."
+}

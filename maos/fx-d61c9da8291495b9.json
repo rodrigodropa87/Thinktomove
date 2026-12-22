@@ -1,0 +1,136 @@
+{
+ "id": "fx-d61c9da8291495b9",
+ "titulo": "Cash game, 100 bb: 76s no BTN contra MP, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 100 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "7♠",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "9♠",
+    "2♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu. Você aumentou de novo (3-bet) no BTN, e ele pagou.\nSeu projeto de flush não veio.\nPote de 27,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 45 combinações de mãos:\n• 2 projetos que não vieram (4%): ATs, AKs\n• 30 pares fracos (67%): AJs, KJs, 88\n• 2 pares altos (4%): AQs, KQs\n• 11 dois pares ou melhor (24%): QJs, JJ, 99\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 9 bb (33% do pote)”? Ele larga 2 de 45 mãos (4%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -7,4 bb."
+  ],
+  [
+   "Aposta pequena: 9 bb (33% do pote)",
+   1,
+   "Ele larga 2 de 45 mãos (4%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -7,4 bb."
+  ],
+  [
+   "Aposta grande: 20,5 bb (75% do pote)",
+   0,
+   "Ele larga 2 de 45 mãos (4%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: -18,4 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-22",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

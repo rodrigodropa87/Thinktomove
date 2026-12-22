@@ -1,0 +1,117 @@
+{
+ "id": "fx-376a4ba8427d0582",
+ "titulo": "Short stack, 22 bb: A3s no BB contra MP, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 9 · 22 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♦",
+  "3♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "7♦",
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 5,4 bb. Ele aposta 4 bb (74% do pote).\nSe você melhorar e passar na frente, ele paga mais 8 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 30% das vezes.\nEle aposta com 80 combinações de mãos:\n• 32 pares fracos (40%): 88, 55, 22\n• 32 pares altos (40%): ATs, JTs, JJ\n• 16 dois pares ou melhor (20%): TT, 77, 66\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   1,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 4 bb (74% do pote)",
+   10,
+   "Certo. Você ganha 30% das vezes. Em 17% das vezes, ganha ainda mais 8 bb. Resultado médio: +1,4 bb."
+  ],
+  [
+   "Aumentar para 14 bb (75% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 30%. Resultado médio: -4,1 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

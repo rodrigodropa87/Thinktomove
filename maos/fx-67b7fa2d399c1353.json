@@ -1,0 +1,119 @@
+{
+ "id": "fx-67b7fa2d399c1353",
+ "titulo": "Blind war, 50 bb: QTo no BB contra SB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Blind war · Mesa de 6 · 50 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "Q♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "Q♠",
+    "5♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de damas.\nPote de 13,6 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 241 combinações de mãos:\n• 37 projetos que não vieram (15%): A8s, K4s, T8s → você ganha\n• 118 pares fracos (49%): A7s, J9o, 44 → você ganha\n• 60 pares altos (25%): AQo, AA, Q9s → ganha de 26 e perde de 28\n• 26 dois pares ou melhor (11%): QJs, JJ, 77 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote)",
+   10,
+   "Certo. Pagam 144 mãos piores e 54 melhores que a sua. Resultado médio: +1,7 bb."
+  ],
+  [
+   "Aposta grande: 10 bb (74% do pote)",
+   2,
+   "Pagam 26 mãos piores e 54 melhores que a sua. Resultado médio: -1,2 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

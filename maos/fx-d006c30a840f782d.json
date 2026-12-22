@@ -1,0 +1,109 @@
+{
+ "id": "fx-d006c30a840f782d",
+ "titulo": "Short stack, 20 bb: J8s no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 9 · 20 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "J♣",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "7♣",
+    "6♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 7,9 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 145 combinações de mãos:\n• 22 projetos (15%): ATs, A9s, A2s\n• 65 pares fracos (45%): A6s, Q9s, 86s\n• 38 pares altos (26%): KJo, K9o, K9s\n• 20 dois pares ou melhor (14%): K6s, 76s, 66\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 30% das vezes. Resultado médio: +2,4 bb."
+  ],
+  [
+   "Aposta pequena: 4 bb (51% do pote)",
+   2,
+   "Ele larga 65 de 145 mãos (45%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: +4 bb."
+  ],
+  [
+   "Aposta grande: 12 bb (152% do pote)",
+   10,
+   "Certo. Ele larga 103 de 145 mãos (71%). Quando paga, você ainda fica na frente 40% das vezes. Resultado médio: +5,8 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

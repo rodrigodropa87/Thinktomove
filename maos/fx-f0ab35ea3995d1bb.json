@@ -1,0 +1,89 @@
+{
+ "id": "fx-f0ab35ea3995d1bb",
+ "titulo": "HU torneio, 30 bb: KQo no BB contra SB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU torneio · 1 contra 1 · 30 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "Q♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "J♠",
+    "10♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 4,2 bb. Ele aposta 2 bb (48% do pote).\nSe você melhorar e passar na frente, ele paga mais 4 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 27% das vezes.\nEle aposta com 377 combinações de mãos:\n• 209 pares fracos (55%): K4s, T6s, T8s\n• 111 pares altos (29%): KJs, QQ, J7s\n• 57 dois pares ou melhor (15%): J4s, J5o, T4o\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   3,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (48% do pote)",
+   10,
+   "Certo. Você ganha 27% das vezes. Em 11% das vezes, ganha ainda mais 4 bb. Resultado médio: +0,7 bb."
+  ],
+  [
+   "Aumentar para 7 bb (61% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 27%. Resultado médio: -2,1 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

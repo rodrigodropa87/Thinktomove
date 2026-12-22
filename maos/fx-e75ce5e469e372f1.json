@@ -1,0 +1,129 @@
+{
+ "id": "fx-e75ce5e469e372f1",
+ "titulo": "6-max, 150 bb: AA no BTN contra CO, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "A♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♠",
+    "Q♦",
+    "9♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 16.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu. Você aumentou de novo (3-bet) no BTN, e ele pagou.\nVocê tem par de ases.\nPote de 60,5 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 55 combinações de mãos:\n• 30 pares fracos (55%): JJ, TT, T9s → você ganha\n• 25 dois pares ou melhor (45%): JTs, 99, 88 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 20 bb (33% do pote)”? Pagam 0 mãos piores e 25 melhores que a sua. Resultado médio: -9,1 bb."
+  ],
+  [
+   "Aposta pequena: 20 bb (33% do pote)",
+   4,
+   "Pagam 0 mãos piores e 25 melhores que a sua. Resultado médio: -9,1 bb."
+  ],
+  [
+   "Aposta grande: 91 bb (150% do pote)",
+   0,
+   "Pagam 0 mãos piores e 25 melhores que a sua. Resultado médio: -41,4 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

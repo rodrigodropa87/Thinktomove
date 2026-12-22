@@ -1,0 +1,111 @@
+{
+ "id": "fx-8fd410994a4812e2",
+ "titulo": "Blind war, 80 bb: K2s no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Blind war · Mesa de 6 · 80 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♣",
+  "2♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "9♣",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 14,6 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 230 combinações de mãos:\n• 25 projetos que não vieram (11%): A7s, A8s, J7s\n• 91 pares fracos (40%): A9o, 97s, 22\n• 69 pares altos (30%): QTs, QJs, Q6s\n• 45 dois pares ou melhor (20%): Q3s, Q9s, Q9o\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 10% das vezes: só das mãos sem par menores que a sua. Resultado médio: +1,4 bb. E a outra opção, “Aposta pequena: 5 bb (34% do pote)”? Ele larga 25 de 230 mãos (11%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -2,9 bb."
+  ],
+  [
+   "Aposta pequena: 5 bb (34% do pote)",
+   1,
+   "Ele larga 25 de 230 mãos (11%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -2,9 bb."
+  ],
+  [
+   "Aposta grande: 22 bb (151% do pote)",
+   0,
+   "Ele larga 25 de 230 mãos (11%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: -18 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-22",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}
