@@ -1,0 +1,97 @@
+{
+ "id": "fx-b01b4e7abc38a0cd",
+ "titulo": "6-max, 100 bb: K8s no BB contra BTN, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "8♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♥",
+    "3♥",
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 11,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 93 combinações de mãos:\n• 12 projetos (13%): A5s, AQs, T9s\n• 25 pares fracos (27%): K6s, 86s, 44\n• 39 pares altos (42%): A7s, QQ, TT\n• 17 dois pares ou melhor (18%): 76s, 66, 22\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 28% das vezes. Resultado médio: +3,2 bb. E a outra opção, “Aposta pequena: 6 bb (52% do pote)”? Ele larga 0 de 93 mãos (0%). Quando paga, você ainda fica na frente 28% das vezes. Resultado médio: +0,6 bb."
+  ],
+  [
+   "Aposta pequena: 6 bb (52% do pote)",
+   2,
+   "Ele larga 0 de 93 mãos (0%). Quando paga, você ainda fica na frente 28% das vezes. Resultado médio: +0,6 bb."
+  ],
+  [
+   "Aposta grande: 17,5 bb (152% do pote)",
+   0,
+   "Ele larga 25 de 93 mãos (27%). Quando paga, você ainda fica na frente 27% das vezes. Resultado médio: -0,6 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

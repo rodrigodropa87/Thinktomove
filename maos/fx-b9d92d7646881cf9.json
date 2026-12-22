@@ -1,0 +1,103 @@
+{
+ "id": "fx-b9d92d7646881cf9",
+ "titulo": "HU cash, 150 bb: 87s no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "8♣",
+  "7♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♠",
+    "3♣",
+    "A♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 11 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 218 combinações de mãos:\n• 8 projetos que não vieram (4%): Q5s, Q4s, J5s\n• 101 pares fracos (46%): Q3s, T8o, T7s\n• 63 pares altos (29%): A7s, A2s, A8o\n• 46 dois pares ou melhor (21%): K3s, KTo, T9o\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 3,5 bb (32% do pote)”? Ele larga 8 de 218 mãos (4%). Para dar lucro, essa aposta precisa de 24%. Resultado médio: -3 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (32% do pote)",
+   1,
+   "Ele larga 8 de 218 mãos (4%). Para dar lucro, essa aposta precisa de 24%. Resultado médio: -3 bb."
+  ],
+  [
+   "Aposta grande: 11 bb (100% do pote)",
+   0,
+   "Ele larga 8 de 218 mãos (4%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -10,2 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-22",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

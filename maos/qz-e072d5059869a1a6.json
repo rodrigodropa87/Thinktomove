@@ -1,0 +1,116 @@
+{
+ "id": "qz-e072d5059869a1a6",
+ "titulo": "A5s no UTG+1 contra BTN: projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "A♠",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♠",
+    "8♠",
+    "J♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 6,8 bb. Ele aposta 2 bb (29% do pote).\nSe você melhorar e passar na frente, ele paga mais 3,5 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 25% das vezes.\nEle aposta com 67 combinações de mãos:\n• 45 pares fracos (67%): QTs, 66, 22\n• 8 pares altos (12%): AJs, KJs, QJs\n• 14 dois pares ou melhor (21%): JTs, TT, 33\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (29% do pote)",
+   10,
+   "Certo. Você ganha 25% das vezes. Em 6% das vezes, ganha ainda mais 3,5 bb. Resultado médio: +0,9 bb."
+  ],
+  [
+   "Aumentar para 7 bb (46% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 25%. Resultado médio: -1,9 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

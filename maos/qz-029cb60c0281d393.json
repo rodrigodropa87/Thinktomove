@@ -1,0 +1,126 @@
+{
+ "id": "qz-029cb60c0281d393",
+ "titulo": "88 no BTN contra UTG: pagar ou largar a aposta no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 150 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "8♥",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "5♠",
+    "3♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no BTN.\nVocê tem par de 8.\nPote de 6,5 bb. Ele aposta 2 bb (31% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 17 dois pares ou melhor: QQ, 66, 33 → você perde\n• 52 blefes: todos os sem par (AJo, KTs, JTs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (31% do pote)",
+   10,
+   "Certo. Você ganha de 52 em 69 mãos (75%). Para pagar, precisa de 19%. Resultado médio: +5,9 bb."
+  ],
+  [
+   "Aumentar para 6 bb (38% do pote)",
+   4,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +4,9 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

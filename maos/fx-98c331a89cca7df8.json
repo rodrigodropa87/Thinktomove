@@ -1,0 +1,107 @@
+{
+ "id": "fx-98c331a89cca7df8",
+ "titulo": "Spin & Go, 22 bb: 77 no SB contra BB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "7♥",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "Q♥",
+    "8♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 7.\nPote de 4,3 bb. Ele aposta 3 bb (70% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 63 pares altos: A4o, A4s, A9o → você perde\n• 86 dois pares ou melhor: A3s, QJs, T9o → você perde\n• 32 blefes: um terço dos sem par (K4s, K6s, T6s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 3 bb (70% do pote)”? Você ganha de 32 em 181 mãos (18%). Para pagar, precisa de 29%. Resultado médio: -1,2 bb."
+  ],
+  [
+   "Pagar 3 bb (70% do pote)",
+   1,
+   "Você ganha de 32 em 181 mãos (18%). Para pagar, precisa de 29%. Resultado médio: -1,2 bb."
+  ],
+  [
+   "Aumentar para 9 bb (58% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -6,1 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-22",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

@@ -1,0 +1,134 @@
+{
+ "id": "vf01-kjs-co-valor-fino-river-100",
+ "titulo": "River: KJ no CO, ninguém apostou no turn nem no river. Vale apostar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-22",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "K♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "8♣",
+    "4♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  }
+ ],
+ "fim": "O HJ mostra TT. Hero ganha o pote de 17,5 bb com par de rei.",
+ "pergunta": "Par de rei com valete. Ele deu check duas vezes. Apostar pouco, apostar muito ou mostrar as cartas?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O HJ abriu, você pagou no CO com K♠J♠. No flop K♦8♣4♠ ele apostou 2 bb e você pagou.\nTurn 2♥ e river 6♣: ele deu check nas duas. Pote de 10,5 bb.\nEle chega aqui com 75 combinações de mãos:\n• 14 que ganham de você (19%): KQ, 66, 44. Com elas ele quase nunca aumenta.\n• 10 reis piores (13%): KT, K9s.\n• 21 pares de 9 a Q (28%): QQ, JJ, TT, 99. Ele não apostou para não levar aumento.\n• 15 pares médios (20%): 77, A8s, 98s, 87s.\n• 15 sem nada (20%): AQ, QJs. Largam qualquer aposta.\nContra aposta pequena, ele paga com todos os pares. Contra aposta grande, só com rei e QQ.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 3,5 bb (33% do pote)",
+     10,
+     "Certo. Pagam 46 mãos piores e 14 melhores. Você ganha 1,5 bb a mais do que dando check (3,5 × (46 − 14) ÷ 75)."
+    ],
+    [
+     "Dar check",
+     5,
+     "Você ganha o pote quando está na frente, mas não tira nada das 46 mãos piores que pagariam."
+    ],
+    [
+     "Apostar 7 bb (67% do pote)",
+     4,
+     "Só pagam 16 mãos piores, e as 14 melhores continuam pagando. Só 0,2 bb a mais que o check."
+    ],
+    [
+     "Ir all-in com 95,5 bb",
+     0,
+     "Só paga quem ganha de você. Resultado médio: −17,8 bb comparado ao check."
+    ]
+   ],
+   "comentario": "Valor fino é apostar pouco para quem tem par pior conseguir pagar. A pergunta é: quantas mãos piores pagam, contra quantas melhores?"
+  }
+ ]
+}

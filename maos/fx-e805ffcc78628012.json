@@ -1,0 +1,109 @@
+{
+ "id": "fx-e805ffcc78628012",
+ "nivel": "Médio",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "Q♣",
+  "J♣",
+  "J♥",
+  "8♦",
+  "3♣",
+  "2♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "5♣",
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "O LJ abriu, e você pagou no BB.\nVocê tem dois pares, com projeto: 15 cartas completam sequência ou melhor.\nPote de 7,5 bb. Ele aposta 7,5 bb (100% do pote).\nEle só aposta com trinca ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• trinca: 19%\n• sequência: 29%\n• full house: 48%\n• quadra: 4%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Pagar daria -4,7 bb: você ganha só 12% das vezes e precisa de 33%."
+  ],
+  [
+   "Pagar 7,5 bb (100% do pote)",
+   1,
+   "Você ganha 12% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 33%. Resultado médio: -4,7 bb."
+  ],
+  [
+   "Aumentar o pote: 30 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 12%. Resultado médio: -21,6 bb."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: Q♣ J♣ J♥ 8♦ 3♣ 2♥ no BB contra LJ, o projeto paga a conta?",
+ "data": "2026-12-22",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

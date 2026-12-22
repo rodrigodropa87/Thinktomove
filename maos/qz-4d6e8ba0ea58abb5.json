@@ -1,0 +1,131 @@
+{
+ "id": "qz-4d6e8ba0ea58abb5",
+ "titulo": "77 no MP contra UTG+1: pagar ou largar a aposta no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "7♣",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "Q♣",
+    "3♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 11
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG+1 abriu, e você pagou no MP.\nVocê tem par de 7.\nPote de 10,8 bb. Ele aposta 11 bb (102% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 35 dois pares ou melhor: KK, QQ, JTs → você perde\n• 2 blefes: todos os projetos que não vieram (T9s, 98s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 11 bb (102% do pote)”? Você ganha de 2 em 37 mãos (5%). Para pagar, precisa de 34%. Resultado médio: -9,2 bb."
+  ],
+  [
+   "Pagar 11 bb (102% do pote)",
+   0,
+   "Você ganha de 2 em 37 mãos (5%). Para pagar, precisa de 34%. Resultado médio: -9,2 bb."
+  ],
+  [
+   "Aumentar para 33 bb (67% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -30 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

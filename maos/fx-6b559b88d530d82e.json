@@ -1,0 +1,105 @@
+{
+ "id": "fx-6b559b88d530d82e",
+ "titulo": "Short stack, 22 bb: T9s no CO contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 6 · 22 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "10♣",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "5♣",
+    "J♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 10,1 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 145 combinações de mãos:\n• 16 projetos (11%): T9s, 97s, 76s\n• 74 pares fracos (51%): A5s, 65s, 54s\n• 44 pares altos (30%): JTs, JTo, J9s\n• 11 dois pares ou melhor (8%): J8s, 88, 22\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 29% das vezes. Resultado médio: +2,9 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (35% do pote)",
+   0,
+   "Ele larga 74 de 145 mãos (51%). Quando paga, você ainda fica na frente 28% das vezes. Resultado médio: +5,8 bb."
+  ],
+  [
+   "Aposta grande: 7,5 bb (74% do pote)",
+   10,
+   "Certo. Ele larga 118 de 145 mãos (81%). Quando paga, você ainda fica na frente 45% das vezes. Resultado médio: +8,9 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

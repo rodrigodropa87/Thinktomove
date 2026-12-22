@@ -1,0 +1,112 @@
+{
+ "id": "fx-8b9f83f66644bfda",
+ "titulo": "Cash game, 100 bb: A4s no HJ contra BTN, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♦",
+  "4♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "6♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nSeu projeto de sequência não veio.\nPote de 21,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 50 combinações de mãos:\n• 9 pares fracos (18%): 44, 22\n• 12 pares altos (24%): JJ, TT\n• 29 dois pares ou melhor (58%): 99, 88, 76s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 11 bb (51% do pote)”? Ele larga 0 de 50 mãos (0%). Para dar lucro, essa aposta precisa de 34%. Resultado médio: -11 bb."
+  ],
+  [
+   "Aposta pequena: 11 bb (51% do pote)",
+   0,
+   "Ele larga 0 de 50 mãos (0%). Para dar lucro, essa aposta precisa de 34%. Resultado médio: -11 bb."
+  ],
+  [
+   "Aposta grande: 32,5 bb (151% do pote)",
+   0,
+   "Ele larga 9 de 50 mãos (18%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: -22,8 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-22",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

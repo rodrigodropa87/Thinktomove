@@ -1,0 +1,118 @@
+{
+ "id": "qz-ece827c69c0f83b0",
+ "titulo": "55 no CO contra LJ: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "5♦",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "3♣",
+    "5♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu, e você pagou no CO.\nVocê tem trinca de 5.\nPote de 13,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 79 combinações de mãos:\n• 4 projetos que não vieram (5%): A4s → você ganha\n• 38 pares fracos (48%): A3s, A5s, 99 → você ganha\n• 24 pares altos (30%): AA, KK, QQ → você ganha\n• 13 dois pares ou melhor (16%): TT, 88, 33 → ganha de 4 e perde de 9\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote)",
+   0,
+   "Pagam 66 mãos piores e 9 melhores que a sua. Resultado médio: +3,2 bb."
+  ],
+  [
+   "Aposta grande: 20,5 bb (152% do pote)",
+   10,
+   "Certo. Pagam 66 mãos piores e 9 melhores que a sua. Resultado médio: +14,8 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

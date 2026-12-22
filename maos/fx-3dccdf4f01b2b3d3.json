@@ -1,0 +1,101 @@
+{
+ "id": "fx-3dccdf4f01b2b3d3",
+ "titulo": "6-max, 100 bb: ATo no CO contra SB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "7♥",
+    "9♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o SB pagou.\nVocê tem projeto de sequência.\nPote de 6 bb. Ele aposta 4,5 bb (75% do pote).\nSe você melhorar e passar na frente, ele paga mais 3 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 23% das vezes.\nEle aposta com 77 combinações de mãos:\n• 42 pares fracos (55%): TT, 44, 22\n• 15 pares altos (19%): KQo, KQs, KJs\n• 20 dois pares ou melhor (26%): 98s, 87s, 65s\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 4,5 bb (75% do pote)”? Você ganha 23% das vezes. Em 9% das vezes, ganha ainda mais 3 bb. Resultado médio: -0,8 bb."
+  ],
+  [
+   "Pagar 4,5 bb (75% do pote)",
+   4,
+   "Você ganha 23% das vezes. Em 9% das vezes, ganha ainda mais 3 bb. Resultado médio: -0,8 bb."
+  ],
+  [
+   "Aumentar para 16 bb (77% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 23%. Resultado médio: -7,4 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

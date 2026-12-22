@@ -1,0 +1,107 @@
+{
+ "id": "ic01-65s-btn-lider-bolha-aposta-pequena",
+ "titulo": "Bolha: você é o líder no BTN e o HJ deu check. Quanto apostar? (torneio)",
+ "nivel": "Difícil",
+ "data": "2026-12-22",
+ "mesa": "Torneio · Mesa de 6 · Bolha do prêmio · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 30,
+  "BTN": 60,
+  "HJ": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "6♠",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "7♦",
+    "3♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  }
+ ],
+ "fim": "O HJ larga. Hero ganha o pote de 8,5 bb.",
+ "pergunta": "Você tem o maior stack da mesa e o outro tem medo de cair antes do prêmio. Aposta pequena ou grande?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Falta 1 jogador cair para todos ganharem prêmio. Você tem 60 bb, o maior stack. O HJ tem 25 bb.\nO HJ abriu, você pagou no BTN com 6♠5♠. Flop K♣7♦3♠. Pote de 6,5 bb. Ele deu check.\nEle chega aqui com 94 combinações de mãos:\n• 21 reis (22%): KQo, KJs, KTs.\n• 6 pares altos (6%): QQ, JJ.\n• 18 pares médios (19%): TT, 99, 88.\n• 49 outras (52%): A7s, 87s, AQ, AJ, ATs, QJs, JTs, A5s, A4s.\nNa bolha, se perder o stack ele sai sem nada. Por isso só continua com rei, QQ ou JJ, qualquer que seja a sua aposta. São 27 mãos: ele larga 71% das vezes.\nQuando ele paga, você ganha 22% das vezes (você tem broca para a sequência).\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 2 bb (31% do pote)",
+     10,
+     "Certo. Ela precisa de 24% de fold (2 ÷ 8,5) e ele larga 71%. Resultado médio: +4,7 bb."
+    ],
+    [
+     "Apostar 4,5 bb (69% do pote)",
+     7,
+     "Ele larga o mesmo tanto, e você arrisca mais quando ele paga. Resultado médio: +4,3 bb."
+    ],
+    [
+     "Dar check",
+     2,
+     "Você ganha 30% das vezes contra todas as mãos dele, mas dá a carta de graça. Resultado médio: até +2,0 bb."
+    ],
+    [
+     "Ir all-in com 57,8 bb",
+     0,
+     "Ele larga o mesmo tanto, mas quando paga você perde muito. Resultado médio: −4,1 bb."
+    ]
+   ],
+   "comentario": "Quem tem medo de cair larga muito. Se ele larga igual contra aposta pequena e grande, use a pequena: arrisca menos e ganha o mesmo."
+  }
+ ]
+}

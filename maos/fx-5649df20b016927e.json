@@ -1,0 +1,81 @@
+{
+ "id": "fx-5649df20b016927e",
+ "titulo": "HU cash, 100 bb: KTo no BB contra SB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "3♥",
+    "J♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 8 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 354 combinações de mãos:\n• 21 projetos (6%): KTs, KTo, T9o\n• 168 pares fracos (47%): 99, 93s, 88\n• 108 pares altos (31%): KQo, KK, Q7o\n• 57 dois pares ou melhor (16%): Q6s, Q6o, QQ\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 26% das vezes. Resultado médio: +2,1 bb. E a outra opção, “Aposta pequena: 2,5 bb (31% do pote)”? Ele larga 0 de 354 mãos (0%). Quando paga, você ainda fica na frente 26% das vezes. Resultado médio: +0,9 bb."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (31% do pote)",
+   4,
+   "Ele larga 0 de 354 mãos (0%). Quando paga, você ainda fica na frente 26% das vezes. Resultado médio: +0,9 bb."
+  ],
+  [
+   "Aposta grande: 12 bb (150% do pote)",
+   0,
+   "Ele larga 0 de 354 mãos (0%). Quando paga, você ainda fica na frente 26% das vezes. Resultado médio: -3,6 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

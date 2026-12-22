@@ -1,0 +1,184 @@
+{
+ "id": "fx-54c8c60e25ee3700",
+ "titulo": "Blind war, 60 bb: KTo no SB contra BB, três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Blind war · Mesa de 9 · 60 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♥",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "Q♥",
+    "10♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: reis e 10.\nPote de 6,9 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 404 combinações de mãos:\n• 112 sem par (28%): A6s, A9s, 97s → você ganha\n• 44 projetos (11%): J4s, J8s, J6s → você ganha\n• 148 pares fracos (37%): Q5s, Q8s, Q3s → você ganha\n• 70 pares altos (17%): K8s, K6o, K8o → você ganha\n• 30 dois pares ou melhor (7%): KQo, KTo, J9s → ganha de 6 e perde de 20\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 2,5 bb (36% do pote)",
+     0,
+     "Pagam 268 mãos piores e 20 melhores que a sua. Resultado médio: +1,5 bb."
+    ],
+    [
+     "Aposta grande: 7 bb (101% do pote)",
+     10,
+     "Certo. Pagam 268 mãos piores e 20 melhores que a sua. Resultado médio: +4,3 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: reis e 10.\nPote de 20,9 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 292 combinações de mãos:\n• 190 pares fracos (65%): K9s, K6o, K2s → você ganha\n• 102 dois pares ou melhor (35%): QJs, J9s, J8s → ganha de 6 e perde de 92\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 10,5 bb (50% do pote)”? Pagam 6 mãos piores e 92 melhores que a sua. Resultado médio: -3,1 bb."
+    ],
+    [
+     "Aposta pequena: 10,5 bb (50% do pote)",
+     4,
+     "Pagam 6 mãos piores e 92 melhores que a sua. Resultado médio: -3,1 bb."
+    ],
+    [
+     "Aposta grande: 21 bb (100% do pote)",
+     0,
+     "Pagam 6 mãos piores e 92 melhores que a sua. Resultado médio: -6,2 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: reis e 10.\nPote de 20,9 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 292 combinações de mãos:\n• 173 pares fracos (59%): K6s, Q3o, 33 → você ganha\n• 119 dois pares ou melhor (41%): QJs, JTo, J5s → ganha de 23 e perde de 92\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 10,5 bb (50% do pote)”? Pagam 23 mãos piores e 92 melhores que a sua. Resultado médio: -2,5 bb."
+    ],
+    [
+     "Aposta pequena: 10,5 bb (50% do pote)",
+     4,
+     "Pagam 23 mãos piores e 92 melhores que a sua. Resultado médio: -2,5 bb."
+    ],
+    [
+     "Aposta grande: 31,5 bb (151% do pote)",
+     0,
+     "Pagam 23 mãos piores e 92 melhores que a sua. Resultado médio: -7,4 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  }
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-22"
+}

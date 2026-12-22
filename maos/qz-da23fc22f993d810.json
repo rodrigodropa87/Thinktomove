@@ -1,0 +1,101 @@
+{
+ "id": "qz-da23fc22f993d810",
+ "titulo": "JTo no CO contra SB e BB: apostar contra dois?",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "J♥",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♥",
+    "4♣",
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO. O SB e o BB pagaram.\nVocê não acertou a mesa.\nPote de 7,5 bb, com três jogadores. O SB e o BB deram check.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• SB: 50% sem nada, 22% com par fraco\n• BB: 67% sem nada, 12% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   5,
+   "Você não arrisca nada."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (33% do pote)",
+   10,
+   "Certo. Os dois precisam largar: 50% de 67% dá 34%. Para dar lucro, essa aposta precisa de 25%."
+  ],
+  [
+   "Aposta grande: 11,5 bb (153% do pote)",
+   0,
+   "Os dois precisam largar: 50% de 67% dá 34%. Para dar lucro, essa aposta precisa de 61%."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos."
+}

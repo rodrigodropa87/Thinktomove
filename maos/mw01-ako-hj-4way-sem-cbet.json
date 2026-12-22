@@ -1,0 +1,116 @@
+{
+ "id": "mw01-ako-hj-4way-sem-cbet",
+ "titulo": "AK no HJ contra três: a mesa 9-8-6 e a aposta que não funciona (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-22",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 4 jogadores no flop · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♠",
+  "K♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "8♥",
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero folda sem perder mais nada e guarda 97,5 bb.",
+ "pergunta": "Você abriu e três pagaram. A mesa ajuda quem pagou. Apostar ou dar check?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no HJ com A♠K♦. CO, BTN e BB pagaram.\nFlop 9♥8♥6♠. Pote de 10,5 bb. O BB deu check.\nQuem paga tem muitas mãos baixas e ligadas: pares, 87s, T9s, 76s, JTs, A5s de copas.\nContamos todas as mãos com que cada um pagou: o CO tem par, projeto de flush ou de sequência em 79% delas, o BTN em 78%, o BB em 78%. Com qualquer uma dessas, eles pagam.\nOs três largam juntos só 1% das vezes.\nContra os três, você ganha 10% das vezes. Quando alguém paga, ganha 11%.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você não gasta nada e ainda vê o turn em 10% das vezes como favorito. Resultado médio: até +1,1 bb."
+    ],
+    [
+     "Apostar 3,5 bb (33% do pote)",
+     3,
+     "A aposta precisa que os três larguem 25% das vezes (3,5 ÷ 14). Eles largam 1%. Resultado médio: −0,9 bb, e ainda pode levar aumento."
+    ],
+    [
+     "Apostar 7 bb (67% do pote)",
+     0,
+     "Precisa de 40% de fold e você tem 1%. Resultado médio: −3,1 bb."
+    ]
+   ],
+   "comentario": "Contra três jogadores, a chance de todos largarem é pequena. Numa mesa baixa e ligada, sem par e sem projeto, o melhor é dar check."
+  }
+ ]
+}

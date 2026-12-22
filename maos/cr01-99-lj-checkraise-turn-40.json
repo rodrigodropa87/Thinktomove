@@ -1,0 +1,126 @@
+{
+ "id": "cr01-99-lj-checkraise-turn-40",
+ "titulo": "Trinca de 9 no LJ: você deu check no turn e o BTN apostou (cash 40 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-22",
+ "mesa": "Cash · Mesa de 6 · 40 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "9♥",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "5♦",
+    "2♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 34.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♣"
+   ]
+  }
+ ],
+ "fim": "O BTN tinha KQ. Hero ganha o pote de 81,5 bb com trinca de 9.",
+ "pergunta": "Você tem a trinca mais alta. Deu check no turn, ele apostou. Pagar ou dar check-raise?",
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no LJ com 99 e o BTN pagou. No flop 9♠5♦2♣ você apostou 3 bb e ele pagou.\nTurn K♥. Pote de 12,5 bb. Você deu check, e ele apostou 8 bb (64% do pote). Você tem 34,5 bb.\nEle aposta aqui com 47 combinações de mãos:\n• 18 com rei (38%): KQ, KJs, KTs. Pegaram par de rei no turn.\n• 6 trincas menores (13%): 55, 22.\n• 20 projetos de sequência (43%): 76s, 64s, 43s, A4s, A3s.\n• 3 pares de 9 (6%): T9s, 98s, A9s.\nCom rei ou trinca, ele paga até o fim. Com projeto, ele paga se for barato. Com par de 9, ele larga qualquer aumento.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar all-in: 34,5 bb (check-raise)",
+     10,
+     "Certo. Rei e trinca pagam do mesmo jeito. Os projetos (ganham 11% contra você) largam, e você leva 20,5 bb sem dar a carta do river. Resultado médio: +33,8 bb."
+    ],
+    [
+     "Pagar 8 bb (64% do pote)",
+     7,
+     "Bom, mas um pouco pior. Os projetos veem o river de graça e acertam 11% das vezes. Resultado médio: +32,5 bb."
+    ],
+    [
+     "Foldar",
+     0,
+     "Você tem a melhor mão contra todas as 47. Resultado: 0."
+    ]
+   ],
+   "comentario": "Quando o outro paga até o fim com rei, o seu aumento não perde ninguém. Ele só tira os projetos, que eram o seu único risco."
+  }
+ ]
+}
