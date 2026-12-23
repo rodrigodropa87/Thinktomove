@@ -924,7 +924,7 @@ function mmProvas(){const el=document.getElementById("mmProvas");if(!el)return;
  const pr=L=>{let h="",f="";[["A","Avançado","🟣","avançadas"],["F","Fácil","🟢","fáceis"],["M","Médio","🟡","médias"],["D","Difícil","🔴","difíceis"]].forEach(([k,n,e,pl])=>{const c=L.filter(m=>m.nivel===n).length,T=5,q=Math.floor(c/T);
   for(let p=q;p>=1;p--)h+=`<a class="panel" style="display:block;text-decoration:none;color:inherit" href="/maos/prova.html?n=${k}&p=${p}"><b>🏆 Prova ${e} ${n} ${p}</b><p class="muted small" style="margin:4px 0 0">${T} perguntas ${pl} valendo pontos</p></a>`;
   if(c%T)f+=`${e} ${n}: faltam ${T-c%T} mãos para a próxima prova. `;});
-  el.innerHTML=`<a class="panel" style="display:block;text-decoration:none;color:inherit;border-color:#b026ff" href="/maos/#formatos"><b>🎯 Quiz por formato</b><p class="muted small" style="margin:4px 0 0">Spin, 6-max, cash, torneio, HU, blind war, short stack e Omaha</p></a>`+(h||`<div class="empty">A primeira prova sai com 5 mãos do mesmo nível.</div>`)+(f?`<p class="muted small" style="grid-column:1/-1;margin:0">${f.trim()}</p>`:"");};
+  el.innerHTML=`<a class="panel" style="display:block;text-decoration:none;color:inherit;border-color:#b026ff" href="/maos/#formatos"><b>🎯 Quiz por formato</b><p class="muted small" style="margin:4px 0 0">Spin, 6-max, cash, torneio, HU, blind war e short stack</p></a>`+(h||`<div class="empty">A primeira prova sai com 5 mãos do mesmo nível.</div>`)+(f?`<p class="muted small" style="grid-column:1/-1;margin:0">${f.trim()}</p>`:"");};
  if(window.__mmL)return pr(window.__mmL);fetch("/maos/lista.json?v="+Date.now()).then(r=>r.json()).then(L=>{L=L.filter(m=>!(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil"||m.oculta||m.fmt));window.__mmL=L;pr(L);}).catch(()=>{el.innerHTML=`<div class="empty">Não deu para carregar agora. <a href="/maos/">Abrir as mãos</a></div>`;});}
 V.videos=()=>{
   const ex=[["Fold",0],["Limp",0],["Raise para 2,2x",10],["Raise para 3x",7],["All-in",6]];
@@ -2149,10 +2149,12 @@ V.maxx=()=>{const IMG="https://maxxcontrol.pages.dev/",ZAP="5541995193521",GRUPO
 V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
   const eq=[["Dennys.jpeg","Dennys Gil","Fundador e linha de frente","Fundador da Elite Pirata e comandante da linha de frente. Não apenas joga o jogo: criou o mar onde todos navegam."],
    ["chronochip.png","Angelo Servo","Desenvolvedor de sistemas","A mente por trás dos sistemas e guardião dos números. Onde há caos, ele encontra padrão."],
+   ["/pirata2027/rodrigo.svg","Rodrigo Dropa","Desenvolvedor de sistemas","Jogador profissional que trocou a mesa pelo estaleiro. Desenhou o mapa das doze ilhas e pôs a temporada de 2027 no mar."],
    ["Ricardo2.jpeg","Ricardo de Santo Nascimento","Admin caixa","Novo nas águas, mas com sede de batalha. Todo grande pirata já foi iniciado, mas poucos evoluíram tão rápido."],
    ["Guilherme.jpeg","Guilherme Padovani Ré","Admin caixa","Estratégico e persistente, encontrou o seu caminho na Elite. Quando joga, não é sorte: é construção."],
    ["Vanessa.jpeg","Vanessa G. Silva","Admin caixa","Força, inteligência e presença. No jogo e na vida, transforma cada mão em aprendizado."]];
   return `<section class="band pirata"><div class="wrap stack">
+  <a class="panel" href="/pirata2027/" style="border:2px solid #e8432a;background:#7d1c0e;color:#fff;text-decoration:none;display:block"><span class="eyebrow" style="color:#f1ddb0">Novo · Temporada 2027</span><h2 style="margin:4px 0 6px;color:#fff">Doze ilhas, um mapa rasgado e uma Guerra toda quarta</h2><p style="margin:0 0 12px;color:#fff">Jogue a Guerra na página, descubra o seu nome de pirata e veja o mapa do ano.</p><span class="btn ouro">Abrir a Elite Pirata 2027</span></a>
   <div class="cols" style="align-items:center"><div class="stack" style="gap:14px"><span class="eyebrow">Parceiro · Home game</span><h2 class="pt">Elite Pirata</h2>
     <p class="lead">Antes de embarcar, entenda o que torna este universo único. A Elite Pirata é mais do que um ranking: é uma jornada com história, estratégia e propósito. Aqui, cada quarta-feira é uma guerra, e cada jogador é um personagem em evolução.</p>
     <div class="acts"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Entrar para a tripulação</a><a class="btn ghost" href="${U}#/login" target="_blank" rel="noopener">Já tenho conta</a></div></div>
@@ -2189,7 +2191,7 @@ V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
     ${["⚖️ Justiça acima de tudo","🤝 Comunidade antes da competição","📈 Evolução constante","🗝️ Liberdade de ser quem você é"].map(v=>`<b>${v}</b>`).join("")}</div>
     <p class="small muted" style="margin:6px 0 0">Aqui não existem apenas jogadores: existem histórias sendo escritas em tempo real.</p></div>
   <div class="head"><span class="eyebrow">A tripulação</span><h2>Quem faz o Elite Pirata acontecer</h2></div>
-  <div class="tm">${eq.map(([f,n,c,d])=>`<article class="panel" style="gap:8px"><img src="${I}team/${f}" alt="Foto de ${n}" loading="lazy" onerror="this.remove()"><b>${n}</b><span class="badge">${c}</span><p class="small muted" style="margin:0">${d}</p></article>`).join("")}</div>
+  <div class="tm">${eq.map(([f,n,c,d])=>`<article class="panel" style="gap:8px"><img src="${f[0]==="/"?f:I+"team/"+f}" alt="Foto de ${n}" loading="lazy" onerror="this.remove()"><b>${n}</b><span class="badge">${c}</span><p class="small muted" style="margin:0">${d}</p></article>`).join("")}</div>
   <div class="panel" style="text-align:center;justify-items:center"><h3>Pronto para embarcar?</h3><p class="muted small" style="margin:0">A Elite Pirata é parceiro da ThinktoMove. Crie a sua conta no site deles e entre no ranking.</p>
     <div class="acts" style="justify-content:center"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Criar a minha conta</a><a class="btn ghost" href="${U}" target="_blank" rel="noopener">Visitar elitepirata.app.br</a></div></div>
 </div></section>`;};

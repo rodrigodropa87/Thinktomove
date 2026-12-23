@@ -136,6 +136,7 @@ export const JOGOS = {
     cash: ["💵", "Cash game", "Mesa de 6, 100 bb", OM([100])], deep: ["🌊", "Deep stack", "Mesa de 6, 150 a 200 bb", OM([150, 200])], torneio: ["🏆", "Torneio", "Mesa de 6, 50 a 60 bb", OM([50, 60])],
   } },
 };
+delete JOGOS.omaha; // escondido desde 22/12/2026: as mãos de Omaha ainda não foram conferidas
 /* Divide as perguntas entre as partes, guardando a proporção. Mão inteira conta 3 perguntas */
 export function roteiro(jogo, formato, N, om) {
   const B = JOGOS[jogo].f[formato][3](...(jogo === "omaha" ? [om || 4] : [])), L = B.flatMap(([nome, dica, I]) => I.map((x) => ({ nome, dica, q: x[0] * N / 50, k: x[1], F: x[2], o: x[3] })));
