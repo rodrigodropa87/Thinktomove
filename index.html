@@ -935,12 +935,10 @@ function rankingTable(){
 /* As três séries por dificuldade; a lista de episódios fica em /maos/ */
 const SERIES_CARDS=()=>[["M","medio","esmeralda","Médio","As decisões de toda sessão: pagar, largar ou apostar por valor."],["D","dificil","laranja","Difícil","Mãos perto do limite, em que o erro custa caro."],["A","avancado","morango","Avançado","A mesma mão no flop, no turn e no river, e mãos famosas."]].map(([k,h,c,n,d],i)=>`<a class="tc ${c}" data-n="${i+1}" href="/maos/#${h}"><b>Série ${n}</b><p>${d}</p><span class="go">Ver os episódios</span></a>`).join("");
 V.quiz=()=>{
-  const ex=[["Fold",0],["Limp",0],["Raise para 2,2x",10],["Raise para 3x",7],["All-in",6]];
-  const list=S.videos.filter(v=>v.tipo!=="Team Quiz"&&v.tipo!=="Aula"&&!isBib(v)&&(S.flt.videos==="Todos"||v.duracao===S.flt.videos)).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
+  const list=S.videos.filter(v=>v.tipo!=="Team Quiz"&&v.tipo!=="Aula"&&!isBib(v)).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
   return `<section class="band"><div class="wrap stack">
-  <div class="head"><span class="eyebrow" style="font-size:16px">Quiz Drills</span><h2>Não é só assistir. É jogar junto.</h2>
-    <p class="lead">Cada vídeo traz a análise de uma mesa final ou o review completo de um torneio no PokerTracker 4, com perguntas ao longo dele. Em minutos marcados, a gente para e mostra as alternativas, como numa prova. Cada alternativa tem um peso diferente, porque no poker existem jogadas ótimas, boas e ruins. Os seus pontos e o seu percentual aparecem no fim do vídeo.</p>
-    <p class="note"><b>Responda enquanto assiste.</b> Só a primeira vez que você assiste conta para o ranking. Se assistir de novo, não pontua mais.</p></div>
+  <div class="head"><span class="eyebrow" style="font-size:16px">Quiz Drills</span><h2>Treine a sua próxima decisão.</h2>
+    <p class="lead">Escolha um treino, veja a mão e decida a jogada. No fim, você vê os seus pontos, onde errou e por quê.</p></div>
   <div class="tt"><a class="tc pre larga" data-n="♠" href="/pregrind.html"><h3>Pré-grind</h3><p>Vai jogar hoje? Clique aqui, faça vários exercícios e treine antes da sua sessão.</p><span class="go">Começar o pré-grind</span></a>
   <a class="tc morango" data-n="♥" href="/maos/prova.html?f=completa&amp;p=1"><b>Mão completa</b><p>Você joga a mesma mão do começo ao fim: pré-flop, flop, turn e river.</p><span class="go">Jogar a mão toda</span></a>
   <a class="tc laranja" data-n="♦" href="/maos/prova.html?f=preflop&amp;p=1"><b>Só pré-flop</b><p>Treino só da primeira decisão: largar, pagar ou aumentar com as suas 2 cartas.</p><span class="go">Treinar pré-flop</span></a>
@@ -948,24 +946,7 @@ V.quiz=()=>{
   ${(()=>{const qz=S.perguntas.filter(q=>q.mao?.sdQuiz).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm))).slice(0,12);return qz.length?`<div class="head"><span class="eyebrow">🎯 Adivinhe o showdown</span><h3 style="margin:0">Mãos da comunidade: qual era a mão do vilão?</h3><p class="small muted" style="margin:0">Veja a mão até o fim, dê o seu palpite nos comentários e toque em "Revelar o showdown".</p></div><div class="stack" style="gap:14px">${qz.map(q=>maoCard(q)).join("")}</div>`:"";})()}
   <div class="head"><h3 style="margin:0;font-size:28px">Séries por dificuldade</h3><p class="muted" style="margin:0">Cada episódio tem 5 mãos e vale pontos. Jogue na ordem, no seu ritmo.</p></div>
   <div class="tt">${SERIES_CARDS()}</div>
-  <div class="acts"><a class="btn ghost" href="/maos/prova.html?n=S">Prova da semana</a> <a class="btn ghost" href="/maos/contar.html">Contar a minha mão</a></div>
-  <div class="chips">${["Todos",...DURS].map(t=>`<button class="chip" aria-pressed="${t===S.flt.videos}" data-flt="videos" data-v="${t}">${t==="Todos"?"Todos os vídeos":"Vídeos de "+t}</button>`).join("")}</div>
-  <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">${S.ready?"Nenhum vídeo publicado ainda. Os vídeos cadastrados no Painel aparecem aqui.":LOAD+"Carregando vídeos…"}</div>`}</div>
-  <details class="panel"><summary><b>Como um review de torneio vira quiz</b></summary>
-  <div class="cols" style="margin-top:14px">
-    <div><ol class="flow">
-      <li><span class="n">1</span><div><b>Abrimos o torneio no PT4</b><span>Do primeiro nível até a última mão, com as stacks e as posições de cada spot.</span></div></li>
-      <li><span class="n">2</span><div><b>Recortamos os spots que importam</b><span>As decisões que mais mudaram o resultado: shoves, calls de all-in, bolha, mesa final.</span></div></li>
-      <li><span class="n">3</span><div><b>Criamos as alternativas</b><span>Para cada spot, listamos as jogadas possíveis: A, B, C, D...</span></div></li>
-      <li><span class="n">4</span><div><b>Damos um peso para cada uma</b><span>A melhor jogada vale mais. Jogadas boas valem parte dos pontos. As ruins valem zero.</span></div></li>
-      <li><span class="n">5</span><div><b>Gravamos o review com o quiz</b><span>No vídeo, paramos em cada spot, você responde e no fim vê os seus pontos e o seu percentual.</span></div></li></ol></div>
-    <div><span class="badge">Exemplo de como fica uma pergunta</span>
-      <p class="small muted">MTT de US$ 11 · restam 40 jogadores · 22 bb efetivos</p>
-      <h3>Foldaram até você no CO com A♥ J♣. O que você faz?</h3>
-      <div class="opts">${ex.map(([t,pt],k)=>`<div class="opt ${pt===10?"ok":""}">${L7[k]}. ${t}<span class="w">${pt} pts</span></div>`).join("")}</div>
-      <p class="muted small"><b style="color:#fff">Por que esses pesos:</b> com 22 bb, AJ no CO é um raise padrão. O raise pequeno mantém a mão jogável e perde menos quando alguém dá 3-bet, por isso vale mais. O all-in também dá lucro, mas arrisca muito para ganhar pouco. Fold e limp deixam dinheiro na mesa.</p></div>
-  </div></details>
-  <div class="acts"><a class="btn ghost" href="#ranking">Ver o ranking</a></div>
+  ${list.length?`<div class="grid">${list.map(videoCard).join("")}</div>`:""}
   ${banner("meio")}
 </div></section>`;};
 
