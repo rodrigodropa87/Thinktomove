@@ -1,0 +1,132 @@
+{
+ "id": "fx-3ef8bea1a6718fce",
+ "titulo": "Cash game, 150 bb: 99 no BB contra HJ, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 150 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "9♦",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "Q♦",
+    "K♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ abriu, e você pagou no BB.\nVocê tem par de 9.\nPote de 10,5 bb. Ele aposta 3,5 bb (33% do pote).\nEle blefa pouco, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 23 dois pares ou melhor: QQ, 88, 77 → você perde\n• 1 blefes: um terço dos projetos que não vieram (JTs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 3,5 bb (33% do pote)”? Você ganha de 1 em 24 mãos (4%). Para pagar, precisa de 20%. Resultado médio: -2,8 bb."
+  ],
+  [
+   "Pagar 3,5 bb (33% do pote)",
+   1,
+   "Você ganha de 1 em 24 mãos (4%). Para pagar, precisa de 20%. Resultado médio: -2,8 bb."
+  ],
+  [
+   "Aumentar para 10,5 bb (40% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -9,5 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-18",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

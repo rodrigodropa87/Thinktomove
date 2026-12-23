@@ -1,0 +1,117 @@
+{
+ "id": "fx-a4b2541fb1b98938",
+ "titulo": "Short stack, 22 bb: JTo no CO contra BTN, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 9 · 22 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "J♥",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "6♥",
+    "9♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem projeto de sequência.\nPote de 6,4 bb. Ele aposta 5 bb (78% do pote).\nSe você melhorar e passar na frente, ele paga mais 9,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 24% das vezes.\nEle aposta com 51 combinações de mãos:\n• 29 pares fracos (57%): 87s, 55, 33\n• 8 pares altos (16%): JJ, T9s, TT\n• 14 dois pares ou melhor (27%): 99, 88, 44\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 5 bb (78% do pote)",
+   0,
+   "Você ganha 24% das vezes. Em 9% das vezes, ganha ainda mais 9,5 bb. Resultado médio: -0,2 bb."
+  ],
+  [
+   "Aumentar para 17,5 bb (76% do pote)",
+   10,
+   "Certo. Ele larga 57% das vezes. Quando paga, você só ganha 20%. Resultado médio: +2,5 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

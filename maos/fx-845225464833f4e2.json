@@ -1,0 +1,131 @@
+{
+ "id": "fx-845225464833f4e2",
+ "titulo": "Torneio, 80 bb: KJo no HJ contra BTN, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "K♣",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "J♠",
+    "7♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 11
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nVocê tem par de valetes.\nPote de 7,4 bb. Ele aposta 11 bb (149% do pote).\nEle blefa de vez em quando, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 3 pares altos: ATs → você perde\n• 25 dois pares ou melhor: 88, 87s, 77 → você perde\n• 2 blefes: metade dos sem par (65s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 11 bb (149% do pote)”? Você ganha de 2 em 30 mãos (7%). Para pagar, precisa de 37%. Resultado médio: -9 bb."
+  ],
+  [
+   "Pagar 11 bb (149% do pote)",
+   0,
+   "Você ganha de 2 em 30 mãos (7%). Para pagar, precisa de 37%. Resultado médio: -9 bb."
+  ],
+  [
+   "Aumentar para 33 bb (75% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -29,6 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

@@ -1,0 +1,97 @@
+{
+ "id": "fx-5d339725d23a9f69",
+ "titulo": "6-max, 150 bb: QTs no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "Q♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♠",
+    "K♥",
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 18 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 173 combinações de mãos:\n• 9 projetos (5%): 98s, 86s, 76s\n• 91 pares fracos (53%): KQo, KJs, 64s\n• 62 pares altos (36%): AJo, A6s, A2s\n• 11 dois pares ou melhor (6%): A4s, 44, 33\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   2,
+   "Você vê a próxima carta de graça e fica na frente 32% das vezes. Resultado médio: +5,7 bb."
+  ],
+  [
+   "Aposta pequena: 6 bb (33% do pote)",
+   0,
+   "Ele larga 0 de 173 mãos (0%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: +3,5 bb."
+  ],
+  [
+   "Aposta grande: 13,5 bb (75% do pote)",
+   10,
+   "Certo. Ele larga 91 de 173 mãos (53%). Quando paga, você ainda fica na frente 33% das vezes. Resultado médio: +10 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

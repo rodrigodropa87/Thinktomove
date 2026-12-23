@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Conte sua mão · ThinktoMove</title><script src="/naipes.js" defer></script><script src="/contesta.js"></script><script src="/combos.js?v=2"></script>
+<title>Conte sua mão · ThinktoMove</title><script src="/naipes.js" defer></script><script src="/contesta.js"></script><script src="/combos.js?v=3"></script>
 <meta property="og:title" content="Conte sua mão · ThinktoMove"><meta property="og:description" content="Veja a mão, responda o quiz e compare com o comentário da ThinktoMove."><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
@@ -115,7 +115,7 @@ function relogio(Q,acabou){const el=$("rel"),tx=el.firstChild,br=el.lastChild,t0
 const frases=(s,dest)=>prm.has("video")?esc(s):String(s||"").split(/\n/.test(s)?/\n/:/(?<=[.!?])\s+(?=[A-ZÀ-Ú"“])/).map(x=>`<span class="fr${/^•/.test(x)?" li":""}${dest&&/\?$/.test(x)?" p":""}">${esc(x)}</span>`).join("");
 function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return;const n=PQ().length;
  return new Promise(ok=>{const q=$("quiz"),r=$("res"),hq=$("q");r.classList.remove("on");
- hq.innerHTML=`${prm.has("video")||prm.has("local")&&PROVA&&!prm.has("estudo")?"":miniHTML(H,qi,false)}${n>1?`<span class="qn">${esc(Q.rua||"")}${PROVA&&prm.has("local")?"":` · pergunta ${qi+1} de ${n}`}</span><br>`:""}${frases(Q.pergunta,1)}${prm.has("video")?" 🤔<br>":""}<span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>`;hq.classList.add("on");if(prm.has("video")&&!prm.has("fit"))setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),300);
+ hq.innerHTML=`${n>1?`<span class="qn">${esc(Q.rua||"")}${PROVA&&prm.has("local")?"":` · pergunta ${qi+1} de ${n}`}</span><br>`:""}${frases(Q.pergunta,1)}${prm.has("video")?" 🤔<br>":""}<span style="font-size:15px;font-weight:600;color:rgba(255,255,255,.75)">${prm.has("video")?"Responda em thinktomove.com.br":PROVA?"Escolha a sua resposta":"Escolha uma resposta e veja quantos pontos fez"}</span>${prm.has("video")||prm.has("local")&&PROVA&&!prm.has("estudo")?"":miniHTML(H,qi,false)}`;hq.classList.add("on");if(prm.has("video")&&!prm.has("fit"))setTimeout(()=>scrollTo({top:document.body.scrollHeight,behavior:"smooth"}),300);
  const O=Q.opcoes,best=Math.max(...O.map(o=>o[1]));const ord=O.map((o,i)=>i);if(H.fmt!=="completa"&&H.fmt!=="preflop"&&!O.every(o=>/^\d/.test(o[0])&&/pote|vezes/.test(o[0])))ord.sort(()=>Math.random()-.5);
  q.innerHTML=ord.map((i,k)=>`<button class="op" data-i="${i}"><b>${"ABCDEFGH"[k]}</b>${esc(O[i][0])}<span class="pt"></span></button>`).join("");q.classList.add("on");
  /* Tabela de combos para estudar antes de responder; na Avaliação de moderador ela só aparece na correção */
@@ -125,7 +125,7 @@ function pergunta(qi){const Q=PQ()[qi];if(!Q||!Q.opcoes||!Q.opcoes.length)return
   if(PROVA){parent.postMessage({tm:"resp",id:H.id,q:qi,i},"*");setTimeout(()=>{q.classList.remove("on");hq.classList.remove("on");ok()},700);return;}
   q.querySelectorAll(".op").forEach(x=>{const o=O[+x.dataset.i];x.querySelector(".pt").textContent=o[1]+" pts";if(o[1]===best)x.classList.add("best")});
   const bi=O.findIndex(o=>o[1]===best),acertou=O[i][1]===best;
-  const mm=hq.querySelector(".mn"),m2=miniHTML(H,qi,true);if(Q.eu&&m2){if(mm)mm.outerHTML=m2;else hq.insertAdjacentHTML("afterbegin",m2);}
+  const mm=hq.querySelector(".mn"),m2=miniHTML(H,qi,true);if(Q.eu&&m2){if(mm)mm.outerHTML=m2;else hq.insertAdjacentHTML("beforeend",m2);}
   r.innerHTML=`<b>${acertou?"✅ Boa!":"Quase."} Você fez ${O[i][1]} de ${best} pontos.</b> ${esc(O[i][2]||"")}<br><br><b style="color:#c77dff">💬 ThinktoMove</b><br>A nossa resposta: <b>${esc(O[bi][0])}</b>. ${acertou?"":esc(O[bi][2]||"")} <div style="margin-top:12px">${frases(Q.comentario)}</div>
   ${Q.range?`<div style="margin-top:10px">${acertou?"🎁 <b>Prêmio por acertar:</b>":"📊 <b>Veja o range:</b>"}${grade(Q.range)}</div>`:""}
   ${prm.has("video")?"":combosHTML(H,qi,true)}${botaoContesta(H,Q,i)}

@@ -1,0 +1,113 @@
+{
+ "id": "fx-e1f99887d7bfee74",
+ "titulo": "Torneio, 50 bb: QJs no BB contra SB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 8 · 50 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "Q♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "5♦",
+    "9♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 13,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 165 combinações de mãos:\n• 9 projetos (5%): QJo, QJs\n• 65 pares fracos (39%): Q9s, 54s, 44\n• 63 pares altos (38%): KTo, QQ, QTo\n• 28 dois pares ou melhor (17%): TT, 97s, 75s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 27% das vezes. Resultado médio: +3,7 bb."
+  ],
+  [
+   "Aposta pequena: 7 bb (51% do pote)",
+   1,
+   "Ele larga 65 de 165 mãos (39%). Quando paga, você ainda fica na frente 25% das vezes. Resultado médio: +5,5 bb."
+  ],
+  [
+   "Aposta grande: 20,5 bb (149% do pote)",
+   10,
+   "Certo. Ele larga 128 de 165 mãos (78%). Quando paga, você ainda fica na frente 26% das vezes. Resultado médio: +9,3 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-18",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

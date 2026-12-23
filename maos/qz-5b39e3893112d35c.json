@@ -1,0 +1,104 @@
+{
+ "id": "qz-5b39e3893112d35c",
+ "titulo": "QTs no SB contra BB: projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 6 · 120 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "Q♦",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♣",
+    "7♦",
+    "K♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 6 bb. Ele aposta 6 bb (100% do pote).\nSe você melhorar e passar na frente, ele paga mais 9 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 33% das vezes.\nEle aposta com 146 combinações de mãos:\n• 88 pares fracos (60%): A2s, Q9s, 55\n• 35 pares altos (24%): KTo, KTs, K5s\n• 23 dois pares ou melhor (16%): K7s, 77, 22\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 6 bb (100% do pote)",
+   10,
+   "Certo. Você ganha 33% das vezes. Em 10% das vezes, ganha ainda mais 9 bb. Resultado médio: +0,9 bb."
+  ],
+  [
+   "Aumentar para 21 bb (83% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 33%. Resultado médio: -5,1 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

@@ -1,0 +1,117 @@
+{
+ "id": "fx-cffe790a25745720",
+ "titulo": "6-max, 150 bb: KQo no SB contra BB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♦",
+  "Q♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 12
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "8♠",
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 24
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB. O BB aumentou de novo (3-bet), e você pagou.\nVocê tem par de damas.\nPote de 88 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 30 combinações de mãos:\n• 6 pares fracos (20%): JJ → você ganha\n• 20 pares altos (67%): AA, AQs, AQo → ganha de 2 e perde de 17\n• 4 dois pares ou melhor (13%): QQ, TT → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 44 bb (50% do pote)”? Pagam 8 mãos piores e 21 melhores que a sua. Resultado médio: -19,1 bb."
+  ],
+  [
+   "Aposta pequena: 44 bb (50% do pote)",
+   2,
+   "Pagam 8 mãos piores e 21 melhores que a sua. Resultado médio: -19,1 bb."
+  ],
+  [
+   "Aposta grande: 66 bb (75% do pote)",
+   0,
+   "Pagam 8 mãos piores e 21 melhores que a sua. Resultado médio: -28,6 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

@@ -1,0 +1,105 @@
+{
+ "id": "fx-48e1527473602292",
+ "titulo": "Torneio, 40 bb: 98s no LJ contra BTN, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 8 · 40 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "9♣",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "7♥",
+    "5♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem projeto de sequência.\nPote de 10,7 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 66 combinações de mãos:\n• 8 projetos (12%): KJs, KQs, QJs\n• 29 pares fracos (44%): 88, 76s, 44\n• 17 pares altos (26%): ATs, JJ, T9s\n• 12 dois pares ou melhor (18%): TT, 77, 55\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 23% das vezes. Resultado médio: +2,5 bb. E a outra opção, “Aposta pequena: 3,5 bb (33% do pote)”? Ele larga 0 de 66 mãos (0%). Quando paga, você ainda fica na frente 23% das vezes. Resultado médio: +0,6 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (33% do pote)",
+   3,
+   "Ele larga 0 de 66 mãos (0%). Quando paga, você ainda fica na frente 23% das vezes. Resultado médio: +0,6 bb."
+  ],
+  [
+   "Aposta grande: 8 bb (75% do pote)",
+   0,
+   "Ele larga 0 de 66 mãos (0%). Quando paga, você ainda fica na frente 23% das vezes. Resultado médio: -1,8 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

@@ -1,0 +1,120 @@
+{
+ "id": "fx-bf517b829340ecff",
+ "titulo": "Short stack, 22 bb: 75s no BB contra CO, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 6 · 22 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "7♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♠",
+    "6♦",
+    "4♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu, e você pagou no BB.\nVocê tem par de 7.\nPote de 10,1 bb. Ele aposta 7,5 bb (74% do pote).\nEle blefa de vez em quando, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 18 pares altos: AA, KK, QQ → você perde\n• 20 dois pares ou melhor: 99, 76s, 66 → você perde\n• 2 blefes: metade dos projetos que não vieram (A5s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 7,5 bb (74% do pote)”? Você ganha de 2 em 40 mãos (5%). Para pagar, precisa de 30%. Resultado médio: -6,2 bb."
+  ],
+  [
+   "Pagar 7,5 bb (74% do pote)",
+   0,
+   "Você ganha de 2 em 40 mãos (5%). Para pagar, precisa de 30%. Resultado médio: -6,2 bb."
+  ],
+  [
+   "Aumentar para 17,4 bb (39% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -15,6 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-22",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

@@ -1,0 +1,136 @@
+{
+ "id": "qz-7711fc9a8915e0e1",
+ "titulo": "76s no BB contra SB: pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 150 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "7♠",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 12
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "K♦",
+    "2♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 14.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 17.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu. Você aumentou de novo (3-bet) no BB, e ele pagou.\nVocê tem par de 7.\nPote de 53 bb. Ele aposta 17,5 bb (33% do pote).\nEle blefa de vez em quando, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 15 pares altos: AKo, AKs, KJs → você perde\n• 13 dois pares ou melhor: KQs, QQ, 77 → você perde\n• 3 blefes: metade dos projetos que não vieram (ATs, AJs, JTs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 17,5 bb (33% do pote)”? Você ganha de 3 em 31 mãos (10%). Para pagar, precisa de 20%. Resultado médio: -9 bb."
+  ],
+  [
+   "Pagar 17,5 bb (33% do pote)",
+   3,
+   "Você ganha de 3 em 31 mãos (10%). Para pagar, precisa de 20%. Resultado médio: -9 bb."
+  ],
+  [
+   "Aumentar para 52,5 bb (40% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -40,6 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

@@ -1,0 +1,97 @@
+{
+ "id": "fx-fb3884fc01e45c5a",
+ "titulo": "Short stack, 20 bb: QTo no SB contra BB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 6 · 20 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "6♥",
+    "J♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 11,6 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 159 combinações de mãos:\n• 22 projetos (14%): A9s, A3s, Q9s\n• 80 pares fracos (50%): J9s, JTo, 77\n• 34 pares altos (21%): KTs, K5s, KTo\n• 23 dois pares ou melhor (14%): K8s, KJo, J8s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 26% das vezes. Resultado médio: +3 bb."
+  ],
+  [
+   "Aposta pequena: 4 bb (34% do pote)",
+   4,
+   "Ele larga 80 de 159 mãos (50%). Quando paga, você ainda fica na frente 25% das vezes. Resultado médio: +6,3 bb."
+  ],
+  [
+   "Aposta grande: 11,5 bb (99% do pote)",
+   10,
+   "Certo. Ele larga 114 de 159 mãos (72%). Quando paga, você ainda fica na frente 31% das vezes. Resultado médio: +8,1 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

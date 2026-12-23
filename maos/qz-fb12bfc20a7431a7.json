@@ -1,0 +1,128 @@
+{
+ "id": "qz-fb12bfc20a7431a7",
+ "titulo": "AJs no SB contra BB: o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 120 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♦",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 9
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "3♦",
+    "K♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 9
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 21.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB. O BB aumentou de novo (3-bet), e você pagou.\nSeu projeto de flush não veio.\nPote de 79 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 34 combinações de mãos:\n• 1 projetos que não vieram (3%): 76s\n• 9 pares fracos (26%): QQ, JJ\n• 18 pares altos (53%): AKo, AKs, KJs\n• 6 dois pares ou melhor (18%): KK, TT\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 3% das vezes: só das mãos sem par menores que a sua. Resultado médio: +2,3 bb. E a outra opção, “Aposta pequena: 26 bb (33% do pote)”? Ele larga 1 de 34 mãos (3%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -22,9 bb."
+  ],
+  [
+   "Aposta pequena: 26 bb (33% do pote)",
+   0,
+   "Ele larga 1 de 34 mãos (3%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -22,9 bb."
+  ],
+  [
+   "Aposta grande: 59,5 bb (75% do pote)",
+   0,
+   "Ele larga 1 de 34 mãos (3%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: -55,4 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

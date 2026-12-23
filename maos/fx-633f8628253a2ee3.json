@@ -1,0 +1,111 @@
+{
+ "id": "fx-633f8628253a2ee3",
+ "titulo": "Short stack, 22 bb: Q9s no LJ contra BTN, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 6 · 22 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "Q♥",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "10♠",
+    "6♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o BTN pagou.\nSeu projeto de sequência não veio.\nPote de 10,1 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 82 combinações de mãos:\n• 17 projetos que não vieram (21%): AQs, KQo, 98s\n• 40 pares fracos (49%): QTs, 55, 22\n• 8 pares altos (10%): AJs, KJs, QJs\n• 17 dois pares ou melhor (21%): JTs, TT, 33\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Ninguém aposta mais, e você ganha 5% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,5 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (35% do pote)",
+   0,
+   "Ele larga 17 de 82 mãos (21%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -0,7 bb."
+  ],
+  [
+   "Aposta grande: 10 bb (99% do pote)",
+   10,
+   "Certo. Ele larga 57 de 82 mãos (70%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: +4 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

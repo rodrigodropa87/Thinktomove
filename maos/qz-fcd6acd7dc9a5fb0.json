@@ -1,0 +1,108 @@
+{
+ "id": "qz-fcd6acd7dc9a5fb0",
+ "titulo": "64s no BB contra BTN: vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "6♣",
+  "4♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "Q♥",
+    "10♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 9,8 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 222 combinações de mãos:\n• 9 projetos (4%): A7s, A2s, 97s\n• 125 pares fracos (56%): QJs, QJo, JJ\n• 22 pares altos (10%): AKs, K5s, KJo\n• 66 dois pares ou melhor (30%): K8s, QTo, J9s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Você vê a próxima carta de graça e fica na frente 19% das vezes. Resultado médio: +1,9 bb."
+  ],
+  [
+   "Aposta pequena: 3 bb (31% do pote)",
+   0,
+   "Ele larga 0 de 222 mãos (0%). Quando paga, você ainda fica na frente 19% das vezes. Resultado médio: 0 bb."
+  ],
+  [
+   "Aposta grande: 10 bb (102% do pote)",
+   10,
+   "Certo. Ele larga 125 de 222 mãos (56%). Quando paga, você ainda fica na frente 17% das vezes. Resultado médio: +3,3 bb."
+  ]
+ ],
+ "data": "2026-12-18",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

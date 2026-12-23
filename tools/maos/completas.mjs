@@ -1,9 +1,9 @@
 // Mãos completas: node tools/maos/completas.mjs AAAA-MM-DD QUANTAS. Gera de sobra e escolhe as mais variadas.
 import fs from "fs";import { completa } from "../../maos/completa.js";
 const R=new URL("../../maos/",import.meta.url).pathname,[,,DATA,NN]=process.argv,N=+NN;if(!/^\d{4}-\d\d-\d\d$/.test(DATA||"")||!(N>0))throw"Uso: completas.mjs AAAA-MM-DD QUANTAS";
-const L=JSON.parse(fs.readFileSync(R+"lista.json")),tit=new Set(L.map(x=>x.titulo)),FS=[{nome:"Cash",n:[6,6,9],S:[100,150],cash:true},{nome:"Torneio",n:[9,8,6],S:[60,80,100],cash:false}];
+const L=JSON.parse(fs.readFileSync(R+"lista.json")).filter(m=>!(process.env.TROCA&&["completa","preflop"].includes(m.fmt))),tit=new Set(L.map(x=>x.titulo)),FS=[{nome:"Cash",n:[6,6,9],S:[100,150],cash:true},{nome:"Torneio",n:[9,8,6],S:[60,80,100],cash:false}];
 const certa=q=>q.opcoes.find(o=>o[1]===10)[0],ac=q=>/tamanho/.test(q.pergunta)?"T"+certa(q).slice(0,3):/quanto você aumenta/.test(q.pergunta)?"T3":q.rua+certa(q).split(" ")[0];
-const pool=[],larga=[];const t0=Date.now();let k=0;while(Date.now()-t0<+(process.env.SEG||240)*1000&&pool.length<900){const m=completa(FS[k++%2]);if(m&&m.perguntas.length<=8)pool.push(m)}
+const pool=[],larga=[];const t0=Date.now();let k=0;while(Date.now()-t0<+(process.env.SEG||240)*1000&&pool.length<900){const m=completa(FS[k++%2]);if(m&&m.perguntas.length<=9)pool.push(m)}
 while(larga.length<60){const m=completa(FS[k++%2],"larga");if(m)larga.push(m)}
 const c={},cls=m=>{const r=m.cartas.map(x=>x.slice(0,-1));return r.join("")};const out=[];const pega=(P,q)=>{for(let i=0;i<q;i++){let b=-1,bn=-1e9;P.forEach((m,j)=>{let n=0;const A=m.perguntas.slice(1).map(ac);A.forEach(a=>n-=(c[a]||0)*(/Aposta/.test(a)?1.3:1)/A.length);if(A.some(a=>/Foldar|Pagar|Aumentar/.test(a)))n+=3;n-=(c["h"+cls(m)]||0)*6+(c["p"+m.hero]||0)*.8+(c["d"+m.hero+m.rival]||0)*3;if(n>bn){bn=n;b=j}});const m=P.splice(b,1)[0];m.perguntas.slice(1).map(ac).forEach(a=>c[a]=(c[a]||0)+1);["h"+cls(m),"p"+m.hero,"d"+m.hero+m.rival].forEach(a=>c[a]=(c[a]||0)+1);out.push(m)}};
 const nl=Math.round(N*.1);pega(pool,N-nl);const comp=out.splice(0);pega(larga,nl);const lg=out.splice(0);

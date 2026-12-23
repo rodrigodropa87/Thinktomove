@@ -1,0 +1,100 @@
+{
+ "id": "qz-670210d3ac69625c",
+ "titulo": "JTo no BB contra SB: projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 6 · 45 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "J♥",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "9♦",
+    "Q♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 6,6 bb. Ele aposta 2 bb (30% do pote).\nSe você melhorar e passar na frente, ele paga mais 3,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 24% das vezes.\nEle aposta com 163 combinações de mãos:\n• 89 pares fracos (55%): A7s, K9s, 76s\n• 57 pares altos (35%): AQs, AA, QJs\n• 17 dois pares ou melhor (10%): QQ, 99, 77\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 2 bb (30% do pote)",
+   0,
+   "Você ganha 24% das vezes. Em 8% das vezes, ganha ainda mais 3,5 bb. Resultado médio: +0,8 bb."
+  ],
+  [
+   "Aumentar para 7 bb (47% do pote)",
+   10,
+   "Certo. Ele larga 55% das vezes. Quando paga, você só ganha 17%. Resultado médio: +3,1 bb."
+  ]
+ ],
+ "data": "2026-12-18",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

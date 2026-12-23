@@ -1,0 +1,132 @@
+{
+ "id": "fx-46050c5b29caf737",
+ "titulo": "Torneio, 80 bb: T9s no BB contra SB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 8 · 80 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "10♦",
+  "9♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "J♥",
+    "6♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de sequência não veio.\nPote de 31,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 172 combinações de mãos:\n• 9 projetos que não vieram (5%): T9s, T9o\n• 106 pares fracos (62%): J8s, 86s, 77\n• 57 dois pares ou melhor (33%): A6s, QJo, QQ\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 3% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,8 bb. E a outra opção, “Aposta pequena: 10,5 bb (33% do pote)”? Ele larga 9 de 172 mãos (5%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -8,3 bb."
+  ],
+  [
+   "Aposta pequena: 10,5 bb (33% do pote)",
+   1,
+   "Ele larga 9 de 172 mãos (5%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -8,3 bb."
+  ],
+  [
+   "Aposta grande: 32 bb (101% do pote)",
+   0,
+   "Ele larga 9 de 172 mãos (5%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -28,7 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

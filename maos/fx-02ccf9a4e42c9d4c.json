@@ -1,0 +1,119 @@
+{
+ "id": "fx-02ccf9a4e42c9d4c",
+ "titulo": "Short stack, 22 bb: KTs no BB contra BTN, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 8 · 22 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♦",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "3♦",
+    "9♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 11,3 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 163 combinações de mãos:\n• 6 projetos que não vieram (4%): A5s, A4s, A6s\n• 68 pares fracos (42%): A9o, 75s, 76s\n• 51 pares altos (31%): KQo, QJo, QTs\n• 38 dois pares ou melhor (23%): Q9s, 87s, 65s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 1% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,1 bb. E a outra opção, “Aposta pequena: 5,5 bb (49% do pote)”? Ele larga 6 de 163 mãos (4%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -4,9 bb."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (49% do pote)",
+   0,
+   "Ele larga 6 de 163 mãos (4%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -4,9 bb."
+  ],
+  [
+   "Aposta grande: 8,5 bb (75% do pote)",
+   0,
+   "Ele larga 6 de 163 mãos (4%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: -7,8 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-17",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

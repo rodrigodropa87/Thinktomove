@@ -1,0 +1,109 @@
+{
+ "id": "fx-20d74bb404600f38",
+ "titulo": "Short stack, 22 bb: 65s no BB contra MP, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 9 · 22 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "6♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "8♥",
+    "4♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 10,4 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 77 combinações de mãos:\n• 3 projetos (4%): AJs, AKs, KJs\n• 30 pares fracos (39%): KTs, 99, 77\n• 33 pares altos (43%): AQs, AA, AQo\n• 11 dois pares ou melhor (14%): QTs, QQ, 88\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 24% das vezes. Resultado médio: +2,5 bb. E a outra opção, “Aposta pequena: 3,5 bb (34% do pote)”? Ele larga 0 de 77 mãos (0%). Quando paga, você ainda fica na frente 24% das vezes. Resultado médio: +0,7 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (34% do pote)",
+   3,
+   "Ele larga 0 de 77 mãos (0%). Quando paga, você ainda fica na frente 24% das vezes. Resultado médio: +0,7 bb."
+  ],
+  [
+   "Aposta grande: 10,5 bb (101% do pote)",
+   0,
+   "Ele larga 0 de 77 mãos (0%). Quando paga, você ainda fica na frente 24% das vezes. Resultado médio: -2,9 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-18",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

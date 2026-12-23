@@ -1,0 +1,101 @@
+{
+ "id": "fx-0ea87f5822510940",
+ "titulo": "6-max, 100 bb: T9s no BB contra SB, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "10♦",
+  "9♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♦",
+    "J♠",
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 6 bb. Ele aposta 3 bb (50% do pote).\nSe você melhorar e passar na frente, ele paga mais 3 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 22% das vezes.\nEle aposta com 190 combinações de mãos:\n• 92 pares fracos (48%): 77, 65s, 22\n• 72 pares altos (38%): A7s, A4s, AKs\n• 26 dois pares ou melhor (14%): AA, JJ, 66\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   1,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 3 bb (50% do pote)",
+   1,
+   "Você ganha 22% das vezes. Em 10% das vezes, ganha ainda mais 3 bb. Resultado médio: 0 bb."
+  ],
+  [
+   "Aumentar para 10,5 bb (63% do pote)",
+   10,
+   "Certo. Ele larga 48% das vezes. Quando paga, você só ganha 19%. Resultado médio: +1,6 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-17",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

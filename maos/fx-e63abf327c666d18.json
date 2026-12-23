@@ -1,0 +1,102 @@
+{
+ "id": "fx-e63abf327c666d18",
+ "titulo": "6-max, 100 bb: KJs no SB contra CO, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♥",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 10
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♠",
+    "Q♥",
+    "A♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu. Você aumentou de novo (3-bet) no SB, e ele pagou.\nVocê tem projeto de flush.\nPote de 35 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 68 combinações de mãos:\n• 2 projetos (3%): T9s, 98s\n• 39 pares fracos (57%): QJs, JJ, 99\n• 15 pares altos (22%): AKs, AJs, ATs\n• 12 dois pares ou melhor (18%): AQo, AQs, QQ\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 33% das vezes. Resultado médio: +11,7 bb."
+  ],
+  [
+   "Aposta pequena: 11,5 bb (33% do pote)",
+   3,
+   "Ele larga 39 de 68 mãos (57%). Quando paga, você ainda fica na frente 31% das vezes. Resultado médio: +22,7 bb."
+  ],
+  [
+   "Aposta grande: 26,5 bb (76% do pote)",
+   10,
+   "Certo. Ele larga 54 de 68 mãos (79%). Quando paga, você ainda fica na frente 35% das vezes. Resultado médio: +28,7 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

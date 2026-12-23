@@ -1,0 +1,179 @@
+{
+ "id": "qz-c508338ba0f24650",
+ "titulo": "QJo no BB contra SB: três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 6 · 150 bb · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "Q♥",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "J♦",
+    "7♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 13
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de valetes.\nPote de 8,6 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 285 combinações de mãos:\n• 152 sem par (53%): AQo, ATo, QTs → você ganha\n• 7 projetos (2%): 98s, 54s → você ganha\n• 70 pares fracos (25%): A7s, TT, 65s → você ganha\n• 47 pares altos (16%): KJo, QQ, J8s → ganha de 10 e perde de 31\n• 9 dois pares ou melhor (3%): 77, 76s, 66 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     2,
+     "Nenhuma ficha a mais entra no pote agora."
+    ],
+    [
+     "Aposta pequena: 3 bb (35% do pote)",
+     3,
+     "Pagam 87 mãos piores e 40 melhores que a sua. Resultado médio: +0,5 bb."
+    ],
+    [
+     "Aposta grande: 13 bb (151% do pote)",
+     10,
+     "Certo. Pagam 87 mãos piores e 40 melhores que a sua. Resultado médio: +2,1 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de valetes.\nPote de 34,6 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 133 combinações de mãos:\n• 66 pares fracos (50%): A7s, K6s, 33 → você ganha\n• 47 pares altos (35%): AJs, AA, JTo → ganha de 10 e perde de 31\n• 20 dois pares ou melhor (15%): 98s, 76s, 66 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta grande: 34,5 bb (100% do pote)”? Pagam 0 mãos piores e 20 melhores que a sua. Resultado médio: -5,2 bb."
+    ],
+    [
+     "Aposta pequena: 17,5 bb (51% do pote)",
+     4,
+     "Pagam 10 mãos piores e 51 melhores que a sua. Resultado médio: -5,4 bb."
+    ],
+    [
+     "Aposta grande: 34,5 bb (100% do pote)",
+     4,
+     "Pagam 0 mãos piores e 20 melhores que a sua. Resultado médio: -5,2 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  },
+  {
+   "rua": "River",
+   "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de valetes.\nPote de 34,6 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 133 combinações de mãos:\n• 63 pares fracos (47%): K7s, 44, 33 → você ganha\n• 41 pares altos (31%): AJo, KJs, QJo → ganha de 4 e perde de 31\n• 29 dois pares ou melhor (22%): JJ, 98s, 75s → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 17,5 bb (51% do pote)”? Pagam 4 mãos piores e 60 melhores que a sua. Resultado médio: -7,4 bb."
+    ],
+    [
+     "Aposta pequena: 17,5 bb (51% do pote)",
+     2,
+     "Pagam 4 mãos piores e 60 melhores que a sua. Resultado médio: -7,4 bb."
+    ],
+    [
+     "Aposta grande: 52 bb (150% do pote)",
+     0,
+     "Pagam 0 mãos piores e 29 melhores que a sua. Resultado médio: -11,3 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+  }
+ ],
+ "data": "2026-12-18"
+}

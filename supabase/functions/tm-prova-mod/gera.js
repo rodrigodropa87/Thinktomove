@@ -4,6 +4,10 @@
 const rf = () => crypto.getRandomValues(new Uint32Array(1))[0] / 4294967296;
 const ri = (a, b) => a + Math.floor(rf() * (b - a + 1)), um = (a) => a[ri(0, a.length - 1)];
 const mistura = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = ri(0, i); [x[i], x[j]] = [x[j], x[i]]; } return x; };
+/* Tamanho do primeiro aumento: cresce com a pilha, e o small blind abre maior porque joga sem posição contra o big blind */
+export const tamanho = (pos, S, cash, n = 9) => n === 2 ? (cash ? 2.5 : 2) : pos === "SB" ? (S <= 25 ? 2.5 : S < 80 ? 3 : S < 130 ? (cash ? 3 : 3.5) : 4) : S <= 30 ? 2 : S < 80 ? 2.2 : S < 130 ? 2.5 : 3;
+/* Aumentar de novo (3-bet), em vezes: mais quando você fala antes no flop, e mais com pilha funda */
+export const vezes3 = (ip, S, abriu) => (ip ? 3 : 4) + (S >= 130 && abriu !== "SB" ? .5 : 0);
 const P6 = ["LJ", "HJ", "CO", "BTN", "SB", "BB"], P9 = ["UTG", "UTG+1", "MP", ...P6];
 const r1 = (x) => Math.round(x * 10 + 1e-9) / 10, r2 = (x) => Math.round(x * 100) / 100, meio = (x) => Math.round(x * 2) / 2;
 const f = (x) => String(r1(x)).replace(".", ","), pc = (x) => Math.round(100 * x) + "%", sg = (x) => { const v = r1(x); return (v > 0 ? "+" : "") + (v === 0 ? "0" : f(v)); };
@@ -164,7 +168,7 @@ export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
   /* Escolhe quem enfrenta quem. Nenhuma dupla se repete na prova, e os blinds aparecem em no máximo 5 mãos (o big blind, em 3) */
   const duplas = new Set(); let bbs = 0, sbs = 0;
   function mesa(C, tres, fundo) {
-    const n = um(F ? F.n : [6, 9, 9]), L = P9.slice(9 - n).map((p, i) => n === 3 && i === 0 ? "BTN" : p), cash = F ? F.cash : rf() < .5, S = F ? um(F.S) : fundo ? um([100, 150]) : um(cash ? [100, 120, 150] : [45, 60, 80]), ante = cash ? 0 : .1, op = F?.op || (cash ? 2.5 : 2.2);
+    const n = um(F ? F.n : [6, 9, 9]), L = P9.slice(9 - n).map((p, i) => n === 3 && i === 0 ? "BTN" : p), cash = F ? F.cash : rf() < .5, S = F ? um(F.S) : fundo ? um([100, 150]) : um(cash ? [100, 120, 150] : [45, 60, 80]), ante = cash ? 0 : .1;
     const POSF = n === 2 ? ["BB", "SB"] : POSG; // no 1 contra 1, o small blind é o botão e fala por último depois do flop
     const mao = RK[C.h[0] >> 2] + RK[C.h[1] >> 2] + (C.h[0] >> 2 === C.h[1] >> 2 ? "" : (C.h[0] & 3) === (C.h[1] & 3) ? "s" : "o");
     const joga = (pos, papel, rival) => !(pos === "SB" && papel === "pagou" && !F?.faixa) && (F?.faixa || faixa)(pos, papel, rival).includes(mao); // o hero só entra com mãos que aquela posição joga
@@ -174,9 +178,9 @@ export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
       const D = [L[i], L[j], L[k]], bb = D.includes("BB"), sb = D.includes("SB"); if (z < 600 && !F?.par && !joga(L[i], "abriu", L[j]) && (tres || (!joga(L[j], "pagou", L[i]) && !so3(L[j], L[i])))) continue; if (z < 400 && (duplas.has(L[i] + L[j]) || (bb && bbs >= 3) || (sb && sbs >= 3) || ((bb || sb) && (bbs + sbs >= 5 || rf() < .6)))) continue; break;
     }
     if (F?.par) [i, j] = F.par.map((p) => L.indexOf(p));
-    const A = L[i], B = L[j], jA = joga(A, "abriu", B), s3 = !tres && so3(B, A), jB = s3 || joga(B, "pagou", A); if (!jA && (tres || !jB)) throw new Error("mão fora da faixa");
+    const A = L[i], B = L[j], op = F?.op || tamanho(A, S, cash, n), jA = joga(A, "abriu", B), s3 = !tres && so3(B, A), jB = s3 || joga(B, "pagou", A); if (!jA && (tres || !jB)) throw new Error("mão fora da faixa");
     const heroAbre = tres || (jA && jB ? rf() < .5 : jA), tri = (!heroAbre && s3) || (pode3 && (heroAbre ? PAGA3 : TRES).includes(mao) && rf() < .35), hero = heroAbre ? A : B, V = heroAbre ? B : A;
-    const para = tri ? meio(op * (POSF.indexOf(B) > POSF.indexOf(A) ? 3 : 4)) : op, dentro = tres ? [A, B, L[k]] : [A, B];
+    const para = tri ? meio(op * vezes3(POSF.indexOf(B) > POSF.indexOf(A), S, A)) : op, dentro = tres ? [A, B, L[k]] : [A, B];
     const ac = L.map((p) => p === A ? { p, a: "raise", to: op } : p === B && tri ? { p, a: "raise", to: para } : dentro.includes(p) ? { p, a: "call" } : { p, a: "fold" }); if (tri) ac.push({ p: A, a: "call" });
     const antes = POSF.indexOf(V) < POSF.indexOf(hero);
     const m = { n, S, cash, ante, hero, V, ac, h: C.h, todas: C.b, b: [], pot: r2(n * ante + para * dentro.length + (dentro.includes("SB") ? 0 : .5) + (dentro.includes("BB") ? 0 : 1)), rest: r2(S - ante - para), pagou: false };

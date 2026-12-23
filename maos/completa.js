@@ -1,6 +1,6 @@
 // Mão completa: uma pergunta por decisão, do pré-flop até a mão acabar. Primeiro a ação; se a ação é apostar, depois o tamanho (20% a 80% do pote).
 // As respostas são só a ação. O motivo e a conta aparecem depois que a pessoa responde.
-import { forca, cat, projeto, grupo, monta, faixa, TRES, PAGA3, P9, POSG } from "../supabase/functions/tm-prova-mod/gera.js";
+import { forca, cat, projeto, grupo, monta, faixa, TRES, PAGA3, P9, POSG, tamanho, vezes3 } from "../supabase/functions/tm-prova-mod/gera.js";
 const RK = "23456789TJQKA", NP = "♠♥♦♣", fc = (c) => RK[c >> 2].replace("T", "10") + NP[c & 3], rf = Math.random, ri = (a, b) => a + Math.floor(rf() * (b - a + 1)), um = (a) => a[ri(0, a.length - 1)];
 const r1 = (x) => Math.round(x * 10) / 10, f = (x) => String(r1(x)).replace(".", ","), pc = (x) => Math.round(100 * x) + "%", sg = (x) => (r1(x) > 0 ? "+" : "") + f(r1(x) || 0);
 const NM = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "valetes", "damas", "reis", "ases"], TAM = [.2, .3, .4, .5, .6, .7, .8], GS = ["nada", "proj", "fraco", "alto", "forte"];
@@ -24,7 +24,8 @@ const LARGA_ABRE = { UTG: L_("A8o A7o A6o A5o K9o QTo JTo Q9o J9o T9o Q8s J9s T8
 const LARGA_SB = L_("Q9o J9o T9o K8o Q8o 98o J7s T6s 75s 64s K7o"), LARGA_CEDO = L_("A9o A8o A7o A6o A5o KTo K9o QTo Q9o JTo J9o T9o K8o"), CEDO_ = ["UTG", "UTG+1", "MP"], TARDE_ = ["CO", "BTN"];
 const DISPUTA = { BB: L_("ATo A9o A8o A7o AJo 88 99 ATs"), BTN: L_("A9s A8s A7s KQs KQo AJo ATo 88 99 ATs") };
 /* o que fazer contra um aumento: "tri" (aumentar de novo), "simples" (pagar), "larga" ou null (em disputa: não perguntar) */
-function contra(mao, B, A) {
+function contra(mao, B, A, op, cash) {
+  if (B === "BB" && ((op >= 3 && ["98o", "T9o"].includes(mao)) || (cash && !["CO", "BTN", "SB"].includes(A) && L_("QJo JTo KJo KTo ATo").includes(mao)))) return null; // aumento maior ou sem ante: pagar com estas fica em disputa
   const forte = L_("QQ KK AA AKs AKo"), tarde = TARDE_.includes(A);
   if (forte.includes(mao) || (tarde && L_("JJ TT AQs AQo AJs").includes(mao))) return "tri";
   if (B === "SB") return tarde && LARGA_SB.includes(mao) ? "larga" : null;
@@ -33,11 +34,11 @@ function contra(mao, B, A) {
   return null;
 }
 export function completa(F, quero = "joga") {
-  const n = um(F.n), S = um(F.S), ante = F.cash ? 0 : .1, op = F.op || (F.cash ? 2.5 : 2.2), L = P9.slice(9 - n);
+  const n = um(F.n), S = um(F.S), ante = F.cash ? 0 : .1, L = P9.slice(9 - n);
   const D = new Set(); while (D.size < 7) D.add(ri(0, 51)); const c = [...D], h = c.slice(0, 2).sort((a, b) => b - a), b5 = c.slice(2), mao = nomeMao(h);
   if (new Set(b5.map((x) => x >> 2)).size < 5 || [0, 1, 2, 3].some((s) => b5.filter((x) => (x & 3) === s).length > 3)) return null;
   const vbs = (V) => V.map((v) => String.fromCharCode(48 + v[0], 48 + v[1])).join(""), Q = [], ac = [], gaps = [], pensa = (t, ops, rua, com, x = {}) => { ac.push({ p: hero, a: "pensa", q: Q.length }); Q.push({ rua, pergunta: t, opcoes: ops, comentario: com, ...x }); };
-  const i = ri(0, L.length - 2), j = ri(i + 1, L.length - 1), A = L[i], B = L[j], heroAbre = rf() < .5, hero = heroAbre ? A : B, V = heroAbre ? B : A;
+  const i = ri(0, L.length - 2), j = ri(i + 1, L.length - 1), A = L[i], B = L[j], op = F.op || tamanho(A, S, F.cash, n), heroAbre = rf() < .5, hero = heroAbre ? A : B, V = heroAbre ? B : A;
   const pot0 = r1(1.5 + n * ante), base = { jogadores: n, stacks: { "*": S }, blinds: [.5, 1], ante, hero, cartas: h.map(fc), acoes: ac, board: [], mesa: `${F.nome} · Mesa de ${n} · ${S} bb` };
   const fim = (txt, extra) => ({ ...base, ...extra, rival: V, perguntas: Q, gap: Math.min(...gaps, 9), fim: txt });
   /* ---- Pré-flop ---- */
@@ -46,19 +47,21 @@ export function completa(F, quero = "joga") {
   if (heroAbre) {
     if (B === "SB") return null; L.slice(0, i).forEach((p) => ac.push({ p, a: "fold" })); const larga = !abre && (LARGA_ABRE[hero] || []).includes(mao);
     if (quero === "larga" ? !larga : quero === "pre" ? !(larga || abre) : !abre) return null;
-    pensa(`${i ? "Todos largam até você, no" : "Você é o primeiro a falar, no"} ${hero}.\nPote de ${f(pot0)} bb.\nO que você faz?`, [["Foldar", abre ? 0 : 10, abre ? `${mao} é boa o bastante para abrir no ${hero}.` : `Certo. ${mao} fica fora das mãos que abrem no ${hero}: ainda falam ${L.length - i - 1} jogadores depois de você.`], ["Só pagar 1 bb", 2, "Só completar deixa os outros entrarem barato. Se a mão serve para jogar, aumente. Se não serve, largue."], [`Aumentar para ${f(op)} bb`, abre ? 10 : 0, abre ? `Certo. ${mao} entra nas mãos que abrem no ${hero}. Aumentando, você também pode levar os blinds na hora.` : `${mao} é fraca para abrir no ${hero}. Quem pagar costuma ter mão melhor.`]], "Pré-flop", PC, { eu: { t: `O que o ${hero} abre`, abre: faixa(hero, "abriu", B) } });
+    pensa(`${i ? "Todos largam até você, no" : "Você é o primeiro a falar, no"} ${hero}.\nPote de ${f(pot0)} bb.\nO que você faz?`, [["Foldar", abre ? 0 : 10, abre ? `${mao} é boa o bastante para abrir no ${hero}.` : `Certo. ${mao} fica fora das mãos que abrem no ${hero}: ainda falam ${L.length - i - 1} jogadores depois de você.`], ["Só pagar 1 bb", hero === "SB" ? (abre ? 6 : 3) : 2, hero === "SB" ? "Completar no small blind existe, principalmente em torneio com ante. Aqui o plano mais simples é aumentar ou largar." : "Só completar deixa os outros entrarem barato. Se a mão serve para jogar, aumente. Se não serve, largue."], ["Aumentar", abre ? 10 : 0, abre ? `Certo. ${mao} entra nas mãos que abrem no ${hero}. Aumentando, você também pode levar os blinds na hora. Agora falta escolher o tamanho.` : `${mao} é fraca para abrir no ${hero}. Quem pagar costuma ter mão melhor.`]], "Pré-flop", PC, { eu: { t: `O que o ${hero} abre`, abre: faixa(hero, "abriu", B) } });
     if (!abre) { ac.push({ p: hero, a: "fold" }); return fim("Você largou, e a mão acabou aqui para você."); }
+    const [TT, PT] = { 2.2: [[2.2, 3, 4, 5, 6], [10, 7, 3, 1, 0]], 2.5: [[2, 2.5, 3, 4, 5], [6, 10, 8, 4, 1]], 3: [[2, 2.5, 3, 4, 5], hero === "SB" ? [3, 7, 10, 7, 3] : [3, 8, 10, 7, 3]], 3.5: [[2, 2.5, 3.5, 4.5, 6], [2, 5, 10, 7, 1]], 4: [[2, 3, 4, 5, 7], [1, 6, 10, 6, 1]] }[op];
+    pensa(`Você decide aumentar no ${hero}.\nTodos têm ${S} bb.\nPara quanto você aumenta?`, TT.map((t, x) => [`${f(t)} bb`, PT[x], t === op ? `Certo. ${hero === "SB" ? `No small blind você joga a mão inteira falando antes do big blind. Aumentando para ${f(op)} bb, ele paga caro para entrar com posição.` : S >= 130 ? "Com pilha funda, o aumento cresce um pouco: o pote precisa acompanhar as fichas que ainda faltam entrar." : S < 80 ? "Com esta pilha, um aumento pequeno já basta, e você perde menos quando alguém aumenta de novo." : "É o bastante para fazer muita mão largar, sem arriscar demais quando alguém aumenta de novo."}` : t < op ? "Fica barato: quem fala depois paga com quase tudo." : "Arrisca mais do que precisa: as mãos piores largam e só as melhores continuam."]), "Pré-flop", `Olhe a pilha e a posição antes de escolher o tamanho. Referência nossa: com ${S} bb no ${hero}, cerca de ${f(op)} bb. Uma diferença de meio blind não é erro.`, { eu: { t: `O que o ${hero} abre`, abre: faixa(hero, "abriu", B) } });
     ac.push({ p: A, a: "raise", to: op }); modo = "simples"; if (quero === "pre") return fim(ate);
   } else {
     if (hero !== "BB" && hero !== "SB" && A === "SB") return null; L.slice(0, i).forEach((p) => ac.push({ p, a: "fold" })); ac.push({ p: A, a: "raise", to: op }); L.slice(i + 1, j).forEach((p) => ac.push({ p, a: "fold" }));
-    const cedo = CEDO_.includes(A); modo = contra(mao, B, A); if (!modo || (quero !== "pre" && (quero === "larga") !== (modo === "larga"))) return null;
+    const cedo = CEDO_.includes(A); modo = contra(mao, B, A, op, F.cash); if (!modo || (quero !== "pre" && (quero === "larga") !== (modo === "larga"))) return null;
     const dele = { vb: vbs(monta(faixa(A, "abriu", B), h)), eu: { t: `${B} contra ${A}`, tri: TRES, paga: hero === "SB" ? [] : faixa(B, "pagou", A) } };
-    const oop = POSG.indexOf(B) < POSG.indexOf(A), alvo = r1(op * (oop ? 4 : 3));
+    const oop = POSG.indexOf(B) < POSG.indexOf(A), vz = vezes3(!oop, S, A), alvo = r1(op * vz);
     pensa(`O ${A} aumenta para ${f(op)} bb, e você fala no ${B}.\nPote de ${f(pot0 + op)} bb.\nO que você faz?`, [["Foldar", modo === "larga" ? 10 : 0, modo === "larga" ? `Certo. ${mao} parece jogável, mas costuma ficar atrás das mãos que o ${A} abre${cedo ? ", que são fortes" : ""}.` : `${mao} é boa demais para largar contra um aumento do ${A}.`], [`Pagar ${f(op)} bb`, modo === "simples" ? 10 : modo === "tri" ? 5 : 1, modo === "simples" ? `Certo. ${mao} joga bem no flop e custa pouco. Se aumentar de novo, só paga quem tem mão melhor.` : modo === "tri" ? "Dá para jogar assim, mas você deixa o pote pequeno e os outros entrarem com uma mão que pede mais dinheiro." : `Com ${mao}, quando você acerta um par, muitas vezes ele tem o mesmo par com carta maior.`], ["Aumentar de novo (3-bet)", modo === "tri" ? 10 : modo === "simples" ? 3 : 1, modo === "tri" ? `Certo. ${mao} está na frente da maioria das mãos que pagam. Aumente para colocar mais dinheiro.` : `Quem paga ou aumenta de novo costuma ter mão melhor que ${mao}.`]], "Pré-flop", PC, dele);
     if (modo === "larga") { ac.push({ p: hero, a: "fold" }); return fim("Você largou, e a mão acabou aqui para você."); }
     if (modo === "tri") {
-      const T = oop ? [2, 3, 4, 5, 6.5] : [2, 3, 4, 5, 6], pt = (k) => { const d = Math.abs(k - (oop ? 4 : 3)); return d === 0 ? 10 : d === 1 ? 6 : d < 2.1 ? 2 : 0; };
-      pensa(`Você decide aumentar de novo. O ${A} colocou ${f(op)} bb.\nVocê fala ${oop ? "antes" : "depois"} dele no flop.\nPara quanto você aumenta?`, T.map((k) => [`${f(op * k)} bb (${f(k)} vezes o aumento dele)`, pt(k), pt(k) === 10 ? `Certo. ${oop ? "Falando antes dele, cerca de 4 vezes: você cobra mais caro porque vai jogar em desvantagem." : "Falando depois dele, cerca de 3 vezes já basta."}` : k < (oop ? 4 : 3) ? "Fica barato: ele paga com quase tudo." : "Arrisca mais do que precisa: só as mãos melhores continuam."]), "Pré-flop", "Tamanho do 3-bet: cerca de 3 vezes quando você fala depois dele, cerca de 4 vezes quando fala antes.", dele);
+      const T = [vz - 2, vz - 1, vz, vz + 1, vz + 2.5].filter((k) => k >= 2).concat(vz === 3 ? [7] : []), pt = (k) => { const d = Math.abs(k - vz); return d === 0 ? 10 : d === 1 ? 6 : d < 2.1 ? 2 : 0; };
+      pensa(`Você decide aumentar de novo. O ${A} colocou ${f(op)} bb.\nTodos têm ${S} bb.\nVocê fala ${oop ? "antes" : "depois"} dele no flop.\nPara quanto você aumenta?`, T.map((k) => [`${f(op * k)} bb (${f(k)} vezes o aumento dele)`, pt(k), pt(k) === 10 ? `Certo. ${oop ? `Falando antes dele, cerca de ${f(vz)} vezes: você cobra mais caro porque vai jogar em desvantagem.` : `Falando depois dele, cerca de ${f(vz)} vezes já basta.`}${S >= 130 && A !== "SB" ? " Com pilha funda, o tamanho sobe um pouco." : ""}` : k < vz ? "Fica barato: ele paga com quase tudo." : "Arrisca mais do que precisa: só as mãos melhores continuam."]), "Pré-flop", "Tamanho do 3-bet: cerca de 3 vezes quando você fala depois dele, cerca de 4 vezes quando fala antes. Com 150 bb, meio aumento a mais nos dois casos.", dele);
       ac.push({ p: B, a: "raise", to: alvo }); base.t3 = alvo;
     } else ac.push({ p: B, a: "call" });
     if (quero === "pre") { delete base.t3; return fim(ate, { tipo3: modo }); }
@@ -83,8 +86,8 @@ export function completa(F, quero = "joga") {
       const tudo = GS.filter((g) => peso[g] === 1).map((g) => ROT[g]), meia = GS.filter((g) => peso[g] && peso[g] < 1).map((g) => `${peso[g] === .5 ? "metade" : "um terço"} das mãos com ${ROT[g]}`);
       if (!antes) ac.push({ p: hero, a: "check" }); ac.push({ p: V, a: "bet", to: a });
       pensa(`${mesa}\n${tem}\nPote de ${f(P)} bb. ${antes ? "" : "Você deu check. "}Ele aposta ${f(a)} bb (${pc(s)} do pote).\nEle aposta assim com ${lista([...tudo.map((x) => x === "nada" ? "todas as mãos sem nada" : x), ...meia])}. Isso dá: ${comp(V2, N.n)}.\nSe você aumentar, ele só continua com ${so.length > 1 ? "par alto ou melhor" : "dois pares ou melhor"}.\nO que você faz?`, pontos(ops, P, 22), rua, "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta. A conta considera que depois ninguém aposta mais.", { vb: vbs(V2.map((v) => v.c)) });
-      if (o[0] === 0) { ac.push({ p: hero, a: "fold" }); return Q.length >= 3 ? fim("Você largou, e a mão acabou aqui para você.", { rua }) : null; }
-      if (o[0] === evr) { ac.push({ p: hero, a: "raise", to: al }, { p: V, a: "fold" }); return Q.length >= 3 ? fim("Ele largou, e o pote é seu.", { rua }) : null; }
+      if (o[0] === 0) { ac.push({ p: hero, a: "fold" }); return Q.length >= 3 + heroAbre ? fim("Você largou, e a mão acabou aqui para você.", { rua }) : null; }
+      if (o[0] === evr) { ac.push({ p: hero, a: "raise", to: al }, { p: V, a: "fold" }); return Q.length >= 3 + heroAbre ? fim("Ele largou, e o pote é seu.", { rua }) : null; }
       ac.push({ p: hero, a: "call" }); P = r1(P + 2 * a); rest -= a; vil = V2; fez++; passou = false; if (r === 2) break; continue;
     }
     /* Ninguém apostou ainda: check ou aposta, e depois o tamanho */
@@ -103,7 +106,7 @@ export function completa(F, quero = "joga") {
     if (r === 2) { if (rf() < m.FE) { ac.push({ p: V, a: "fold" }); return fim("Ele largou, e o pote é seu.", { rua: "Mão completa" }); } }
     vil = vil.filter((v) => lim[v.g] >= m.s - 1e-9); if (vil.length < 6) return null; ac.push({ p: V, a: "call" }); P = r1(P + 2 * m.a); rest -= m.a; passou = false;
   }
-  if (!fez || Q.length < 4) return null;
+  if (!fez || Q.length < 4 + heroAbre) return null;
   let x = rf() * junta(vil, () => 1).n, v = vil[0]; for (const y of vil) { x -= y.p; v = y; if (x <= 0) break; } const eu = forca([...h, ...b5]), ele = forca([v.c[0], v.c[1], ...b5]);
   ac.push({ p: V, a: "mostra", cartas: [v.c[0], v.c[1]].map(fc) }); return fim(eu > ele ? "Você ganhou o pote." : eu === ele ? "Empate: vocês dividem o pote." : "Ele ganhou desta vez. O que vale é a decisão, não o resultado de uma mão só.", { rua: "Mão completa" });
 }

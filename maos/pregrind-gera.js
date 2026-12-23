@@ -1,5 +1,6 @@
 // Pré-grind: monta, no aparelho da pessoa, uma sessão inédita para o jogo que ela vai jogar.
 // Pós-flop, all-in curto e Omaha vêm do núcleo. Aqui ficam o aquecimento, o KO e as contas de prêmio (ICM).
+import { tamanho } from "../supabase/functions/tm-prova-mod/gera.js";
 import { geraProva, forca, cat, ri, um, RK, fc, f, pc, sg, r2, meio, mesaDe, tira, topo, escreve, equi, chance, curto, omaha, HU, BW as FBW, SP, nota, TIT, COM, junta, CAT, ORDEM } from "./formatos-nucleo.js";
 
 const rf = Math.random, mistura = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = ri(0, i); [x[i], x[j]] = [x[j], x[i]]; } return x; };
@@ -15,7 +16,7 @@ const opcoesConta = (certa, erros, porque, fmt, dist = 3) => {
 
 /* ---------- Aquecimento: contas rápidas, com uma mão na mesa ---------- */
 function cena(F, h, b, nRuas) {
-  const om = h.length > 2, n = om ? 6 : um(F.n), S = um(F.S), ante = F.cash || om ? 0 : .1, op = om ? 3.5 : F.op || (F.cash ? 2.5 : 2.2), L = mesaDe(n), i = ri(0, L.length - 2), j = ri(i + 1, L.length - 1), A = L[i], B = L[j], eu = rf() < .5, hero = eu ? A : B, V = eu ? B : A;
+  const om = h.length > 2, n = om ? 6 : um(F.n), S = um(F.S), ante = F.cash || om ? 0 : .1, L = mesaDe(n), i = ri(0, L.length - 2), j = ri(i + 1, L.length - 1), A = L[i], B = L[j], op = om ? 3.5 : F.op || tamanho(A, S, F.cash, n), eu = rf() < .5, hero = eu ? A : B, V = eu ? B : A;
   const ordem = n === 2 ? ["BB", "SB"] : POSF, antes = ordem.indexOf(V) < ordem.indexOf(hero), dentro = [A, B];
   const ac = L.map((p) => p === A ? { p, a: "raise", to: op } : p === B ? { p, a: "call" } : { p, a: "fold" }), pot = r2(n * ante + 2 * op + (dentro.includes("SB") ? 0 : .5) + (dentro.includes("BB") ? 0 : 1));
   for (let r = 0; r < nRuas; r++) { ac.push({ rua: ["Flop", "Turn", "River"][r], cartas: (r ? [b[2 + r]] : b.slice(0, 3)).map(fc) }); if (r < nRuas - 1) { const [x, y] = antes ? [V, hero] : [hero, V]; ac.push({ p: x, a: "check" }, { p: y, a: "check" }); } }

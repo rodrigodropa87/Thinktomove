@@ -1,0 +1,122 @@
+{
+ "id": "qz-1a26fd2ffcc54918",
+ "titulo": "76s no BB contra UTG+1: o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 150 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "7♣",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♣",
+    "A♥",
+    "10♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG+1 abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 14,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 88 combinações de mãos:\n• 38 pares fracos (43%): KTs, JTs, 77\n• 27 pares altos (31%): AJo, AKs, AJs\n• 23 dois pares ou melhor (26%): AA, ATs, QQ\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta grande: 14,5 bb (100% do pote)”? Ele larga 38 de 88 mãos (43%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -2 bb."
+  ],
+  [
+   "Aposta pequena: 7,5 bb (52% do pote)",
+   0,
+   "Ele larga 0 de 88 mãos (0%). Para dar lucro, essa aposta precisa de 34%. Resultado médio: -7,5 bb."
+  ],
+  [
+   "Aposta grande: 14,5 bb (100% do pote)",
+   4,
+   "Ele larga 38 de 88 mãos (43%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -2 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}
