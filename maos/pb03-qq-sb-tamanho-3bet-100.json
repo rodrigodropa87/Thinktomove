@@ -1,0 +1,70 @@
+{
+ "id": "pb03-qq-sb-tamanho-3bet-100",
+ "titulo": "QQ no SB contra o BTN: qual é o tamanho do 3-bet? (cash 100 bb)",
+ "nivel": "Difícil",
+ "data": "2026-12-22",
+ "rua": "Pré-flop",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "Q♥",
+  "Q♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN aumentou para 2,5 bb. Você tem QQ no SB e vai jogar o resto da mão falando primeiro.\nQual é a melhor jogada?",
+ "opcoes": [
+  [
+   "Aumentar para 5 bb",
+   3,
+   "Barato demais. Ele paga com quase tudo e ainda joga em posição."
+  ],
+  [
+   "Aumentar para 11 bb",
+   10,
+   "Certo. Fora de posição, o 3-bet é maior: perto de 4 vezes o aumento dele. Você cobra caro para ele jogar em posição."
+  ],
+  [
+   "Pagar 2,5 bb",
+   3,
+   "Você joga um pote pequeno, fora de posição, e ainda convida o BB para entrar."
+  ],
+  [
+   "All-in de 100 bb",
+   2,
+   "As mãos piores largam. Quem paga quase sempre está na sua frente ou empatado em força."
+  ]
+ ],
+ "comentario": "Regra simples: 3-bet perto de 3 vezes em posição e 4 vezes fora de posição."
+}

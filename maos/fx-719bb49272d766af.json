@@ -1,0 +1,128 @@
+{
+ "id": "fx-719bb49272d766af",
+ "titulo": "Torneio, 80 bb: QJs no SB contra LJ, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 9
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♦",
+    "J♥",
+    "7♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 12
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu. Você aumentou de novo (3-bet) no SB, e ele pagou.\nVocê tem dois pares: damas e valetes.\nPote de 43,9 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 33 combinações de mãos:\n• 2 projetos que não vieram (6%): AKs, ATs → você ganha\n• 20 pares fracos (61%): T9s, 98s, 88 → você ganha\n• 2 pares altos (6%): AQs, KQs → você ganha\n• 9 dois pares ou melhor (27%): JJ, 99, 77 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 14,5 bb (33% do pote)",
+   10,
+   "Certo. Pagam 22 mãos piores e 8 melhores que a sua. Resultado médio: +6,2 bb."
+  ],
+  [
+   "Aposta grande: 44 bb (100% do pote)",
+   0,
+   "Pagam 2 mãos piores e 8 melhores que a sua. Resultado médio: -8 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

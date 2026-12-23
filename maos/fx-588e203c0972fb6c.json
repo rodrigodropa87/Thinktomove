@@ -1,0 +1,118 @@
+{
+ "id": "fx-588e203c0972fb6c",
+ "titulo": "Torneio, 80 bb: AJs no HJ contra UTG, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "A♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 6.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "3♣",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 15.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu. Você aumentou de novo (3-bet) no HJ, e ele pagou.\nVocê tem projeto de flush.\nPote de 15,4 bb. Ele aposta 15,5 bb (101% do pote).\nSe você melhorar e passar na frente, ele paga mais 15,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 31% das vezes.\nEle aposta com 62 combinações de mãos:\n• 36 pares fracos (58%): AQs, 98s, 77\n• 11 pares altos (18%): AKo, AKs, KJs\n• 15 dois pares ou melhor (24%): KQo, KQs, 88\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 15,5 bb (101% do pote)",
+   0,
+   "Você ganha 31% das vezes. Em 11% das vezes, ganha ainda mais 15,5 bb. Resultado médio: +0,6 bb."
+  ],
+  [
+   "Aumentar para 54,5 bb (84% do pote)",
+   10,
+   "Certo. Ele larga 58% das vezes. Quando paga, você só ganha 26%. Resultado médio: +8,5 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

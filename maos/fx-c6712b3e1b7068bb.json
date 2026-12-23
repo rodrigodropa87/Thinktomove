@@ -1,0 +1,115 @@
+{
+ "id": "fx-c6712b3e1b7068bb",
+ "titulo": "Blind war, 60 bb: K9s no BB contra SB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Blind war · Mesa de 6 · 60 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "8♥",
+    "9♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de 9.\nPote de 6,6 bb. Ele aposta 5 bb (76% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 100 dois pares ou melhor: QTo, JJ, T9s → você perde\n• 167 blefes: todos os sem par (A5s, K5s, K3s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 5 bb (76% do pote)",
+   10,
+   "Certo. Você ganha de 167 em 267 mãos (63%). Para pagar, precisa de 30%. Resultado médio: +5,4 bb."
+  ],
+  [
+   "Aumentar para 15 bb (60% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +1,6 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-22",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

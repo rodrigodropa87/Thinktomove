@@ -1,0 +1,135 @@
+{
+ "id": "qz-41d1afcf76d7e939",
+ "titulo": "JJ no BB contra HJ: pagar ou largar a aposta no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "J♣",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 9
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "8♥",
+    "Q♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ abriu. Você aumentou de novo (3-bet) no BB, e ele pagou.\nVocê tem par de valetes.\nPote de 19,4 bb. Ele aposta 6,5 bb (34% do pote).\nEle blefa muito, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 14 pares altos: AKs, AKo, KJs → você perde\n• 15 dois pares ou melhor: KQs, KQo, QQ → você perde\n• 12 blefes: todos os sem par (ATs, AJs, JTs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 6,5 bb (34% do pote)",
+   10,
+   "Certo. Você ganha de 12 em 41 mãos (29%). Para pagar, precisa de 20%. Resultado médio: +3 bb."
+  ],
+  [
+   "Aumentar para 19,5 bb (40% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -6,2 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

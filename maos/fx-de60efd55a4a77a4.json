@@ -1,0 +1,105 @@
+{
+ "id": "fx-de60efd55a4a77a4",
+ "titulo": "6-max, 100 bb: QJo no SB contra BB, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "Q♣",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♣",
+    "5♠",
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 5 bb. Ele aposta 4 bb (80% do pote).\nSe você melhorar e passar na frente, ele paga mais 7,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 28% das vezes.\nEle aposta com 151 combinações de mãos:\n• 88 pares fracos (58%): K9s, 97s, 22\n• 45 pares altos (30%): ATo, JTo, T7s\n• 18 dois pares ou melhor (12%): T9o, 99, 55\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 4 bb (80% do pote)",
+   0,
+   "Você ganha 28% das vezes. Em 11% das vezes, ganha ainda mais 7,5 bb. Resultado médio: +0,4 bb."
+  ],
+  [
+   "Aumentar para 14 bb (77% do pote)",
+   10,
+   "Certo. Ele larga 58% das vezes. Quando paga, você só ganha 25%. Resultado médio: +2,9 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

@@ -1,0 +1,132 @@
+{
+ "id": "fx-4f51e7a39b50fbbb",
+ "titulo": "Torneio, 80 bb: TT no UTG+1 contra BB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "10♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 9
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♦",
+    "9♦",
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1. O BB aumentou de novo (3-bet), e você pagou.\nVocê tem par de 10.\nPote de 19,4 bb. Ele aposta 6,5 bb (34% do pote).\nEle blefa de vez em quando, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 28 pares altos: KK, QQ, QJs → você perde\n• 3 dois pares ou melhor: JJ → você perde\n• 20 blefes: metade dos sem par (AQo, AQs, KQs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 6,5 bb (34% do pote)",
+   10,
+   "Certo. Você ganha de 20 em 51 mãos (39%). Para pagar, precisa de 20%. Resultado médio: +6,2 bb."
+  ],
+  [
+   "Aumentar para 19,5 bb (40% do pote)",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -1,7 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-22",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+}

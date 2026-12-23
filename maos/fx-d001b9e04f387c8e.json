@@ -1,0 +1,89 @@
+{
+ "id": "fx-d001b9e04f387c8e",
+ "titulo": "Spin & Go, 22 bb: JTo no BB contra SB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "J♥",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "9♥",
+    "6♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 4,3 bb. Ele aposta 4,5 bb (105% do pote).\nSe você melhorar e passar na frente, ele paga mais 2 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 28% das vezes.\nEle aposta com 216 combinações de mãos:\n• 129 pares fracos (60%): A2o, A8s, 44\n• 78 pares altos (36%): A9o, KK, K9s\n• 9 dois pares ou melhor (4%): 99, 88, 66\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 4,5 bb (105% do pote)”? Você ganha 28% das vezes. Em 10% das vezes, ganha ainda mais 2 bb. Resultado médio: -0,6 bb."
+  ],
+  [
+   "Pagar 4,5 bb (105% do pote)",
+   4,
+   "Você ganha 28% das vezes. Em 10% das vezes, ganha ainda mais 2 bb. Resultado médio: -0,6 bb."
+  ],
+  [
+   "Aumentar para 16 bb (86% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 28%. Resultado médio: -5,9 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

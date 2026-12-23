@@ -1,0 +1,100 @@
+{
+ "id": "fx-3b45e9fba8b436f4",
+ "titulo": "Spin & Go, 25 bb: KJo no SB contra BB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♠",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "9♥",
+    "5♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de valetes.\nPote de 14,3 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 185 combinações de mãos:\n• 105 pares fracos (57%): K5o, T8s, T8o → você ganha\n• 26 pares altos (14%): KJo, KJs, J3s → você ganha\n• 54 dois pares ou melhor (29%): J8o, 98o, 55 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (31% do pote)",
+   10,
+   "Certo. Pagam 125 mãos piores e 54 melhores que a sua. Resultado médio: +1,7 bb."
+  ],
+  [
+   "Aposta grande: 10,5 bb (73% do pote)",
+   1,
+   "Pagam 20 mãos piores e 54 melhores que a sua. Resultado médio: -1,9 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

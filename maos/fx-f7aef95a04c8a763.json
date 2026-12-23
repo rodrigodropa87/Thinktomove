@@ -1,0 +1,105 @@
+{
+ "id": "fx-f7aef95a04c8a763",
+ "titulo": "Cash game, 100 bb: K7s no CO contra BTN, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "K♥",
+  "7♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♥",
+    "4♥",
+    "5♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 6,5 bb. Ele aposta 6,5 bb (100% do pote).\nSe você melhorar e passar na frente, ele paga mais 10 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 25% das vezes.\nEle aposta com 83 combinações de mãos:\n• 48 pares fracos (58%): KJs, JTs, 65s\n• 24 pares altos (29%): AQo, KQo, KQs\n• 11 dois pares ou melhor (13%): JJ, 55, 44\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 6,5 bb (100% do pote)”? Você ganha 25% das vezes. Em 9% das vezes, ganha ainda mais 10 bb. Resultado médio: -0,7 bb."
+  ],
+  [
+   "Pagar 6,5 bb (100% do pote)",
+   5,
+   "Você ganha 25% das vezes. Em 9% das vezes, ganha ainda mais 10 bb. Resultado médio: -0,7 bb."
+  ],
+  [
+   "Aumentar para 23 bb (85% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 25%. Resultado médio: -9,6 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

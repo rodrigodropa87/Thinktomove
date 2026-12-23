@@ -1,0 +1,117 @@
+{
+ "id": "fx-06e6e47b9aaf6890",
+ "titulo": "6-max, 100 bb: AKo no LJ contra HJ, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♠",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♣",
+    "3♥",
+    "8♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 9
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ. O HJ aumentou de novo (3-bet), e você pagou.\nVocê tem par de ases.\nPote de 45,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 47 combinações de mãos:\n• 4 projetos que não vieram (9%): KQs, QJs, JTs → você ganha\n• 22 pares fracos (47%): KK, JJ, 76s → você ganha\n• 20 pares altos (43%): A5s, AKs, AQo → você ganha\n• 1 dois pares ou melhor (2%): AA → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 15 bb (33% do pote)",
+   0,
+   "Pagam 36 mãos piores e 1 melhores que a sua. Resultado médio: +11,2 bb."
+  ],
+  [
+   "Aposta grande: 34 bb (75% do pote)",
+   10,
+   "Certo. Pagam 36 mãos piores e 1 melhores que a sua. Resultado médio: +25,3 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

@@ -1,0 +1,124 @@
+{
+ "id": "fx-db9131f7a40b9f79",
+ "titulo": "6-max, 150 bb: QQ no BB contra SB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "Q♥",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "5♣",
+    "8♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu. Você aumentou de novo (3-bet) no BB, e ele pagou.\nVocê tem par de damas.\nPote de 25 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 35 combinações de mãos:\n• 2 projetos que não vieram (6%): AKs, ATs → você ganha\n• 15 pares fracos (43%): T9s, TT, 77 → você ganha\n• 6 pares altos (17%): AJs, QQ, JTs → você ganha\n• 12 dois pares ou melhor (34%): JJ, 98s, 88 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 12,5 bb (50% do pote)”? Pagam 5 mãos piores e 12 melhores que a sua. Resultado médio: -2,5 bb."
+  ],
+  [
+   "Aposta pequena: 12,5 bb (50% do pote)",
+   5,
+   "Pagam 5 mãos piores e 12 melhores que a sua. Resultado médio: -2,5 bb."
+  ],
+  [
+   "Aposta grande: 19 bb (76% do pote)",
+   1,
+   "Pagam 0 mãos piores e 12 melhores que a sua. Resultado médio: -6,5 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

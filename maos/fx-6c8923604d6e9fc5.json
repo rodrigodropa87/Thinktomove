@@ -1,0 +1,110 @@
+{
+ "id": "fx-6c8923604d6e9fc5",
+ "titulo": "Cash game, 100 bb: QJs no SB contra CO, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "Q♦",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 10
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♣",
+    "9♠",
+    "6♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu. Você aumentou de novo (3-bet) no SB, e ele pagou.\nVocê tem projeto de sequência.\nPote de 21 bb. Ele aposta 7 bb (33% do pote).\nSe você melhorar e passar na frente, ele paga mais 21 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 25% das vezes.\nEle aposta com 34 combinações de mãos:\n• 15 pares fracos (44%): 98s, 88, 77\n• 11 pares altos (32%): ATs, QQ, JJ\n• 8 dois pares ou melhor (24%): T9s, TT, 99\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   2,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 7 bb (33% do pote)",
+   10,
+   "Certo. Você ganha 25% das vezes. Em 12% das vezes, ganha ainda mais 21 bb. Resultado médio: +4,4 bb."
+  ],
+  [
+   "Aumentar para 24,5 bb (50% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 25%. Resultado médio: -6,9 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

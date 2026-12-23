@@ -1,0 +1,94 @@
+{
+ "id": "fx-c653354a4991e864",
+ "titulo": "Short stack, 20 bb: AQs no MP contra LJ e BTN, apostar contra dois?",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "Short stack · Mesa de 9 · 20 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "A♥",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♣",
+    "J♥",
+    "7♦"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no MP. O LJ e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8,4 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• LJ: 36% sem nada, 44% com par fraco\n• BTN: 36% sem nada, 44% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   5,
+   "Você não arrisca nada."
+  ],
+  [
+   "Aposta pequena: 3 bb (36% do pote)",
+   1,
+   "Os dois precisam largar: 36% de 36% dá 13%. Para dar lucro, essa aposta precisa de 26%."
+  ],
+  [
+   "Aposta grande: 12,5 bb (149% do pote)",
+   10,
+   "Certo. Os dois precisam largar: 80% de 80% dá 64%. Para dar lucro, essa aposta precisa de 60%."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-22",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

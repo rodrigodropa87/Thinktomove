@@ -1,0 +1,113 @@
+{
+ "id": "fx-9f8ff07913c4d206",
+ "titulo": "Blind war, 30 bb: JTo no BB contra SB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Blind war · Mesa de 8 · 30 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "J♥",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♦",
+    "Q♣",
+    "K♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 10,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 284 combinações de mãos:\n• 20 projetos (7%): A2s, A9s, J9s\n• 111 pares fracos (39%): Q5s, T8s, 99\n• 96 pares altos (34%): AKo, KJs, KJo\n• 57 dois pares ou melhor (20%): KQs, KQo, 66\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 21% das vezes. Resultado médio: +2,3 bb."
+  ],
+  [
+   "Aposta pequena: 3,5 bb (32% do pote)",
+   1,
+   "Ele larga 111 de 284 mãos (39%). Quando paga, você ainda fica na frente 20% das vezes. Resultado médio: +4,3 bb."
+  ],
+  [
+   "Aposta grande: 8 bb (74% do pote)",
+   10,
+   "Certo. Ele larga 207 de 284 mãos (73%). Quando paga, você ainda fica na frente 24% das vezes. Resultado médio: +7,4 bb."
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

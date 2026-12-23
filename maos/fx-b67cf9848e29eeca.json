@@ -1,0 +1,97 @@
+{
+ "id": "fx-b67cf9848e29eeca",
+ "titulo": "6-max, 150 bb: JTo no BB contra CO, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "J♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "2♦",
+    "Q♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 9,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 142 combinações de mãos:\n• 9 projetos (6%): JTo, JTs\n• 68 pares fracos (48%): JJ, J9s, TT\n• 51 pares altos (36%): AQs, Q8s, QTo\n• 14 dois pares ou melhor (10%): Q9s, 99, 66\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Você vê a próxima carta de graça e fica na frente 25% das vezes. Resultado médio: +2,4 bb."
+  ],
+  [
+   "Aposta pequena: 5 bb (53% do pote)",
+   0,
+   "Ele larga 0 de 142 mãos (0%). Quando paga, você ainda fica na frente 25% das vezes. Resultado médio: -0,1 bb."
+  ],
+  [
+   "Aposta grande: 7 bb (74% do pote)",
+   10,
+   "Certo. Ele larga 68 de 142 mãos (48%). Quando paga, você ainda fica na frente 21% das vezes. Resultado médio: +3,5 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

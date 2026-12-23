@@ -1,0 +1,96 @@
+{
+ "id": "fx-36409958f65c53f2",
+ "titulo": "HU cash, 100 bb: A6s no BB contra SB, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "A♦",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "7♦",
+    "K♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 18 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 418 combinações de mãos:\n• 43 projetos que não vieram (10%): Q2s, Q8s, T9o\n• 204 pares fracos (49%): AJo, T7o, 22\n• 93 pares altos (22%): AKs, K5o, K6s\n• 78 dois pares ou melhor (19%): K4o, K7o, 77\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 10% das vezes: só das mãos sem par menores que a sua. Resultado médio: +1,9 bb. E a outra opção, “Aposta pequena: 9 bb (50% do pote)”? Ele larga 43 de 418 mãos (10%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -6,2 bb."
+  ],
+  [
+   "Aposta pequena: 9 bb (50% do pote)",
+   0,
+   "Ele larga 43 de 418 mãos (10%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: -6,2 bb."
+  ],
+  [
+   "Aposta grande: 13,5 bb (75% do pote)",
+   0,
+   "Ele larga 43 de 418 mãos (10%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: -10,3 bb."
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-22",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+}

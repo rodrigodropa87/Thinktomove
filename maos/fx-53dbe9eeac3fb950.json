@@ -1,0 +1,106 @@
+{
+ "id": "fx-53dbe9eeac3fb950",
+ "titulo": "6-max, 150 bb: AKs no BTN contra LJ, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♣",
+    "Q♦",
+    "7♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 12.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu. Você aumentou de novo (3-bet) no BTN, e ele pagou.\nVocê tem projeto de flush.\nPote de 16,5 bb. Ele aposta 12,5 bb (76% do pote).\nSe você melhorar e passar na frente, ele paga mais 25 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 27% das vezes.\nEle aposta com 55 combinações de mãos:\n• 21 pares fracos (38%): JJ, TT, 98s\n• 21 pares altos (38%): AQo, KQs, QJs\n• 13 dois pares ou melhor (24%): T9s, 88, 77\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   4,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 12,5 bb (76% do pote)",
+   10,
+   "Certo. Você ganha 27% das vezes. Em 14% das vezes, ganha ainda mais 25 bb. Resultado médio: +2,3 bb."
+  ],
+  [
+   "Aumentar para 44 bb (76% do pote)",
+   3,
+   "Ele larga 38% das vezes. Quando paga, você só ganha 23%. Resultado médio: -1,1 bb."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}

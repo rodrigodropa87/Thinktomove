@@ -1,0 +1,94 @@
+{
+ "id": "fx-d6ab1ea3f0ab0952",
+ "titulo": "Torneio, 50 bb: AQo no UTG+1 contra LJ e HJ, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 9 · 50 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "A♣",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "2♠",
+    "5♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1. O LJ e o HJ pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• LJ: 41% sem nada, 25% com par fraco\n• HJ: 41% sem nada, 25% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 4,5 bb (50% do pote)”? Os dois precisam largar: 41% de 41% dá 17%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (50% do pote)",
+   2,
+   "Os dois precisam largar: 41% de 41% dá 17%. Para dar lucro, essa aposta precisa de 33%."
+  ],
+  [
+   "Aposta grande: 9 bb (100% do pote)",
+   0,
+   "Os dois precisam largar: 41% de 41% dá 17%. Para dar lucro, essa aposta precisa de 50%."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-22",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

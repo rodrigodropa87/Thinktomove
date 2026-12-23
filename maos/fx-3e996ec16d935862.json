@@ -1,0 +1,86 @@
+{
+ "id": "fx-3e996ec16d935862",
+ "titulo": "6-max, 150 bb: A4s no LJ contra BB e HJ, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♦",
+  "4♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "K♥",
+    "J♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ. O BB e o HJ pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O HJ fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 29% sem nada, 50% com par fraco\n• HJ: 25% sem nada, 54% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   2,
+   "Você não arrisca nada."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (31% do pote)",
+   0,
+   "Os dois precisam largar: 29% de 25% dá 7%. Para dar lucro, essa aposta precisa de 24%."
+  ],
+  [
+   "Aposta grande: 8 bb (100% do pote)",
+   10,
+   "Certo. Os dois precisam largar: 79% de 79% dá 62%. Para dar lucro, essa aposta precisa de 50%."
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-22",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+}

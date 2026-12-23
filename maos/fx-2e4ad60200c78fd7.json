@@ -1,0 +1,93 @@
+{
+ "id": "fx-2e4ad60200c78fd7",
+ "titulo": "Spin & Go, 25 bb: AJs no BTN contra SB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♣",
+    "9♠",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o SB pagou.\nVocê tem projeto de flush.\nPote de 10,3 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 72 combinações de mãos:\n• 7 projetos (10%): K6s, KTs, K7s\n• 30 pares fracos (42%): A9o, A9s, K9s\n• 30 pares altos (42%): QTs, QJo, QJs\n• 5 dois pares ou melhor (7%): Q9s, 55\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 33% das vezes. Resultado médio: +3,4 bb. E a outra opção, “Aposta pequena: 5 bb (49% do pote)”? Ele larga 0 de 72 mãos (0%). Quando paga, você ainda fica na frente 33% das vezes. Resultado médio: +1,6 bb."
+  ],
+  [
+   "Aposta pequena: 5 bb (49% do pote)",
+   3,
+   "Ele larga 0 de 72 mãos (0%). Quando paga, você ainda fica na frente 33% das vezes. Resultado médio: +1,6 bb."
+  ],
+  [
+   "Aposta grande: 15,5 bb (150% do pote)",
+   0,
+   "Ele larga 0 de 72 mãos (0%). Quando paga, você ainda fica na frente 33% das vezes. Resultado médio: -2 bb."
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}
