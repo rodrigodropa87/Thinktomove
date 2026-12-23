@@ -375,7 +375,7 @@ const S={db:null,user:null,assets:null,uid:null,editor:false,owner:false,ready:f
 const PLANO_GRATIS_ATE="2027-02-03";
 const PLANOS={
  gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos vídeos do Quiz Drills (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
- basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
+ basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Competições do Quiz Drills","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
  total:{nome:"Total",preco:100,itens:["Tudo do Básico","Conte sua mão sem limite","Membro VIP no Discord","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
 const planoDe=c=>{if(PLANOS[c?.plano]&&!(c?.plano_ate&&new Date(c.plano_ate)<new Date()))return c.plano;return PLANOS[c?.vitalicio]?c.vitalicio:"gratuito";};
 const LIVRE=()=>Date.now()<Date.UTC(2027,1,1,3);/* tudo grátis até 1º de fevereiro de 2027 */
