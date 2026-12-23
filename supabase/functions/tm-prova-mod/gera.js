@@ -44,7 +44,16 @@ const MEIO = [...CEDO, ...L_("A9s A8s A7s A6s A3s A2s K9s Q9s J9s 76s 65s 54s AT
 const TARDE = [...MEIO, ...L_("K8s K7s K6s K5s Q8s J8s T8s 97s 86s 75s A9o A8o A7o KTo QTo JTo T9o")];
 const PAGA3 = L_("77 88 99 TT JJ QQ AKs AQs AJs ATs KQs KJs QJs JTs T9s 98s AKo AQo KQo");
 const TRES = L_("TT JJ QQ KK AA AKs AQs AJs A5s A4s KQs KJs QJs JTs 76s AKo AQo");
-const faixa = (pos, papel, rival) => papel === "abriu" ? (["UTG", "UTG+1", "MP"].includes(pos) ? CEDO : ["LJ", "HJ"].includes(pos) ? MEIO : TARDE) : pos === "BB" ? (["CO", "BTN", "SB"].includes(rival) ? LARGA : BASE) : PAGA;
+const sem = (F, fora) => F.filter((m) => !L_(fora).includes(m));
+const CEDO1 = sem(CEDO, "22 33 44 98s 87s"), LJ_ = sem(MEIO, "QJo"), CO_ = sem(TARDE, "A7o T9o K5s K6s 75s 86s J8s");
+const PAGA_CEDO = L_("55 66 77 88 99 TT JJ AQs AJs ATs KQs KJs QJs JTs AQo"), PAGA_BTN = sem(PAGA, "KQo"), PAGA_SB = L_("77 88 99 TT JJ AQs AJs ATs KQs KJs AQo");
+const faixa = (pos, papel, rival) => { // quem abre e quem paga muda com o lugar na mesa
+  const cedo = ["UTG", "UTG+1", "MP"].includes(rival);
+  if (papel === "abriu") return ["UTG", "UTG+1"].includes(pos) ? CEDO1 : pos === "MP" ? CEDO : pos === "LJ" ? LJ_ : pos === "HJ" ? MEIO : pos === "CO" ? CO_ : TARDE;
+  if (pos === "BB") return ["CO", "BTN", "SB"].includes(rival) ? LARGA : BASE;
+  if (pos === "SB") return PAGA_SB;
+  return pos === "BTN" ? (cedo ? PAGA_BTN : PAGA) : cedo ? PAGA_CEDO : PAGA_BTN;
+};
 const POSG = ["SB", "BB", "UTG", "UTG+1", "MP", "LJ", "HJ", "CO", "BTN"]; // ordem de quem fala depois do flop
 const abre = (nome) => { const a = RK.indexOf(nome[0]), b = RK.indexOf(nome[1]), L = []; for (let s = 0; s < 4; s++) for (let t = 0; t < 4; t++) if (a === b ? s < t : nome[2] === "s" ? s === t : s !== t) L.push([a * 4 + s, b * 4 + t, nome]); return L; };
 const monta = (L, mortas) => L.flatMap(abre).filter((c) => !mortas.includes(c[0]) && !mortas.includes(c[1]));
@@ -218,3 +227,4 @@ export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
   const tipos = () => mistura(["blefe", "valor", "catch", "projeto", "semi", ...(F?.semMulti ? [] : ["multi"])]), lista = (n) => [...tipos(), ...tipos(), ...tipos()].slice(0, n), ini = ri(0, 1);
   return mistura([...lista(nM).map((t) => com(() => simples(t, "M"))), ...lista(nD).map((t) => com(() => simples(t, "D"))), ...Array.from({ length: nA }, (_, i) => com(() => avancada(i + ini)))]);
 }
+export { faixa, PAGA3, TRES };

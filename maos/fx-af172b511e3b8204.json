@@ -1,0 +1,117 @@
+{
+ "id": "fx-af172b511e3b8204",
+ "titulo": "Cash game, 100 bb: 75s no BB contra SB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 9 · 100 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "7♣",
+  "5♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "3♣",
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 11 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 122 combinações de mãos:\n• 17 projetos (14%): ATs, K8s, K6s\n• 74 pares fracos (61%): A9o, 88, 44\n• 17 pares altos (14%): AQs, KQs, QJs\n• 14 dois pares ou melhor (11%): Q9s, 99, 33\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   0,
+   "Você vê a próxima carta de graça e fica na frente 21% das vezes. Resultado médio: +2,3 bb."
+  ],
+  [
+   "Aposta pequena: 5,5 bb (50% do pote)",
+   4,
+   "Ele larga 74 de 122 mãos (61%). Quando paga, você ainda fica na frente 18% das vezes. Resultado médio: +6,1 bb."
+  ],
+  [
+   "Aposta grande: 8,5 bb (77% do pote)",
+   10,
+   "Certo. Ele larga 91 de 122 mãos (75%). Quando paga, você ainda fica na frente 21% das vezes. Resultado médio: +7,5 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-22",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+}

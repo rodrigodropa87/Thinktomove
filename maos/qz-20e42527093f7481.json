@@ -1,0 +1,116 @@
+{
+ "id": "qz-20e42527093f7481",
+ "titulo": "AKs no LJ contra BTN: quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♠",
+  "K♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♣",
+    "Q♣",
+    "A♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 22
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ. O BTN aumentou de novo (3-bet), e você pagou.\nVocê tem par de ases.\nPote de 80,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 45 combinações de mãos:\n• 3 projetos que não vieram (7%): KJs, JTs, 76s → você ganha\n• 20 pares fracos (44%): KQs, KK, TT → você ganha\n• 10 pares altos (22%): AJs, A5s, AKs → você ganha\n• 12 dois pares ou melhor (27%): AQs, AQo, A4s → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Dar check",
+   4,
+   "Nenhuma ficha a mais entra no pote agora."
+  ],
+  [
+   "Aposta pequena: 40,5 bb (50% do pote)",
+   10,
+   "Certo. Pagam 24 mãos piores e 12 melhores que a sua. Resultado médio: +10,8 bb."
+  ],
+  [
+   "Aposta grande: 60,5 bb (75% do pote)",
+   1,
+   "Pagam 4 mãos piores e 12 melhores que a sua. Resultado médio: -10,8 bb."
+  ]
+ ],
+ "data": "2026-12-22",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+}

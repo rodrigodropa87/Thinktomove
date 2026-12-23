@@ -1,0 +1,118 @@
+{
+ "id": "fx-7b87b81fc24f55f7",
+ "titulo": "Cash game, 100 bb: AKs no HJ contra LJ, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 9 · 100 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♣",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♠",
+    "Q♣",
+    "5♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 16.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu. Você aumentou de novo (3-bet) no HJ, e ele pagou.\nVocê tem projeto de flush.\nPote de 16,5 bb. Ele aposta 16,5 bb (100% do pote).\nSe você melhorar e passar na frente, ele paga mais 16,5 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 35% das vezes.\nEle aposta com 57 combinações de mãos:\n• 31 pares fracos (54%): AJs, TT, 77\n• 18 pares altos (32%): AQo, AQs, KQs\n• 8 dois pares ou melhor (14%): QQ, QJs, JJ\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   3,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 16,5 bb (100% do pote)",
+   10,
+   "Certo. Você ganha 35% das vezes. Em 14% das vezes, ganha ainda mais 16,5 bb. Resultado médio: +3 bb."
+  ],
+  [
+   "Aumentar para 58 bb (84% do pote)",
+   0,
+   "Ele larga 0% das vezes. Quando paga, você só ganha 35%. Resultado médio: -11,9 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-22",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+}
