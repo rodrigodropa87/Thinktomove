@@ -46,29 +46,14 @@
  "pergunta": "O botão vai all-in com 8 bb e cerca de 48% das mãos (pares 22+, A2s+, A2o+, K2s+, K2o+, Q3s+, Q6o+, J6s+, J8o+, T7s+, T9o+, 98s+). Você está no small blind com J7o; considere que o big blind folda depois. Paga ou folda?",
  "opcoes": [
   [
-   "Foldar: contra esse range, J7o não tem a equidade que o preço pede",
+   "Foldar",
    10,
    "Certo. Sua equidade contra esse range é 36% e você precisa de 43% (paga 7,4 bb para um pote final de 17,4 bb). A diferença é de 6,5 pontos a favor de foldar."
   ],
   [
-   "Foldar: é melhor esperar um spot mais claro",
-   4,
-   "A ação está certa (foldar), mas o motivo é fraco: quem decide é a equidade contra o range e o preço do pote. Sua equidade contra esse range é 36% e você precisa de 43% (paga 7,4 bb para um pote final de 17,4 bb)."
-  ],
-  [
-   "Pagar: o range dele é largo, então J7o está na frente muitas vezes",
-   2,
-   "Parece técnico, mas a conta manda foldar. Sua equidade contra esse range é 36% e você precisa de 43% (paga 7,4 bb para um pote final de 17,4 bb)."
-  ],
-  [
-   "Pagar: quem vai all-in assim está sempre blefando",
+   "Pagar",
    0,
-   "Esse raciocínio não usa o range nem o preço. O certo é foldar. Sua equidade contra esse range é 36% e você precisa de 43% (paga 7,4 bb para um pote final de 17,4 bb)."
-  ],
-  [
-   "Pagar: J7o está na frente da maioria das mãos dele",
-   1,
-   "Não é isso que decide. O certo é foldar. Sua equidade contra esse range é 36% e você precisa de 43% (paga 7,4 bb para um pote final de 17,4 bb)."
+   "A conta manda foldar. Sua equidade contra esse range é 36% e você precisa de 43% (paga 7,4 bb para um pote final de 17,4 bb)."
   ]
  ],
  "comentario": "Equidade de 36% contra 43% necessários (Monte Carlo, 40 mil simulações). Em ChipEV; perto da premiação (ICM) o call precisa de mais equidade."

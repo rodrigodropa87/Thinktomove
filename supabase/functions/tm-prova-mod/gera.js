@@ -227,4 +227,4 @@ export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
   const tipos = () => mistura(["blefe", "valor", "catch", "projeto", "semi", ...(F?.semMulti ? [] : ["multi"])]), lista = (n) => [...tipos(), ...tipos(), ...tipos()].slice(0, n), ini = ri(0, 1);
   return mistura([...lista(nM).map((t) => com(() => simples(t, "M"))), ...lista(nD).map((t) => com(() => simples(t, "D"))), ...Array.from({ length: nA }, (_, i) => com(() => avancada(i + ini)))]);
 }
-export { faixa, PAGA3, TRES };
+export { faixa, PAGA3, TRES, grupo, monta, P9, POSG, RK as RKG };

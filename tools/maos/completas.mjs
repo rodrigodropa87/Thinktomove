@@ -1,0 +1,22 @@
+// Mãos completas: node tools/maos/completas.mjs AAAA-MM-DD QUANTAS. Gera de sobra e escolhe as mais variadas.
+import fs from "fs";import { completa } from "../../maos/completa.js";
+const R=new URL("../../maos/",import.meta.url).pathname,[,,DATA,NN]=process.argv,N=+NN;if(!/^\d{4}-\d\d-\d\d$/.test(DATA||"")||!(N>0))throw"Uso: completas.mjs AAAA-MM-DD QUANTAS";
+const L=JSON.parse(fs.readFileSync(R+"lista.json")),tit=new Set(L.map(x=>x.titulo)),FS=[{nome:"Cash",n:[6,6,9],S:[100,150],cash:true},{nome:"Torneio",n:[9,8,6],S:[60,80,100],cash:false}];
+const certa=q=>q.opcoes.find(o=>o[1]===10)[0],ac=q=>/tamanho/.test(q.pergunta)?"T"+certa(q).slice(0,3):/quanto você aumenta/.test(q.pergunta)?"T3":q.rua+certa(q).split(" ")[0];
+const pool=[],larga=[];const t0=Date.now();let k=0;while(Date.now()-t0<+(process.env.SEG||240)*1000&&pool.length<900){const m=completa(FS[k++%2]);if(m&&m.perguntas.length<=8)pool.push(m)}
+while(larga.length<60){const m=completa(FS[k++%2],"larga");if(m)larga.push(m)}
+const c={},cls=m=>{const r=m.cartas.map(x=>x.slice(0,-1));return r.join("")};const out=[];const pega=(P,q)=>{for(let i=0;i<q;i++){let b=-1,bn=-1e9;P.forEach((m,j)=>{let n=0;const A=m.perguntas.slice(1).map(ac);A.forEach(a=>n-=(c[a]||0)*(/Aposta/.test(a)?1.3:1)/A.length);if(A.some(a=>/Foldar|Pagar|Aumentar/.test(a)))n+=3;n-=(c["h"+cls(m)]||0)*6+(c["p"+m.hero]||0)*.8+(c["d"+m.hero+m.rival]||0)*3;if(n>bn){bn=n;b=j}});const m=P.splice(b,1)[0];m.perguntas.slice(1).map(ac).forEach(a=>c[a]=(c[a]||0)+1);["h"+cls(m),"p"+m.hero,"d"+m.hero+m.rival].forEach(a=>c[a]=(c[a]||0)+1);out.push(m)}};
+const nl=Math.round(N*.1);pega(pool,N-nl);const comp=out.splice(0);pega(larga,nl);const lg=out.splice(0);
+// no máximo uma mão de "largar no pré-flop" por prova de 5
+const ord=[];for(let i=0;i<N/5;i++){const g=comp.splice(0,i<nl?4:5);if(i<nl)g.splice(Math.floor(Math.random()*5),0,lg.pop());ord.push(...g)}
+for(const m of ord){const id="fx-"+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join(""),{gap,tams,...d}=m,nivel=gap>=.15?"Médio":"Difícil",mao=m.cartas.join(" ");let titulo=`Mão completa: ${mao} no ${m.hero} contra o ${m.rival}`;if(m.perguntas.length<2)titulo=`Mão completa: ${mao} no ${m.hero}`;if(tit.has(titulo))titulo+=" ("+id.slice(3,6)+")";tit.add(titulo);
+ const h={id,fmt:"completa",titulo,nivel,data:DATA,...d,rua:"Mão completa",mesa:d.mesa+` · Nível ${nivel.toLowerCase()}`,pergunta:"A mão inteira: uma decisão por vez, até acabar."};
+ fs.writeFileSync(R+id+".json",JSON.stringify(h));L.push({id,titulo,pergunta:h.pergunta,nivel,data:DATA,rua:h.rua,fmt:"completa"});}
+/* só pré-flop: um pouco de cada decisão */
+const tp=m=>{const q=m.perguntas[0],c0=certa(q).split(" ")[0];return m.tipo3?m.tipo3:c0==="Foldar"?(/aumenta para/.test(q.pergunta.split("\n")[0])?"largaC":"largaA"):"abre"},quer={abre:9,largaA:9,simples:8,tri:8,largaC:6},P2={},v2=new Set();let g2=0;
+while(g2++<3e6&&Object.keys(quer).some(t=>(P2[t]||[]).length<quer[t])){const m=completa(FS[g2%2],"pre");if(!m)continue;const t=tp(m),ch=cls(m)+(m.cartas[0].slice(-1)===m.cartas[1].slice(-1));if((P2[t]||[]).length>=quer[t]||v2.has(ch)||(P2[t]||[]).filter(x=>x.hero===m.hero).length>=(t==="simples"||t==="largaC"?4:2))continue;v2.add(ch);(P2[t]??=[]).push(m)}
+const fila=[];for(let i=0;i<20;i++)for(const t of["abre","largaA","tri","simples","largaC"])if(P2[t]?.[i])fila.push(P2[t][i]);fila.length-=fila.length%5;
+for(const m of fila){const id="fx-"+[...crypto.getRandomValues(new Uint8Array(8))].map(x=>x.toString(16).padStart(2,"0")).join(""),t=tp(m),nivel=t==="abre"?"Médio":"Difícil",{gap,tams,tipo3,...d}=m;let titulo=`Pré-flop: ${m.cartas.join(" ")} no ${m.hero}${/largaA|abre/.test(t)?"":" contra o "+m.rival}`;
+ const h={id,fmt:"preflop",titulo,nivel,data:DATA,...d,rua:"Pré-flop",mesa:d.mesa+` · Nível ${nivel.toLowerCase()}`,pergunta:"Só antes do flop: o que fazer com esta mão?"};fs.writeFileSync(R+id+".json",JSON.stringify(h));L.push({id,titulo,pergunta:h.pergunta,nivel,data:DATA,rua:h.rua,fmt:"preflop"});}
+console.log("pré-flop",fila.length,Object.fromEntries(Object.entries(P2).map(([k,v])=>[k,v.map(m=>m.cartas.map(x=>x.slice(0,-1)).join("")+m.hero+(k==="abre"||k==="largaA"?"":"v"+m.rival)).join(" ")])));
+fs.writeFileSync(R+"lista.json","["+L.map(x=>"\n "+JSON.stringify(x)).join(",")+"\n]\n");console.log("sorteadas",pool.length+comp.length,"gravadas",ord.length);console.log(Object.fromEntries(Object.entries(c).filter(([k])=>!/^h|^d/.test(k)).sort()));
