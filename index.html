@@ -807,12 +807,12 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
     ["#videos","📺","Vídeos","Aulas, sessões e torneios para assistir no site.","Assistir"]])}
   ${bloco("nv-medio","🟡 Médio","Para quem já conhece as regras e quer decidir melhor.",[
     ["/pregrind.html","🔥","Pré-grind","Vai jogar hoje? Escolha o jogo e receba 50 perguntas novas, feitas para ele.","Aquecer agora"],
-    ["/maos/","🏆","Provas","Você vê 5 mãos, escolhe a jogada e ganha pontos. No fim, a conta de cada erro.","Fazer uma prova"],
+    ["/maos/#medio","🏆","Série Médio","Episódios de 5 mãos: você escolhe a jogada, ganha pontos e vê a conta de cada erro.","Ver os episódios"],
     ["/maos/prova.html?n=S","🗓️","Prova da semana","Cinco mãos misturadas. O ranking recomeça toda segunda.","Jogar a desta semana"],
     ["#quiz","🎥","Quiz Drills","O vídeo para na hora da decisão e você responde.","Jogar"],
     ["#mao","🃏","Conte sua mão","Fale a sua mão ou anexe o arquivo. Ela vira um replay para a comunidade comentar.","Contar a minha mão"]])}
   ${bloco("nv-avancado","🟣 Avançado","Para quem joga sempre e quer estudar a fundo.",[
-    ["/maos/prova.html?n=A&p=1","🧠","Provas avançadas","A mesma mão no flop, no turn e no river, com os números.","Começar"],
+    ["/maos/#dificil","🎯","Série Difícil","Mãos perto do limite, em que o erro custa caro.","Ver os episódios"],["/maos/#avancado","🧠","Série Avançado","A mesma mão no flop, no turn e no river, com os números.","Ver os episódios"],
     ["/maos/moderador.html","🛡️","Avaliação de moderador","20 perguntas inéditas. Acertou 80%? Vira moderador e ganha o plano Básico vitalício.","Você passa?"],
     ["#ferramentas","📊","Calculadoras e conversor","Chance de ganhar, conta do pote e arquivo de mão que vira replay.","Usar agora"],
     ["#analise","🔍","Análise grátis","Mande o arquivo do seu torneio. A equipe analisa 5 por semana.","Mandar o meu"],
@@ -932,12 +932,8 @@ function rankingTable(){
     :`<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Vídeos</th><th class="num">Média</th><th class="num">% do perfeito</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===S.uid?"me":""}"><td class="pos">${i+1}</td><td>${esc(r.nome||"Jogador")}</td><td class="num">${r.videos}</td><td class="num">${fmt1(r.media)}</td><td class="num">${Math.round(r.pct)}%</td></tr>`).join("")}</tbody></table>`;
   return `<div class="stack" style="gap:12px">${tabs}<div class="tblw">${tbl}</div></div>`;
 }
-function mmProvas(){const el=document.getElementById("mmProvas");if(!el)return;
- const pr=L=>{let h="",f="";[["A","Avançado","🟣","avançadas"],["F","Fácil","🟢","fáceis"],["M","Médio","🟡","médias"],["D","Difícil","🔴","difíceis"]].forEach(([k,n,e,pl])=>{const c=L.filter(m=>m.nivel===n).length,T=5,q=Math.floor(c/T);
-  for(let p=q;p>=1;p--)h+=`<a class="panel" style="display:block;text-decoration:none;color:inherit" href="/maos/prova.html?n=${k}&p=${p}"><b>🏆 Prova ${e} ${n} ${p}</b><p class="muted small" style="margin:4px 0 0">${T} perguntas ${pl} valendo pontos</p></a>`;
-  if(c%T)f+=`${e} ${n}: faltam ${T-c%T} mãos para a próxima prova. `;});
-  el.innerHTML=`<a class="panel" style="display:block;text-decoration:none;color:inherit;border-color:#b026ff" href="/maos/#formatos"><b>🎯 Quiz por formato</b><p class="muted small" style="margin:4px 0 0">Spin, 6-max, cash, torneio, HU, blind war e short stack</p></a>`+(h||`<div class="empty">A primeira prova sai com 5 mãos do mesmo nível.</div>`)+(f?`<p class="muted small" style="grid-column:1/-1;margin:0">${f.trim()}</p>`:"");};
- if(window.__mmL)return pr(window.__mmL);fetch("/maos/lista.json?v="+Date.now()).then(r=>r.json()).then(L=>{L=L.filter(m=>!(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil"||m.oculta||m.fmt));window.__mmL=L;pr(L);}).catch(()=>{el.innerHTML=`<div class="empty">Não deu para carregar agora. <a href="/maos/">Abrir as mãos</a></div>`;});}
+/* As três séries por dificuldade; a lista de episódios fica em /maos/ */
+const SERIES_CARDS=()=>[["M","medio","esmeralda","Médio","As decisões de toda sessão: pagar, largar ou apostar por valor."],["D","dificil","laranja","Difícil","Mãos perto do limite, em que o erro custa caro."],["A","avancado","morango","Avançado","A mesma mão no flop, no turn e no river, e mãos famosas."]].map(([k,h,c,n,d],i)=>`<a class="tc ${c}" data-n="${i+1}" href="/maos/#${h}"><b>Série ${n}</b><p>${d}</p><span class="go">Ver os episódios</span></a>`).join("");
 V.quiz=()=>{
   const ex=[["Fold",0],["Limp",0],["Raise para 2,2x",10],["Raise para 3x",7],["All-in",6]];
   const list=S.videos.filter(v=>v.tipo!=="Team Quiz"&&v.tipo!=="Aula"&&!isBib(v)&&(S.flt.videos==="Todos"||v.duracao===S.flt.videos)).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
@@ -948,13 +944,11 @@ V.quiz=()=>{
   <div class="tt"><a class="tc pre larga" data-n="♠" href="/pregrind.html"><h3>Pré-grind</h3><p>Vai jogar hoje? Clique aqui, faça vários exercícios e treine antes da sua sessão.</p><span class="go">Começar o pré-grind</span></a>
   <a class="tc morango" data-n="♥" href="/maos/prova.html?f=completa&amp;p=1"><b>Mão completa</b><p>Você joga a mesma mão do começo ao fim: pré-flop, flop, turn e river.</p><span class="go">Jogar a mão toda</span></a>
   <a class="tc laranja" data-n="♦" href="/maos/prova.html?f=preflop&amp;p=1"><b>Só pré-flop</b><p>Treino só da primeira decisão: largar, pagar ou aumentar com as suas 2 cartas.</p><span class="go">Treinar pré-flop</span></a>
-  <a class="tc uva" data-n="♣" href="/maos/"><b>Escolher o meu treino</b><p>A lista com todos os quizzes. Escolha pelo jogo (cash, torneio, Spin) ou pela dificuldade.</p><span class="go">Ver a lista</span></a></div>
+  <a class="tc uva" data-n="♣" href="/maos/#formatos"><b>Escolher o meu treino</b><p>Só o jogo que você joga: cash, torneio, Spin, 6-max, mano a mano, short stack.</p><span class="go">Ver a lista</span></a></div>
   ${(()=>{const qz=S.perguntas.filter(q=>q.mao?.sdQuiz).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm))).slice(0,12);return qz.length?`<div class="head"><span class="eyebrow">🎯 Adivinhe o showdown</span><h3 style="margin:0">Mãos da comunidade: qual era a mão do vilão?</h3><p class="small muted" style="margin:0">Veja a mão até o fim, dê o seu palpite nos comentários e toque em "Revelar o showdown".</p></div><div class="stack" style="gap:14px">${qz.map(q=>maoCard(q)).join("")}</div>`:"";})()}
-  <div class="panel"><div class="head" style="margin:0"><span class="badge">Novo</span><h3 style="margin:8px 0 4px">Provas e mãos com quiz</h3>
-    <p class="muted small" style="margin:0">Veja a mão no replayer, escolha a jogada e confira os pontos. Só mãos de verdade e sem repetição, nos níveis médio, difícil e avançado. Para começar do zero, use a aba Aprenda a jogar poker. A cada 5 mãos do mesmo nível sai uma prova daquele nível, e tem mãos novas todo dia.</p></div>
-    <div class="grid" id="mmProvas" style="margin-top:12px"><div class="empty">${LOAD}Carregando provas…</div></div>
-    <div class="acts"><a class="btn grad" href="/maos/">Ver todas as mãos</a> <a class="btn ghost" href="/maos/contar.html">🃏 Contar a minha mão</a></div></div>
-  ${(setTimeout(mmProvas,0),"")}
+  <div class="head"><h3 style="margin:0;font-size:28px">Séries por dificuldade</h3><p class="muted" style="margin:0">Cada episódio tem 5 mãos e vale pontos. Jogue na ordem, no seu ritmo.</p></div>
+  <div class="tt">${SERIES_CARDS()}</div>
+  <div class="acts"><a class="btn ghost" href="/maos/prova.html?n=S">Prova da semana</a> <a class="btn ghost" href="/maos/contar.html">Contar a minha mão</a></div>
   <div class="chips">${["Todos",...DURS].map(t=>`<button class="chip" aria-pressed="${t===S.flt.videos}" data-flt="videos" data-v="${t}">${t==="Todos"?"Todos os vídeos":"Vídeos de "+t}</button>`).join("")}</div>
   <div class="grid">${list.length?list.map(videoCard).join(""):`<div class="empty">${S.ready?"Nenhum vídeo publicado ainda. Os vídeos cadastrados no Painel aparecem aqui.":LOAD+"Carregando vídeos…"}</div>`}</div>
   <details class="panel"><summary><b>Como um review de torneio vira quiz</b></summary>
