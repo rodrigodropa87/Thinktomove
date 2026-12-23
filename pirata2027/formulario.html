@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<title>Formulário da Elite Pirata 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#06343a;--fundo:#042328;--areia:#f1ddb0;--ink:#f6efdd;--mut:#b5cfcb;--rubro:#e8432a;--lin:#2b7078;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--fundo);color:var(--ink);font:500 18px/1.5 "Alegreya Sans",system-ui,sans-serif;padding-bottom:110px}
+h1,h2{font-family:"Pirata One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:clamp(44px,11vw,72px)}h2{font-size:36px}p{margin:0}
+.w{max-width:760px;margin:auto;padding:0 18px}header{background:var(--mar);padding:44px 0 34px}header p{margin-top:12px;font-size:20px}
+section{padding:40px 0 8px}.q{border:0;margin:26px 0 0;padding:0}.q legend,.q>label{font-weight:800;font-size:20px;display:block;padding:0;margin-bottom:10px}.aj{color:var(--mut);margin:-4px 0 10px}
+.o{display:flex;gap:12px;align-items:center;min-height:50px;padding:8px 14px;border:2px solid var(--lin);border-radius:8px;margin-top:8px;cursor:pointer}.o:has(:checked){border-color:var(--areia);background:#0b444b}.o input{width:22px;height:22px;accent-color:var(--rubro);margin:0;flex:none}
+textarea,input[type=text]{width:100%;background:#fff6df;color:#2a1408;border:0;border-radius:8px;padding:13px 14px;font:500 18px/1.45 "Alegreya Sans",sans-serif}textarea{min-height:92px;resize:vertical}.q .o~textarea{margin-top:10px;min-height:54px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border-radius:8px;border:2px solid var(--rubro);background:var(--rubro);color:#1c0500;font:800 18px "Alegreya Sans",sans-serif;cursor:pointer;text-decoration:none}.b.g{background:none;color:var(--ink);border-color:var(--ink)}.b[disabled]{opacity:.55}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.gpt{background:var(--mar);border-radius:8px;padding:22px 20px;margin-top:22px}.gpt ol{margin:12px 0 0;padding-left:22px}.gpt li{margin:8px 0}.av{background:#7d1c0e;border-radius:8px;padding:14px 16px;margin-top:16px}
+#fl{list-style:none;padding:0;margin:12px 0 0}#fl li{display:flex;justify-content:space-between;gap:12px;align-items:center;border-top:1px solid var(--lin);padding:8px 0;overflow-wrap:anywhere}#fl button{background:none;border:0;color:var(--areia);font:800 16px "Alegreya Sans",sans-serif;min-height:44px;cursor:pointer}
+.pe{position:fixed;left:0;right:0;bottom:0;background:#021619;border-top:2px solid var(--lin);padding:12px 0}.pe .w{display:flex;gap:14px;align-items:center;justify-content:space-between}#st{font-weight:700;color:var(--areia)}
+:focus-visible{outline:3px solid var(--areia);outline-offset:3px}#fim{padding:70px 0}#fim p{margin-top:14px;font-size:20px}[hidden]{display:none!important}
+</style></head><body>
+<form id="f"><header><div class="w"><h1>Pirata, agora é com você</h1><p>Suas respostas viram a Elite Pirata 2027. Responda o que souber e pule o resto. O que você escreve fica guardado neste aparelho até enviar.</p></div></header><div class="w" id="qs"></div>
+<div class="pe"><div class="w"><span id="st" role="status"></span><button class="b" id="ev">Enviar</button></div></div></form>
+<div id="fim" class="w" hidden><h1>Recebido, capitão</h1><p id="fm">As respostas chegaram.</p><div class="acts"><button class="b" id="mais" type="button">Mudar ou completar</button><a class="b g" href="/pirata2027/">Ver a página 2027</a></div></div>
+<script>
+const PEDIDO=`Quero passar o projeto Elite Pirata para outra pessoa continuar. Junte tudo o que você sabe e tudo o que já conversamos sobre a Elite Pirata e escreva um documento completo, em português, com estes títulos:
+
+1. O que é o projeto e quais são os valores dele
+2. Regras das Guerras e tabela de pontos por colocação
+3. Capitão, Sobreviventes, Bolha e Afogados: como cada um funciona
+4. Caverna dos Dragões e Expedições: como se joga, passo a passo
+5. Classes, personagens, habilidades e itens
+6. Histórias, lugares, personagens e capítulos já escritos (texto completo)
+7. Temporada 2026: o que aconteceu em cada etapa e a classificação final
+8. Ideias para 2027: ilhas, mapa, bandeiras, rankings, jornal e lives
+9. Jornal Pirata: formato, seções e textos já publicados
+10. Identidade visual: cores, estilo e descrição das artes
+11. O que está decidido e o que ainda está em aberto
+
+Regras: não resuma as histórias nem as regras. Não invente nada: se não souber, escreva "não sei". Não inclua senhas, telefones, e-mails nem dados de dinheiro de ninguém. Se o texto ficar grande, pare no fim de um título e espere eu escrever "continue".`;
+const S=[["Mapa e ilhas",[["bandeira","A bandeira é de quem?",["De cada ilha","De cada pirata","Das duas coisas"]],["guerras","Quantas Guerras por ilha?",["2 por ilha, e a final nas 2 últimas quartas","Outro formato"]],["conquista","Quem conquista a ilha?",["Quem soma mais pontos nas Guerras dela","Quem vence a última Guerra dela","Outra forma"]],["ilhas","Os nomes e as histórias das 12 ilhas","t","Olhe na página 2027. Diga o que muda, ou mande os seus nomes e histórias."]]],
+["Ranking",[["periodo","O ranking vale de 6 de janeiro a 30 de junho?",["Sim","Não, é outra data"]],["pontos","Quantos pontos vale cada colocação?","t","Exemplo: 1º lugar 100, 2º lugar 80..."],["afogado","Quem é o afogado?",["Todos que ficam fora dos 6","Só o primeiro a cair","Outra regra"]],["castigo","O afogado ganha prêmio ou castigo?","t"],["premio","O que ganha quem termina em primeiro e quem completa o mapa?","t"]]],
+["Personagem e expedição",[["classes","Quais classes e habilidades já existem no site de vocês?","t"],["expedicao","Como se joga a expedição, do começo ao fim?","t","Quem participa, quem decide o que acontece, e como se ganha ou perde. É a resposta mais importante."],["habilidade","Quando a habilidade vale?",["Só na expedição","Também em outro momento"]],["patrocinio","Como funcionam os patrocínios e as premiações?","t"]]],
+["Lives",[["quem","Quem pode assistir?",["Toda a tripulação","Só quem paga","Qualquer pessoa"]],["onde","Onde vai ser?",["YouTube com link escondido","Zoom com aprovação","Discord","Outro lugar"]],["quando","Qual dia e horário?","i"]]],
+["Jornal do Pirata",[["escreve","Quem escreve o jornal?",["Eu mando pronto","Mando áudio ou tópicos, e vocês escrevem","A minha equipe escreve"]],["prazo","Em que dia a arte chega, e em que dia o jornal sai?","i"],["secoes","O que não pode faltar em toda edição?","t"]]],
+["Para ligar os dois sites",[["angelo","O Angelo pode liberar o ranking e as fichas para a página nova?",["Sim","Preciso falar com ele"]],["final","Qual foi a classificação final de 2026?","t","Pode colar a lista ou anexar uma foto no fim."],["errado","O que ficou errado ou faltou na página 2027?","t"],["livre","Mais alguma coisa?","t"]]]];
+const $=i=>document.getElementById(i),K="sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx",U="https://yvffwarzvxiniwtbqkiv.supabase.co",CH=location.hash.slice(1);let n=0;
+$("qs").innerHTML=S.map(([t,q])=>`<section><h2>${t}</h2>${q.map(([k,p,o,a])=>{n++;return Array.isArray(o)?`<fieldset class="q"><legend>${n}. ${p}</legend>${o.map(x=>`<label class="o"><input type="radio" name="${k}" value="${x}">${x}</label>`).join("")}<textarea name="${k}_obs" aria-label="Detalhe da pergunta ${n}" placeholder="Quer explicar melhor? (opcional)"></textarea></fieldset>`:`<div class="q"><label for="q_${k}">${n}. ${p}</label>${a?`<p class="aj">${a}</p>`:""}${o==="i"?`<input type="text" id="q_${k}" name="${k}">`:`<textarea id="q_${k}" name="${k}"></textarea>`}</div>`}).join("")}</section>`).join("")
++`<section><h2>O que está no seu ChatGPT</h2><div class="gpt"><p>Não precisa copiar conversa por conversa. O próprio ChatGPT junta tudo:</p><ol><li>Abra a conversa ou o projeto em que você mais falou da Elite Pirata.</li><li>Cole o pedido pronto e envie. Se ele parar no meio, escreva “continue”.</li><li>Copie a resposta e cole aqui embaixo.</li><li>Tem mais de uma conversa? Repita em cada uma e cole tudo, uma depois da outra.</li></ol><div class="acts"><button class="b" type="button" id="cp">Copiar o pedido pronto</button><a class="b g" href="https://chatgpt.com/" target="_blank" rel="noopener">Abrir o ChatGPT</a></div></div><div class="q"><label for="q_gpt">Cole aqui o que o ChatGPT respondeu</label><textarea id="q_gpt" name="gpt" style="min-height:220px"></textarea></div></section>
+<section><h2>Artes e arquivos</h2><p class="aj" style="margin-top:12px">Bandeiras, cartazes, edições do jornal, imagens do ChatGPT, planilhas. Até 50 MB por arquivo.</p><button class="b g" type="button" id="bf">Escolher arquivos</button><input type="file" id="fi" multiple hidden><ul id="fl"></ul><p class="av">Não mande senhas, documentos, dados de dinheiro nem o arquivo com todas as suas conversas do ChatGPT.</p></section>`;
+const f=$("f"),D="pirata_form";let F=[];const st=t=>$("st").textContent=t;
+const dados=()=>Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,String(v).trim()]).filter(x=>x[1]));
+const conta=()=>{const d=dados(),r=S.flatMap(s=>s[1]).filter(q=>d[q[0]]||d[q[0]+"_obs"]).length;st(`${r} de ${n} respondidas`)};
+try{const g=JSON.parse(localStorage.getItem(D)||"{}");for(const[k,v]of Object.entries(g)){const e=f.elements[k];if(e)e.value=v}}catch{}conta();
+f.addEventListener("input",()=>{try{localStorage.setItem(D,JSON.stringify(dados()))}catch{}conta()});
+$("cp").onclick=async e=>{let r="Copiado";try{await navigator.clipboard.writeText(PEDIDO)}catch{r="Não copiou aqui"}e.target.textContent=r;setTimeout(()=>e.target.textContent="Copiar o pedido pronto",1800)};
+const lista=()=>{$("fl").innerHTML="";F.forEach((x,i)=>{const l=document.createElement("li"),s=document.createElement("span"),b=document.createElement("button");s.textContent=`${x.name} (${(x.size/1048576).toFixed(1).replace(".",",")} MB)`;b.type="button";b.textContent="Tirar";b.onclick=()=>{F.splice(i,1);lista()};l.append(s,b);$("fl").append(l)})};
+$("bf").onclick=()=>$("fi").click();$("fi").onchange=e=>{const g=[...e.target.files].filter(x=>x.size>50*1048576);F.push(...[...e.target.files].filter(x=>x.size<=50*1048576));e.target.value="";lista();if(g.length)st("Arquivo acima de 50 MB ficou de fora")};
+const limpa=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\w.-]+/g,"-").slice(-80);
+const sobe=async(p,x,tipo)=>{const r=await fetch(`${U}/storage/v1/object/pirata/${p}`,{method:"POST",headers:{apikey:K,"Content-Type":tipo||"application/octet-stream"},body:x});if(!r.ok)throw Error("arquivo "+r.status)};
+if(!CH){st("Abra pelo link que você recebeu");$("ev").disabled=true}
+f.onsubmit=async e=>{e.preventDefault();const d=dados();if(!Object.keys(d).length&&!F.length)return st("Responda pelo menos uma pergunta");$("ev").disabled=true;const id=crypto.randomUUID(),arq=[],falhou=[],txt={};
+for(let i=0;i<F.length;i++){const x=F[i];st(`Enviando arquivo ${i+1} de ${F.length}`);const p=`${CH}/${id}/${i+1}-${limpa(x.name)}`;try{await sobe(p,x,x.type);arq.push(p);if(/\.(txt|md|csv|json|html?)$/i.test(x.name)&&x.size<900000)txt[x.name]=await x.text()}catch{falhou.push(x)}}
+st("Enviando respostas");try{const r=await fetch(`${U}/rest/v1/tm_pirata_form`,{method:"POST",headers:{apikey:K,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({id,chave:CH,respostas:d,arquivos:arq,textos:txt})});if(!r.ok)throw Error(r.status);
+F=falhou;lista();$("fm").textContent=falhou.length?`As respostas chegaram, mas ${falhou.length} arquivo(s) não subiram. Volte e tente enviar de novo.`:"As respostas chegaram"+(arq.length?`, com ${arq.length} arquivo(s).`:".")+" Se lembrar de mais alguma coisa, volte e envie de novo.";f.hidden=true;$("fim").hidden=false;scrollTo(0,0)}catch{st("Não enviou. Tente de novo")}$("ev").disabled=false};
+$("mais").onclick=()=>{f.hidden=false;$("fim").hidden=true;conta()};
+</script></body></html>
