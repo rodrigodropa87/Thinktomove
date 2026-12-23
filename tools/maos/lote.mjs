@@ -1,6 +1,6 @@
 // Cria mãos novas para o TREINO com o mesmo motor da Avaliação de moderador (posições variadas, conta carta a carta).
 // Aqui a pergunta mostra também as mãos do adversário. Uso: node tools/maos/lote.mjs AAAA-MM-DD QUANTAS
-// Grava maos/qz-*.json e acrescenta no fim de maos/lista.json, alternando níveis e ruas.
+// Grava maos/qz-*.json e acrescenta no fim de maos/lista.json, alternando níveis e streets.
 import fs from "fs";import path from "path";import { fileURLToPath } from "url";
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const tmp = path.join(fs.mkdtempSync("/tmp/gera-"), "gera.mjs");fs.copyFileSync(path.join(RAIZ, "supabase/functions/tm-prova-mod/gera.js"), tmp);

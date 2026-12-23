@@ -1,0 +1,15 @@
+/* Ranking geral: todo treino terminado com a conta aberta entra sozinho. Sem conta, fica guardado no aparelho e entra depois do login */
+(()=>{const SRC="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js",le=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},gr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let cli;async function conecta(sb){if(sb)return cli=sb;if(cli)return cli;if(!window.supabase)await new Promise((ok,no)=>{const s=document.createElement("script");s.src=SRC;s.onload=ok;s.onerror=no;document.head.append(s);});return cli=supabase.createClient("https://yvffwarzvxiniwtbqkiv.supabase.co","sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx");}
+const poe=(sb,x,nome)=>sb.from("tm_provas").insert({prova:x.prova,nome,pontos:x.pontos,maximo:x.maximo}).then(({error})=>!error?"ok":/duplicate/.test(String(error.message))?"ja":"erro");
+async function nomeDe(sb,uid){const n=le("tm_nome",null);if(n&&n.u===uid)return n.n;const{data}=await sb.from("tm_provas").select("nome").eq("user_id",uid).order("id",{ascending:false}).limit(1);return data?.[0]?.nome||"";}
+/* Envia o que ficou guardado antes do login */
+async function pendentes(sb0,apelido){const P=le("tm_pend",[]);if(!P.length)return 0;const sb=await conecta(sb0),{data:{session}}=await sb.auth.getSession();if(!session)return 0;const nome=(await nomeDe(sb,session.user.id)||apelido||"").slice(0,40);if(!nome)return 0;const R=[];for(const x of P)if(await poe(sb,x,nome)==="erro")R.push(x);gr("tm_pend",R);return P.length-R.length;}
+async function registra(el,x,sb0){try{const sb=await conecta(sb0),{data:{session}}=await sb.auth.getSession();
+ if(!session){const P=le("tm_pend",[]);if(!P.some(p=>p.prova===x.prova)){P.push(x);gr("tm_pend",P.slice(-50));}el.innerHTML='<p>Os seus pontos estão guardados neste aparelho. <a href="/#conta">Entre na sua conta</a> e abra o <a href="/#ranking">ranking</a> para eles contarem.</p>';return;}
+ const uid=session.user.id;let nome=await nomeDe(sb,uid);
+ const vai=async n=>{const r=await poe(sb,x,n);if(r!=="erro")gr("tm_nome",{u:uid,n});el.innerHTML=r==="ok"?`<p>✅ ${x.pontos} pontos no ranking, com o nome <b>${esc(n)}</b>. <a href="/#ranking">Ver o ranking</a></p>`:r==="ja"?`<p>${esc(x.ja||"Este treino já contou no ranking. Só a primeira vez vale.")} <a href="/#ranking">Ver o ranking</a></p>`:'<p>Não deu para salvar no ranking. <button class="btn" data-r>Tentar de novo</button></p>';const b=el.querySelector("[data-r]");if(b)b.onclick=()=>vai(n);if(r==="ok")x.fim?.();};
+ if(nome){await vai(nome);await pendentes(sb,nome);return;}
+ el.innerHTML='<p>Com que nome você quer aparecer no ranking?</p><input maxlength="40" placeholder="O seu nome ou nick" aria-label="Nome no ranking"> <button class="btn">Entrar no ranking</button>';const i=el.querySelector("input");el.querySelector("button").onclick=async()=>{const n=i.value.trim();if(!n){i.focus();return;}await vai(n);await pendentes(sb,n);};
+}catch{el.innerHTML="<p>Não deu para salvar no ranking agora.</p>";}}
+window.tmRank={registra,pendentes};})();
