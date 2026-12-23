@@ -54,7 +54,7 @@ function curto(F, alvo, usa) {
     let abreP = 0;
     if (por) { for (const p of dep) { const R = topo(.05); entra(p, R, chance(h, R)); } const a = ["SB", "BTN", "CO"].includes(V) ? (n === 3 ? .5 : .4) : ["HJ", "LJ"].includes(V) ? .24 : .16; abreP = a; const y = Math.min(a * .9, a * Math.min(.85, (.5 + 2 / S) * mul)), A = topo(a), Y = topo(y); entra(V, Y, chance(h, Y) / chance(h, A)); }
     else for (const [k, p] of dep.entries()) { const R = topo(Math.min(.65, base(S, k, n, hero) * mul)); entra(p, R, chance(h, R)); }
-    ev += res * pot0; const d = Math.abs(ev); if (alvo === "Médio" ? d < .5 || d > 2.5 : d < .15 || d > .5) continue;
+    ev += res * pot0; const d = Math.abs(ev); if (por || alvo === "Médio" ? d < .5 || d > 2.5 : d < .15 || d > .5) continue; // por cima de aumento, a estimativa de quem paga é menos exata: só entra o que tem folga
     const lado = ev > 0 ? "a" : "f"; if ((usa[lado] || 0) > (usa[lado === "a" ? "f" : "a"] || 0) + 1 && z < 2500) continue; const ch = hero + (V || "") + S + pk; if (usa[ch] && z < 2500) continue;
     usa[lado] = (usa[lado] || 0) + 1; usa[ch] = 1;
     const ac = L.slice(0, iH).map((p) => p === V ? { p, a: "raise", to: op } : { p, a: "fold" }); ac.push({ p: hero, a: "pensa" });
