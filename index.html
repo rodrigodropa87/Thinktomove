@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-<script src="/ranking.js?v=1"></script><link rel="stylesheet" href="/treino.css?v=1"><style>
+<script src="/ranking.js?v=2"></script><link rel="stylesheet" href="/treino.css?v=1"><style>
 /* Single dark look by choice: black and white UI with neon purple accents over a black ground, faint neural network on a canvas behind.
    Layout: sticky nav with tabs (hash routes), one view at a time, max 1200px column. */
 :root{color-scheme:dark;
@@ -912,16 +912,16 @@ async function dsfRk(){const el=document.getElementById("dsf-rk");if(!el||!sb)re
 setInterval(()=>{if(!document.hidden)dsfRk();},30000);
 function dsfBox(){setTimeout(dsfRk,0);return `<div class="panel"><h3>🏆 Desafio de testes</h3><p class="muted small">Encerrado em 16/12. Este é o resultado final.</p><div id="dsf-rk" class="tblw">Carregando…</div><p><b>Quer jogar agora?</b> Toda segunda tem prova nova, e o ranking recomeça.</p><p><a class="btn" href="/maos/prova.html?n=S">🗓️ Fazer a prova da semana</a></p></div><h3 style="margin:0">Ranking dos vídeos</h3>`;}
 /* Ranking geral do site: provas + quizzes em vídeo + votos no fórum. Junta pelo nome que a pessoa usa. */
-async function rgLoad(){if(!sb||S.rgBusy)return;S.rgBusy=1;try{await window.tmRank?.pendentes(sb,S.membro?.nick||me()?.nome);const L=[];for(let i=0;;i+=1000){const{data,error}=await sb.from("tm_provas").select("user_id,nome,pontos,maximo").order("id").range(i,i+999);if(error)throw error;L.push(...data);if(data.length<1000)break;}S.rgP=L;S.rgErr=0;}catch{S.rgErr=1;}S.rgBusy=0;const el=document.getElementById("rg-tb");if(el)el.innerHTML=rgTabela();}
+async function rgLoad(){if(!sb||S.rgBusy)return;S.rgBusy=1;try{await window.tmRank?.pendentes(sb,S.membro?.nick||me()?.nome);const{data:L,error}=await sb.rpc("tm_ranking_geral");if(error)throw error;S.rgP=L;S.rgErr=0;}catch{S.rgErr=1;}S.rgBusy=0;const el=document.getElementById("rg-tb");if(el)el.innerHTML=rgTabela();}
 function rgLinhas(){const M=new Map(),g=(id,n)=>{if(!id)return null;if(!M.has(id))M.set(id,{id,nome:"",provas:0,p:0,m:0,video:0,forum:0});const u=M.get(id);if(n)u.nome=String(n).trim();return u;};
   S.pontos.forEach(x=>{const k=rankOf(x),u=k.videos&&g(x.id,x.nome);if(u)u.video+=Math.round(k.media*k.videos);});
   const fora=new Set(Array.isArray(S.config?.convidados)?S.config.convidados:[]);
   [...S.perguntas,...S.respostas].forEach(x=>{const v=saldoVoto(x);if(!v||fora.has(x.autor))return;const u=g(x.autor,x.autorNome);if(u)u.forum+=v*5;});
-  (S.rgP||[]).forEach(x=>{const u=g(x.user_id,x.nome);u.provas++;u.p+=+x.pontos;u.m+=+x.maximo;});
+  (S.rgP||[]).forEach((x,i)=>{const u=g(x.autor||(x.eu&&S.uid)||"p"+i,x.nome);u.provas=+x.treinos;u.p=+x.pontos;u.m=+x.maximo;u.eu=x.eu;});
   return [...M.values()].map(u=>({...u,forum:Math.max(0,u.forum)})).map(u=>({...u,total:u.p+u.video+u.forum})).filter(u=>u.nome&&(u.provas||u.total>0)).sort((a,b)=>b.total-a.total||(b.m?b.p/b.m:0)-(a.m?a.p/a.m:0)||a.nome.localeCompare(b.nome));}
 function rgTabela(){if(S.rgErr&&!S.rgP)return `<div class="empty">Não deu para abrir agora. Atualize a página.</div>`;if(!S.rgP)return `<div class="empty">${LOAD}Carregando…</div>`;const L=rgLinhas();
   if(!L.length)return `<div class="empty">Ninguém pontuou ainda. Faça um treino e abra o ranking.</div>`;const pos=u=>1+L.filter(x=>x.total>u.total).length,V=L.some(u=>u.video),F=L.some(u=>u.forum);
-  return `<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Pontos</th><th class="num">Treinos</th><th class="num">Acerto</th>${V?'<th class="num">Vídeos</th>':""}${F?'<th class="num">Fórum</th>':""}</tr></thead><tbody>${L.map(u=>`<tr class="${S.uid&&u.id===S.uid?"me":""}"><td class="pos">${pos(u)}</td><td>${esc(u.nome)}</td><td class="num"><b>${u.total}</b></td><td class="num">${u.provas||"–"}</td><td class="num">${u.m?Math.floor(u.p/u.m*100)+"%":"–"}</td>${V?`<td class="num">${u.video||"–"}</td>`:""}${F?`<td class="num">${u.forum||"–"}</td>`:""}</tr>`).join("")}</tbody></table>`;}
+  return `<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Pontos</th><th class="num">Treinos</th><th class="num">Acerto</th>${V?'<th class="num">Vídeos</th>':""}${F?'<th class="num">Fórum</th>':""}</tr></thead><tbody>${L.map(u=>`<tr class="${u.eu||(S.uid&&u.id===S.uid)?"me":""}"><td class="pos">${pos(u)}</td><td>${esc(u.nome)}</td><td class="num"><b>${u.total}</b></td><td class="num">${u.provas||"–"}</td><td class="num">${u.m?Math.floor(u.p/u.m*100)+"%":"–"}</td>${V?`<td class="num">${u.video||"–"}</td>`:""}${F?`<td class="num">${u.forum||"–"}</td>`:""}</tr>`).join("")}</tbody></table>`;}
 function rgBox(){if(!S.rgT||Date.now()-S.rgT>60000){S.rgT=Date.now();setTimeout(rgLoad,0);}return `<div class="panel"><div id="rg-tb" class="tblw">${rgTabela()}</div><div class="acts"><a class="btn grad" href="/pregrind.html">Fazer o pré-grind</a><a class="btn ghost" href="#quiz">Escolher um treino</a></div></div>`;}
 function rankingTable(){
   const dur=S.flt.ranking||"Geral";const rows=rankingRows(dur);
