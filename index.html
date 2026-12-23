@@ -314,7 +314,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#review">Vídeos</a>
     <a href="#academy">Academy</a>
     <a href="#investir">Shark Nest</a>
-    <a href="#pirata">Elite Pirata</a>
+    <a href="/pirata2027/">Elite Pirata</a>
     <a href="#mente">Esportes da Mente</a>
     <a href="#creditos">Créditos e Leilão</a>
     <a href="#maxx">MAXX</a>
@@ -820,7 +820,7 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
   ${bloco("eco-junto","Comunidade e parceiros","Para jogar e conversar com outras pessoas.",[
     ["#academy","🎓","Academy","A nossa comunidade no Discord: conversa e revisão de mãos.","Conhecer"],
     ["#ranking","🏆","Ranking","Veja quem acerta mais nos quizzes.","Ver o ranking"],
-    ["#pirata","🏴‍☠️","Elite Pirata","O torneio de toda quarta que vira uma aventura com ranking.","Entrar para a tripulação"],
+    ["/pirata2027/","🏴‍☠️","Elite Pirata","O torneio de toda quarta que vira uma aventura com ranking.","Entrar para a tripulação"],
     ["#investir","🦈","Shark Nest","A grade de poker ao vivo do Brasil, no site do nosso parceiro.","Abrir"]])}
   ${bannerSo("topo")}
   <div class="panel" style="gap:12px">
@@ -2146,56 +2146,7 @@ V.maxx=()=>{const IMG="https://maxxcontrol.pages.dev/",ZAP="5541995193521",GRUPO
    <div class="acts"><a class="btn az" href="${wa("Olá! Vim pela ThinktoMove e preciso de suporte com o MAXX.")}" target="_blank" rel="noopener">💬 Falar com o suporte</a>${GRUPO?`<a class="btn ghost" href="${GRUPO}" target="_blank" rel="noopener">👥 Grupo de suporte</a>`:""}<a class="btn ghost" href="https://www.instagram.com/maxxcontrolpoker" target="_blank" rel="noopener">@maxxcontrolpoker</a></div></div>
   <p class="tiny muted" style="margin:0">O MAXX é criado por um parceiro independente. A ThinktoMove é a vendedora oficial. Imagens: MAXX.</p>
  </div></section>`;};
-V.pirata=()=>{const U="https://elitepirata.app.br/";const I=U+"img/";
-  const eq=[["Dennys.jpeg","Dennys Gil","Fundador e linha de frente","Fundador da Elite Pirata e comandante da linha de frente. Não apenas joga o jogo: criou o mar onde todos navegam."],
-   ["chronochip.png","Angelo Servo","Desenvolvedor de sistemas","A mente por trás dos sistemas e guardião dos números. Onde há caos, ele encontra padrão."],
-   ["/pirata2027/rodrigo.svg","Rodrigo Dropa","Desenvolvedor de sistemas","Jogador profissional que trocou a mesa pelo estaleiro. Desenhou o mapa das doze ilhas e pôs a temporada de 2027 no mar."],
-   ["Ricardo2.jpeg","Ricardo de Santo Nascimento","Admin caixa","Novo nas águas, mas com sede de batalha. Todo grande pirata já foi iniciado, mas poucos evoluíram tão rápido."],
-   ["Guilherme.jpeg","Guilherme Padovani Ré","Admin caixa","Estratégico e persistente, encontrou o seu caminho na Elite. Quando joga, não é sorte: é construção."],
-   ["Vanessa.jpeg","Vanessa G. Silva","Admin caixa","Força, inteligência e presença. No jogo e na vida, transforma cada mão em aprendizado."]];
-  return `<section class="band pirata"><div class="wrap stack">
-  <a class="panel" href="/pirata2027/" style="border:2px solid #e8432a;background:#7d1c0e;color:#fff;text-decoration:none;display:block"><span class="eyebrow" style="color:#f1ddb0">Novo · Temporada 2027</span><h2 style="margin:4px 0 6px;color:#fff">Doze ilhas, um mapa rasgado e uma Guerra toda quarta</h2><p style="margin:0 0 12px;color:#fff">Jogue a Guerra na página, descubra o seu nome de pirata e veja o mapa do ano.</p><span class="btn ouro">Abrir a Elite Pirata 2027</span></a>
-  <div class="cols" style="align-items:center"><div class="stack" style="gap:14px"><span class="eyebrow">Parceiro · Home game</span><h2 class="pt">Elite Pirata</h2>
-    <p class="lead">Antes de embarcar, entenda o que torna este universo único. A Elite Pirata é mais do que um ranking: é uma jornada com história, estratégia e propósito. Aqui, cada quarta-feira é uma guerra, e cada jogador é um personagem em evolução.</p>
-    <div class="acts"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Entrar para a tripulação</a><a class="btn ghost" href="${U}#/login" target="_blank" rel="noopener">Já tenho conta</a></div></div>
-    <div style="display:grid;place-items:center"><img class="brasao" src="${I}brasao.jpg" alt="Brasão da Elite Pirata" onerror="this.remove()"></div></div>
-  <div class="panel"><span class="eyebrow">O que é a Elite Pirata</span><h2 style="margin:0">Um ranking de poker que vira história</h2>
-    <p class="muted" style="margin:0">A Elite Pirata é um home game de poker online que junta torneio, ranking e RPG. Cada jogador vira um personagem pirata, e os resultados das mesas decidem o rumo da história da temporada, contada junto com a comunidade.</p>
-    <div class="grid" style="margin-top:6px">
-      <div class="panel"><h3>🃏 O jogo</h3><p class="muted small" style="margin:0">Torneio free toda quarta-feira, num home game no PokerStars. Cada colocação vale pontos no ranking da temporada.</p></div>
-      <div class="panel"><h3>🎭 O personagem</h3><p class="muted small" style="margin:0">Você entra na tripulação com o seu pirata, que ganha títulos, história e fama conforme os resultados.</p></div>
-      <div class="panel"><h3>📜 A narrativa</h3><p class="muted small" style="margin:0">Guerras, naufrágios, a Caverna dos Dragões e as expedições: o que acontece nas mesas vira capítulo da aventura.</p></div>
-      <div class="panel"><h3>🐉 O RPG</h3><p class="muted small" style="margin:0">Só os 6 primeiros de cada Guerra entram no RPG: eles se reúnem na Caverna dos Dragões, formam a embarcação e saem em expedição nos fins de semana.</p></div></div>
-    <p class="small muted" style="margin:0"><b>Quem pode jogar:</b> a Guerra de quarta é aberta a qualquer pessoa e é free. É só criar a conta no site da Elite Pirata e entrar no home game com o ID e a senha abaixo. O RPG é só para os 6 primeiros de cada Guerra.</p></div>
-  <div class="panel" style="border-color:rgba(245,184,46,.6)"><span class="eyebrow">Temporada ativa</span><h2 style="margin:0">Poker Adventure ⚔️ Ranking 2026 🏆</h2>
-    <p class="muted" style="margin:0">O Ranking 2026 é o começo de uma (antiga) nova história. Cada conquista dá mais vida a cada etapa e a cada personagem. Os resultados de toda a temporada mudam a história que a tripulação escreve junta.</p>
-    <div class="grid" style="margin-top:6px">
-      <div class="panel"><h3>⚔️ A Guerra</h3><p class="muted small" style="margin:0">Toda quarta-feira: torneio free valendo pontos para o ranking.</p></div>
-      <div class="panel"><h3>🛟 Os Sobreviventes</h3><p class="muted small" style="margin:0">Os 6 primeiros de cada Guerra ganham o título de Sobrevivente e naufragam numa ilha desconhecida.</p></div>
-      <div class="panel"><h3>🐉 Caverna dos Dragões</h3><p class="muted small" style="margin:0">O refúgio dos piratas. Lá os sobreviventes se reúnem e formam uma nova embarcação.</p></div>
-      <div class="panel"><h3>🧭 A Expedição</h3><p class="muted small" style="margin:0">Nos fins de semana, a embarcação sai em busca de novos recursos e tesouros: os patrocínios.</p></div></div>
-    <div class="cols" style="margin-top:6px;align-items:center">
-      <div class="stack" style="gap:4px"><span class="eyebrow">Local da Guerra</span><b>Home game PokerStars</b><span class="small">ID: <b>4912450</b> · Senha: <b>PATROPIRATA</b></span></div>
-      <div class="acts"><a class="btn ouro" href="${U}#/ranking" target="_blank" rel="noopener">🏆 Ver o Ranking 2026</a></div></div>
-    <p class="small muted" style="margin:0">Um projeto para chamar de lar, onde a magia do RPG quebra barreiras e a energia dos players cria pontes indestrutíveis. Yaahoooeee 🍻 um brinde aos sobreviventes! 🏴‍☠️</p></div>
-  <div class="grid">
-    <div class="panel"><h3>🛡️ Projeto com identidade</h3><p class="muted small" style="margin:0">Cada jogador tem nome, história e propósito. Não é só competir: é fazer parte de algo maior.</p></div>
-    <div class="panel"><h3>📅 Experiência recorrente</h3><p class="muted small" style="margin:0">Temporadas, episódios e narrativas contínuas. Um universo vivo, em que cada torneio deixa a sua marca.</p></div>
-    <div class="panel"><h3>🏴‍☠️ Comunidade viva</h3><p class="muted small" style="margin:0">Mais que jogadores, uma tripulação. Conexões, rivalidades e alianças que evoluem a cada batalha.</p></div></div>
-  <div class="cols">
-    <div class="panel"><span class="eyebrow">Como tudo surgiu</span><h3>De uma planilha a um universo</h3>
-      <p class="muted" style="margin:0">Tudo começou com uma ideia simples: transformar competições entre amigos em algo maior. O que antes era uma planilha hoje é um universo em expansão. Cada jogador carrega uma história, cada vitória constrói um legado, e cada quarta-feira começa uma nova guerra.</p></div>
-    <div class="panel"><span class="eyebrow">O futuro do ranking</span><h3>Um ecossistema de lendas</h3>
-      <p class="muted" style="margin:0">A Elite Pirata não é apenas um ranking. É um ecossistema em que a competição encontra a narrativa, a evolução encontra a identidade e os jogadores se tornam lendas. O objetivo é expandir esse universo sem perder a essência: comunidade, criatividade e liberdade.</p></div></div>
-  <div class="panel"><span class="eyebrow">Nossos valores</span><div class="grid" style="margin-top:6px">
-    ${["⚖️ Justiça acima de tudo","🤝 Comunidade antes da competição","📈 Evolução constante","🗝️ Liberdade de ser quem você é"].map(v=>`<b>${v}</b>`).join("")}</div>
-    <p class="small muted" style="margin:6px 0 0">Aqui não existem apenas jogadores: existem histórias sendo escritas em tempo real.</p></div>
-  <div class="head"><span class="eyebrow">A tripulação</span><h2>Quem faz o Elite Pirata acontecer</h2></div>
-  <div class="tm">${eq.map(([f,n,c,d])=>`<article class="panel" style="gap:8px"><img src="${f[0]==="/"?f:I+"team/"+f}" alt="Foto de ${n}" loading="lazy" onerror="this.remove()"><b>${n}</b><span class="badge">${c}</span><p class="small muted" style="margin:0">${d}</p></article>`).join("")}</div>
-  <div class="panel" style="text-align:center;justify-items:center"><h3>Pronto para embarcar?</h3><p class="muted small" style="margin:0">A Elite Pirata é parceiro da ThinktoMove. Crie a sua conta no site deles e entre no ranking.</p>
-    <div class="acts" style="justify-content:center"><a class="btn ouro" href="${U}#/register" target="_blank" rel="noopener">Criar a minha conta</a><a class="btn ghost" href="${U}" target="_blank" rel="noopener">Visitar elitepirata.app.br</a></div></div>
-</div></section>`;};
-
+V.pirata=()=>{location.replace("/pirata2027/");return `<section class="band"><div class="wrap"><p><a href="/pirata2027/">Elite Pirata</a></p></div></section>`;};
 /* --- Jogos da mente --- */
 const MENTE=[["xadrez","♟️","Xadrez","Partidas comentadas que viram quiz: ache o melhor lance, como um grande mestre.","lance"],
  ["go","⚫","Go","Problemas de vida e morte, partidas comentadas e estratégia no tabuleiro 19x19.","jogada"],
