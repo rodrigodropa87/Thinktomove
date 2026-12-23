@@ -120,7 +120,7 @@ a.tile:hover{border-color:rgba(255,255,255,.45)}
 /* chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:600 14px Barlow;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:#0a0710}
+.chip[aria-pressed=true]{background:var(--ink);color:#0a0710}.chip[aria-pressed=true] .tiny{color:inherit}
 /* videos */
 .thumb{aspect-ratio:16/9;max-width:100%;border-radius:10px;position:relative;background:linear-gradient(135deg,rgba(157,0,255,.55),rgba(20,10,30,.9)),#0a0710;display:grid;place-items:center;text-decoration:none}
 .play{width:54px;height:54px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
@@ -371,7 +371,7 @@ $("#yr").textContent=new Date().getFullYear();
 /* ---------- state ---------- */
 const S={db:null,user:null,assets:null,uid:null,editor:false,owner:false,ready:false,
   videos:[],respostas:[],coaches:[],promos:[],banners:[],perguntas:[],pontos:[],grade:[],config:{},
-  membro:null,inbox:[],flt:{forumTipo:"Todos",forumQ:"",forumSt:"Todas",ranking:"Geral",bib:"Todos",bibQ:"",videos:"Todos",forum:"Todas",grade:"Todas",inbox:"Todos"},painelTab:"recebidos",qdraft:[]};
+  membro:null,inbox:[],flt:{forumTipo:"Todos",forumQ:"",forumSt:"Todas",forumG:"Todas",forumOrd:"rel",ranking:"Geral",bib:"Todos",bibQ:"",videos:"Todos",forum:"Todas",grade:"Todas",inbox:"Todos"},painelTab:"recebidos",qdraft:[]};
 const PLANO_GRATIS_ATE="2027-02-03";
 const PLANOS={
  gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos vídeos do Quiz Drills (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
@@ -467,7 +467,7 @@ const AJUDA={
  sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça a equipe e a proposta da ThinktoMove.","Entenda como funcionam as análises de torneio, os professores (coaches) e a Academy.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
  quiz:["Quiz Drills","Vídeos de torneios e mesas finais em que você joga junto, respondendo perguntas.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.",LIVRE()?"Os quizzes são grátis até 1º de fevereiro. Só precisa de uma conta.":"Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada jogada.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
- ranking:["Ranking","A classificação de quem mais acerta nos quizzes.",["Os pontos vêm dos quizzes do Quiz Drills.","Dá para ver o ranking geral e por tipo de vídeo.","Só entra no ranking quem tem o plano Básico ou Total."]],
+ ranking:["Ranking","A classificação de quem mais acerta e mais ajuda no site.",["Os pontos vêm das provas, dos quizzes em vídeo e dos votos no fórum.","O ranking geral soma tudo.","Embaixo dele há um ranking só dos vídeos."]],
  videos:["Vídeos","A biblioteca de vídeos de poker, sem quiz e sem pontuação.",["Filtre por tipo de vídeo: torneios, bastidores, aulas e mais.","Clique em um vídeo para assistir.","Quer mandar o seu? Clique em Enviar vídeo."]],
  enviar:["Enviar vídeo","Mande qualquer vídeo de poker para o arsenal.",["Arraste o vídeo (até 50 MB) ou cole o link do YouTube, Drive ou Vimeo.","Coach: escolha Sou coach e mande um torneio seu analisado por você.","A equipe assiste, aprova e publica na aba Vídeos. Nada aparece antes da aprovação."]],
  "team-quiz":["Team Quiz","Uma prova para descobrir o nível técnico real de cada jogador do seu time.",["O time inteiro responde ao mesmo quiz.","Você recebe a nota de cada jogador e os principais erros de cada um.","Peça o seu Team Quiz pelo formulário da página."]],
@@ -910,10 +910,22 @@ async function dsfRk(){const el=document.getElementById("dsf-rk");if(!el||!sb)re
   el.innerHTML=error?"Não deu para abrir agora. Atualize a página.":L.length?`<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Pontos</th><th class="num">💬</th><th class="num">Provas</th></tr></thead><tbody>${L.map((u,i)=>`<tr class="${u.eu?"me":""}"><td class="pos">${i+1}</td><td>${esc(u.nome)}</td><td class="num"><b>${u.pontos}</b></td><td class="num">${u.comentarios||0}</td><td class="num">${u.provas} de 4</td></tr>`).join("")}</tbody></table>`:"Ninguém no ranking ainda. Seja o primeiro!";}
 setInterval(()=>{if(!document.hidden)dsfRk();},30000);
 function dsfBox(){setTimeout(dsfRk,0);return `<div class="panel"><h3>🏆 Desafio de testes</h3><p class="muted small">Encerrado em 16/12. Este é o resultado final.</p><div id="dsf-rk" class="tblw">Carregando…</div><p><b>Quer jogar agora?</b> Toda segunda tem prova nova, e o ranking recomeça.</p><p><a class="btn" href="/maos/prova.html?n=S">🗓️ Fazer a prova da semana</a></p></div><h3 style="margin:0">Ranking dos vídeos</h3>`;}
+/* Ranking geral do site: provas + quizzes em vídeo + votos no fórum. Junta pelo nome que a pessoa usa. */
+async function rgLoad(){if(!sb||S.rgBusy)return;S.rgBusy=1;try{const L=[];for(let i=0;;i+=1000){const{data,error}=await sb.from("tm_provas").select("nome,pontos,maximo").order("id").range(i,i+999);if(error)throw error;L.push(...data);if(data.length<1000)break;}S.rgP=L;S.rgErr=0;}catch{S.rgErr=1;}S.rgBusy=0;const el=document.getElementById("rg-tb");if(el)el.innerHTML=rgTabela();}
+function rgLinhas(){const M=new Map(),g=n=>{const k=String(n||"").trim().toLowerCase();if(!k)return null;if(!M.has(k))M.set(k,{nome:String(n).trim(),provas:0,p:0,m:0,video:0,forum:0});return M.get(k);};
+  (S.rgP||[]).forEach(x=>{const u=g(x.nome);if(u){u.provas++;u.p+=+x.pontos;u.m+=+x.maximo;}});
+  S.pontos.forEach(x=>{const k=rankOf(x),u=k.videos&&g(x.nome);if(u)u.video+=Math.round(k.media*k.videos);});
+  const fora=new Set(Array.isArray(S.config?.convidados)?S.config.convidados:[]);
+  [...S.perguntas,...S.respostas].forEach(x=>{const v=saldoVoto(x);if(!v||fora.has(x.autor))return;const u=g(x.autorNome);if(u)u.forum+=v*5;});
+  return [...M.values()].map(u=>({...u,forum:Math.max(0,u.forum)})).map(u=>({...u,total:u.p+u.video+u.forum})).filter(u=>u.total>0).sort((a,b)=>b.total-a.total||(b.m?b.p/b.m:0)-(a.m?a.p/a.m:0)||a.nome.localeCompare(b.nome));}
+function rgTabela(){if(S.rgErr&&!S.rgP)return `<div class="empty">Não deu para abrir agora. Atualize a página.</div>`;if(!S.rgP)return `<div class="empty">${LOAD}Carregando…</div>`;const L=rgLinhas(),eu=String(me()?.nome||S.membro?.nick||"").trim().toLowerCase();
+  if(!L.length)return `<div class="empty">Ninguém pontuou ainda. Faça uma prova e abra o ranking.</div>`;const pos=u=>1+L.filter(x=>x.total>u.total).length;
+  return `<table><thead><tr><th>#</th><th>Jogador</th><th class="num">Total</th><th class="num">Provas</th><th class="num">Acerto</th><th class="num">Vídeos</th><th class="num">Fórum</th></tr></thead><tbody>${L.slice(0,100).map(u=>`<tr class="${eu&&u.nome.toLowerCase()===eu?"me":""}"><td class="pos">${pos(u)}</td><td>${esc(u.nome)}</td><td class="num"><b>${u.total}</b></td><td class="num">${u.provas||"–"}</td><td class="num">${u.m?Math.round(u.p/u.m*100)+"%":"–"}</td><td class="num">${u.video||"–"}</td><td class="num">${u.forum||"–"}</td></tr>`).join("")}</tbody></table>`;}
+function rgBox(){if(!S.rgT||Date.now()-S.rgT>60000){S.rgT=Date.now();setTimeout(rgLoad,0);}return `<div class="panel"><h3>🏆 Ranking geral</h3><p class="muted small">Soma tudo o que você faz no site: provas, quizzes em vídeo e fórum.</p><div id="rg-tb" class="tblw">${rgTabela()}</div><p class="small muted" style="margin:0">Use sempre o mesmo nome nas provas. Com nomes diferentes, os seus pontos ficam separados.</p><div class="acts"><a class="btn" href="/maos/prova.html?n=S">Fazer a prova da semana</a></div></div>`;}
 function rankingTable(){
   const dur=S.flt.ranking||"Geral";const rows=rankingRows(dur);
   const vazio=dur==="Geral"?"Ninguém pontuou ainda. Assim que alguém completar um vídeo do Quiz Drills, o ranking começa a aparecer aqui.":`Ninguém completou um vídeo de ${dur} ainda.`;
-  const tabs=`<div class="chips">${["Geral",...DURS].map(t=>`<button class="chip" aria-pressed="${t===dur}" data-flt="ranking" data-v="${t}">${t==="Geral"?"Ranking geral":t+" · peso "+PESO[t]}</button>`).join("")}</div>`;
+  const tabs=`<div class="chips">${["Geral",...DURS].map(t=>`<button class="chip" aria-pressed="${t===dur}" data-flt="ranking" data-v="${t}">${t==="Geral"?"Todos os vídeos":t+" · peso "+PESO[t]}</button>`).join("")}</div>`;
   if(!rows.length) return `<div class="stack" style="gap:12px">${tabs}<div class="empty">${vazio}</div></div>`;
   const tbl=dur==="Geral"
     ?`<table><thead><tr><th>#</th><th>Jogador</th>${DURS.map(d=>`<th class="num">${d.replace(" minutos"," min")} <span class="tiny">×${PESO[d]}</span></th>`).join("")}<th class="num">Nota geral</th></tr></thead><tbody>${rows.map((r,i)=>`<tr class="${r.id===S.uid?"me":""}"><td class="pos">${i+1}</td><td>${esc(r.nome||"Jogador")}</td>${DURS.map(d=>`<td class="num">${r.por[d].videos?fmt1(r.por[d].media):"–"}</td>`).join("")}<td class="num"><b>${fmt1(r.nota)}</b></td></tr>`).join("")}</tbody></table>`
@@ -965,16 +977,20 @@ V.quiz=()=>{
 
 V.ranking=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Temporada</span><h2>Ranking</h2>
-    <p class="lead">Quem tem o plano Básico ou Total e completa um vídeo do Quiz Drills já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
+    <p class="lead">O ranking geral junta as provas, os quizzes em vídeo e o fórum. Faça uma prova com a sua conta e o seu nome já entra. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
   <div class="cols">
-    <div class="stack" style="gap:16px">${dsfBox()}${rankingTable()}</div>
-    <div class="panel"><h3>Como funciona a pontuação</h3><ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:8px">
+    <div class="stack" style="gap:16px">${rgBox()}<details class="panel"><summary style="cursor:pointer;font-weight:800">Resultado do Desafio de testes (encerrado)</summary><div style="margin-top:12px">${dsfBox().replace(/<h3 style="margin:0">Ranking dos vídeos<\/h3>$/,"")}</div></details><h3 style="margin:0">Ranking dos vídeos</h3>${rankingTable()}</div>
+    <div class="panel"><h3>Pontos do ranking geral</h3><ul class="muted" style="margin:0 0 18px;padding-left:18px;display:grid;gap:8px">
+      <li><b style="color:#fff">Provas:</b> valem os pontos que você fez. Só a primeira vez em cada prova conta.</li>
+      <li><b style="color:#fff">Vídeos:</b> valem os pontos dos quizzes que você completou.</li>
+      <li><b style="color:#fff">Fórum:</b> cada "gostei" que você recebe vale 5 pontos, e cada "não gostei" tira 5. Escrever muito não dá ponto: o que conta é ajudar.</li></ul>
+    <h3>Pontos do ranking dos vídeos</h3><ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:8px">
       <li>Você participa automaticamente com o plano Básico ou Total. Basta completar um vídeo do Quiz Drills.</li>
       <li>Em minutos marcados do vídeo, aparece uma pergunta com alternativas. Cada alternativa vale um peso de pontos diferente, porque no poker existem jogadas ótimas, boas e ruins.</li>
       <li>Os pontos não aparecem na hora. No fim do vídeo você vê quanto fez e o seu percentual em relação ao perfeito (100%).</li>
       <li>Só a primeira vez que você assiste conta. Assistir de novo não pontua mais, então fique atento.</li>
-      <li>Há um ranking para os vídeos de 10 e de 20 minutos. Em cada um, a sua nota é a média dos vídeos daquela duração que você completou.</li>
-      <li>No ranking geral, cada média é multiplicada pelo peso: <b style="color:#fff">20 minutos vale peso 2</b> e 10 minutos peso 1, pelo tempo e pelo esforço de assistir. A nota geral é a soma das duas.</li>
+      <li>Há um ranking para os vídeos de 10 minutos e outro para os de 20. Em cada um, a sua nota é a média dos vídeos daquela duração que você completou.</li>
+      <li>Em "Todos os vídeos", cada média é multiplicada pelo peso: <b style="color:#fff">20 minutos vale peso 2</b> e 10 minutos peso 1, pelo tempo e pelo esforço de assistir. A nota geral é a soma das duas.</li>
       <li>Os mais bem colocados têm prioridade na análise dos seus torneios.</li>
       <li>O ranking zera a cada temporada.</li></ul></div>
   </div>
@@ -1190,13 +1206,19 @@ const FTIPOS={pergunta:"Pergunta",mao:"Conte sua mão: foi standard?",correcao:"
 const ABERTO=new Set(["mao","observacao","contesta"]);
 const contestaHTML=c=>{const k=s=>String(s||"").split(" ").filter(Boolean).map(esc).join(" ");return `<div class="panel" style="display:grid;gap:8px"><p class="small" style="margin:0"><b>${esc(c.rua)}</b> · no ${esc(c.hero)} com ${k(c.cartas)}${c.mesa?` · Mesa ${k(c.mesa)}`:""}</p><details><summary style="cursor:pointer;font-weight:700">Ver a situação completa</summary><p class="small" style="white-space:pre-line">${esc(c.pergunta)}</p></details><p style="margin:0">✋ <b>Respondeu:</b> ${esc(c.sua)}</p><p style="margin:0">🤖 <b>A resposta do site:</b> ${esc(c.certa)}</p><p class="small muted" style="margin:0"><b>Por quê:</b> ${esc(c.porque)}</p>${/^[a-z0-9-]+$/.test(c.maoId||"")?`<p class="small" style="margin:0"><a href="/maos/mao.html?m=${esc(c.maoId)}">▶ Jogar esta mão</a></p>`:""}<p style="margin:0"><b>Quem tem razão?</b> Comente aqui embaixo.</p></div>`;};
 const catSelect=(id,name,sel,all)=>`<select id="${id}" ${name?`name="${name}"`:""}>${all?`<option value="Todas" ${sel==="Todas"?"selected":""}>Todos os temas</option>`:""}${CAT_GROUPS.map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(c=>`<option ${c===sel?"selected":""}>${esc(c)}</option>`).join("")}</optgroup>`).join("")}</select>`;
+/* Nota de relevância da pergunta, de 0 a 10: detalhe (3) + situação completa (2) + conversa (2) + votos (3) */
+const notaPerg=q=>{const t=((q.titulo||"")+" "+(q.texto||"")).toLowerCase(),d=(q.texto||"").trim().length,mesa=["Modalidades","Spots e ruas"].includes(CAT_GROUPS.find(g=>g[1].includes(q.categoria))?.[0]);
+  const det=q.mao||q.contesta?3:d>=200?3:d>=80?2:d>=20?1:0,sit=q.mao||q.contesta||q.videoArq||q.videoLink?2:mesa?Math.min(2,(/\d\s*(bb|blinds)|stack|fichas/.test(t)?1:0)+(/\b(?=[akqjt2-9]*[akqjt])[akqjt2-9]{2}[so]?\b|par de|flop (veio|vem)|\b[akqjt2-9]-[akqjt2-9]-/.test(t)?1:0)+(/\b(utg|mp|lj|hj|co|btn|sb|bb|bot[ãa]o|small|big|cutoff)\b/.test(t)?1:0)):d>=80?2:d>=20?1:0;
+  const n=S.respostas.filter(x=>x.perguntaId===q.id).length,v=saldoVoto(q);return Math.max(0,Math.min(10,det+sit+(n>=3?2:n?1:0)+(v>=6?3:v>=3?2:v>0?1:v<=-3?-3:v)));};
+const notaPergTxt=n=>n>=7?"Muito relevante":n>=4?"Relevante":"Faltam detalhes";
 /* #duvida-<id> abre uma pergunta só, com o link próprio dela */
 V.forum=so=>{
   const base=S.perguntas.filter(q=>!q.mao?.sdQuiz);
   const nResp=q=>S.respostas.filter(r=>r.perguntaId===q.id).length;
   const cnt=c=>base.filter(q=>q.categoria===c).length;
-  const grp=CAT_GROUPS.find(g=>g[1].includes(S.flt.forum));
-  const qs=so?base.filter(q=>q.id===so):base.filter(q=>(S.flt.forum==="Todas"||q.categoria===S.flt.forum)&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)&&(S.flt.forumSt==="Todas"||(S.flt.forumSt==="Sem resposta"?!nResp(q):!!nResp(q)))).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm)));
+  const grp=CAT_GROUPS.find(g=>S.flt.forum!=="Todas"?g[1].includes(S.flt.forum):g[0]===S.flt.forumG);
+  const nPerg=new Map(base.map(q=>[q.id,notaPerg(q)]));
+  const qs=so?base.filter(q=>q.id===so):base.filter(q=>(S.flt.forum!=="Todas"?q.categoria===S.flt.forum:!grp||grp[1].includes(q.categoria))&&(S.flt.forumTipo==="Todos"||(q.tipoPost||"pergunta")===S.flt.forumTipo)&&(S.flt.forumSt==="Todas"||(S.flt.forumSt==="Sem resposta"?!nResp(q):!!nResp(q)))).sort((a,b)=>(S.flt.forumOrd==="rel"?nPerg.get(b.id)-nPerg.get(a.id):0)||String(b.criadaEm).localeCompare(String(a.criadaEm)));
   const membro=!!S.membro;const abrir=!!(S.fprefill||S.ftipo);
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Fórum RPG</span><h2>A biblioteca de dúvidas de poker</h2>
@@ -1208,7 +1230,7 @@ V.forum=so=>{
       <div class="chips" role="radiogroup" aria-label="O que você quer fazer">${Object.entries(FTIPOS).filter(([k])=>k!=="mao"&&k!=="contesta").map(([k,t])=>`<label class="chip"><input type="radio" name="tipoPost" value="${k}" ${k===(S.fprefill?"correcao":(S.ftipo&&S.ftipo!=="mao"?S.ftipo:"pergunta"))?"checked":""} style="margin-right:6px">${t}</label>`).join("")}</div>
       <div class="fld"><label for="fq-t">Sua dúvida em uma frase</label><input id="fq-t" name="titulo" required maxlength="160" placeholder="Ex.: Quando dar shove com 12 bb no SB?"></div>
       <div class="fld"><label for="fq-c">Em qual ramo ela entra?</label>${catSelect("fq-c","categoria",S.flt.forum!=="Todas"?S.flt.forum:"")}</div>
-      <div class="fld"><label for="fq-x">Detalhes</label><textarea id="fq-x" name="texto" maxlength="3000" rows="4" placeholder="Stacks, posições, a mão. Numa correção, diga qual seria a melhor jogada e por quê."></textarea></div>
+      <div class="fld"><label for="fq-x">Detalhes</label><textarea id="fq-x" name="texto" maxlength="3000" rows="4" placeholder="Stacks, posições, a mão. Numa correção, diga qual seria a melhor jogada e por quê."></textarea><span class="tiny">Quer nota alta? Conte as suas cartas, quantas fichas você tem (em bb), a sua posição e o que cada pessoa fez.</span></div>
       <details><summary class="small">🎬 Anexar vídeo ou falar de um vídeo do site (opcional)</summary><div style="display:grid;gap:10px;margin-top:10px">
       <div class="two"><div class="fld"><label for="fq-v">Sobre qual vídeo</label><select id="fq-v" name="videoId"><option value="">Nenhum vídeo</option>${S.videos.slice().sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm))).map(v=>`<option value="${esc(v.id)}" ${S.fprefill?.videoId===v.id?"selected":""}>${esc(v.titulo)}</option>`).join("")}</select></div>
       <div class="fld"><label for="fq-m">Minuto ou pergunta do spot</label><input id="fq-m" name="minuto" maxlength="40" placeholder="Ex.: 12:30 ou pergunta 3" value="${esc(S.fprefill?.min||"")}"></div></div>
@@ -1218,13 +1240,16 @@ V.forum=so=>{
     </form></details>
   <div class="panel" style="display:grid;gap:14px">
     <div class="fld"><label for="fq-busca">🔎 Procurar na biblioteca</label><input id="fq-busca" type="search" placeholder="Ex.: shove 12 bb, river, Omaha, tilt" value="${esc(S.flt.forumQ)}" autocomplete="off"></div>
-    <div class="small"><a href="#forum" data-flt="forum" data-v="Todas">📚 Biblioteca</a>${grp?` › ${esc(grp[0])} › <b>${esc(S.flt.forum)}</b>`:` · ${base.length} ${base.length===1?"tópico":"tópicos"}`}</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px">${CAT_GROUPS.map(([g,l])=>{const tot=l.reduce((n,c)=>n+cnt(c),0);return `<details class="li" style="border:1px solid var(--line);border-radius:12px;padding:12px" ${grp&&grp[0]===g?"open":""}><summary style="cursor:pointer"><b>${esc(g)}</b> <span class="tiny">· ${tot}</span></summary><div class="chips" style="margin-top:10px">${l.map(c=>`<button class="chip" aria-pressed="${c===S.flt.forum}" data-flt="forum" data-v="${esc(c)}">${esc(c)} <span class="tiny">${cnt(c)}</span></button>`).join("")}</div></details>`}).join("")}</div>
+    <div><b class="small">1. Escolha a área</b><div class="chips" role="group" aria-label="Área do poker" style="margin-top:8px">${[["Todas",CATS],...CAT_GROUPS].map(([g,l])=>`<button class="chip" aria-pressed="${g===(grp?grp[0]:"Todas")}" data-flt="forumG" data-v="${esc(g)}">${g==="Todas"?"Todas as áreas":esc(g)} <span class="tiny">${g==="Todas"?base.length:l.reduce((n,c)=>n+cnt(c),0)}</span></button>`).join("")}</div></div>
+    ${grp?`<div><b class="small">2. Escolha o assunto</b><div class="chips" role="group" aria-label="Assunto" style="margin-top:8px"><button class="chip" aria-pressed="${S.flt.forum==="Todas"}" data-flt="forum" data-v="Todas" data-g="${esc(grp[0])}">Tudo desta área</button>${grp[1].map(c=>`<button class="chip" aria-pressed="${c===S.flt.forum}" data-flt="forum" data-v="${esc(c)}">${esc(c)} <span class="tiny">${cnt(c)}</span></button>`).join("")}</div></div>`:""}
+    <div><b class="small">${grp?3:2}. Que tipo de post você quer ver?</b></div>
     <div class="chips">${["Todos",...Object.keys(FTIPOS)].map(k=>`<button class="chip" aria-pressed="${k===S.flt.forumTipo}" data-flt="forumTipo" data-v="${k}">${k==="Todos"?"Tudo":k==="mao"?"Foi standard?":k==="contesta"?"✋ Contestações":(FTIPOS[k]+"s").replace("ãos","ões")}</button>`).join("")}${["Todas","Sem resposta","Respondidas"].map(k=>`<button class="chip" aria-pressed="${k===S.flt.forumSt}" data-flt="forumSt" data-v="${k}">${k==="Todas"?"Com e sem resposta":k}</button>`).join("")}</div>
+    <div class="chips" role="group" aria-label="Ordem">${[["rel","⭐ Mais relevantes primeiro"],["novas","🕐 Mais novas primeiro"]].map(([k,t])=>`<button class="chip" aria-pressed="${k===S.flt.forumOrd}" data-flt="forumOrd" data-v="${k}">${t}</button>`).join("")}</div>
+    <details><summary class="small" style="cursor:pointer">Como funciona a nota da pergunta?</summary><p class="small muted">A nota vai de 0 a 10. Até 3 pontos pelos detalhes, 2 pela situação completa (cartas, fichas e posição, ou a mão anexada), 2 pela conversa e 3 pelos votos "gostei". "Não gostei" tira pontos. De 7 para cima é muito relevante, e de 4 a 6 é relevante. Abaixo de 4 faltam detalhes. Nenhuma pergunta some por causa da nota.</p></details>
   </div>
   <div class="stack" style="gap:14px">${qs.length?qs.map(q=>{
     const ans=S.respostas.filter(r=>r.perguntaId===q.id).sort((a,b)=>forcaResp(b)-forcaResp(a)||saldoVoto(b)-saldoVoto(a)||String(a.aprovadaEm).localeCompare(String(b.aprovadaEm)));
-    return `<article class="panel qa fq-it" data-s="${esc((q.titulo+" "+(q.texto||"")+" "+q.categoria).toLowerCase())}"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
+    return `<article class="panel qa fq-it" data-s="${esc((q.titulo+" "+(q.texto||"")+" "+q.categoria).toLowerCase())}"><div class="acts" style="justify-content:space-between"><span class="acts">${q.tipoPost&&q.tipoPost!=="pergunta"?`<span class="badge g">${esc(FTIPOS[q.tipoPost]||"")}</span>`:""}<span class="badge">${esc(q.categoria)}</span><span class="badge${nPerg.get(q.id)>=7?" g":""}">⭐ ${nPerg.get(q.id)} de 10 · ${notaPergTxt(nPerg.get(q.id))}</span></span><span class="tiny">${esc(q.autorNome||"Jogador")} · ${fmtDate(q.criadaEm)}</span></div>
       <h3>${esc(q.titulo)}</h3>${q.contesta?contestaHTML(q.contesta):""}${blobUrl(q.videoArq)?`<video class="player" controls playsinline preload="metadata" src="${esc(blobUrl(q.videoArq))}"></video><div class="vspd" style="display:flex;gap:6px;align-items:center;margin:6px 0;font-size:13px">Velocidade: <button type="button" class="btn ghost" data-vspd="1">1x</button><button type="button" class="btn ghost" data-vspd="1.5">1,5x</button><button type="button" class="btn ghost" data-vspd="2">2x</button></div>`:""}${videoProvaEm(q.videoLink)||(safeUrl(q.videoLink)?`<p class="small"><a href="${esc(safeUrl(q.videoLink))}" target="_blank" rel="noopener">🎬 Ver o vídeo da mão</a></p>`:"")}${q.mao?replayerHTML("q-"+q.id,q.mao,q.titulo)+`<div class="acts">${btnLink(q.id)}</div>`:""}${q.videoId?`<p class="small">Sobre o vídeo <a href="#video-${esc(q.videoId)}">${esc(q.videoTitulo||"")}</a>${q.minuto?` · ${esc(q.minuto)}`:""}</p>`:""}${q.texto?`<p class="muted">${esc(q.texto)}</p>`:""}
       ${votoBtns("pergunta",q)}
       ${ans.map(r=>{if(r.tipo==="comentario")return comentHTML(r);const link=safeUrl(r.url);const nt=notaDe(r.autor);return `<div class="ans"><div class="acts" style="justify-content:space-between"><b>Resposta de ${esc(r.autorNome||"jogador")}${proSelo(r.autor)}${nt!==null?` <span class="badge g">${notaSelo(nt)}</span>`:""}</b><span class="price">${!+r.preco?"Grátis":LIVRE()?`Grátis até 1º/02 · depois ${tmf(r.preco)}`:tmf(r.preco)}</span></div>${r.resumo?`<p class="muted small">${esc(r.resumo)}</p>`:""}
@@ -2859,7 +2884,7 @@ function syncDraft(){document.querySelectorAll("#qb .qb").forEach(el=>{const i=+
 
 document.addEventListener("click",async e=>{
   const b=e.target.closest("[data-act],[data-flt]");if(!b)return;
-  if(b.dataset.flt){S.flt[b.dataset.flt]=b.dataset.v;render();return;}
+  if(b.dataset.flt){S.flt[b.dataset.flt]=b.dataset.v;if(b.dataset.flt==="forumG")S.flt.forum="Todas";if(b.dataset.g)S.flt.forumG=b.dataset.g;render();return;}
   const a=b.dataset.act;
   try{
   if(a==="cancel-prefill"){S.prefill=null;render();}
