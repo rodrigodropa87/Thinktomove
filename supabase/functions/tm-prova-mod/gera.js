@@ -45,13 +45,13 @@ const TARDE = [...MEIO, ...L_("K8s K7s K6s K5s Q8s J8s T8s 97s 86s 75s A9o A8o A
 const PAGA3 = L_("77 88 99 TT JJ QQ AKs AQs AJs ATs KQs KJs QJs JTs T9s 98s AKo AQo KQo");
 const TRES = L_("TT JJ QQ KK AA AKs AQs AJs A5s A4s KQs KJs QJs JTs 76s AKo AQo");
 const sem = (F, fora) => F.filter((m) => !L_(fora).includes(m));
-const CEDO1 = sem(CEDO, "22 33 44 98s 87s"), LJ_ = sem(MEIO, "QJo"), CO_ = sem(TARDE, "A7o T9o K5s K6s 75s 86s J8s");
+const CEDO1 = sem(CEDO, "22 33 44 55 98s 87s T9s QTs"), MP_ = sem(CEDO, "22 33 44 98s 87s"), LJ_ = sem(MEIO, "22 33 QJo 65s 54s A2s"), HJ_ = sem(MEIO, "22"), CO_ = sem(TARDE, "A7o T9o K5s K6s 75s 86s J8s");
 const PAGA_CEDO = L_("55 66 77 88 99 TT JJ AQs AJs ATs KQs KJs QJs JTs AQo"), PAGA_BTN = sem(PAGA, "KQo"), PAGA_SB = L_("77 88 99 TT JJ AQs AJs ATs KQs KJs AQo");
 const faixa = (pos, papel, rival) => { // quem abre e quem paga muda com o lugar na mesa
   const cedo = ["UTG", "UTG+1", "MP"].includes(rival);
-  if (papel === "abriu") return ["UTG", "UTG+1"].includes(pos) ? CEDO1 : pos === "MP" ? CEDO : pos === "LJ" ? LJ_ : pos === "HJ" ? MEIO : pos === "CO" ? CO_ : TARDE;
+  if (papel === "abriu") return ["UTG", "UTG+1"].includes(pos) ? CEDO1 : pos === "MP" ? MP_ : pos === "LJ" ? LJ_ : pos === "HJ" ? HJ_ : pos === "CO" ? CO_ : TARDE;
   if (pos === "BB") return ["CO", "BTN", "SB"].includes(rival) ? LARGA : BASE;
-  if (pos === "SB") return PAGA_SB;
+  if (pos === "SB") return PAGA_SB; // o hero no SB aumenta ou larga: ver joga()
   return pos === "BTN" ? (cedo ? PAGA_BTN : PAGA) : cedo ? PAGA_CEDO : PAGA_BTN;
 };
 const POSG = ["SB", "BB", "UTG", "UTG+1", "MP", "LJ", "HJ", "CO", "BTN"]; // ordem de quem fala depois do flop
@@ -167,7 +167,7 @@ export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
     const n = um(F ? F.n : [6, 9, 9]), L = P9.slice(9 - n).map((p, i) => n === 3 && i === 0 ? "BTN" : p), cash = F ? F.cash : rf() < .5, S = F ? um(F.S) : fundo ? um([100, 150]) : um(cash ? [100, 120, 150] : [45, 60, 80]), ante = cash ? 0 : .1, op = F?.op || (cash ? 2.5 : 2.2);
     const POSF = n === 2 ? ["BB", "SB"] : POSG; // no 1 contra 1, o small blind é o botão e fala por último depois do flop
     const mao = RK[C.h[0] >> 2] + RK[C.h[1] >> 2] + (C.h[0] >> 2 === C.h[1] >> 2 ? "" : (C.h[0] & 3) === (C.h[1] & 3) ? "s" : "o");
-    const joga = (pos, papel, rival) => (F?.faixa || faixa)(pos, papel, rival).includes(mao); // o hero só entra com mãos que aquela posição joga
+    const joga = (pos, papel, rival) => !(pos === "SB" && papel === "pagou" && !F?.faixa) && (F?.faixa || faixa)(pos, papel, rival).includes(mao); // o hero só entra com mãos que aquela posição joga
     const pode3 = !tres && !fundo && !F?.semTri && S >= 80, so3 = (B, A) => pode3 && TRES.includes(mao) && !joga(B, "pagou", A); // mão forte demais para só pagar: aumenta de novo
     let i, j, k = -1; for (let z = 0; ; z++) {
       i = ri(0, L.length - (tres ? 3 : 2)); j = ri(i + 1, L.length - 1); if (tres) { k = ri(i + 1, L.length - 1); if (k === j) continue; if (k < j) [j, k] = [k, j]; }

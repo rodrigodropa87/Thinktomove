@@ -9,7 +9,7 @@ L.forEach((m,ix)=>{if(!/^(qz|fx)-/.test(m.id))return;const d=JSON.parse(fs.readF
  const k=cls(d.cartas),h=d.hero,F=FMT[m.fmt]?.faixa||faixa;let bad="";
  if(rs.length>1){tri++;if(!(rs[1].p===h?TRES:PAGA3).includes(k))bad="3bet";}
  else if(rs[0].p===h){const v=pre.find(a=>a.a==="call").p;if(!F(h,"abriu",v).includes(k))bad="abre";}
- else if(!F(h,"pagou",rs[0].p).includes(k))bad="paga";
+ else if((h==="SB"&&F===faixa)||!F(h,"pagou",rs[0].p).includes(k))bad="paga";
  if(bad&&!m.oculta)out.push([ix,m.id,m.fmt||"qz",k,h,"vs",rs[0].p===h?"-":rs[0].p,d.stacks["*"],bad,m.nivel,m.data,m.rua]);});
 console.log(n,"potes 3bet",tri,"ruins",out.length);const c={};out.forEach(o=>{const q=o[8]+" "+o[10];c[q]=(c[q]||0)+1});console.log(c);
 out.forEach(o=>console.log(o.join(" ")));if(out.length)process.exit(1);
