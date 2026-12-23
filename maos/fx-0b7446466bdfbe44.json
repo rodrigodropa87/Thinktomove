@@ -80,25 +80,41 @@
   }
  ],
  "board": [],
- "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de 10.\nPote de 10 bb. Ele aposta 7,5 bb (75% do pote).\nEle blefa pouco, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 66 dois pares ou melhor: J5o, JTs, 55 → você perde\n• 21 blefes: um terço dos projetos que não vieram (A6s, A7s, AKs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de 10.\nPote de 10 bb. Ele aposta 7,5 bb (75% do pote).\nEle blefa pouco, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 66 dois pares ou melhor: J5o, JTs, 55 → você perde\n• 21 blefes: um terço dos projetos que não vieram (A6s, A7s, AKs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 24% de equidade e o preço pede 30%",
    10,
-   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 7,5 bb (75% do pote)”? Você ganha de 21 em 87 mãos (24%). Para pagar, precisa de 30%. Resultado médio: -1,5 bb."
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 7,5 ÷ 25 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 24% de equidade e o preço pede 30%"
   ],
   [
-   "Pagar 7,5 bb (75% do pote)",
+   "Foldar: tenho 24% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 7,5 ÷ 25 (o pote já com a aposta dele e o seu call) = 30%. Você tem 24%, e é por isso que larga.",
+   "tenho 24% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 7,5 bb (75% do pote): 1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 30%",
    4,
-   "Você ganha de 21 em 87 mãos (24%). Para pagar, precisa de 30%. Resultado médio: -1,5 bb."
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 24%.",
+   "1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 30%"
   ],
   [
-   "Aumentar para 22,5 bb (60% do pote)",
+   "Pagar 7,5 bb (75% do pote): tenho 24% de equidade e o preço pede 21%",
+   4,
+   "O preço está errado. Preço: 7,5 ÷ 25 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 24% de equidade e o preço pede 21%"
+  ],
+  [
+   "Aumentar para 22,5 bb (60% do pote): EV maior que o do call, porque mão pior paga",
    0,
-   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -12,8 bb."
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -12,8 bb.",
+   "EV maior que o do call, porque mão pior paga"
   ]
  ],
  "fmt": "hucash",
  "data": "2026-12-18",
- "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
 }

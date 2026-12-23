@@ -88,25 +88,38 @@
   }
  ],
  "board": [],
- "pergunta": "O HJ abriu, e você pagou no BB.\nVocê tem par de valetes.\nPote de 29,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 112 combinações de mãos:\n• 13 projetos que não vieram (12%): A5s, A9s, KTs → você ganha\n• 43 pares fracos (38%): 98s, 55, 44 → você ganha\n• 45 pares altos (40%): AJo, QJo, J9s → ganha de 2 e perde de 42\n• 11 dois pares ou melhor (10%): 88, 66, 54s → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "pergunta": "O HJ abriu, e você pagou no BB.\nVocê tem par de valetes.\nPote de 29,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 112 combinações de mãos:\n• 13 projetos que não vieram (12%): A5s, A9s, KTs → você ganha\n• 43 pares fracos (38%): 98s, 55, 44 → você ganha\n• 45 pares altos (40%): AJo, QJo, J9s → ganha de 2 e perde de 42\n• 11 dois pares ou melhor (10%): 88, 66, 54s → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: na melhor aposta, pagam 2 piores e 53 melhores",
    10,
-   "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 9,5 bb (32% do pote)”? Pagam 2 mãos piores e 53 melhores que a sua. Resultado médio: -4,3 bb."
+   "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 9,5 bb, pagam 2 piores e 53 melhores: EV de -4,3 bb.",
+   "na melhor aposta, pagam 2 piores e 53 melhores"
   ],
   [
-   "Aposta pequena: 9,5 bb (32% do pote)",
-   4,
-   "Pagam 2 mãos piores e 53 melhores que a sua. Resultado médio: -4,3 bb."
+   "Dar check: não ganho de nenhuma mão dele",
+   5,
+   "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
   ],
   [
-   "Aposta grande: 44,5 bb (151% do pote)",
+   "Aposta pequena: 9,5 bb (32% do pote). Pagam 53 piores e 2 melhores",
    4,
-   "Pagam 0 mãos piores e 11 melhores que a sua. Resultado médio: -4,4 bb."
+   "Está invertido: pagam 2 piores e 53 melhores. O EV é -4,3 bb.",
+   "pagam 53 piores e 2 melhores"
+  ],
+  [
+   "Aposta pequena: 9,5 bb (32% do pote). Ganho de mais mãos do que perco, então aposto",
+   4,
+   "O que conta não é quem você vence, é quem paga: 2 piores e 53 melhores."
+  ],
+  [
+   "Aposta grande: 44,5 bb (151% do pote). Faz as mãos melhores largarem",
+   4,
+   "11 melhores ainda pagam a grande, e só 0 piores. O EV é -4,4 bb."
   ]
  ],
  "fmt": "sixmax",
  "data": "2026-12-17",
- "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
 }

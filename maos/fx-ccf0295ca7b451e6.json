@@ -45,21 +45,42 @@
   }
  ],
  "board": [],
- "pergunta": "O HJ aumenta para 2 bb, e você fala no BB.\nTodos têm 12 bb. Pote de 4,1 bb.\nO HJ larga demais contra all-in.\nAll-in ou fold?\nO HJ aumenta com 24% das mãos. Contra all-in, ele paga com: 66+, ATs+, KQs, ATo+.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "O HJ aumenta para 2 bb, e você fala no BB.\nTodos têm 12 bb. Pote de 4,1 bb.\nO HJ larga demais contra all-in.\nAll-in ou fold?\nO HJ aumenta com 24% das mãos. Contra all-in, ele paga com: 66+, ATs+, KQs, ATo+.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: quando pagam, perco 3,6 bb em média",
    0,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 61% das vezes, e você leva 4,1 bb sem mostrar. Quando alguém paga, você ganha 30% das vezes. Resultado médio: +1,1 bb."
+   "Você esqueceu os 61% das vezes em que todos largam.",
+   "quando pagam, perco 3,6 bb em média"
   ],
   [
-   "All-in de 12 bb",
+   "Foldar: largam 61% e eu precisava de 75%",
+   0,
+   "Precisar de 75% só vale para quem nunca ganha quando pagam. Você ainda ganha 30%.",
+   "largam 61% e eu precisava de 75%"
+  ],
+  [
+   "Foldar: pago, ganho só 30%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 30%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 12 bb: largam 61% e, pago, ganho 30%. EV de +1,1 bb",
    10,
-   "Certo. Todos largam 61% das vezes, e você leva 4,1 bb sem mostrar. Quando alguém paga, você ganha 30% das vezes. Resultado médio: +1,1 bb."
+   "Certo. Todos largam 61% das vezes, e você leva 4,1 bb sem mostrar. Quando alguém paga, você ganha 30% das vezes. Resultado médio: +1,1 bb. Largam 61%, você leva 4,1 bb. Pagam 39%, e aí o resultado médio é -3,6 bb. Juntando os dois: +1,1 bb.",
+   "largam 61% e, pago, ganho 30%. EV de +1,1 bb"
+  ],
+  [
+   "All-in de 12 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 30%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 12 bb: A7o no BB contra HJ, all-in por cima do aumento?",
  "data": "2026-12-17",
- "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

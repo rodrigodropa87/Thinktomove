@@ -62,25 +62,41 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no CO. O SB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8,5 bb, com três jogadores. O SB deu check. O BTN fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• SB: 38% sem nada, 43% com par fraco\n• BTN: 38% sem nada, 43% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "pergunta": "Você abriu no CO. O SB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8,5 bb, com três jogadores. O SB deu check. O BTN fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• SB: 38% sem nada, 43% com par fraco\n• BTN: 38% sem nada, 43% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: os dois largam juntos só 33%, e preciso de 60%",
    4,
-   "Você não arrisca nada."
+   "81% de 81% dá 66%, e isso passa do preço.",
+   "os dois largam juntos só 33%, e preciso de 60%"
   ],
   [
-   "Aposta pequena: 4,5 bb (53% do pote)",
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   4,
+   "Aqui os dois largam juntos 66%, mais do que os 60% do preço.",
+   "contra dois, todo blefe tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 4,5 bb (53% do pote). 38% + 38% dá 76% de folds, e preciso de 35%",
    0,
-   "Os dois precisam largar: 38% de 38% dá 14%. Para dar lucro, essa aposta precisa de 35%."
+   "Não se soma: os dois têm que largar juntos. Multiplique: 38% de 38% dá 14%.",
+   "38% + 38% dá 76% de folds, e preciso de 35%"
   ],
   [
-   "Aposta grande: 13 bb (153% do pote)",
+   "Aposta grande: 13 bb (153% do pote). Os dois largam juntos 66%, e preciso de 60%",
    10,
-   "Certo. Os dois precisam largar: 81% de 81% dá 66%. Para dar lucro, essa aposta precisa de 60%."
+   "Certo. Os dois precisam largar: 81% de 81% dá 66%. Para dar lucro, essa aposta precisa de 60%. Preço do blefe: 13 ÷ (8,5 + 13) = 60%.",
+   "os dois largam juntos 66%, e preciso de 60%"
+  ],
+  [
+   "Aposta grande: 13 bb (153% do pote). Eles largam 81% em média, e preciso de 60%",
+   5,
+   "A jogada é essa, mas a conta não. Não vale a média. Multiplique: 81% de 81% dá 66%.",
+   "eles largam 81% em média, e preciso de 60%"
   ]
  ],
  "fmt": "sixmax",
  "data": "2026-12-17",
- "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos.",
+ "c5": 1
 }

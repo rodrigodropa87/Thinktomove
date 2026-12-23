@@ -61,21 +61,37 @@
  "pergunta": "O UTG+1 vai all-in com cerca de 11% das mãos (pares 66+, A8s+, ATo+, KTs+, KQo+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 84% de equidade e o preço pede 45%",
    10,
-   "Certo. Você tem cerca de 84% de equidade contra esse range e precisa de 45% (paga 13,9 bb para um pote final de 31,2 bb)."
+   "Certo. Você tem cerca de 84% de equidade contra esse range e precisa de 45% (paga 13,9 bb para um pote final de 31,2 bb). Preço: 13,9 ÷ 31,2 (o pote já com a aposta dele e o seu call) = 45%.",
+   "tenho 84% de equidade e o preço pede 45%"
   ],
   [
-   "Foldar",
-   0,
-   "A conta diz pagar. Você tem cerca de 84% de equidade contra esse range e precisa de 45% (paga 13,9 bb para um pote final de 31,2 bb)."
+   "Pagar: tenho 84% de equidade e o preço pede 80%",
+   5,
+   "A jogada é essa, mas a conta não. Os 80% saem de uma conta sem somar o seu call no pote. Preço: 13,9 ÷ 31,2 (o pote já com a aposta dele e o seu call) = 45%.",
+   "tenho 84% de equidade e o preço pede 80%"
   ],
   [
-   "Foldar só",
+   "Pagar: já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 13,9 ÷ 31,2 (o pote já com a aposta dele e o seu call) = 45%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
    0,
-   "Você tem cerca de 84% de equidade contra esse range e precisa de 45% (paga 13,9 bb para um pote final de 31,2 bb)."
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
+  ],
+  [
+   "Foldar: tenho 41% de equidade e o preço pede 45%",
+   0,
+   "O preço está certo, mas a sua equidade é 84%.",
+   "tenho 41% de equidade e o preço pede 45%"
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (84%) contra o preço do pote (45%).",
- "fim": null
+ "fim": null,
+ "c5": 1
 }

@@ -103,69 +103,117 @@
  "perguntas": [
   {
    "rua": "Flop",
-   "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de reis.\nPote de 6,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 102 combinações de mãos:\n• 27 sem par (26%): AJs, 76s, 65s → você ganha\n• 9 projetos (9%): AQs, 98s, 76s → você ganha\n• 50 pares fracos (49%): JTs, 77, 55 → você ganha\n• 10 pares altos (10%): KQo, KQs, KJs → você perde\n• 6 dois pares ou melhor (6%): TT, 22 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de reis.\nPote de 6,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 102 combinações de mãos:\n• 27 sem par (26%): AJs, 76s, 65s → você ganha\n• 9 projetos (9%): AQs, 98s, 76s → você ganha\n• 50 pares fracos (49%): JTs, 77, 55 → você ganha\n• 10 pares altos (10%): KQo, KQs, KJs → você perde\n• 6 dois pares ou melhor (6%): TT, 22 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: apostando, pagam 14 piores e 59 melhores. EV de -0,9 bb",
      4,
-     "Nenhuma ficha a mais entra no pote agora."
+     "Está invertido: pagam 59 piores e 14 melhores.",
+     "apostando, pagam 14 piores e 59 melhores. EV de -0,9 bb"
     ],
     [
-     "Aposta pequena: 2 bb (31% do pote)",
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     4,
+     "Não é igual: apostando você ganha mais 0,9 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 2 bb (31% do pote). Pagam 59 piores e 14 melhores. EV de +0,9 bb",
      10,
-     "Certo. Pagam 59 mãos piores e 14 melhores que a sua. Resultado médio: +0,9 bb."
+     "Certo. Pagam 59 mãos piores e 14 melhores que a sua. Resultado médio: +0,9 bb. Conta: ganha 2 bb de cada pior que paga e perde 2 bb para cada melhor.",
+     "pagam 59 piores e 14 melhores. EV de +0,9 bb"
     ],
     [
-     "Aposta grande: 6,5 bb (100% do pote)",
+     "Aposta pequena: 2 bb (31% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 59 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
+    ],
+    [
+     "Aposta grande: 6,5 bb (100% do pote). As mesmas 59 piores pagam mais fichas. EV de +2,9 bb",
      3,
-     "Pagam 9 mãos piores e 14 melhores que a sua. Resultado médio: -0,3 bb."
+     "Só 9 piores pagam a grande. O EV dela é -0,3 bb.",
+     "as mesmas 59 piores pagam mais fichas. EV de +2,9 bb"
     ]
    ],
-   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
   },
   {
    "rua": "Turn",
-   "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de reis.\nPote de 10,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 75 combinações de mãos:\n• 7 projetos (9%): AQs, 98s, 87s → você ganha\n• 49 pares fracos (65%): ATs, JJ, 44 → você ganha\n• 10 pares altos (13%): KQs, KQo, KJs → você perde\n• 9 dois pares ou melhor (12%): TT, 66, 22 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de reis.\nPote de 10,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 75 combinações de mãos:\n• 7 projetos (9%): AQs, 98s, 87s → você ganha\n• 49 pares fracos (65%): ATs, JJ, 44 → você ganha\n• 10 pares altos (13%): KQs, KQo, KJs → você perde\n• 9 dois pares ou melhor (12%): TT, 66, 22 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: apostando, pagam 17 piores e 56 melhores. EV de -5,5 bb",
      0,
-     "Nenhuma ficha a mais entra no pote agora."
+     "Está invertido: pagam 56 piores e 17 melhores.",
+     "apostando, pagam 17 piores e 56 melhores. EV de -5,5 bb"
     ],
     [
-     "Aposta pequena: 5,5 bb (52% do pote)",
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     0,
+     "Não é igual: apostando você ganha mais 5,5 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 5,5 bb (52% do pote). A grande faz as mãos piores largarem",
      2,
-     "Pagam 56 mãos piores e 17 melhores que a sua. Resultado médio: +2,9 bb."
+     "As mesmas 56 piores pagam a grande. A pequena rende +2,9 bb, e a grande, +5,5 bb.",
+     "a grande faz as mãos piores largarem"
     ],
     [
-     "Aposta grande: 10,5 bb (100% do pote)",
+     "Aposta grande: 10,5 bb (100% do pote). Pagam 56 piores e 17 melhores. EV de +5,5 bb",
      10,
-     "Certo. Pagam 56 mãos piores e 17 melhores que a sua. Resultado médio: +5,5 bb."
+     "Certo. Pagam 56 mãos piores e 17 melhores que a sua. Resultado médio: +5,5 bb. Conta: ganha 10,5 bb de cada pior que paga e perde 10,5 bb para cada melhor.",
+     "pagam 56 piores e 17 melhores. EV de +5,5 bb"
+    ],
+    [
+     "Aposta grande: 10,5 bb (100% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 56 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
     ]
    ],
-   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
   },
   {
    "rua": "River",
-   "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de reis.\nPote de 31,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 75 combinações de mãos:\n• 7 projetos que não vieram (9%): AQs, QJs, 87s → você ganha\n• 46 pares fracos (61%): JJ, JTs, 33 → você ganha\n• 10 pares altos (13%): KQo, KJs, KQs → você perde\n• 12 dois pares ou melhor (16%): 66, 44, 22 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de reis.\nPote de 31,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 75 combinações de mãos:\n• 7 projetos que não vieram (9%): AQs, QJs, 87s → você ganha\n• 46 pares fracos (61%): JJ, JTs, 33 → você ganha\n• 10 pares altos (13%): KQo, KJs, KQs → você perde\n• 12 dois pares ou melhor (16%): 66, 44, 22 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: apostando, pagam 20 piores e 46 melhores. EV de -3,6 bb",
      4,
-     "Nenhuma ficha a mais entra no pote agora."
+     "Está invertido: pagam 46 piores e 20 melhores.",
+     "apostando, pagam 20 piores e 46 melhores. EV de -3,6 bb"
     ],
     [
-     "Aposta pequena: 10,5 bb (33% do pote)",
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     4,
+     "Não é igual: apostando você ganha mais 3,6 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 10,5 bb (33% do pote). Pagam 46 piores e 20 melhores. EV de +3,6 bb",
      10,
-     "Certo. Pagam 46 mãos piores e 20 melhores que a sua. Resultado médio: +3,6 bb."
+     "Certo. Pagam 46 mãos piores e 20 melhores que a sua. Resultado médio: +3,6 bb. Conta: ganha 10,5 bb de cada pior que paga e perde 10,5 bb para cada melhor.",
+     "pagam 46 piores e 20 melhores. EV de +3,6 bb"
     ],
     [
-     "Aposta grande: 47,5 bb (151% do pote)",
+     "Aposta pequena: 10,5 bb (33% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 46 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
+    ],
+    [
+     "Aposta grande: 47,5 bb (151% do pote). As mesmas 46 piores pagam mais fichas. EV de +16,3 bb",
      0,
-     "Pagam 0 mãos piores e 20 melhores que a sua. Resultado médio: -12,7 bb."
+     "Só 0 piores pagam a grande. O EV dela é -12,7 bb.",
+     "as mesmas 46 piores pagam mais fichas. EV de +16,3 bb"
     ]
    ],
-   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
   }
  ],
  "data": "2026-12-22"

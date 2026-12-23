@@ -80,25 +80,41 @@
   }
  ],
  "board": [],
- "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de 10.\nPote de 11 bb. Ele aposta 11 bb (100% do pote).\nEle blefa muito, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 8 pares altos: A7s, A9s, A2s → você perde\n• 56 dois pares ou melhor: A3s, A4o, TT → você perde\n• 70 blefes: todos os projetos que não vieram (KJs, K5s, 97s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de 10.\nPote de 11 bb. Ele aposta 11 bb (100% do pote).\nEle blefa muito, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 8 pares altos: A7s, A9s, A2s → você perde\n• 56 dois pares ou melhor: A3s, A4o, TT → você perde\n• 70 blefes: todos os projetos que não vieram (KJs, K5s, 97s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 52% de equidade e o preço pede 100%",
    0,
-   "Você não perde mais nada. Resultado médio: 0."
+   "Os 100% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 11 ÷ 33 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 52% de equidade e o preço pede 100%"
   ],
   [
-   "Pagar 11 bb (100% do pote)",
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro: +6,2 bb.",
+   "o fold tem EV 0 e o do call é negativo"
+  ],
+  [
+   "Pagar 11 bb (100% do pote): tenho 52% de equidade e o preço pede 33%",
    10,
-   "Certo. Você ganha de 70 em 134 mãos (52%). Para pagar, precisa de 33%. Resultado médio: +6,2 bb."
+   "Certo. Você ganha de 70 em 134 mãos (52%). Para pagar, precisa de 33%. Resultado médio: +6,2 bb. Preço: 11 ÷ 33 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 52% de equidade e o preço pede 33%"
   ],
   [
-   "Aumentar para 33 bb (67% do pote)",
+   "Pagar 11 bb (100% do pote): tenho 52% de equidade e o preço pede 100%",
+   5,
+   "A jogada é essa, mas a conta não. Os 100% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 11 ÷ 33 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 52% de equidade e o preço pede 100%"
+  ],
+  [
+   "Aumentar para 33 bb (67% do pote): EV maior que o do call, porque mão pior paga",
    0,
-   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -4,3 bb."
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -4,3 bb.",
+   "EV maior que o do call, porque mão pior paga"
   ]
  ],
  "fmt": "hucash",
  "data": "2026-12-22",
- "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
 }

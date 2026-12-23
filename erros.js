@@ -1,6 +1,6 @@
 /* Caderno de erros: guarda neste aparelho as mãos que a pessoa errou nas provas. Uso: tmErros.lista(), tmErros.salva(...), e <div data-erros> mostra o convite para rever. */
 (()=>{
- const K="tm_erros",F="tm_feitas",le=k=>{try{const v=JSON.parse(localStorage.getItem(k)||"{}");return v&&typeof v==="object"?v:{};}catch{return{};}},gr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
+ const K="tm_erros5",F="tm_feitas",le=k=>{try{const v=JSON.parse(localStorage.getItem(k)||"{}");return v&&typeof v==="object"?v:{};}catch{return{};}},gr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
  const idOk=id=>/^[\w-]+$/.test(id);
  window.tmErros={
   lista(){return Object.entries(le(K)).filter(([id,e])=>idOk(id)&&e&&Array.isArray(e.r)).map(([id,e])=>({id,...e})).sort((a,b)=>b.d-a.d);},

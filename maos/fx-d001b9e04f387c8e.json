@@ -65,25 +65,41 @@
   }
  ],
  "board": [],
- "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 4,3 bb. Ele aposta 4,5 bb (105% do pote).\nSe você melhorar e passar na frente, ele paga mais 2 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 28% das vezes.\nEle aposta com 216 combinações de mãos:\n• 129 pares fracos (60%): A2o, A8s, 44\n• 78 pares altos (36%): A9o, KK, K9s\n• 9 dois pares ou melhor (4%): 99, 88, 66\nO que você faz?",
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 4,3 bb. Ele aposta 4,5 bb (105% do pote).\nSe você melhorar e passar na frente, ele paga mais 2 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 28% das vezes.\nEle aposta com 216 combinações de mãos:\n• 129 pares fracos (60%): A2o, A8s, 44\n• 78 pares altos (36%): A9o, KK, K9s\n• 9 dois pares ou melhor (4%): 99, 88, 66\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 28% de equidade e o preço pede 34%, e os ganhos depois não cobrem",
    10,
-   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 4,5 bb (105% do pote)”? Você ganha 28% das vezes. Em 10% das vezes, ganha ainda mais 2 bb. Resultado médio: -0,6 bb."
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 4,5 ÷ 13,3 (o pote já com a aposta dele e o seu call) = 34%. Mesmo com mais 2 bb em 10% das vezes, o EV do call é -0,6 bb.",
+   "tenho 28% de equidade e o preço pede 34%, e os ganhos depois não cobrem"
   ],
   [
-   "Pagar 4,5 bb (105% do pote)",
+   "Foldar: tenho 28% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 4,5 ÷ 13,3 (o pote já com a aposta dele e o seu call) = 34%. Você tem 28%, e é por isso que larga.",
+   "tenho 28% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 4,5 bb (105% do pote): tenho 28% de equidade e o preço pede 24%",
    4,
-   "Você ganha 28% das vezes. Em 10% das vezes, ganha ainda mais 2 bb. Resultado médio: -0,6 bb."
+   "O preço está errado. Preço: 4,5 ÷ 13,3 (o pote já com a aposta dele e o seu call) = 34%.",
+   "tenho 28% de equidade e o preço pede 24%"
   ],
   [
-   "Aumentar para 16 bb (86% do pote)",
+   "Pagar 4,5 bb (105% do pote): o fold tem EV 0 e o call é positivo",
+   4,
+   "Você tem 28% e precisa de 34%. O call dá prejuízo: -0,6 bb.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Aumentar para 16 bb (86% do pote): ele larga e levo o pote agora",
    0,
-   "Ele larga 0% das vezes. Quando paga, você só ganha 28%. Resultado médio: -5,9 bb."
+   "Ele larga 0% das vezes. Pago, você ganha 28%.",
+   "ele larga e levo o pote agora"
   ]
  ],
  "fmt": "spin",
  "data": "2026-12-22",
- "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
 }

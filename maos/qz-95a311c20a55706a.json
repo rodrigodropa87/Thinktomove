@@ -96,24 +96,40 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem par de 6.\nPote de 11,5 bb. Ele aposta 6 bb (52% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 49 pares altos: J8s, JTo, J9s → você perde\n• 23 dois pares ou melhor: A5s, 66, 55 → você perde\n• 6 blefes: um terço dos projetos que não vieram (K8s, K9s, T9s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem par de 6.\nPote de 11,5 bb. Ele aposta 6 bb (52% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 49 pares altos: J8s, JTo, J9s → você perde\n• 23 dois pares ou melhor: A5s, 66, 55 → você perde\n• 6 blefes: um terço dos projetos que não vieram (K8s, K9s, T9s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 8% de equidade e o preço pede 26%",
    10,
-   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 6 bb (52% do pote)”? Você ganha de 6 em 78 mãos (8%). Para pagar, precisa de 26%. Resultado médio: -4,2 bb."
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 6 ÷ 23,5 (o pote já com a aposta dele e o seu call) = 26%.",
+   "tenho 8% de equidade e o preço pede 26%"
   ],
   [
-   "Pagar 6 bb (52% do pote)",
-   0,
-   "Você ganha de 6 em 78 mãos (8%). Para pagar, precisa de 26%. Resultado médio: -4,2 bb."
+   "Foldar: tenho 8% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 6 ÷ 23,5 (o pote já com a aposta dele e o seu call) = 26%. Você tem 8%, e é por isso que larga.",
+   "tenho 8% de equidade e pagar pede 50%"
   ],
   [
-   "Aumentar para 18 bb (51% do pote)",
+   "Pagar 6 bb (52% do pote): 1 dos 3 grupos dele eu venço, dá 33%, e o preço pede 26%",
    0,
-   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -15,3 bb."
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 8%.",
+   "1 dos 3 grupos dele eu venço, dá 33%, e o preço pede 26%"
+  ],
+  [
+   "Pagar 6 bb (52% do pote): o fold tem EV 0 e o call é positivo",
+   0,
+   "Você tem 8% e precisa de 26%. O call dá prejuízo: -4,2 bb.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Aumentar para 18 bb (51% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -15,3 bb.",
+   "EV maior que o do call, porque mão pior paga"
   ]
  ],
  "data": "2026-12-17",
- "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
 }

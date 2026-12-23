@@ -65,25 +65,41 @@
   }
  ],
  "board": [],
- "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 5 bb. Ele aposta 1,5 bb (30% do pote).\nSe você melhorar e passar na frente, ele paga mais 7,5 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 30% das vezes.\nEle aposta com 420 combinações de mãos:\n• 243 pares fracos (58%): J6o, J6s, T9s\n• 99 pares altos (24%): A8s, AQo, A5o\n• 78 dois pares ou melhor (19%): A6s, T6o, 66\nO que você faz?",
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 5 bb. Ele aposta 1,5 bb (30% do pote).\nSe você melhorar e passar na frente, ele paga mais 7,5 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 30% das vezes.\nEle aposta com 420 combinações de mãos:\n• 243 pares fracos (58%): J6o, J6s, T9s\n• 99 pares altos (24%): A8s, AQo, A5o\n• 78 dois pares ou melhor (19%): A6s, T6o, 66\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 30% de equidade, menos da metade",
    0,
-   "Você não perde mais nada. Resultado médio: 0."
+   "Pagar não pede metade. Preço: 1,5 ÷ 8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 30% de equidade, menos da metade"
   ],
   [
-   "Pagar 1,5 bb (30% do pote)",
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro: +1,7 bb.",
+   "o fold tem EV 0 e o do call é negativo"
+  ],
+  [
+   "Pagar 1,5 bb (30% do pote): tenho 30% de equidade e o preço pede 19%, e acertando ganho mais 7,5 bb",
    10,
-   "Certo. Você ganha 30% das vezes. Em 11% das vezes, ganha ainda mais 7,5 bb. Resultado médio: +1,7 bb."
+   "Certo. Você ganha 30% das vezes. Em 11% das vezes, ganha ainda mais 7,5 bb. Resultado médio: +1,7 bb. Preço: 1,5 ÷ 8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 30% de equidade e o preço pede 19%, e acertando ganho mais 7,5 bb"
   ],
   [
-   "All-in de 97,5 bb (1200% do pote)",
+   "Pagar 1,5 bb (30% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 30%. Não precisa de metade: basta passar do preço. Preço: 1,5 ÷ 8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "All-in de 97,5 bb (1200% do pote): ele larga 58%, e isso já dá lucro",
    0,
-   "Ele larga 58% das vezes. Quando paga, você só ganha 25%. Resultado médio: -16 bb."
+   "Falta o outro lado: pago, você ganha só 25%, e o EV do aumento é -16 bb.",
+   "ele larga 58%, e isso já dá lucro"
   ]
  ],
  "fmt": "hucash",
  "data": "2026-12-17",
- "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
 }

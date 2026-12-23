@@ -53,21 +53,42 @@
   }
  ],
  "board": [],
- "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 18 bb. Pote de 3,8 bb.\nO SB larga demais contra all-in.\nAll-in ou fold?\nO SB aumenta com 40% das mãos. Contra all-in, ele paga com: 55+, A7s+, K9s+, QTs+, A9o+, KJo+.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 18 bb. Pote de 3,8 bb.\nO SB larga demais contra all-in.\nAll-in ou fold?\nO SB aumenta com 40% das mãos. Contra all-in, ele paga com: 55+, A7s+, K9s+, QTs+, A9o+, KJo+.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: quando pagam, perco 3,7 bb em média",
    0,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 64% das vezes, e você leva 3,8 bb sem mostrar. Quando alguém paga, você ganha 36% das vezes. Resultado médio: +1,1 bb."
+   "Você esqueceu os 64% das vezes em que todos largam.",
+   "quando pagam, perco 3,7 bb em média"
   ],
   [
-   "All-in de 18 bb",
+   "Foldar: largam 64% e eu precisava de 83%",
+   0,
+   "Precisar de 83% só vale para quem nunca ganha quando pagam. Você ainda ganha 36%.",
+   "largam 64% e eu precisava de 83%"
+  ],
+  [
+   "Foldar: pago, ganho só 36%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 36%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 18 bb: largam 64% e, pago, ganho 36%. EV de +1,1 bb",
    10,
-   "Certo. Todos largam 64% das vezes, e você leva 3,8 bb sem mostrar. Quando alguém paga, você ganha 36% das vezes. Resultado médio: +1,1 bb."
+   "Certo. Todos largam 64% das vezes, e você leva 3,8 bb sem mostrar. Quando alguém paga, você ganha 36% das vezes. Resultado médio: +1,1 bb. Largam 64%, você leva 3,8 bb. Pagam 36%, e aí o resultado médio é -3,7 bb. Juntando os dois: +1,1 bb.",
+   "largam 64% e, pago, ganho 36%. EV de +1,1 bb"
+  ],
+  [
+   "All-in de 18 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 36%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 18 bb: A4o no BB contra SB, all-in por cima do aumento?",
  "data": "2026-12-22",
- "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

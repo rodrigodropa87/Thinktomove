@@ -36,21 +36,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no BTN.\nTodos têm 14 bb. Pote de 2,1 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• SB paga com 32% das mãos: 44+, A2s+, K6s+, Q8s+, J9s+, A3o+, K8o+, Q9o+, JTo\n• BB paga com 35% das mãos: 44+, A2s+, K4s+, Q8s+, J9s+, A2o+, K7o+, Q8o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no BTN.\nTodos têm 14 bb. Pote de 2,1 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• SB paga com 32% das mãos: 44+, A2s+, K6s+, Q8s+, J9s+, A3o+, K8o+, Q9o+, JTo\n• BB paga com 35% das mãos: 44+, A2s+, K4s+, Q8s+, J9s+, A2o+, K7o+, Q8o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 44% e eu precisava de 87%",
    0,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 44% das vezes, e você leva 2,1 bb sem mostrar. Quando alguém paga, você ganha 55% das vezes. Resultado médio: +2,1 bb."
+   "Precisar de 87% só vale para quem nunca ganha quando pagam. Você ainda ganha 55%.",
+   "largam 44% e eu precisava de 87%"
   ],
   [
-   "All-in de 14 bb",
+   "Foldar: EV do all-in é -2,1 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -2,1 bb"
+  ],
+  [
+   "All-in de 14 bb: largam 44% e, pago, ganho 55%. EV de +2,1 bb",
    10,
-   "Certo. Todos largam 44% das vezes, e você leva 2,1 bb sem mostrar. Quando alguém paga, você ganha 55% das vezes. Resultado médio: +2,1 bb."
+   "Certo. Todos largam 44% das vezes, e você leva 2,1 bb sem mostrar. Quando alguém paga, você ganha 55% das vezes. Resultado médio: +2,1 bb. Largam 44%, você leva 2,1 bb. Pagam 56%, e aí o resultado médio é +2,1 bb. Juntando os dois: +2,1 bb.",
+   "largam 44% e, pago, ganho 55%. EV de +2,1 bb"
+  ],
+  [
+   "All-in de 14 bb: só dá lucro porque todos largam",
+   5,
+   "A jogada é essa, mas a conta não. Mesmo pago, você ganha 55% das vezes.",
+   "só dá lucro porque todos largam"
+  ],
+  [
+   "All-in de 14 bb: EV de +0,9 bb, 44% de 2,1 bb",
+   5,
+   "A jogada é essa, mas a conta não. Isso conta só as vezes em que largam. Falta somar quando pagam.",
+   "EV de +0,9 bb, 44% de 2,1 bb"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 14 bb: 77 no BTN contra os 2 depois, all-in ou fold?",
  "data": "2026-12-22",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

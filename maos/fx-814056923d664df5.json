@@ -24,21 +24,42 @@
   }
  ],
  "board": [],
- "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 12 bb. Pote de 1,7 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 52% das mãos: 22+, A2s+, K2s+, Q2s+, J5s+, T7s+, 97s+, A2o+, K2o+, Q6o+, J7o+, T8o+\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 12 bb. Pote de 1,7 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 52% das mãos: 22+, A2s+, K2s+, Q2s+, J5s+, T7s+, 97s+, A2o+, K2o+, Q6o+, J7o+, T8o+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 48% e, pago, ganho 32%. EV do all-in de -1,2 bb",
    10,
-   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 48% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 32% das vezes. Resultado médio: -1,2 bb."
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 48% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 32% das vezes. Resultado médio: -1,2 bb. Largam 48%, você leva 1,7 bb. Pagam 52%, e aí o resultado médio é -3,9 bb. Juntando os dois: -1,2 bb.",
+   "largam 48% e, pago, ganho 32%. EV do all-in de -1,2 bb"
   ],
   [
-   "All-in de 12 bb",
+   "Foldar: pago, ganho 32%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 32%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 12 bb: EV de +0,8 bb, 48% de 1,7 bb",
    0,
-   "Todos largam 48% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 32% das vezes. Resultado médio: -1,2 bb."
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +0,8 bb, 48% de 1,7 bb"
+  ],
+  [
+   "All-in de 12 bb: pago, ganho 32%, e as fichas do pote cobrem o resto",
+   0,
+   "Elas não cobrem: quando pagam, o resultado médio é -3,9 bb.",
+   "pago, ganho 32%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 12 bb: EV de +1,2 bb",
+   0,
+   "O sinal está trocado.",
+   "EV de +1,2 bb"
   ]
  ],
  "fmt": "hutorneio",
  "titulo": "HU torneio, 12 bb: 92o no SB contra BB, all-in ou fold?",
  "data": "2026-12-17",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

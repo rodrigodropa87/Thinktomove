@@ -98,15 +98,36 @@
  "pergunta": "Mesa K♣ 7♥ 4♦ 5♠. O botão pagou com as mãos entre os 4% e os 16% melhores (pares 55 a 66, AJs a A7s, A8o+, K9s+, KTo+, QTs+) e agora vai all-in. Range dele aqui: dois pares ou melhor e projetos de flush ou de sequência aberta (3 combos de valor, 6 de projetos). Você tem top pair com kicker 9. Paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 52% de equidade e o preço pede 37%",
    10,
-   "Certo. Sua equidade contra esse range é 52% e você precisa de 37% (paga 14,8 bb para um pote final de 40,2 bb). A diferença é de 14,7 pontos a favor de pagar."
+   "Certo. Sua equidade contra esse range é 52% e você precisa de 37% (paga 14,8 bb para um pote final de 40,2 bb). A diferença é de 14,7 pontos a favor de pagar. Preço: 14,8 ÷ 40,2 (o pote já com a aposta dele e o seu call) = 37%.",
+   "tenho 52% de equidade e o preço pede 37%"
   ],
   [
-   "Foldar",
+   "Pagar: tenho 52% de equidade e o preço pede 58%",
+   5,
+   "A jogada é essa, mas a conta não. Os 58% saem de uma conta sem somar o seu call no pote. Preço: 14,8 ÷ 40,2 (o pote já com a aposta dele e o seu call) = 37%.",
+   "tenho 52% de equidade e o preço pede 58%"
+  ],
+  [
+   "Pagar: já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 14,8 ÷ 40,2 (o pote já com a aposta dele e o seu call) = 37%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Foldar: tenho 52% de equidade e o preço pede 58%",
    0,
-   "A conta manda pagar. Sua equidade contra esse range é 52% e você precisa de 37% (paga 14,8 bb para um pote final de 40,2 bb)."
+   "Os 58% saem de uma conta sem somar o seu call no pote. Preço: 14,8 ÷ 40,2 (o pote já com a aposta dele e o seu call) = 37%.",
+   "tenho 52% de equidade e o preço pede 58%"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
- "comentario": "Conta feita carta a carta: 52% de equidade contra 37% necessários. Os projetos são 67% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão."
+ "comentario": "Conta feita carta a carta: 52% de equidade contra 37% necessários. Os projetos são 67% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão.",
+ "c5": 1
 }

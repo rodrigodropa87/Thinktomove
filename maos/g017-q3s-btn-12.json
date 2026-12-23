@@ -61,20 +61,36 @@
  "pergunta": "O botão vai all-in com cerca de 33% das mãos (pares 33+, A2s+, A2o+, K5s+, K7o+, Q7s+, Q9o+, J9s+, JTo+, T9s+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 37% de equidade e o preço pede 43%",
    10,
-   "Certo. Você tem cerca de 37% de equidade contra esse range e precisa de 43% (paga 10,9 bb para um pote final de 25,2 bb)."
+   "Certo. Você tem cerca de 37% de equidade contra esse range e precisa de 43% (paga 10,9 bb para um pote final de 25,2 bb). Preço: 10,9 ÷ 25,2 (o pote já com a aposta dele e o seu call) = 43%.",
+   "tenho 37% de equidade e o preço pede 43%"
   ],
   [
-   "Foldar só",
-   0,
-   "A decisão é foldar, mas pelo motivo errado. Você tem cerca de 37% de equidade contra esse range e precisa de 43% (paga 10,9 bb para um pote final de 25,2 bb)."
+   "Foldar: tenho 37% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 10,9 ÷ 25,2 (o pote já com a aposta dele e o seu call) = 43%. Você tem 37%, e é por isso que larga.",
+   "tenho 37% de equidade e pagar pede 50%"
   ],
   [
-   "Pagar",
+   "Foldar: tenho 37% de equidade e o preço pede 76%",
+   5,
+   "A jogada é essa, mas a conta não. Os 76% saem de uma conta sem somar o seu call no pote. Preço: 10,9 ÷ 25,2 (o pote já com a aposta dele e o seu call) = 43%.",
+   "tenho 37% de equidade e o preço pede 76%"
+  ],
+  [
+   "Pagar: tenho 37% de equidade e o preço pede 30%",
    0,
-   "A conta diz foldar. Você tem cerca de 37% de equidade contra esse range e precisa de 43% (paga 10,9 bb para um pote final de 25,2 bb)."
+   "O preço está errado. Preço: 10,9 ÷ 25,2 (o pote já com a aposta dele e o seu call) = 43%.",
+   "tenho 37% de equidade e o preço pede 30%"
+  ],
+  [
+   "Pagar: o fold tem EV 0 e o call é positivo",
+   0,
+   "Você tem 37% e precisa de 43%. O call dá prejuízo.",
+   "o fold tem EV 0 e o call é positivo"
   ]
  ],
- "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (37%) contra o preço do pote (43%)."
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (37%) contra o preço do pote (43%).",
+ "c5": 1
 }

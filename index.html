@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-<style>
+<link rel="stylesheet" href="/treino.css?v=1"><style>
 /* Single dark look by choice: black and white UI with neon purple accents over a black ground, faint neural network on a canvas behind.
    Layout: sticky nav with tabs (hash routes), one view at a time, max 1200px column. */
 :root{color-scheme:dark;
@@ -933,7 +933,10 @@ V.quiz=()=>{
   <div class="head"><span class="eyebrow" style="font-size:16px">Quiz Drills</span><h2>Não é só assistir. É jogar junto.</h2>
     <p class="lead">Cada vídeo traz a análise de uma mesa final ou o review completo de um torneio no PokerTracker 4, com perguntas ao longo dele. Em minutos marcados, a gente para e mostra as alternativas, como numa prova. Cada alternativa tem um peso diferente, porque no poker existem jogadas ótimas, boas e ruins. Os seus pontos e o seu percentual aparecem no fim do vídeo.</p>
     <p class="note"><b>Responda enquanto assiste.</b> Só a primeira vez que você assiste conta para o ranking. Se assistir de novo, não pontua mais.</p></div>
-  <div class="panel" style="border:2px solid #b026ff;gap:12px"><h3 style="margin:0">Treine agora, mão por mão</h3><p style="margin:0">Uma decisão por vez, com a conta de cada resposta.</p><div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn" href="/maos/prova.html?f=completa&amp;p=1">🎬 Mão completa</a><a class="btn" href="/maos/prova.html?f=preflop&amp;p=1">🃏 Só pré-flop</a><a class="btn ghost" href="/maos/">Todas as provas</a><a class="btn ghost" href="/pregrind.html">🔥 Pré-grind</a></div></div>
+  <div class="tt"><a class="tc pre larga" data-n="♠" href="/pregrind.html"><h3>Pré-grind</h3><p>Vai jogar hoje? Clique aqui, faça vários exercícios e treine antes da sua sessão.</p><span class="go">Começar o pré-grind</span></a>
+  <a class="tc morango" data-n="♥" href="/maos/prova.html?f=completa&amp;p=1"><b>Mão completa</b><p>Você joga a mesma mão do começo ao fim: pré-flop, flop, turn e river.</p><span class="go">Jogar a mão toda</span></a>
+  <a class="tc laranja" data-n="♦" href="/maos/prova.html?f=preflop&amp;p=1"><b>Só pré-flop</b><p>Treino só da primeira decisão: largar, pagar ou aumentar com as suas 2 cartas.</p><span class="go">Treinar pré-flop</span></a>
+  <a class="tc uva" data-n="♣" href="/maos/"><b>Escolher o meu treino</b><p>A lista com todos os quizzes. Escolha pelo jogo (cash, torneio, Spin) ou pela dificuldade.</p><span class="go">Ver a lista</span></a></div>
   ${(()=>{const qz=S.perguntas.filter(q=>q.mao?.sdQuiz).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm))).slice(0,12);return qz.length?`<div class="head"><span class="eyebrow">🎯 Adivinhe o showdown</span><h3 style="margin:0">Mãos da comunidade: qual era a mão do vilão?</h3><p class="small muted" style="margin:0">Veja a mão até o fim, dê o seu palpite nos comentários e toque em "Revelar o showdown".</p></div><div class="stack" style="gap:14px">${qz.map(q=>maoCard(q)).join("")}</div>`:"";})()}
   <div class="panel"><div class="head" style="margin:0"><span class="badge">Novo</span><h3 style="margin:8px 0 4px">Provas e mãos com quiz</h3>
     <p class="muted small" style="margin:0">Veja a mão no replayer, escolha a jogada e confira os pontos. Só mãos de verdade e sem repetição, nos níveis médio, difícil e avançado. Para começar do zero, use a aba Aprenda a jogar poker. A cada 5 mãos do mesmo nível sai uma prova daquele nível, e tem mãos novas todo dia.</p></div>

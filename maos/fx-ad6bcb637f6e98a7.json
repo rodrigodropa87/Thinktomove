@@ -89,25 +89,41 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 6,7 bb. Ele aposta 5 bb (75% do pote).\nSe você melhorar e passar na frente, ele paga mais 10 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 27% das vezes.\nEle aposta com 71 combinações de mãos:\n• 48 pares fracos (68%): JJ, 88, 76s\n• 14 pares altos (20%): AQs, AJs, ATs\n• 9 dois pares ou melhor (13%): 77, 55, 44\nO que você faz?",
+ "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 6,7 bb. Ele aposta 5 bb (75% do pote).\nSe você melhorar e passar na frente, ele paga mais 10 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 27% das vezes.\nEle aposta com 71 combinações de mãos:\n• 48 pares fracos (68%): JJ, 88, 76s\n• 14 pares altos (20%): AQs, AJs, ATs\n• 9 dois pares ou melhor (13%): 77, 55, 44\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: se eu aumentar, pago ganho só 17%",
    0,
-   "Você não perde mais nada. Resultado médio: 0."
+   "Você esqueceu os 68% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 17%"
   ],
   [
-   "Pagar 5 bb (75% do pote)",
+   "Foldar: tenho 27% de equidade e o preço pede 75%",
    0,
-   "Você ganha 27% das vezes. Em 5% das vezes, ganha ainda mais 10 bb. Resultado médio: +0,1 bb."
+   "Os 75% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 5 ÷ 16,7 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 27% de equidade e o preço pede 75%"
   ],
   [
-   "Aumentar para 17,5 bb (75% do pote)",
+   "Pagar 5 bb (75% do pote): tenho 27% de equidade e o preço pede 24%",
+   0,
+   "O preço está errado. Preço: 5 ÷ 16,7 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 27% de equidade e o preço pede 24%"
+  ],
+  [
+   "Aumentar para 17,5 bb (75% do pote): ele larga 68% e, pago, ganho 17%. EV de +4,5 bb",
    10,
-   "Certo. Ele larga 68% das vezes. Quando paga, você só ganha 17%. Resultado médio: +4,5 bb."
+   "Certo. Ele larga 68% das vezes. Quando paga, você só ganha 17%. Resultado médio: +4,5 bb. Pagar daria +0,1 bb.",
+   "ele larga 68% e, pago, ganho 17%. EV de +4,5 bb"
+  ],
+  [
+   "Aumentar para 17,5 bb (75% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 17%. O lucro vem de somar isso com os 68% em que ele larga.",
+   "quando ele paga, sou favorito"
   ]
  ],
  "fmt": "torneio",
  "data": "2026-12-22",
- "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
 }

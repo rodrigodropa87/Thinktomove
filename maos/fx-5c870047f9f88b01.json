@@ -112,25 +112,38 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no CO, e o SB pagou.\nSeu projeto de sequência não veio.\nPote de 16,9 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 31 combinações de mãos:\n• 24 pares fracos (77%): AJs, TT, 88\n• 2 pares altos (6%): KQs\n• 5 dois pares ou melhor (16%): KJs, JJ\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "pergunta": "Você abriu no CO, e o SB pagou.\nSeu projeto de sequência não veio.\nPote de 16,9 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 31 combinações de mãos:\n• 24 pares fracos (77%): AJs, TT, 88\n• 2 pares altos (6%): KQs\n• 5 dois pares ou melhor (16%): KJs, JJ\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: na melhor aposta, ele larga 0%, e preciso de 25%",
    10,
-   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 5,5 bb (33% do pote)”? Ele larga 0 de 31 mãos (0%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -5,5 bb."
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. Apostando 5,5 bb, ele larga 0%, e o preço do blefe é 25%: EV de -5,5 bb.",
+   "na melhor aposta, ele larga 0%, e preciso de 25%"
   ],
   [
-   "Aposta pequena: 5,5 bb (33% do pote)",
-   0,
-   "Ele larga 0 de 31 mãos (0%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -5,5 bb."
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Sem par, você não ganha no fim da mão. Resultado médio: 0."
   ],
   [
-   "Aposta grande: 17 bb (101% do pote)",
+   "Aposta pequena: 5,5 bb (33% do pote). Ele larga mais do que os 25% de que preciso",
    0,
-   "Ele larga 0 de 31 mãos (0%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: -17 bb."
+   "Ele larga só 0%. O EV é -5,5 bb.",
+   "ele larga mais do que os 25% de que preciso"
+  ],
+  [
+   "Aposta pequena: 5,5 bb (33% do pote). Só ganho se ele largar, então preciso blefar",
+   0,
+   "Blefe só vale se ele larga o bastante. Ele larga 0%, e a aposta precisa de 25%."
+  ],
+  [
+   "Aposta grande: 17 bb (101% do pote). Aposta maior faz ele largar mais",
+   0,
+   "Aqui não: ele larga 0% nas duas. O EV é -17 bb."
   ]
  ],
  "fmt": "torneio",
  "data": "2026-12-17",
- "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
 }

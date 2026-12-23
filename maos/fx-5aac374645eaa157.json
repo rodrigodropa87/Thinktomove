@@ -69,25 +69,41 @@
   }
  ],
  "board": [],
- "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 8,3 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 219 combinações de mãos:\n• 20 projetos (9%): AJs, A5s, JTs\n• 91 pares fracos (42%): JJ, TT, 99\n• 78 pares altos (36%): Q9o, Q9s, QJo\n• 30 dois pares ou melhor (14%): Q8o, QQ, 77\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 8,3 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 219 combinações de mãos:\n• 20 projetos (9%): AJs, A5s, JTs\n• 91 pares fracos (42%): JJ, TT, 99\n• 78 pares altos (36%): Q9o, Q9s, QJo\n• 30 dois pares ou melhor (14%): Q8o, QQ, 77\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: tenho 27% de equidade, e apostar pede 50%",
    0,
-   "Você vê a próxima carta de graça e fica na frente 27% das vezes. Resultado médio: +2,3 bb."
+   "Apostar não pede 50%: ele também larga 77% das vezes.",
+   "tenho 27% de equidade, e apostar pede 50%"
   ],
   [
-   "Aposta pequena: 2,5 bb (30% do pote)",
+   "Dar check: a carta de graça rende mais que a aposta",
+   0,
+   "O check rende +2,3 bb, e a aposta, +6,4 bb.",
+   "a carta de graça rende mais que a aposta"
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote). Ele larga 42% e, pago, ganho 28%. EV de +5,6 bb",
    1,
-   "Ele larga 91 de 219 mãos (42%). Quando paga, você ainda fica na frente 28% das vezes. Resultado médio: +4,2 bb."
+   "Esse EV esqueceu de tirar os 2,5 bb que você põe quando ele paga. O certo é +4,2 bb.",
+   "ele larga 42% e, pago, ganho 28%. EV de +5,6 bb"
   ],
   [
-   "Aposta grande: 8,5 bb (102% do pote)",
+   "Aposta grande: 8,5 bb (102% do pote). Ele larga 77% e, pago, ganho 34%. EV de +6,4 bb",
    10,
-   "Certo. Ele larga 169 de 219 mãos (77%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +6,4 bb."
+   "Certo. Ele larga 169 de 219 mãos (77%). Quando paga, você ainda fica na frente 34% das vezes. Resultado médio: +6,4 bb. O check renderia +2,3 bb.",
+   "ele larga 77% e, pago, ganho 34%. EV de +6,4 bb"
+  ],
+  [
+   "Aposta grande: 8,5 bb (102% do pote). Quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 34%. O lucro vem de somar isso com as vezes em que ele larga.",
+   "quando ele paga, sou favorito"
   ]
  ],
  "fmt": "spin",
  "data": "2026-12-17",
- "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+ "c5": 1
 }

@@ -112,25 +112,41 @@
   }
  ],
  "board": [],
- "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem dois pares: ases e 2.\nPote de 22,9 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 167 combinações de mãos:\n• 71 pares fracos (43%): QQ, 88, 66 → você ganha\n• 64 pares altos (38%): A3o, A4s, A8s → você ganha\n• 32 dois pares ou melhor (19%): A9o, A5s, 99 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem dois pares: ases e 2.\nPote de 22,9 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 167 combinações de mãos:\n• 71 pares fracos (43%): QQ, 88, 66 → você ganha\n• 64 pares altos (38%): A3o, A4s, A8s → você ganha\n• 32 dois pares ou melhor (19%): A9o, A5s, 99 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: apostando, pagam 28 piores e 135 melhores. EV de -14,7 bb",
    0,
-   "Nenhuma ficha a mais entra no pote agora."
+   "Está invertido: pagam 135 piores e 28 melhores.",
+   "apostando, pagam 28 piores e 135 melhores. EV de -14,7 bb"
   ],
   [
-   "Aposta pequena: 7,5 bb (33% do pote)",
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
    0,
-   "Pagam 135 mãos piores e 28 melhores que a sua. Resultado médio: +4,8 bb."
+   "Não é igual: apostando você ganha mais 14,7 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
   ],
   [
-   "Aposta grande: 23 bb (100% do pote)",
+   "Aposta pequena: 7,5 bb (33% do pote). A grande faz as mãos piores largarem",
+   0,
+   "As mesmas 135 piores pagam a grande. A pequena rende +4,8 bb, e a grande, +14,7 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 23 bb (100% do pote). Pagam 135 piores e 28 melhores. EV de +14,7 bb",
    10,
-   "Certo. Pagam 135 mãos piores e 28 melhores que a sua. Resultado médio: +14,7 bb."
+   "Certo. Pagam 135 mãos piores e 28 melhores que a sua. Resultado médio: +14,7 bb. Conta: ganha 23 bb de cada pior que paga e perde 23 bb para cada melhor.",
+   "pagam 135 piores e 28 melhores. EV de +14,7 bb"
+  ],
+  [
+   "Aposta grande: 23 bb (100% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 135 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
   ]
  ],
  "fmt": "blindwar",
  "data": "2026-12-17",
- "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
 }

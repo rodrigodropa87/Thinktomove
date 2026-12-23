@@ -61,21 +61,37 @@
  "pergunta": "O botão vai all-in com cerca de 31% das mãos (pares 44+, A2s+, A2o+, K5s+, K8o+, Q7s+, Q9o+, JTs+, JTo+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 55% de equidade e o preço pede 44%",
    10,
-   "Certo. Você tem cerca de 55% de equidade contra esse range e precisa de 44% (paga 12,9 bb para um pote final de 29,2 bb)."
+   "Certo. Você tem cerca de 55% de equidade contra esse range e precisa de 44% (paga 12,9 bb para um pote final de 29,2 bb). Preço: 12,9 ÷ 29,2 (o pote já com a aposta dele e o seu call) = 44%.",
+   "tenho 55% de equidade e o preço pede 44%"
   ],
   [
-   "Foldar",
-   0,
-   "A conta diz pagar. Você tem cerca de 55% de equidade contra esse range e precisa de 44% (paga 12,9 bb para um pote final de 29,2 bb)."
+   "Pagar: tenho 55% de equidade e o preço pede 79%",
+   5,
+   "A jogada é essa, mas a conta não. Os 79% saem de uma conta sem somar o seu call no pote. Preço: 12,9 ÷ 29,2 (o pote já com a aposta dele e o seu call) = 44%.",
+   "tenho 55% de equidade e o preço pede 79%"
   ],
   [
-   "Foldar só",
+   "Pagar: já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 12,9 ÷ 29,2 (o pote já com a aposta dele e o seu call) = 44%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Foldar: tenho 55% de equidade e o preço pede 79%",
    0,
-   "Você tem cerca de 55% de equidade contra esse range e precisa de 44% (paga 12,9 bb para um pote final de 29,2 bb)."
+   "Os 79% saem de uma conta sem somar o seu call no pote. Preço: 12,9 ÷ 29,2 (o pote já com a aposta dele e o seu call) = 44%.",
+   "tenho 55% de equidade e o preço pede 79%"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (55%) contra o preço do pote (44%).",
- "fim": null
+ "fim": null,
+ "c5": 1
 }

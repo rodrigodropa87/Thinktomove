@@ -44,21 +44,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no BTN.\nTodos têm 5 bb. Pote de 2,3 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• SB paga com 62% das mãos: 22+, A2s+, K2s+, Q2s+, J2s+, T4s+, 96s+, 86s+, A2o+, K2o+, Q2o+, J4o+, T6o+, 98o\n• BB paga com 62% das mãos: 22+, A2s+, K2s+, Q2s+, J2s+, T4s+, 96s+, 86s+, A2o+, K2o+, Q2o+, J4o+, T6o+, 98o\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no BTN.\nTodos têm 5 bb. Pote de 2,3 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• SB paga com 62% das mãos: 22+, A2s+, K2s+, Q2s+, J2s+, T4s+, 96s+, 86s+, A2o+, K2o+, Q2o+, J4o+, T6o+, 98o\n• BB paga com 62% das mãos: 22+, A2s+, K2s+, Q2s+, J2s+, T4s+, 96s+, 86s+, A2o+, K2o+, Q2o+, J4o+, T6o+, 98o\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 15% e eu precisava de 68%",
    4,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 15% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 43% das vezes. Resultado médio: +0,4 bb."
+   "Precisar de 68% só vale para quem nunca ganha quando pagam. Você ainda ganha 43%.",
+   "largam 15% e eu precisava de 68%"
   ],
   [
-   "All-in de 5 bb",
+   "Foldar: pago, ganho só 43%, e all-in pede 50%",
+   4,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 43%, e all-in pede 50%"
+  ],
+  [
+   "Foldar: EV do all-in é -0,4 bb",
+   4,
+   "O sinal está trocado.",
+   "EV do all-in é -0,4 bb"
+  ],
+  [
+   "All-in de 5 bb: largam 15% e, pago, ganho 43%. EV de +0,4 bb",
    10,
-   "Certo. Todos largam 15% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 43% das vezes. Resultado médio: +0,4 bb."
+   "Certo. Todos largam 15% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 43% das vezes. Resultado médio: +0,4 bb. Largam 15%, você leva 2,3 bb. Pagam 85%, e aí o resultado médio é +0,1 bb. Juntando os dois: +0,4 bb.",
+   "largam 15% e, pago, ganho 43%. EV de +0,4 bb"
+  ],
+  [
+   "All-in de 5 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 43%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 5 bb: J8o no BTN contra os 2 depois, all-in ou fold?",
  "data": "2026-12-17",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

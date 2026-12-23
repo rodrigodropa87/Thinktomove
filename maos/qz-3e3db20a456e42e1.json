@@ -115,69 +115,117 @@
  "perguntas": [
   {
    "rua": "Flop",
-   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem trinca de reis.\nPote de 8,4 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 65 combinações de mãos:\n• 30 sem par (46%): AJs, ATs, JTs → você ganha\n• 27 pares fracos (42%): 99, 88, 77 → você ganha\n• 2 pares altos (3%): KQs, KJs → você ganha\n• 6 dois pares ou melhor (9%): 66, 55 → você ganha\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem trinca de reis.\nPote de 8,4 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 65 combinações de mãos:\n• 30 sem par (46%): AJs, ATs, JTs → você ganha\n• 27 pares fracos (42%): 99, 88, 77 → você ganha\n• 2 pares altos (3%): KQs, KJs → você ganha\n• 6 dois pares ou melhor (9%): 66, 55 → você ganha\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: só mão melhor paga a aposta",
      0,
-     "Nenhuma ficha a mais entra no pote agora."
+     "Pagam 35 piores e nenhuma melhor.",
+     "só mão melhor paga a aposta"
     ],
     [
-     "Aposta pequena: 4 bb (48% do pote)",
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
      0,
-     "Pagam 35 mãos piores e 0 melhores que a sua. Resultado médio: +2,2 bb."
+     "Não é igual: apostando você ganha mais 6,7 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
     ],
     [
-     "Aposta grande: 12,5 bb (149% do pote)",
+     "Aposta pequena: 4 bb (48% do pote). A grande faz as mãos piores largarem",
+     0,
+     "As mesmas 35 piores pagam a grande. A pequena rende +2,2 bb, e a grande, +6,7 bb.",
+     "a grande faz as mãos piores largarem"
+    ],
+    [
+     "Aposta grande: 12,5 bb (149% do pote). Pagam 35 piores e 0 melhores. EV de +6,7 bb",
      10,
-     "Certo. Pagam 35 mãos piores e 0 melhores que a sua. Resultado médio: +6,7 bb."
+     "Certo. Pagam 35 mãos piores e 0 melhores que a sua. Resultado médio: +6,7 bb. Conta: ganha 12,5 bb de cada pior que paga e perde 12,5 bb para cada melhor.",
+     "pagam 35 piores e 0 melhores. EV de +6,7 bb"
+    ],
+    [
+     "Aposta grande: 12,5 bb (149% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 35 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
     ]
    ],
-   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
   },
   {
    "rua": "Turn",
-   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem trinca de reis.\nPote de 33,4 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 35 combinações de mãos:\n• 24 pares fracos (69%): JJ, 88, 77 → você ganha\n• 2 pares altos (6%): KJs, KQs → você ganha\n• 9 dois pares ou melhor (26%): TT, 66, 55 → você ganha\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem trinca de reis.\nPote de 33,4 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 35 combinações de mãos:\n• 24 pares fracos (69%): JJ, 88, 77 → você ganha\n• 2 pares altos (6%): KJs, KQs → você ganha\n• 9 dois pares ou melhor (26%): TT, 66, 55 → você ganha\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: só mão melhor paga a aposta",
      0,
-     "Nenhuma ficha a mais entra no pote agora."
+     "Pagam 35 piores e nenhuma melhor.",
+     "só mão melhor paga a aposta"
     ],
     [
-     "Aposta pequena: 16,5 bb (49% do pote)",
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     0,
+     "Não é igual: apostando você ganha mais 16,5 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 16,5 bb (49% do pote). Pagam 35 piores e 0 melhores. EV de +16,5 bb",
      10,
-     "Certo. Pagam 35 mãos piores e 0 melhores que a sua. Resultado médio: +16,5 bb."
+     "Certo. Pagam 35 mãos piores e 0 melhores que a sua. Resultado médio: +16,5 bb. Conta: ganha 16,5 bb de cada pior que paga e perde 16,5 bb para cada melhor.",
+     "pagam 35 piores e 0 melhores. EV de +16,5 bb"
     ],
     [
-     "Aposta grande: 25 bb (75% do pote)",
+     "Aposta pequena: 16,5 bb (49% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 35 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
+    ],
+    [
+     "Aposta grande: 25 bb (75% do pote). As mesmas 35 piores pagam mais fichas. EV de +25 bb",
      1,
-     "Pagam 11 mãos piores e 0 melhores que a sua. Resultado médio: +7,9 bb."
+     "Só 11 piores pagam a grande. O EV dela é +7,9 bb.",
+     "as mesmas 35 piores pagam mais fichas. EV de +25 bb"
     ]
    ],
-   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
   },
   {
    "rua": "River",
-   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem trinca de reis.\nPote de 66,4 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 35 combinações de mãos:\n• 24 pares fracos (69%): JJ, 99, 77 → você ganha\n• 2 pares altos (6%): KQs, KJs → você ganha\n• 9 dois pares ou melhor (26%): TT, 66, 55 → você ganha\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem trinca de reis.\nPote de 66,4 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 35 combinações de mãos:\n• 24 pares fracos (69%): JJ, 99, 77 → você ganha\n• 2 pares altos (6%): KQs, KJs → você ganha\n• 9 dois pares ou melhor (26%): TT, 66, 55 → você ganha\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: só mão melhor paga a aposta",
      0,
-     "Nenhuma ficha a mais entra no pote agora."
+     "Pagam 35 piores e nenhuma melhor.",
+     "só mão melhor paga a aposta"
     ],
     [
-     "Aposta pequena: 22 bb (33% do pote)",
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
      0,
-     "Pagam 35 mãos piores e 0 melhores que a sua. Resultado médio: +22 bb."
+     "Não é igual: apostando você ganha mais 50 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
     ],
     [
-     "Aposta grande: 50 bb (75% do pote)",
+     "Aposta pequena: 22 bb (33% do pote). A grande faz as mãos piores largarem",
+     0,
+     "As mesmas 35 piores pagam a grande. A pequena rende +22 bb, e a grande, +50 bb.",
+     "a grande faz as mãos piores largarem"
+    ],
+    [
+     "Aposta grande: 50 bb (75% do pote). Pagam 35 piores e 0 melhores. EV de +50 bb",
      10,
-     "Certo. Pagam 35 mãos piores e 0 melhores que a sua. Resultado médio: +50 bb."
+     "Certo. Pagam 35 mãos piores e 0 melhores que a sua. Resultado médio: +50 bb. Conta: ganha 50 bb de cada pior que paga e perde 50 bb para cada melhor.",
+     "pagam 35 piores e 0 melhores. EV de +50 bb"
+    ],
+    [
+     "Aposta grande: 50 bb (75% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 35 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
     ]
    ],
-   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
   }
  ],
  "data": "2026-12-17"

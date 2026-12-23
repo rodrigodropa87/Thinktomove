@@ -101,15 +101,36 @@
  "pergunta": "Mesa 8♥ 9♠ A♠ 2♠ 4♦. O small blind deu 3-bet com os 12% melhores (pares 66+, A8s+, A9o+, KTs+, KQo+, QJs+) e agora vai all-in. Range dele aqui: dois pares ou melhor e projetos de flush que erraram e ficaram sem par (18 combos de valor, 6 de blefes). Você tem top pair com kicker 5. Paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 25% de equidade e o preço pede 19%",
    10,
-   "Certo. Sua equidade contra esse range é 25% e você precisa de 19% (paga 14,8 bb para um pote final de 77,4 bb). A diferença é de 5,9 pontos a favor de pagar."
+   "Certo. Sua equidade contra esse range é 25% e você precisa de 19% (paga 14,8 bb para um pote final de 77,4 bb). A diferença é de 5,9 pontos a favor de pagar. Preço: 14,8 ÷ 77,4 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 25% de equidade e o preço pede 19%"
   ],
   [
-   "Foldar",
+   "Pagar: ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 25%. Não precisa de metade: basta passar do preço. Preço: 14,8 ÷ 77,4 (o pote já com a aposta dele e o seu call) = 19%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Pagar: já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 14,8 ÷ 77,4 (o pote já com a aposta dele e o seu call) = 19%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Foldar: tenho 25% de equidade, menos da metade",
    0,
-   "A conta manda pagar. Sua equidade contra esse range é 25% e você precisa de 19% (paga 14,8 bb para um pote final de 77,4 bb)."
+   "Pagar não pede metade. Preço: 14,8 ÷ 77,4 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 25% de equidade, menos da metade"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
- "comentario": "Conta feita carta a carta: 25% de equidade contra 19% necessários. Os blefes são 25% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os blefes no range dele, não a força absoluta da sua mão. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+ "comentario": "Conta feita carta a carta: 25% de equidade contra 19% necessários. Os blefes são 25% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os blefes no range dele, não a força absoluta da sua mão. Pote de 3-bet: os ranges já chegam mais fortes ao flop.",
+ "c5": 1
 }

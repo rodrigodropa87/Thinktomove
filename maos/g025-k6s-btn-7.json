@@ -61,20 +61,36 @@
  "pergunta": "O botão vai all-in com cerca de 42% das mãos (pares 33+, A2s+, A2o+, K2s+, K4o+, Q4s+, Q7o+, J8s+, J9o+, T8s+, T9o+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 45% de equidade e o preço pede 39%",
    10,
-   "Certo. Você tem cerca de 45% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb)."
+   "Certo. Você tem cerca de 45% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb). Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 45% de equidade e o preço pede 39%"
   ],
   [
-   "Foldar",
-   0,
-   "A conta diz pagar. Você tem cerca de 45% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb)."
+   "Pagar: ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 45%. Não precisa de metade: basta passar do preço. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "ganho mais da metade das vezes"
   ],
   [
-   "Foldar só",
+   "Foldar: tenho 45% de equidade e o preço pede 63%",
    0,
-   "Você tem cerca de 45% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb)."
+   "Os 63% saem de uma conta sem somar o seu call no pote. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 45% de equidade e o preço pede 63%"
+  ],
+  [
+   "Foldar: tenho 45% de equidade, menos da metade",
+   0,
+   "Pagar não pede metade. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 45% de equidade, menos da metade"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
- "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (45%) contra o preço do pote (39%). Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece."
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (45%) contra o preço do pote (39%). Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
+ "c5": 1
 }

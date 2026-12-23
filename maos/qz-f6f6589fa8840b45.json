@@ -101,24 +101,40 @@
   }
  ],
  "board": [],
- "pergunta": "O LJ abriu. Você aumentou de novo (3-bet) no CO, e ele pagou.\nVocê tem par de valetes.\nPote de 33,5 bb. Ele aposta 50,5 bb (151% do pote).\nEle blefa de vez em quando, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 25 pares altos: AQs, AQo, QJs → você perde\n• 6 dois pares ou melhor: QQ, 77 → você perde\n• 2 blefes: metade dos projetos que não vieram (ATs, T9s, 98s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "pergunta": "O LJ abriu. Você aumentou de novo (3-bet) no CO, e ele pagou.\nVocê tem par de valetes.\nPote de 33,5 bb. Ele aposta 50,5 bb (151% do pote).\nEle blefa de vez em quando, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 25 pares altos: AQs, AQo, QJs → você perde\n• 6 dois pares ou melhor: QQ, 77 → você perde\n• 2 blefes: metade dos projetos que não vieram (ATs, T9s, 98s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 6% de equidade e o preço pede 38%",
    10,
-   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 50,5 bb (151% do pote)”? Você ganha de 2 em 33 mãos (6%). Para pagar, precisa de 38%. Resultado médio: -42,3 bb."
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 50,5 ÷ 134,5 (o pote já com a aposta dele e o seu call) = 38%.",
+   "tenho 6% de equidade e o preço pede 38%"
   ],
   [
-   "Pagar 50,5 bb (151% do pote)",
-   0,
-   "Você ganha de 2 em 33 mãos (6%). Para pagar, precisa de 38%. Resultado médio: -42,3 bb."
+   "Foldar: tenho 6% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 50,5 ÷ 134,5 (o pote já com a aposta dele e o seu call) = 38%. Você tem 6%, e é por isso que larga.",
+   "tenho 6% de equidade e pagar pede 50%"
   ],
   [
-   "Aumentar para 84 bb (25% do pote)",
+   "Foldar: tenho 6% de equidade e o preço pede 151%",
+   5,
+   "A jogada é essa, mas a conta não. Os 151% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 50,5 ÷ 134,5 (o pote já com a aposta dele e o seu call) = 38%.",
+   "tenho 6% de equidade e o preço pede 151%"
+  ],
+  [
+   "Pagar 50,5 bb (151% do pote): o fold tem EV 0 e o call é positivo",
    0,
-   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -73,8 bb."
+   "Você tem 6% e precisa de 38%. O call dá prejuízo: -42,3 bb.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Aumentar para 84 bb (25% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -73,8 bb.",
+   "EV maior que o do call, porque mão pior paga"
   ]
  ],
  "data": "2026-12-17",
- "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
 }

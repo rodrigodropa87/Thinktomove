@@ -108,15 +108,36 @@
  "pergunta": "Mesa 6♠ K♥ 3♦ 10♣. O small blind deu 3-bet com os 12% melhores (pares 66+, A8s+, A9o+, KTs+, KQo+, QJs+) e agora dá check-raise all-in. Range dele aqui: dois pares ou melhor e projetos de sequência abertos (8 combos de valor, 4 de projetos). Você tem top pair com kicker 9. Paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 28% de equidade e o preço pede 4%",
    10,
-   "Certo. Sua equidade contra esse range é 28% e você precisa de 4% (paga 3,9 bb para um pote final de 91,7 bb). A diferença é de 23,8 pontos a favor de pagar."
+   "Certo. Sua equidade contra esse range é 28% e você precisa de 4% (paga 3,9 bb para um pote final de 91,7 bb). A diferença é de 23,8 pontos a favor de pagar. Preço: 3,9 ÷ 91,7 (o pote já com a aposta dele e o seu call) = 4%.",
+   "tenho 28% de equidade e o preço pede 4%"
   ],
   [
-   "Foldar",
+   "Pagar: ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 28%. Não precisa de metade: basta passar do preço. Preço: 3,9 ÷ 91,7 (o pote já com a aposta dele e o seu call) = 4%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Pagar: já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 3,9 ÷ 91,7 (o pote já com a aposta dele e o seu call) = 4%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Foldar: tenho 28% de equidade, menos da metade",
    0,
-   "A conta manda pagar. Sua equidade contra esse range é 28% e você precisa de 4% (paga 3,9 bb para um pote final de 91,7 bb)."
+   "Pagar não pede metade. Preço: 3,9 ÷ 91,7 (o pote já com a aposta dele e o seu call) = 4%.",
+   "tenho 28% de equidade, menos da metade"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
- "comentario": "Conta feita carta a carta: 28% de equidade contra 4% necessários. Os projetos são 33% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+ "comentario": "Conta feita carta a carta: 28% de equidade contra 4% necessários. Os projetos são 33% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão. Pote de 3-bet: os ranges já chegam mais fortes ao flop.",
+ "c5": 1
 }

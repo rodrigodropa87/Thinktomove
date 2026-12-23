@@ -1,0 +1,16 @@
+/* Cartões de treino: cada um com a sua cor, sem emoji */
+.tt{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tc{--a:#7c3aed;--b:#f3eaff;--t:#2e1065;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:22px;border-radius:22px;text-decoration:none;color:var(--t);background:linear-gradient(150deg,var(--a) 0%,var(--b) 62%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45),0 14px 34px -18px var(--a)}
+.tc::after{content:attr(data-n);position:absolute;right:-6px;bottom:-34px;font:400 150px/1 Georgia,serif;color:var(--a);opacity:.28;pointer-events:none}
+.tc>*{position:relative;z-index:1}
+.tc b,.tc h3{margin:0;font-weight:800;font-size:22px;line-height:1.15;color:var(--t)}.tc p{margin:0;font-size:16px;line-height:1.45;color:var(--t);opacity:.92}
+.tc .go{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--t);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+a.tc{transition:transform .18s}a.tc:hover{transform:translateY(-3px)}a.tc:focus-visible,.tc a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tc.larga{grid-column:1/-1}
+.tc.esmeralda{--a:#34d399;--b:#e7fbf1;--t:#064e3b}.tc.morango{--a:#ff86a5;--b:#fff4f3;--t:#6b1230}.tc.laranja{--a:#ff9f52;--b:#fff5e6;--t:#5c2705}.tc.uva{--a:#b48cff;--b:#f7f1ff;--t:#3b1378}.tc.ceu{--a:#6cb8ff;--b:#eef8ff;--t:#0b3a66}.tc.limao{--a:#e3d83b;--b:#fffde8;--t:#453f04}
+/* O pré-grind é o principal: maior e em verde esmeralda cheio */
+.tc.pre{--t:#fff;padding:30px 26px;gap:12px;background:radial-gradient(90% 120% at 100% 0%,#10b981,transparent 65%),linear-gradient(140deg,#065f46,#043f30);box-shadow:inset 0 0 0 1px rgba(209,250,229,.35),0 18px 44px -18px #10b981}
+.tc.pre::after{color:#a7f3d0;opacity:.2;font-size:230px;bottom:-50px}.tc.pre b,.tc.pre h3{font-size:clamp(28px,5vw,38px)}.tc.pre p{font-size:18px;max-width:34ch}.tc.pre .go{margin-top:6px;min-height:52px;padding:0 26px;background:#e7fbf1;color:#064e3b;font-size:18px}
+.tc .ns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.tc .ns a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--t);color:#fff;font-weight:800;font-size:16px;text-decoration:none}.tc .ns a:hover{filter:brightness(1.35)}
+@media(max-width:760px){.tt{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){a.tc{transition:none}a.tc:hover{transform:none}}

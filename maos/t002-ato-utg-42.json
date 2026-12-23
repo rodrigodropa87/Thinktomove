@@ -99,15 +99,36 @@
  "pergunta": "Mesa Q♣ 8♠ 10♦ 3♣. O cutoff pagou com as mãos entre os 4% e os 13% melhores (pares 55 a 66, AJs a A8s, A9o+, KTs+, KJo+, QJs+) e agora aumenta all-in. Range dele aqui: top pair ou melhor e projetos de sequência abertos (22 combos de valor, 28 de projetos). Você tem segundo par. Paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 44% de equidade e o preço pede 36%",
    10,
-   "Certo. Sua equidade contra esse range é 44% e você precisa de 36% (paga 30,9 bb para um pote final de 86,2 bb). A diferença é de 8,2 pontos a favor de pagar."
+   "Certo. Sua equidade contra esse range é 44% e você precisa de 36% (paga 30,9 bb para um pote final de 86,2 bb). A diferença é de 8,2 pontos a favor de pagar. Preço: 30,9 ÷ 86,2 (o pote já com a aposta dele e o seu call) = 36%.",
+   "tenho 44% de equidade e o preço pede 36%"
   ],
   [
-   "Foldar",
+   "Pagar: ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 44%. Não precisa de metade: basta passar do preço. Preço: 30,9 ÷ 86,2 (o pote já com a aposta dele e o seu call) = 36%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Foldar: tenho 44% de equidade e o preço pede 56%",
    0,
-   "A conta manda pagar. Sua equidade contra esse range é 44% e você precisa de 36% (paga 30,9 bb para um pote final de 86,2 bb)."
+   "Os 56% saem de uma conta sem somar o seu call no pote. Preço: 30,9 ÷ 86,2 (o pote já com a aposta dele e o seu call) = 36%.",
+   "tenho 44% de equidade e o preço pede 56%"
+  ],
+  [
+   "Foldar: tenho 44% de equidade, menos da metade",
+   0,
+   "Pagar não pede metade. Preço: 30,9 ÷ 86,2 (o pote já com a aposta dele e o seu call) = 36%.",
+   "tenho 44% de equidade, menos da metade"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
- "comentario": "Conta feita carta a carta: 44% de equidade contra 36% necessários. Os projetos são 56% do range dele. Contra só a parte de valor, sua equidade cairia para 9%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão."
+ "comentario": "Conta feita carta a carta: 44% de equidade contra 36% necessários. Os projetos são 56% do range dele. Contra só a parte de valor, sua equidade cairia para 9%. O que sustenta o call são os projetos no range dele, não a força absoluta da sua mão.",
+ "c5": 1
 }

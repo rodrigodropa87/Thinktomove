@@ -122,15 +122,36 @@
  "pergunta": "Mesa 4♠ 10♣ Q♥ 9♦ 3♦. O botão deu 3-bet com os 12% melhores (pares 66+, A8s+, A9o+, KTs+, KQo+, QJs+) e agora aposta 125% do pote. Range dele aqui: top pair ou melhor e projetos de sequência abertos que erraram e ficaram sem par (44 combos de valor, 12 de blefes). Você tem segundo par. Paga ou folda?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 21% de equidade e o preço pede 36%",
    10,
-   "Certo. Sua equidade contra esse range é 21% e você precisa de 36% (paga 36 bb para um pote final de 100,8 bb). A diferença é de 14,3 pontos a favor de foldar."
+   "Certo. Sua equidade contra esse range é 21% e você precisa de 36% (paga 36 bb para um pote final de 100,8 bb). A diferença é de 14,3 pontos a favor de foldar. Preço: 36 ÷ 100,8 (o pote já com a aposta dele e o seu call) = 36%.",
+   "tenho 21% de equidade e o preço pede 36%"
   ],
   [
-   "Pagar",
+   "Foldar: tenho 21% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 36 ÷ 100,8 (o pote já com a aposta dele e o seu call) = 36%. Você tem 21%, e é por isso que larga.",
+   "tenho 21% de equidade e pagar pede 50%"
+  ],
+  [
+   "Foldar: tenho 21% de equidade e o preço pede 56%",
+   5,
+   "A jogada é essa, mas a conta não. Os 56% saem de uma conta sem somar o seu call no pote. Preço: 36 ÷ 100,8 (o pote já com a aposta dele e o seu call) = 36%.",
+   "tenho 21% de equidade e o preço pede 56%"
+  ],
+  [
+   "Pagar: o fold tem EV 0 e o call é positivo",
    0,
-   "A conta manda foldar. Sua equidade contra esse range é 21% e você precisa de 36% (paga 36 bb para um pote final de 100,8 bb)."
+   "Você tem 21% e precisa de 36%. O call dá prejuízo.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Pagar: já pus fichas no pote e não posso largar",
+   0,
+   "Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 36 ÷ 100,8 (o pote já com a aposta dele e o seu call) = 36%.",
+   "já pus fichas no pote e não posso largar"
   ]
  ],
- "comentario": "Conta feita carta a carta: 21% de equidade contra 36% necessários. Os blefes são 21% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. Mesmo com alguns blefes no range, o preço não compensa. Pote de 3-bet: os ranges já chegam mais fortes ao flop."
+ "comentario": "Conta feita carta a carta: 21% de equidade contra 36% necessários. Os blefes são 21% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. Mesmo com alguns blefes no range, o preço não compensa. Pote de 3-bet: os ranges já chegam mais fortes ao flop.",
+ "c5": 1
 }

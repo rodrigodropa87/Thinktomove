@@ -74,24 +74,40 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no CO. O BB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O BTN fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 57% sem nada, 18% com par fraco\n• BTN: 36% sem nada, 43% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "pergunta": "Você abriu no CO. O BB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O BTN fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 57% sem nada, 18% com par fraco\n• BTN: 36% sem nada, 43% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: os dois largam juntos só 30%, e preciso de 50%",
    3,
-   "Você não arrisca nada."
+   "75% de 79% dá 59%, e isso passa do preço.",
+   "os dois largam juntos só 30%, e preciso de 50%"
   ],
   [
-   "Aposta pequena: 2,5 bb (31% do pote)",
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   3,
+   "Aqui os dois largam juntos 59%, mais do que os 50% do preço.",
+   "contra dois, todo blefe tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 2,5 bb (31% do pote). 57% + 36% dá 93% de folds, e preciso de 24%",
    2,
-   "Os dois precisam largar: 57% de 36% dá 21%. Para dar lucro, essa aposta precisa de 24%."
+   "Não se soma: os dois têm que largar juntos. Multiplique: 57% de 36% dá 21%.",
+   "57% + 36% dá 93% de folds, e preciso de 24%"
   ],
   [
-   "Aposta grande: 8 bb (100% do pote)",
+   "Aposta grande: 8 bb (100% do pote). Os dois largam juntos 59%, e preciso de 50%",
    10,
-   "Certo. Os dois precisam largar: 75% de 79% dá 59%. Para dar lucro, essa aposta precisa de 50%."
+   "Certo. Os dois precisam largar: 75% de 79% dá 59%. Para dar lucro, essa aposta precisa de 50%. Preço do blefe: 8 ÷ (8 + 8) = 50%.",
+   "os dois largam juntos 59%, e preciso de 50%"
+  ],
+  [
+   "Aposta grande: 8 bb (100% do pote). Eles largam 77% em média, e preciso de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Não vale a média. Multiplique: 75% de 79% dá 59%.",
+   "eles largam 77% em média, e preciso de 50%"
   ]
  ],
  "data": "2026-12-22",
- "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos."
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos.",
+ "c5": 1
 }

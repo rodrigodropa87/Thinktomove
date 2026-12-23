@@ -140,47 +140,77 @@
   },
   {
    "rua": "Turn",
-   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto continua vivo.\nPote de 20,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 208 combinações de mãos:\n• 23 projetos (11%): K3s, QTs, T8s\n• 92 pares fracos (44%): A5s, K9o, K5o\n• 72 pares altos (35%): AJo, KK, J8o\n• 21 dois pares ou melhor (10%): JJ, 99, 44\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto continua vivo.\nPote de 20,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 208 combinações de mãos:\n• 23 projetos (11%): K3s, QTs, T8s\n• 92 pares fracos (44%): A5s, K9o, K5o\n• 72 pares altos (35%): AJo, KK, J8o\n• 21 dois pares ou melhor (10%): JJ, 99, 44\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: EV de +6,6 bb. Na melhor aposta, ele larga 0%",
      10,
-     "Certo. Você vê a próxima carta de graça e fica na frente 32% das vezes. Resultado médio: +6,6 bb. E a outra opção, “Aposta pequena: 7 bb (34% do pote)”? Ele larga 0 de 208 mãos (0%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: +4 bb."
+     "Certo. Você vê a próxima carta de graça e fica na frente 32% das vezes. Resultado médio: +6,6 bb. Apostando 7 bb, ele larga 0% e, pago, você ganha 32%: EV de +4 bb.",
+     "EV de +6,6 bb. Na melhor aposta, ele larga 0%"
     ],
     [
-     "Aposta pequena: 7 bb (34% do pote)",
+     "Dar check: tenho 32% de equidade, e apostar pede 50%",
+     5,
+     "Dar check é certo, mas apostar não pede 50%. O que pesa é que ele larga só 0%."
+    ],
+    [
+     "Aposta pequena: 7 bb (34% do pote). Ele larga 0% e, pago, ganho 32%. EV de +11,1 bb",
      4,
-     "Ele larga 0 de 208 mãos (0%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: +4 bb."
+     "Esse EV esqueceu de tirar os 7 bb que você põe quando ele paga. O certo é +4 bb.",
+     "ele larga 0% e, pago, ganho 32%. EV de +11,1 bb"
     ],
     [
-     "Aposta grande: 21 bb (101% do pote)",
+     "Aposta pequena: 7 bb (34% do pote). Ponho pouco para ver a próxima carta mais barato",
+     4,
+     "Mais barato que isso é o check, que mostra a carta de graça."
+    ],
+    [
+     "Aposta grande: 21 bb (101% do pote). Ele larga 0% e, pago, ganho 32%. EV de +20,1 bb",
      0,
-     "Ele larga 0 de 208 mãos (0%). Quando paga, você ainda fica na frente 32% das vezes. Resultado médio: -1,1 bb."
+     "Esse EV esqueceu de tirar os 21 bb que você põe quando ele paga. O certo é -1,1 bb.",
+     "ele larga 0% e, pago, ganho 32%. EV de +20,1 bb"
     ]
    ],
-   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
   },
   {
    "rua": "River",
-   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 20,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 208 combinações de mãos:\n• 5 projetos que não vieram (2%): K6s, K3s, Q6s\n• 96 pares fracos (46%): A9o, K5s, 77\n• 63 pares altos (30%): KJo, QJs, QJo\n• 44 dois pares ou melhor (21%): J9s, JJ, T9s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 20,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 208 combinações de mãos:\n• 5 projetos que não vieram (2%): K6s, K3s, Q6s\n• 96 pares fracos (46%): A9o, K5s, 77\n• 63 pares altos (30%): KJo, QJs, QJo\n• 44 dois pares ou melhor (21%): J9s, JJ, T9s\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: ele ainda paga 21% das vezes, então o blefe perde",
      0,
-     "Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,5 bb."
+     "Blefe não precisa funcionar sempre. Basta passar de 60%, e ele larga 79%.",
+     "ele ainda paga 21% das vezes, então o blefe perde"
     ],
     [
-     "Aposta pequena: 7 bb (34% do pote)",
+     "Dar check: sem par, blefe no river tem EV negativo",
+     0,
+     "Quem decide é quanto ele larga. Aqui o EV do blefe é +9,8 bb, contra +0,5 bb do check.",
+     "sem par, blefe no river tem EV negativo"
+    ],
+    [
+     "Aposta pequena: 7 bb (34% do pote). Ele larga 49%. EV de +10,2 bb",
      3,
-     "Ele larga 101 de 208 mãos (49%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: +6,5 bb."
+     "Isso é só 49% do pote. Falta tirar o que você perde quando ele paga: o EV é +6,5 bb.",
+     "ele larga 49%. EV de +10,2 bb"
     ],
     [
-     "Aposta grande: 31 bb (149% do pote)",
+     "Aposta grande: 31 bb (149% do pote). Ele larga 79%, e preciso de 60%. EV de +9,8 bb",
      10,
-     "Certo. Ele larga 164 de 208 mãos (79%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +9,8 bb."
+     "Certo. Ele larga 164 de 208 mãos (79%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +9,8 bb. Preço do blefe: 31 ÷ (20,8 + 31) = 60%.",
+     "ele larga 79%, e preciso de 60%. EV de +9,8 bb"
+    ],
+    [
+     "Aposta grande: 31 bb (149% do pote). Ele larga 79%, e todo blefe precisa de 50%",
+     5,
+     "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 31 ÷ (20,8 + 31) = 60%.",
+     "ele larga 79%, e todo blefe precisa de 50%"
     ]
    ],
-   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
   }
  ],
  "fmt": "blindwar",

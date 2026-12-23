@@ -93,25 +93,39 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem projeto de flush.\nPote de 11,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 178 combinações de mãos:\n• 3 projetos (2%): QJs, 75s, 54s\n• 98 pares fracos (55%): KTo, T9o, 65s\n• 49 pares altos (28%): A4s, A3s, A7s\n• 28 dois pares ou melhor (16%): A9o, A9s, 99\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+ "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem projeto de flush.\nPote de 11,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 178 combinações de mãos:\n• 3 projetos (2%): QJs, 75s, 54s\n• 98 pares fracos (55%): KTo, T9o, 65s\n• 49 pares altos (28%): A4s, A3s, A7s\n• 28 dois pares ou melhor (16%): A9o, A9s, 99\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: EV de +3,5 bb. Na melhor aposta, ele larga 0%",
    10,
-   "Certo. Você vê a próxima carta de graça e fica na frente 30% das vezes. Resultado médio: +3,5 bb. E a outra opção, “Aposta pequena: 4 bb (34% do pote)”? Ele larga 0 de 178 mãos (0%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: +1,9 bb."
+   "Certo. Você vê a próxima carta de graça e fica na frente 30% das vezes. Resultado médio: +3,5 bb. Apostando 4 bb, ele larga 0% e, pago, você ganha 30%: EV de +1,9 bb.",
+   "EV de +3,5 bb. Na melhor aposta, ele larga 0%"
   ],
   [
-   "Aposta pequena: 4 bb (34% do pote)",
+   "Dar check: tenho 30% de equidade, e apostar pede 50%",
+   5,
+   "Dar check é certo, mas apostar não pede 50%. O que pesa é que ele larga só 0%."
+  ],
+  [
+   "Aposta pequena: 4 bb (34% do pote). Ele larga 0% e, pago, ganho 30%. EV de +5,9 bb",
    4,
-   "Ele larga 0 de 178 mãos (0%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: +1,9 bb."
+   "Esse EV esqueceu de tirar os 4 bb que você põe quando ele paga. O certo é +1,9 bb.",
+   "ele larga 0% e, pago, ganho 30%. EV de +5,9 bb"
   ],
   [
-   "Aposta grande: 17,5 bb (148% do pote)",
+   "Aposta pequena: 4 bb (34% do pote). Ponho pouco para ver a próxima carta mais barato",
+   4,
+   "Mais barato que isso é o check, que mostra a carta de graça."
+  ],
+  [
+   "Aposta grande: 17,5 bb (148% do pote). Ele larga 0% e, pago, ganho 30%. EV de +14 bb",
    0,
-   "Ele larga 0 de 178 mãos (0%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: -3,6 bb."
+   "Esse EV esqueceu de tirar os 17,5 bb que você põe quando ele paga. O certo é -3,6 bb.",
+   "ele larga 0% e, pago, ganho 30%. EV de +14 bb"
   ]
  ],
  "fmt": "torneio",
  "data": "2026-12-22",
- "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+ "c5": 1
 }

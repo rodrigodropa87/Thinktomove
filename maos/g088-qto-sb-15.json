@@ -49,16 +49,37 @@
  "pergunta": "O small blind vai all-in com cerca de 43% das mãos (pares 33+, A2s+, A2o+, K2s+, K3o+, Q4s+, Q7o+, J8s+, J9o+, T8s+, T9o+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 44% de equidade e o preço pede 46%",
    10,
-   "Certo. Você tem cerca de 44% de equidade contra esse range e precisa de 46% (paga 13,9 bb para um pote final de 30,4 bb)."
+   "Certo. Você tem cerca de 44% de equidade contra esse range e precisa de 46% (paga 13,9 bb para um pote final de 30,4 bb). Preço: 13,9 ÷ 30,4 (o pote já com a aposta dele e o seu call) = 46%.",
+   "tenho 44% de equidade e o preço pede 46%"
   ],
   [
-   "Pagar",
+   "Foldar: tenho 44% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 13,9 ÷ 30,4 (o pote já com a aposta dele e o seu call) = 46%. Você tem 44%, e é por isso que larga.",
+   "tenho 44% de equidade e pagar pede 50%"
+  ],
+  [
+   "Foldar: tenho 44% de equidade e o preço pede 84%",
+   5,
+   "A jogada é essa, mas a conta não. Os 84% saem de uma conta sem somar o seu call no pote. Preço: 13,9 ÷ 30,4 (o pote já com a aposta dele e o seu call) = 46%.",
+   "tenho 44% de equidade e o preço pede 84%"
+  ],
+  [
+   "Pagar: tenho 44% de equidade e o preço pede 32%",
    0,
-   "A conta diz foldar. Você tem cerca de 44% de equidade contra esse range e precisa de 46% (paga 13,9 bb para um pote final de 30,4 bb)."
+   "O preço está errado. Preço: 13,9 ÷ 30,4 (o pote já com a aposta dele e o seu call) = 46%.",
+   "tenho 44% de equidade e o preço pede 32%"
+  ],
+  [
+   "Pagar: o fold tem EV 0 e o call é positivo",
+   0,
+   "Você tem 44% e precisa de 46%. O call dá prejuízo.",
+   "o fold tem EV 0 e o call é positivo"
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (44%) contra o preço do pote (46%). É bem no limite: se o vilão for mais solto do que isso, o call passa a ser bom.",
- "fim": null
+ "fim": null,
+ "c5": 1
 }

@@ -61,16 +61,37 @@
  "pergunta": "O small blind vai all-in com cerca de 61% das mãos (pares 22+, A2s+, A2o+, K2s+, K2o+, Q2s+, Q2o+, J3s+, J5o+, T3s+, T7o+, 95s+, 98o+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 53% de equidade e o preço pede 40%",
    10,
-   "Certo. Você tem cerca de 53% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,7 bb)."
+   "Certo. Você tem cerca de 53% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,7 bb). Preço: 5,9 ÷ 14,7 (o pote já com a aposta dele e o seu call) = 40%.",
+   "tenho 53% de equidade e o preço pede 40%"
   ],
   [
-   "Foldar",
+   "Pagar: tenho 53% de equidade e o preço pede 67%",
+   5,
+   "A jogada é essa, mas a conta não. Os 67% saem de uma conta sem somar o seu call no pote. Preço: 5,9 ÷ 14,7 (o pote já com a aposta dele e o seu call) = 40%.",
+   "tenho 53% de equidade e o preço pede 67%"
+  ],
+  [
+   "Pagar: já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 5,9 ÷ 14,7 (o pote já com a aposta dele e o seu call) = 40%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Foldar: tenho 53% de equidade e o preço pede 67%",
    0,
-   "A conta diz pagar. Você tem cerca de 53% de equidade contra esse range e precisa de 40% (paga 5,9 bb para um pote final de 14,7 bb)."
+   "Os 67% saem de uma conta sem somar o seu call no pote. Preço: 5,9 ÷ 14,7 (o pote já com a aposta dele e o seu call) = 40%.",
+   "tenho 53% de equidade e o preço pede 67%"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (53%) contra o preço do pote (40%). Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
- "fim": null
+ "fim": null,
+ "c5": 1
 }

@@ -79,25 +79,38 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 8,2 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 199 combinações de mãos:\n• 7 projetos que não vieram (4%): A5s, T5s, 86s\n• 58 pares fracos (29%): A3s, Q8s, 55\n• 75 pares altos (38%): K8s, KJs, K2s\n• 59 dois pares ou melhor (30%): K7o, K4o, 33\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 8,2 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 199 combinações de mãos:\n• 7 projetos que não vieram (4%): A5s, T5s, 86s\n• 58 pares fracos (29%): A3s, Q8s, 55\n• 75 pares altos (38%): K8s, KJs, K2s\n• 59 dois pares ou melhor (30%): K7o, K4o, 33\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: na melhor aposta, ele larga 4%, e preciso de 23%",
    10,
-   "Certo. Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,2 bb. E a outra opção, “Aposta pequena: 2,5 bb (30% do pote)”? Ele larga 7 de 199 mãos (4%). Para dar lucro, essa aposta precisa de 23%. Resultado médio: -2,1 bb."
+   "Certo. Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,2 bb. Apostando 2,5 bb, ele larga 4%, e o preço do blefe é 23%: EV de -2,1 bb.",
+   "na melhor aposta, ele larga 4%, e preciso de 23%"
   ],
   [
-   "Aposta pequena: 2,5 bb (30% do pote)",
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,2 bb."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote). Ele larga mais do que os 23% de que preciso",
    1,
-   "Ele larga 7 de 199 mãos (4%). Para dar lucro, essa aposta precisa de 23%. Resultado médio: -2,1 bb."
+   "Ele larga só 4%. O EV é -2,1 bb.",
+   "ele larga mais do que os 23% de que preciso"
   ],
   [
-   "Aposta grande: 12,5 bb (152% do pote)",
+   "Aposta pequena: 2,5 bb (30% do pote). Só ganho se ele largar, então preciso blefar",
+   1,
+   "Blefe só vale se ele larga o bastante. Ele larga 4%, e a aposta precisa de 23%."
+  ],
+  [
+   "Aposta grande: 12,5 bb (152% do pote). Aposta maior faz ele largar mais",
    0,
-   "Ele larga 7 de 199 mãos (4%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: -11,8 bb."
+   "Aqui não: ele larga 4% nas duas. O EV é -11,8 bb."
   ]
  ],
  "fmt": "hutorneio",
  "data": "2026-12-22",
- "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
 }

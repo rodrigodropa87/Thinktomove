@@ -33,21 +33,42 @@
   }
  ],
  "board": [],
- "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 14 bb. Pote de 3,3 bb.\nO SB paga all-in demais.\nAll-in ou fold?\nO SB aumenta com 50% das mãos. Contra all-in, ele paga com: 33+, A2s+, K2s+, Q5s+, J7s+, T8s+, A2o+, K4o+, Q8o+, J8o+.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 14 bb. Pote de 3,3 bb.\nO SB paga all-in demais.\nAll-in ou fold?\nO SB aumenta com 50% das mãos. Contra all-in, ele paga com: 33+, A2s+, K2s+, Q5s+, J7s+, T8s+, A2o+, K4o+, Q8o+, J8o+.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 17% e eu precisava de 81%",
    0,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 17% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 52% das vezes. Resultado médio: +2 bb."
+   "Precisar de 81% só vale para quem nunca ganha quando pagam. Você ainda ganha 52%.",
+   "largam 17% e eu precisava de 81%"
   ],
   [
-   "All-in de 14 bb",
+   "Foldar: EV do all-in é -2 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -2 bb"
+  ],
+  [
+   "All-in de 14 bb: largam 17% e, pago, ganho 52%. EV de +2 bb",
    10,
-   "Certo. Todos largam 17% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 52% das vezes. Resultado médio: +2 bb."
+   "Certo. Todos largam 17% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 52% das vezes. Resultado médio: +2 bb. Largam 17%, você leva 3,3 bb. Pagam 83%, e aí o resultado médio é +1,7 bb. Juntando os dois: +2 bb.",
+   "largam 17% e, pago, ganho 52%. EV de +2 bb"
+  ],
+  [
+   "All-in de 14 bb: só dá lucro porque todos largam",
+   5,
+   "A jogada é essa, mas a conta não. Mesmo pago, você ganha 52% das vezes.",
+   "só dá lucro porque todos largam"
+  ],
+  [
+   "All-in de 14 bb: EV de +0,6 bb, 17% de 3,3 bb",
+   5,
+   "A jogada é essa, mas a conta não. Isso conta só as vezes em que largam. Falta somar quando pagam.",
+   "EV de +0,6 bb, 17% de 3,3 bb"
   ]
  ],
  "fmt": "spin",
  "titulo": "Spin & Go, 14 bb: KJo no BB contra SB, all-in por cima do aumento?",
  "data": "2026-12-17",
- "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

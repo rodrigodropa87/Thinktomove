@@ -1,5 +1,6 @@
 // Pré-grind: monta, no aparelho da pessoa, uma sessão inédita para o jogo que ela vai jogar.
 // Pós-flop, all-in curto e Omaha vêm do núcleo. Aqui ficam o aquecimento, o KO e as contas de prêmio (ICM).
+import { cinco } from "./cinco.js";
 import { tamanho } from "../supabase/functions/tm-prova-mod/gera.js";
 import { geraProva, forca, cat, ri, um, RK, fc, f, pc, sg, r2, meio, mesaDe, tira, topo, escreve, equi, chance, curto, omaha, HU, BW as FBW, SP, nota, TIT, COM, junta, CAT, ORDEM } from "./formatos-nucleo.js";
 
@@ -149,7 +150,7 @@ export function roteiro(jogo, formato, N, om) {
 export async function* gera(jogo, formato, N, omc) {
   const vistos = new Set(); const pronta = (m, x) => { const { tipo, rival, ...d } = m, ch = m.cartas.join("") + m.hero; if (vistos.has(ch)) return null; vistos.add(ch);
     const r = { ...d, tipo, id: "mod-" + [...crypto.getRandomValues(new Uint8Array(8))].map((y) => y.toString(16).padStart(2, "0")).join(""), bloco: x.nome, dica: x.dica, titulo: `${m.cartas.join(" ")} no ${m.hero}: ${TT[tipo] || "o que você faz?"}` };
-    if (m.perguntas) r.perguntas = m.perguntas.map((q) => ({ ...q, pergunta: junta(q), detalhe: undefined, comentario: DICA[tipo] })); else { r.pergunta = junta(m); r.comentario = DICA[tipo]; delete r.detalhe; } return r; };
+    if (m.perguntas) r.perguntas = m.perguntas.map((q) => ({ ...q, pergunta: junta(q), detalhe: undefined, comentario: DICA[tipo] })); else { r.pergunta = junta(m); r.comentario = DICA[tipo]; delete r.detalhe; } return cinco(r); };
   let alt = ri(0, 1); const usaP = {};
   for (const x of roteiro(jogo, formato, N, omc)) {
     let tem = 0, erros = 0, usa = {}; let fila = []; const filaQ = [];

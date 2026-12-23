@@ -28,21 +28,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no SB.\nTodos têm 14 bb. Pote de 1,8 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 35% das mãos: 33+, A2s+, K3s+, Q7s+, J8s+, T9s, A2o+, K5o+, Q8o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no SB.\nTodos têm 14 bb. Pote de 1,8 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 35% das mãos: 33+, A2s+, K3s+, Q7s+, J8s+, T9s, A2o+, K5o+, Q8o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 65% e eu precisava de 89%",
    0,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 65% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 52% das vezes. Resultado médio: +1,6 bb."
+   "Precisar de 89% só vale para quem nunca ganha quando pagam. Você ainda ganha 52%.",
+   "largam 65% e eu precisava de 89%"
   ],
   [
-   "All-in de 14 bb",
+   "Foldar: EV do all-in é -1,6 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -1,6 bb"
+  ],
+  [
+   "All-in de 14 bb: largam 65% e, pago, ganho 52%. EV de +1,6 bb",
    10,
-   "Certo. Todos largam 65% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 52% das vezes. Resultado médio: +1,6 bb."
+   "Certo. Todos largam 65% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 52% das vezes. Resultado médio: +1,6 bb. Largam 65%, você leva 1,8 bb. Pagam 35%, e aí o resultado médio é +1,2 bb. Juntando os dois: +1,6 bb.",
+   "largam 65% e, pago, ganho 52%. EV de +1,6 bb"
+  ],
+  [
+   "All-in de 14 bb: só dá lucro porque todos largam",
+   5,
+   "A jogada é essa, mas a conta não. Mesmo pago, você ganha 52% das vezes.",
+   "só dá lucro porque todos largam"
+  ],
+  [
+   "All-in de 14 bb: EV de +1,2 bb, 65% de 1,8 bb",
+   5,
+   "A jogada é essa, mas a conta não. Isso conta só as vezes em que largam. Falta somar quando pagam.",
+   "EV de +1,2 bb, 65% de 1,8 bb"
   ]
  ],
  "fmt": "spin",
  "titulo": "Spin & Go, 14 bb: A8o no SB contra BB, all-in ou fold?",
  "data": "2026-12-17",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

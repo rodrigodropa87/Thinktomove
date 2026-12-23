@@ -49,16 +49,37 @@
  "pergunta": "O botão vai all-in com cerca de 45% das mãos (pares 33+, A2s+, A2o+, K2s+, K3o+, Q4s+, Q7o+, J6s+, J8o+, T8s+, T9o+, 98s+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 40% de equidade e o preço pede 43%",
    10,
-   "Certo. Você tem cerca de 40% de equidade contra esse range e precisa de 43% (paga 8,9 bb para um pote final de 20,9 bb)."
+   "Certo. Você tem cerca de 40% de equidade contra esse range e precisa de 43% (paga 8,9 bb para um pote final de 20,9 bb). Preço: 8,9 ÷ 20,9 (o pote já com a aposta dele e o seu call) = 43%.",
+   "tenho 40% de equidade e o preço pede 43%"
   ],
   [
-   "Pagar",
+   "Foldar: tenho 40% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 8,9 ÷ 20,9 (o pote já com a aposta dele e o seu call) = 43%. Você tem 40%, e é por isso que larga.",
+   "tenho 40% de equidade e pagar pede 50%"
+  ],
+  [
+   "Foldar: tenho 40% de equidade e o preço pede 74%",
+   5,
+   "A jogada é essa, mas a conta não. Os 74% saem de uma conta sem somar o seu call no pote. Preço: 8,9 ÷ 20,9 (o pote já com a aposta dele e o seu call) = 43%.",
+   "tenho 40% de equidade e o preço pede 74%"
+  ],
+  [
+   "Pagar: tenho 40% de equidade e o preço pede 30%",
    0,
-   "A conta diz foldar. Você tem cerca de 40% de equidade contra esse range e precisa de 43% (paga 8,9 bb para um pote final de 20,9 bb)."
+   "O preço está errado. Preço: 8,9 ÷ 20,9 (o pote já com a aposta dele e o seu call) = 43%.",
+   "tenho 40% de equidade e o preço pede 30%"
+  ],
+  [
+   "Pagar: o fold tem EV 0 e o call é positivo",
+   0,
+   "Você tem 40% e precisa de 43%. O call dá prejuízo.",
+   "o fold tem EV 0 e o call é positivo"
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (40%) contra o preço do pote (43%). É bem no limite: se o vilão for mais solto do que isso, o call passa a ser bom. Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
- "fim": null
+ "fim": null,
+ "c5": 1
 }

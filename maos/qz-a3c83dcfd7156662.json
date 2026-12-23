@@ -70,24 +70,38 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no HJ. O CO e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• CO: 31% sem nada, 49% com par fraco\n• BTN: 31% sem nada, 49% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "pergunta": "Você abriu no HJ. O CO e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• CO: 31% sem nada, 49% com par fraco\n• BTN: 31% sem nada, 49% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: na melhor aposta, os dois largam 10%, e preciso de 25%",
    10,
-   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 3 bb (33% do pote)”? Os dois precisam largar: 31% de 31% dá 10%. Para dar lucro, essa aposta precisa de 25%."
+   "Certo. Os dois precisam largar juntos: 31% de 31% dá 10%. A aposta de 3 bb só dá lucro com 25%.",
+   "na melhor aposta, os dois largam 10%, e preciso de 25%"
   ],
   [
-   "Aposta pequena: 3 bb (33% do pote)",
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   5,
+   "Dar check é certo aqui, mas não por regra. Blefe contra dois dá lucro quando os dois largam juntos mais do que o preço. Aqui: 10% contra 25%."
+  ],
+  [
+   "Aposta pequena: 3 bb (33% do pote). 31% + 31% dá 62% de folds, e preciso de 25%",
    2,
-   "Os dois precisam largar: 31% de 31% dá 10%. Para dar lucro, essa aposta precisa de 25%."
+   "Não se soma: os dois têm que largar juntos. Multiplique: 31% de 31% dá 10%.",
+   "31% + 31% dá 62% de folds, e preciso de 25%"
   ],
   [
-   "Aposta grande: 13,5 bb (150% do pote)",
+   "Aposta pequena: 3 bb (33% do pote). Arrisco pouco, então o EV é positivo",
+   2,
+   "Barata ou não, ela precisa de 25% de folds e tem 10%."
+  ],
+  [
+   "Aposta grande: 13,5 bb (150% do pote). 31% + 31% dá 62% de folds, e preciso de 60%",
    0,
-   "Os dois precisam largar: 31% de 31% dá 10%. Para dar lucro, essa aposta precisa de 60%."
+   "Não se soma: os dois têm que largar juntos. Multiplique: 31% de 31% dá 10%.",
+   "31% + 31% dá 62% de folds, e preciso de 60%"
   ]
  ],
  "data": "2026-12-18",
- "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos."
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos.",
+ "c5": 1
 }

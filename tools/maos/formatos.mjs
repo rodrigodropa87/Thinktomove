@@ -25,7 +25,7 @@ if (/^\d{4}-\d\d-\d\d$/.test(DATA || "")) {
     }
     // mistura os tipos para a prova de 5 não ficar só com um
     for (let i = H.length - 1; i > 0; i--) { const j = ri(0, i); [H[i], H[j]] = [H[j], H[i]]; }
-    for (const m of H) { fs.writeFileSync(path.join(RAIZ, "maos", m.id + ".json"), JSON.stringify(m, null, 1)); novas.push({ id: m.id, titulo: m.titulo, pergunta: m.perguntas ? m.pergunta : m.pergunta.split("\n").slice(0, 2).join(" "), nivel: m.nivel, data: DATA, rua: m.rua, fmt: key }); }
+    const { cinco } = await import("../../maos/cinco.js"); for (const m of H) { cinco(m); fs.writeFileSync(path.join(RAIZ, "maos", m.id + ".json"), JSON.stringify(m, null, 1)); novas.push({ id: m.id, titulo: m.titulo, pergunta: m.perguntas ? m.pergunta : m.pergunta.split("\n").slice(0, 2).join(" "), nivel: m.nivel, data: DATA, rua: m.rua, fmt: key }); }
     salva(novas.splice(0)); console.log(key, H.length, JSON.stringify(H.reduce((o, m) => { const k = m.nivel[0] + " " + m.rua; o[k] = (o[k] || 0) + 1; return o; }, {})));
   }
 }

@@ -87,25 +87,41 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de sequência não veio.\nPote de 14,6 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 259 combinações de mãos:\n• 45 projetos que não vieram (17%): Q6o, Q6s, J5s\n• 137 pares fracos (53%): Q8s, 55, 33\n• 21 pares altos (8%): K6o, KTs, KTo\n• 56 dois pares ou melhor (22%): K8o, T6s, 97s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de sequência não veio.\nPote de 14,6 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 259 combinações de mãos:\n• 45 projetos que não vieram (17%): Q6o, Q6s, J5s\n• 137 pares fracos (53%): Q8s, 55, 33\n• 21 pares altos (8%): K6o, KTs, KTo\n• 56 dois pares ou melhor (22%): K8o, T6s, 97s\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: ele ainda paga 30% das vezes, então o blefe perde",
    0,
-   "Ninguém aposta mais, e você ganha 9% das vezes: só das mãos sem par menores que a sua. Resultado médio: +1,4 bb."
+   "Blefe não precisa funcionar sempre. Basta passar de 43%, e ele larga 70%.",
+   "ele ainda paga 30% das vezes, então o blefe perde"
   ],
   [
-   "Aposta pequena: 5 bb (34% do pote)",
+   "Dar check: sem par, blefe no river tem EV negativo",
    0,
-   "Ele larga 45 de 259 mãos (17%). Para dar lucro, essa aposta precisa de 26%. Resultado médio: -1,6 bb."
+   "Quem decide é quanto ele larga. Aqui o EV do blefe é +7 bb, contra +1,4 bb do check.",
+   "sem par, blefe no river tem EV negativo"
   ],
   [
-   "Aposta grande: 11 bb (75% do pote)",
+   "Aposta pequena: 5 bb (34% do pote). Ele larga 17%. EV de +2,5 bb",
+   0,
+   "Isso é só 17% do pote. Falta tirar o que você perde quando ele paga: o EV é -1,6 bb.",
+   "ele larga 17%. EV de +2,5 bb"
+  ],
+  [
+   "Aposta grande: 11 bb (75% do pote). Ele larga 70%, e preciso de 43%. EV de +7 bb",
    10,
-   "Certo. Ele larga 182 de 259 mãos (70%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +7 bb."
+   "Certo. Ele larga 182 de 259 mãos (70%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +7 bb. Preço do blefe: 11 ÷ (14,6 + 11) = 43%.",
+   "ele larga 70%, e preciso de 43%. EV de +7 bb"
+  ],
+  [
+   "Aposta grande: 11 bb (75% do pote). Ele larga 70%, e todo blefe precisa de 50%",
+   5,
+   "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 11 ÷ (14,6 + 11) = 43%.",
+   "ele larga 70%, e todo blefe precisa de 50%"
   ]
  ],
  "fmt": "blindwar",
  "data": "2026-12-17",
- "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
 }

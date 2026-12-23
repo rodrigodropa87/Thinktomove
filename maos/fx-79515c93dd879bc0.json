@@ -49,21 +49,42 @@
   }
  ],
  "board": [],
- "pergunta": "O LJ aumenta para 2 bb, e você fala no BTN.\nTodos têm 16 bb. Pote de 4,4 bb.\nO LJ paga na medida certa.\nAll-in ou fold?\nO LJ aumenta com 24% das mãos. Contra all-in, ele paga com: 55+, A7s+, K9s+, QTs+, A9o+, KJo+. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "O LJ aumenta para 2 bb, e você fala no BTN.\nTodos têm 16 bb. Pote de 4,4 bb.\nO LJ paga na medida certa.\nAll-in ou fold?\nO LJ aumenta com 24% das mãos. Contra all-in, ele paga com: 55+, A7s+, K9s+, QTs+, A9o+, KJo+. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 33% e, pago, ganho 34%. EV do all-in de -1,3 bb",
    10,
-   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 33% das vezes, e você leva 4,4 bb sem mostrar. Quando alguém paga, você ganha 34% das vezes. Resultado médio: -1,3 bb."
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 33% das vezes, e você leva 4,4 bb sem mostrar. Quando alguém paga, você ganha 34% das vezes. Resultado médio: -1,3 bb. Largam 33%, você leva 4,4 bb. Pagam 67%, e aí o resultado médio é -4,1 bb. Juntando os dois: -1,3 bb.",
+   "largam 33% e, pago, ganho 34%. EV do all-in de -1,3 bb"
   ],
   [
-   "All-in de 16 bb",
+   "Foldar: pago, ganho 34%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 34%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 16 bb: EV de +1,5 bb, 33% de 4,4 bb",
    0,
-   "Todos largam 33% das vezes, e você leva 4,4 bb sem mostrar. Quando alguém paga, você ganha 34% das vezes. Resultado médio: -1,3 bb."
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +1,5 bb, 33% de 4,4 bb"
+  ],
+  [
+   "All-in de 16 bb: pago, ganho 34%, e as fichas do pote cobrem o resto",
+   0,
+   "Elas não cobrem: quando pagam, o resultado médio é -4,1 bb.",
+   "pago, ganho 34%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 16 bb: EV de +1,3 bb",
+   0,
+   "O sinal está trocado.",
+   "EV de +1,3 bb"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 16 bb: K4s no BTN contra LJ, all-in por cima do aumento?",
  "data": "2026-12-17",
- "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

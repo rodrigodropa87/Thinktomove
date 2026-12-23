@@ -24,21 +24,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no BTN.\nTodos têm 14 bb. Pote de 1,8 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• SB paga com 23% das mãos: 55+, A2s+, K6s+, QTs+, JTs, A5o+, K9o+, QJo\n• BB paga com 37% das mãos: 33+, A2s+, K3s+, Q7s+, J8s+, T9s, A2o+, K5o+, Q8o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no BTN.\nTodos têm 14 bb. Pote de 1,8 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• SB paga com 23% das mãos: 55+, A2s+, K6s+, QTs+, JTs, A5o+, K9o+, QJo\n• BB paga com 37% das mãos: 33+, A2s+, K3s+, Q7s+, J8s+, T9s, A2o+, K5o+, Q8o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 49% e, pago, ganho 40%. EV do all-in de -0,4 bb",
    10,
-   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 49% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 40% das vezes. Resultado médio: -0,4 bb."
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 49% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 40% das vezes. Resultado médio: -0,4 bb. Largam 49%, você leva 1,8 bb. Pagam 51%, e aí o resultado médio é -2,5 bb. Juntando os dois: -0,4 bb.",
+   "largam 49% e, pago, ganho 40%. EV do all-in de -0,4 bb"
   ],
   [
-   "All-in de 14 bb",
+   "Foldar: pago, ganho 40%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 40%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 14 bb: EV de +0,9 bb, 49% de 1,8 bb",
    4,
-   "Todos largam 49% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 40% das vezes. Resultado médio: -0,4 bb."
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +0,9 bb, 49% de 1,8 bb"
+  ],
+  [
+   "All-in de 14 bb: pago, ganho 40%, e as fichas do pote cobrem o resto",
+   4,
+   "Elas não cobrem: quando pagam, o resultado médio é -2,5 bb.",
+   "pago, ganho 40%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 14 bb: EV de +0,4 bb",
+   4,
+   "O sinal está trocado.",
+   "EV de +0,4 bb"
   ]
  ],
  "fmt": "spin",
  "titulo": "Spin & Go, 14 bb: QTo no BTN contra os 2 depois, all-in ou fold?",
  "data": "2026-12-17",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

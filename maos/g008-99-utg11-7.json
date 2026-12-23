@@ -61,15 +61,36 @@
  "pergunta": "O UTG+1 vai all-in com cerca de 15% das mãos (pares 55+, A7s+, A8o+, KTs+, KJo+, QJs+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 54% de equidade e o preço pede 39%",
    10,
-   "Certo. Você tem cerca de 54% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb)."
+   "Certo. Você tem cerca de 54% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb). Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 54% de equidade e o preço pede 39%"
   ],
   [
-   "Foldar",
+   "Pagar: tenho 54% de equidade e o preço pede 63%",
+   5,
+   "A jogada é essa, mas a conta não. Os 63% saem de uma conta sem somar o seu call no pote. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 54% de equidade e o preço pede 63%"
+  ],
+  [
+   "Pagar: já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Foldar: tenho 54% de equidade e o preço pede 63%",
    0,
-   "A conta diz pagar. Você tem cerca de 54% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb)."
+   "Os 63% saem de uma conta sem somar o seu call no pote. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 54% de equidade e o preço pede 63%"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
- "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (54%) contra o preço do pote (39%). Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece."
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (54%) contra o preço do pote (39%). Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
+ "c5": 1
 }

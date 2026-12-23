@@ -61,25 +61,41 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 4,2 bb. Ele aposta 2 bb (48% do pote).\nSe você melhorar e passar na frente, ele paga mais 2 bb com par alto ou melhor.\nSe você for all-in, ele só paga com dois pares ou melhor.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 21% das vezes.\nEle aposta com 260 combinações de mãos:\n• 156 pares fracos (60%): A8o, K8s, Q2o\n• 78 pares altos (30%): J5s, J7s, J4s\n• 26 dois pares ou melhor (10%): J8o, J8s, J6s\nO que você faz?",
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 4,2 bb. Ele aposta 2 bb (48% do pote).\nSe você melhorar e passar na frente, ele paga mais 2 bb com par alto ou melhor.\nSe você for all-in, ele só paga com dois pares ou melhor.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 21% das vezes.\nEle aposta com 260 combinações de mãos:\n• 156 pares fracos (60%): A8o, K8s, Q2o\n• 78 pares altos (30%): J5s, J7s, J4s\n• 26 dois pares ou melhor (10%): J8o, J8s, J6s\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: se eu aumentar, pago ganho só 18%",
    0,
-   "Você não perde mais nada. Resultado médio: 0."
+   "Você esqueceu os 90% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 18%"
   ],
   [
-   "Pagar 2 bb (48% do pote)",
+   "Foldar: tenho 21% de equidade e o preço pede 48%",
    0,
-   "Você ganha 21% das vezes. Em 7% das vezes, ganha ainda mais 2 bb. Resultado médio: -0,1 bb."
+   "Os 48% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 2 ÷ 8,2 (o pote já com a aposta dele e o seu call) = 24%.",
+   "tenho 21% de equidade e o preço pede 48%"
   ],
   [
-   "All-in de 27,9 bb (316% do pote)",
+   "Pagar 2 bb (48% do pote): tenho 21% de equidade e o preço pede 18%",
+   0,
+   "O preço está errado. Preço: 2 ÷ 8,2 (o pote já com a aposta dele e o seu call) = 24%.",
+   "tenho 21% de equidade e o preço pede 18%"
+  ],
+  [
+   "All-in de 27,9 bb (316% do pote): ele larga 90% e, pago, ganho 18%. EV de +3,9 bb",
    10,
-   "Certo. Ele larga 90% das vezes. Quando paga, você só ganha 18%. Resultado médio: +3,9 bb."
+   "Certo. Ele larga 90% das vezes. Quando paga, você só ganha 18%. Resultado médio: +3,9 bb. Pagar daria -0,1 bb.",
+   "ele larga 90% e, pago, ganho 18%. EV de +3,9 bb"
+  ],
+  [
+   "All-in de 27,9 bb (316% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 18%. O lucro vem de somar isso com os 90% em que ele larga.",
+   "quando ele paga, sou favorito"
   ]
  ],
  "fmt": "hutorneio",
  "data": "2026-12-17",
- "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
 }

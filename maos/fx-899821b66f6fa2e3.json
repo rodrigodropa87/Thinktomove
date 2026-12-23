@@ -37,21 +37,42 @@
   }
  ],
  "board": [],
- "pergunta": "O MP aumenta para 2 bb, e você fala no LJ.\nTodos têm 10 bb. Pote de 4,4 bb.\nO MP paga na medida certa.\nAll-in ou fold?\nO MP aumenta com 16% das mãos. Contra all-in, ele paga com: 55+, A7s+, KTs+, ATo+, KQo. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "O MP aumenta para 2 bb, e você fala no LJ.\nTodos têm 10 bb. Pote de 4,4 bb.\nO MP paga na medida certa.\nAll-in ou fold?\nO MP aumenta com 16% das mãos. Contra all-in, ele paga com: 55+, A7s+, KTs+, ATo+, KQo. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 20% e, pago, ganho 37%. EV do all-in de -0,3 bb",
    10,
-   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 20% das vezes, e você leva 4,4 bb sem mostrar. Quando alguém paga, você ganha 37% das vezes. Resultado médio: -0,3 bb."
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 20% das vezes, e você leva 4,4 bb sem mostrar. Quando alguém paga, você ganha 37% das vezes. Resultado médio: -0,3 bb. Largam 20%, você leva 4,4 bb. Pagam 80%, e aí o resultado médio é -1,5 bb. Juntando os dois: -0,3 bb.",
+   "largam 20% e, pago, ganho 37%. EV do all-in de -0,3 bb"
   ],
   [
-   "All-in de 10 bb",
+   "Foldar: pago, ganho 37%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 37%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 10 bb: EV de +0,9 bb, 20% de 4,4 bb",
    4,
-   "Todos largam 20% das vezes, e você leva 4,4 bb sem mostrar. Quando alguém paga, você ganha 37% das vezes. Resultado médio: -0,3 bb."
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +0,9 bb, 20% de 4,4 bb"
+  ],
+  [
+   "All-in de 10 bb: pago, ganho 37%, e as fichas do pote cobrem o resto",
+   4,
+   "Elas não cobrem: quando pagam, o resultado médio é -1,5 bb.",
+   "pago, ganho 37%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 10 bb: EV de +0,3 bb",
+   4,
+   "O sinal está trocado.",
+   "EV de +0,3 bb"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 10 bb: JTs no LJ contra MP, all-in por cima do aumento?",
  "data": "2026-12-17",
- "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

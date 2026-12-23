@@ -162,25 +162,38 @@
   },
   {
    "rua": "River",
-   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 13,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 210 combinações de mãos:\n• 3 projetos que não vieram (1%): Q7s, Q6s, QTs\n• 65 pares fracos (31%): K5o, QJs, J7s\n• 90 pares altos (43%): AQo, A7o, A8o\n• 52 dois pares ou melhor (25%): A9o, AA, A5s\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 13,8 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 210 combinações de mãos:\n• 3 projetos que não vieram (1%): Q7s, Q6s, QTs\n• 65 pares fracos (31%): K5o, QJs, J7s\n• 90 pares altos (43%): AQo, A7o, A8o\n• 52 dois pares ou melhor (25%): A9o, AA, A5s\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: na melhor aposta, ele larga 1%, e preciso de 25%",
      10,
-     "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. E a outra opção, “Aposta pequena: 4,5 bb (33% do pote)”? Ele larga 3 de 210 mãos (1%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -4,2 bb."
+     "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. Apostando 4,5 bb, ele larga 1%, e o preço do blefe é 25%: EV de -4,2 bb.",
+     "na melhor aposta, ele larga 1%, e preciso de 25%"
     ],
     [
-     "Aposta pequena: 4,5 bb (33% do pote)",
-     0,
-     "Ele larga 3 de 210 mãos (1%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: -4,2 bb."
+     "Dar check: ganho a maior parte das vezes sem apostar",
+     5,
+     "Dar check é certo, mas não por isso. Sem par, você não ganha no fim da mão. Resultado médio: 0."
     ],
     [
-     "Aposta grande: 20,5 bb (149% do pote)",
+     "Aposta pequena: 4,5 bb (33% do pote). Ele larga mais do que os 25% de que preciso",
      0,
-     "Ele larga 3 de 210 mãos (1%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: -20 bb."
+     "Ele larga só 1%. O EV é -4,2 bb.",
+     "ele larga mais do que os 25% de que preciso"
+    ],
+    [
+     "Aposta pequena: 4,5 bb (33% do pote). Só ganho se ele largar, então preciso blefar",
+     0,
+     "Blefe só vale se ele larga o bastante. Ele larga 1%, e a aposta precisa de 25%."
+    ],
+    [
+     "Aposta grande: 20,5 bb (149% do pote). Aposta maior faz ele largar mais",
+     0,
+     "Aqui não: ele larga 1% nas duas. O EV é -20 bb."
     ]
    ],
-   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
   }
  ],
  "fmt": "blindwar",

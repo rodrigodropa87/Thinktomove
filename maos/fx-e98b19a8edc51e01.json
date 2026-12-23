@@ -29,21 +29,42 @@
   }
  ],
  "board": [],
- "pergunta": "O BTN aumenta para 2 bb, e você fala no SB.\nTodos têm 14 bb. Pote de 3,8 bb.\nO BTN paga na medida certa.\nAll-in ou fold?\nO BTN aumenta com 50% das mãos. Contra all-in, ele paga com: 44+, A2s+, K4s+, Q8s+, J9s+, A2o+, K7o+, Q9o+, JTo. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "O BTN aumenta para 2 bb, e você fala no SB.\nTodos têm 14 bb. Pote de 3,8 bb.\nO BTN paga na medida certa.\nAll-in ou fold?\nO BTN aumenta com 50% das mãos. Contra all-in, ele paga com: 44+, A2s+, K4s+, Q8s+, J9s+, A2o+, K7o+, Q9o+, JTo. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 33% e, pago, ganho 37%. EV do all-in de -0,6 bb",
    10,
-   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 33% das vezes, e você leva 3,8 bb sem mostrar. Quando alguém paga, você ganha 37% das vezes. Resultado médio: -0,6 bb."
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 33% das vezes, e você leva 3,8 bb sem mostrar. Quando alguém paga, você ganha 37% das vezes. Resultado médio: -0,6 bb. Largam 33%, você leva 3,8 bb. Pagam 67%, e aí o resultado médio é -2,8 bb. Juntando os dois: -0,6 bb.",
+   "largam 33% e, pago, ganho 37%. EV do all-in de -0,6 bb"
   ],
   [
-   "All-in de 14 bb",
+   "Foldar: pago, ganho 37%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 37%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 14 bb: EV de +1,3 bb, 33% de 3,8 bb",
    2,
-   "Todos largam 33% das vezes, e você leva 3,8 bb sem mostrar. Quando alguém paga, você ganha 37% das vezes. Resultado médio: -0,6 bb."
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +1,3 bb, 33% de 3,8 bb"
+  ],
+  [
+   "All-in de 14 bb: pago, ganho 37%, e as fichas do pote cobrem o resto",
+   2,
+   "Elas não cobrem: quando pagam, o resultado médio é -2,8 bb.",
+   "pago, ganho 37%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 14 bb: EV de +0,6 bb",
+   2,
+   "O sinal está trocado.",
+   "EV de +0,6 bb"
   ]
  ],
  "fmt": "spin",
  "titulo": "Spin & Go, 14 bb: K6o no SB contra BTN, all-in por cima do aumento?",
  "data": "2026-12-17",
- "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

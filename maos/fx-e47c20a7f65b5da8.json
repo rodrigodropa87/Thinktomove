@@ -83,25 +83,41 @@
   }
  ],
  "board": [],
- "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 9,3 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 226 combinações de mãos:\n• 3 projetos que não vieram (1%): Q4s, Q6s, Q5s\n• 140 pares fracos (62%): K7o, K5s, 55\n• 6 pares altos (3%): AQs, A6s, ATs\n• 77 dois pares ou melhor (34%): KJs, J8o, 88\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 9,3 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 226 combinações de mãos:\n• 3 projetos que não vieram (1%): Q4s, Q6s, Q5s\n• 140 pares fracos (62%): K7o, K5s, 55\n• 6 pares altos (3%): AQs, A6s, ATs\n• 77 dois pares ou melhor (34%): KJs, J8o, 88\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: ele ainda paga 37% das vezes, então o blefe perde",
    0,
-   "Sem par, você não ganha no fim da mão. Resultado médio: 0."
+   "Blefe não precisa funcionar sempre. Basta passar de 24%, e ele larga 63%.",
+   "ele ainda paga 37% das vezes, então o blefe perde"
   ],
   [
-   "Aposta pequena: 3 bb (32% do pote)",
+   "Dar check: sem par, blefe no river tem EV negativo",
+   0,
+   "Quem decide é quanto ele larga. Aqui o EV do blefe é +4,8 bb, contra 0 bb do check.",
+   "sem par, blefe no river tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 3 bb (32% do pote). Ele larga 63%, e preciso de 24%. EV de +4,8 bb",
    10,
-   "Certo. Ele larga 143 de 226 mãos (63%). Para dar lucro, essa aposta precisa de 24%. Resultado médio: +4,8 bb."
+   "Certo. Ele larga 143 de 226 mãos (63%). Para dar lucro, essa aposta precisa de 24%. Resultado médio: +4,8 bb. Preço do blefe: 3 ÷ (9,3 + 3) = 24%.",
+   "ele larga 63%, e preciso de 24%. EV de +4,8 bb"
   ],
   [
-   "Aposta grande: 9,5 bb (102% do pote)",
+   "Aposta pequena: 3 bb (32% do pote). Ele larga 63%, e todo blefe precisa de 50%",
+   5,
+   "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 3 ÷ (9,3 + 3) = 24%.",
+   "ele larga 63%, e todo blefe precisa de 50%"
+  ],
+  [
+   "Aposta grande: 9,5 bb (102% do pote). Ele larga 66%. EV de +6,1 bb",
    3,
-   "Ele larga 149 de 226 mãos (66%). Para dar lucro, essa aposta precisa de 51%. Resultado médio: +2,9 bb."
+   "Isso é só 66% do pote. Falta tirar o que você perde quando ele paga: o EV é +2,9 bb.",
+   "ele larga 66%. EV de +6,1 bb"
   ]
  ],
  "fmt": "spin",
  "data": "2026-12-22",
- "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada."
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
 }

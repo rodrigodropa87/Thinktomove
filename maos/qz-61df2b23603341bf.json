@@ -89,24 +89,40 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no UTG+1, e o SB pagou.\nVocê tem projeto de flush.\nPote de 6,3 bb. Ele aposta 4,5 bb (71% do pote).\nSe você melhorar e passar na frente, ele paga mais 9,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 31% das vezes.\nEle aposta com 29 combinações de mãos:\n• 18 pares fracos (62%): 99, 88, 77\n• 8 pares altos (28%): ATs, JJ\n• 3 dois pares ou melhor (10%): TT\nO que você faz?",
+ "pergunta": "Você abriu no UTG+1, e o SB pagou.\nVocê tem projeto de flush.\nPote de 6,3 bb. Ele aposta 4,5 bb (71% do pote).\nSe você melhorar e passar na frente, ele paga mais 9,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 31% das vezes.\nEle aposta com 29 combinações de mãos:\n• 18 pares fracos (62%): 99, 88, 77\n• 8 pares altos (28%): ATs, JJ\n• 3 dois pares ou melhor (10%): TT\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: se eu aumentar, pago ganho só 27%",
    0,
-   "Você não perde mais nada. Resultado médio: 0."
+   "Você esqueceu os 62% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 27%"
   ],
   [
-   "Pagar 4,5 bb (71% do pote)",
+   "Foldar: tenho 31% de equidade e o preço pede 71%",
    0,
-   "Você ganha 31% das vezes. Em 10% das vezes, ganha ainda mais 9,5 bb. Resultado médio: +1,2 bb."
+   "Os 71% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 4,5 ÷ 15,3 (o pote já com a aposta dele e o seu call) = 29%.",
+   "tenho 31% de equidade e o preço pede 71%"
   ],
   [
-   "Aumentar para 16 bb (75% do pote)",
+   "Pagar 4,5 bb (71% do pote): tenho 31% de equidade e o preço pede 29%",
+   0,
+   "Os números estão certos e pagar não é ruim, mas o aumento rende mais.",
+   "tenho 31% de equidade e o preço pede 29%"
+  ],
+  [
+   "Aumentar para 16 bb (75% do pote): ele larga 62% e, pago, ganho 27%. EV de +4,6 bb",
    10,
-   "Certo. Ele larga 62% das vezes. Quando paga, você só ganha 27%. Resultado médio: +4,6 bb."
+   "Certo. Ele larga 62% das vezes. Quando paga, você só ganha 27%. Resultado médio: +4,6 bb. Pagar daria +1,2 bb.",
+   "ele larga 62% e, pago, ganho 27%. EV de +4,6 bb"
+  ],
+  [
+   "Aumentar para 16 bb (75% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 27%. O lucro vem de somar isso com os 62% em que ele larga.",
+   "quando ele paga, sou favorito"
   ]
  ],
  "data": "2026-12-18",
- "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga."
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
 }

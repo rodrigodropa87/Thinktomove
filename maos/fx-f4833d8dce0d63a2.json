@@ -62,25 +62,39 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no CO. O BB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O BTN fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 66% sem nada, 8% com par fraco\n• BTN: 40% sem nada, 17% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nO que você faz?",
+ "pergunta": "Você abriu no CO. O BB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O BTN fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 66% sem nada, 8% com par fraco\n• BTN: 40% sem nada, 17% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: na melhor aposta, os dois largam 26%, e preciso de 33%",
    10,
-   "Certo. Você não arrisca nada. E a outra opção, “Aposta pequena: 4 bb (50% do pote)”? Os dois precisam largar: 66% de 40% dá 26%. Para dar lucro, essa aposta precisa de 33%."
+   "Certo. Os dois precisam largar juntos: 66% de 40% dá 26%. A aposta de 4 bb só dá lucro com 33%.",
+   "na melhor aposta, os dois largam 26%, e preciso de 33%"
   ],
   [
-   "Aposta pequena: 4 bb (50% do pote)",
+   "Dar check: contra dois, todo blefe tem EV negativo",
    5,
-   "Os dois precisam largar: 66% de 40% dá 26%. Para dar lucro, essa aposta precisa de 33%."
+   "Dar check é certo aqui, mas não por regra. Blefe contra dois dá lucro quando os dois largam juntos mais do que o preço. Aqui: 26% contra 33%."
   ],
   [
-   "Aposta grande: 8 bb (100% do pote)",
+   "Aposta pequena: 4 bb (50% do pote). Eles largam 53% em média, e preciso de 33%",
+   5,
+   "Não vale a média: os dois têm que largar juntos. 66% de 40% dá 26%.",
+   "eles largam 53% em média, e preciso de 33%"
+  ],
+  [
+   "Aposta pequena: 4 bb (50% do pote). Arrisco pouco, então o EV é positivo",
+   5,
+   "Barata ou não, ela precisa de 33% de folds e tem 26%."
+  ],
+  [
+   "Aposta grande: 8 bb (100% do pote). Eles largam 66% em média, e preciso de 50%",
    4,
-   "Os dois precisam largar: 74% de 57% dá 42%. Para dar lucro, essa aposta precisa de 50%."
+   "Não vale a média: os dois têm que largar juntos. 74% de 57% dá 42%.",
+   "eles largam 66% em média, e preciso de 50%"
   ]
  ],
  "fmt": "sixmax",
  "data": "2026-12-17",
- "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos."
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos.",
+ "c5": 1
 }

@@ -40,21 +40,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no SB.\nTodos têm 12 bb. Pote de 2,1 bb.\nO BB paga na medida certa.\nAll-in ou fold?\n• BB paga com 30% das mãos: 44+, A2s+, K6s+, Q8s+, J9s+, A4o+, K8o+, Q9o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no SB.\nTodos têm 12 bb. Pote de 2,1 bb.\nO BB paga na medida certa.\nAll-in ou fold?\n• BB paga com 30% das mãos: 44+, A2s+, K6s+, Q8s+, J9s+, A4o+, K8o+, Q9o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: quando pagam, perco 3,2 bb em média",
    3,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 70% das vezes, e você leva 2,1 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: +0,5 bb."
+   "Você esqueceu os 70% das vezes em que todos largam.",
+   "quando pagam, perco 3,2 bb em média"
   ],
   [
-   "All-in de 12 bb",
+   "Foldar: largam 70% e eu precisava de 85%",
+   3,
+   "Precisar de 85% só vale para quem nunca ganha quando pagam. Você ainda ganha 33%.",
+   "largam 70% e eu precisava de 85%"
+  ],
+  [
+   "Foldar: pago, ganho só 33%, e all-in pede 50%",
+   3,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 33%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 12 bb: largam 70% e, pago, ganho 33%. EV de +0,5 bb",
    10,
-   "Certo. Todos largam 70% das vezes, e você leva 2,1 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: +0,5 bb."
+   "Certo. Todos largam 70% das vezes, e você leva 2,1 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: +0,5 bb. Largam 70%, você leva 2,1 bb. Pagam 30%, e aí o resultado médio é -3,2 bb. Juntando os dois: +0,5 bb.",
+   "largam 70% e, pago, ganho 33%. EV de +0,5 bb"
+  ],
+  [
+   "All-in de 12 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 33%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 12 bb: Q6o no SB contra BB, all-in ou fold?",
  "data": "2026-12-17",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

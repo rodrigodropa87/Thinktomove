@@ -22,5 +22,6 @@ for (let z = 0; z < 60 && Object.keys(B).some((k) => B[k].length < meta[k]); z++
   B[h.nivel].push(m);
 }
 const novas = [], ord = []; for (let i = 0; ord.length < N && i < N; i++) for (const k in B) if (B[k][i]) ord.push(B[k][i]);
-for (const m of ord) { fs.writeFileSync(path.join(RAIZ, "maos", m.id + ".json"), JSON.stringify(m, null, 1)); novas.push({ id: m.id, titulo: m.titulo, pergunta: (m.perguntas ? m.pergunta : m.pergunta.split("\n").slice(0, 2).join(" ")), nivel: m.nivel, data: DATA, rua: m.rua }); }
+const { cinco } = await import("../../maos/cinco.js");
+for (const m of ord) { cinco(m); fs.writeFileSync(path.join(RAIZ, "maos", m.id + ".json"), JSON.stringify(m, null, 1)); novas.push({ id: m.id, titulo: m.titulo, pergunta: (m.perguntas ? m.pergunta : m.pergunta.split("\n").slice(0, 2).join(" ")), nivel: m.nivel, data: DATA, rua: m.rua }); }
 const cru = fs.readFileSync(LP, "utf8").replace(/\s*\]\s*$/, "");fs.writeFileSync(LP, cru + "," + novas.map((x) => "\n " + JSON.stringify(x)).join(",") + "\n]\n");JSON.parse(fs.readFileSync(LP, "utf8"));console.log("criadas", ord.length, Object.fromEntries(Object.entries(B).map(([k, v]) => [k, v.length])));ord.slice(0, 8).forEach((m) => console.log("-", m.nivel, "|", m.titulo));

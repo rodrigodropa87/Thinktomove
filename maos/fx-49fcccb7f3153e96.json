@@ -24,21 +24,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no UTG.\nTodos têm 12 bb. Pote de 2,4 bb.\nQuem fala depois larga demais contra all-in.\nAll-in ou fold?\n• UTG+1 paga com 4% das mãos: 77+, AQs+\n• MP paga com 4% das mãos: 77+, AQs+\n• LJ paga com 4% das mãos: 77+, AQs+\n• HJ paga com 4% das mãos: 77+, AQs+\n• CO paga com 4% das mãos: 77+, AQs+\n• BTN paga com 4% das mãos: 77+, AQs+\n• SB paga com 5% das mãos: 77+, ATs+\n• BB paga com 5% das mãos: 77+, ATs+\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no UTG.\nTodos têm 12 bb. Pote de 2,4 bb.\nQuem fala depois larga demais contra all-in.\nAll-in ou fold?\n• UTG+1 paga com 4% das mãos: 77+, AQs+\n• MP paga com 4% das mãos: 77+, AQs+\n• LJ paga com 4% das mãos: 77+, AQs+\n• HJ paga com 4% das mãos: 77+, AQs+\n• CO paga com 4% das mãos: 77+, AQs+\n• BTN paga com 4% das mãos: 77+, AQs+\n• SB paga com 5% das mãos: 77+, ATs+\n• BB paga com 5% das mãos: 77+, ATs+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: quando pagam, perco 3,5 bb em média",
    1,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 71% das vezes, e você leva 2,4 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: +0,7 bb."
+   "Você esqueceu os 71% das vezes em que todos largam.",
+   "quando pagam, perco 3,5 bb em média"
   ],
   [
-   "All-in de 12 bb",
+   "Foldar: largam 71% e eu precisava de 83%",
+   1,
+   "Precisar de 83% só vale para quem nunca ganha quando pagam. Você ainda ganha 33%.",
+   "largam 71% e eu precisava de 83%"
+  ],
+  [
+   "Foldar: pago, ganho só 33%, e all-in pede 50%",
+   1,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 33%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 12 bb: largam 71% e, pago, ganho 33%. EV de +0,7 bb",
    10,
-   "Certo. Todos largam 71% das vezes, e você leva 2,4 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: +0,7 bb."
+   "Certo. Todos largam 71% das vezes, e você leva 2,4 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: +0,7 bb. Largam 71%, você leva 2,4 bb. Pagam 29%, e aí o resultado médio é -3,5 bb. Juntando os dois: +0,7 bb.",
+   "largam 71% e, pago, ganho 33%. EV de +0,7 bb"
+  ],
+  [
+   "All-in de 12 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 33%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 12 bb: QJo no UTG contra os 8 depois, all-in ou fold?",
  "data": "2026-12-22",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

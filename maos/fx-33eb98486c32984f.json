@@ -32,21 +32,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no LJ.\nTodos têm 16 bb. Pote de 2,3 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• HJ paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• CO paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• BTN paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• SB paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• BB paga com 14% das mãos: 55+, A7s+, KTs+, A9o+, KJo+\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no LJ.\nTodos têm 16 bb. Pote de 2,3 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• HJ paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• CO paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• BTN paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• SB paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• BB paga com 14% das mãos: 55+, A7s+, KTs+, A9o+, KJo+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 51% e, pago, ganho 28%. EV do all-in de -2 bb",
    10,
-   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 51% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 28% das vezes. Resultado médio: -2 bb."
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 51% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 28% das vezes. Resultado médio: -2 bb. Largam 51%, você leva 2,3 bb. Pagam 49%, e aí o resultado médio é -6,5 bb. Juntando os dois: -2 bb.",
+   "largam 51% e, pago, ganho 28%. EV do all-in de -2 bb"
   ],
   [
-   "All-in de 16 bb",
+   "Foldar: pago, ganho 28%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 28%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 16 bb: EV de +1,2 bb, 51% de 2,3 bb",
    0,
-   "Todos largam 51% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 28% das vezes. Resultado médio: -2 bb."
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +1,2 bb, 51% de 2,3 bb"
+  ],
+  [
+   "All-in de 16 bb: pago, ganho 28%, e as fichas do pote cobrem o resto",
+   0,
+   "Elas não cobrem: quando pagam, o resultado médio é -6,5 bb.",
+   "pago, ganho 28%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 16 bb: EV de +2 bb",
+   0,
+   "O sinal está trocado.",
+   "EV de +2 bb"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 16 bb: J4o no LJ contra os 5 depois, all-in ou fold?",
  "data": "2026-12-22",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

@@ -87,25 +87,38 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem par de reis.\nPote de 13,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 69 combinações de mãos:\n• 5 projetos que não vieram (7%): AJs, KQs, KJs → você ganha\n• 19 pares fracos (28%): 65s, 55, 33 → você ganha\n• 15 pares altos (22%): ATs, QTs, JTs → você ganha\n• 30 dois pares ou melhor (43%): 98s, 88, 66 → você perde\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem par de reis.\nPote de 13,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 69 combinações de mãos:\n• 5 projetos que não vieram (7%): AJs, KQs, KJs → você ganha\n• 19 pares fracos (28%): 65s, 55, 33 → você ganha\n• 15 pares altos (22%): ATs, QTs, JTs → você ganha\n• 30 dois pares ou melhor (43%): 98s, 88, 66 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: na melhor aposta, pagam 15 piores e 30 melhores",
    10,
-   "Certo. Nenhuma ficha a mais entra no pote agora. E a outra opção, “Aposta pequena: 7 bb (52% do pote)”? Pagam 15 mãos piores e 30 melhores que a sua. Resultado médio: -1,5 bb."
+   "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 7 bb, pagam 15 piores e 30 melhores: EV de -1,5 bb.",
+   "na melhor aposta, pagam 15 piores e 30 melhores"
   ],
   [
-   "Aposta pequena: 7 bb (52% do pote)",
+   "Dar check: não ganho de nenhuma mão dele",
    5,
-   "Pagam 15 mãos piores e 30 melhores que a sua. Resultado médio: -1,5 bb."
+   "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
   ],
   [
-   "Aposta grande: 10 bb (74% do pote)",
+   "Aposta pequena: 7 bb (52% do pote). Pagam 30 piores e 15 melhores",
+   5,
+   "Está invertido: pagam 15 piores e 30 melhores. O EV é -1,5 bb.",
+   "pagam 30 piores e 15 melhores"
+  ],
+  [
+   "Aposta pequena: 7 bb (52% do pote). Ganho de mais mãos do que perco, então aposto",
+   5,
+   "O que conta não é quem você vence, é quem paga: 15 piores e 30 melhores."
+  ],
+  [
+   "Aposta grande: 10 bb (74% do pote). Faz as mãos melhores largarem",
    0,
-   "Pagam 0 mãos piores e 30 melhores que a sua. Resultado médio: -4,3 bb."
+   "30 melhores ainda pagam a grande, e só 0 piores. O EV é -4,3 bb."
   ]
  ],
  "fmt": "sixmax",
  "data": "2026-12-17",
- "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
 }

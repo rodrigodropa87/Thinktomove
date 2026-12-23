@@ -83,25 +83,41 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 7.\nPote de 4,3 bb. Ele aposta 3 bb (70% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 63 pares altos: A4o, A4s, A9o → você perde\n• 86 dois pares ou melhor: A3s, QJs, T9o → você perde\n• 32 blefes: um terço dos sem par (K4s, K6s, T6s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 7.\nPote de 4,3 bb. Ele aposta 3 bb (70% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 63 pares altos: A4o, A4s, A9o → você perde\n• 86 dois pares ou melhor: A3s, QJs, T9o → você perde\n• 32 blefes: um terço dos sem par (K4s, K6s, T6s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 18% de equidade e o preço pede 29%",
    10,
-   "Certo. Você não perde mais nada. Resultado médio: 0. E a outra opção, “Pagar 3 bb (70% do pote)”? Você ganha de 32 em 181 mãos (18%). Para pagar, precisa de 29%. Resultado médio: -1,2 bb."
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 3 ÷ 10,3 (o pote já com a aposta dele e o seu call) = 29%.",
+   "tenho 18% de equidade e o preço pede 29%"
   ],
   [
-   "Pagar 3 bb (70% do pote)",
+   "Foldar: tenho 18% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 3 ÷ 10,3 (o pote já com a aposta dele e o seu call) = 29%. Você tem 18%, e é por isso que larga.",
+   "tenho 18% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 3 bb (70% do pote): 1 dos 3 grupos dele eu venço, dá 33%, e o preço pede 29%",
    1,
-   "Você ganha de 32 em 181 mãos (18%). Para pagar, precisa de 29%. Resultado médio: -1,2 bb."
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 18%.",
+   "1 dos 3 grupos dele eu venço, dá 33%, e o preço pede 29%"
   ],
   [
-   "Aumentar para 9 bb (58% do pote)",
+   "Pagar 3 bb (70% do pote): tenho 18% de equidade e o preço pede 17%",
+   1,
+   "O preço está errado. Preço: 3 ÷ 10,3 (o pote já com a aposta dele e o seu call) = 29%.",
+   "tenho 18% de equidade e o preço pede 17%"
+  ],
+  [
+   "Aumentar para 9 bb (58% do pote): EV maior que o do call, porque mão pior paga",
    0,
-   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -6,1 bb."
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -6,1 bb.",
+   "EV maior que o do call, porque mão pior paga"
   ]
  ],
  "fmt": "spin",
  "data": "2026-12-22",
- "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
 }

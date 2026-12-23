@@ -95,24 +95,40 @@
   }
  ],
  "board": [],
- "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de 6.\nPote de 6,5 bb. Ele aposta 2 bb (31% do pote).\nEle blefa de vez em quando, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 12 dois pares ou melhor: TT, 55, 22 → você perde\n• 17 blefes: metade dos sem par (AQs, AJs, 87s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nO que você faz?",
+ "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de 6.\nPote de 6,5 bb. Ele aposta 2 bb (31% do pote).\nEle blefa de vez em quando, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 12 dois pares ou melhor: TT, 55, 22 → você perde\n• 17 blefes: metade dos sem par (AQs, AJs, 87s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: o fold tem EV 0 e o do call é negativo",
    0,
-   "Você não perde mais nada. Resultado médio: 0."
+   "O fold vale 0 mesmo, mas o call aqui dá lucro: +4,2 bb.",
+   "o fold tem EV 0 e o do call é negativo"
   ],
   [
-   "Pagar 2 bb (31% do pote)",
+   "Pagar 2 bb (31% do pote): tenho 59% de equidade e o preço pede 19%",
    10,
-   "Certo. Você ganha de 17 em 29 mãos (59%). Para pagar, precisa de 19%. Resultado médio: +4,2 bb."
+   "Certo. Você ganha de 17 em 29 mãos (59%). Para pagar, precisa de 19%. Resultado médio: +4,2 bb. Preço: 2 ÷ 10,5 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 59% de equidade e o preço pede 19%"
   ],
   [
-   "Aumentar para 6 bb (38% do pote)",
+   "Pagar 2 bb (31% do pote): tenho 59% de equidade e o preço pede 31%",
+   5,
+   "A jogada é essa, mas a conta não. Os 31% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 2 ÷ 10,5 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 59% de equidade e o preço pede 31%"
+  ],
+  [
+   "Pagar 2 bb (31% do pote): já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 2 ÷ 10,5 (o pote já com a aposta dele e o seu call) = 19%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Aumentar para 6 bb (38% do pote): EV maior que o do call, porque mão pior paga",
    1,
-   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +2,5 bb."
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +2,5 bb.",
+   "EV maior que o do call, porque mão pior paga"
   ]
  ],
  "data": "2026-12-22",
- "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta."
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
 }

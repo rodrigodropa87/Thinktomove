@@ -104,25 +104,41 @@
   }
  ],
  "board": [],
- "pergunta": "O HJ abriu. Você aumentou de novo (3-bet) no BB, e ele pagou.\nVocê tem trinca de reis.\nPote de 45,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 60 combinações de mãos:\n• 4 projetos que não vieram (7%): JTs → você ganha\n• 45 pares fracos (75%): QJs, 99, 77 → você ganha\n• 5 pares altos (8%): AKo, AKs, KJs → você ganha\n• 6 dois pares ou melhor (10%): KQs, KQo, QQ → você ganha\nSem par, ele larga qualquer aposta.\nO que você faz?",
+ "pergunta": "O HJ abriu. Você aumentou de novo (3-bet) no BB, e ele pagou.\nVocê tem trinca de reis.\nPote de 45,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 60 combinações de mãos:\n• 4 projetos que não vieram (7%): JTs → você ganha\n• 45 pares fracos (75%): QJs, 99, 77 → você ganha\n• 5 pares altos (8%): AKo, AKs, KJs → você ganha\n• 6 dois pares ou melhor (10%): KQs, KQo, QQ → você ganha\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Dar check",
+   "Dar check: só mão melhor paga a aposta",
    0,
-   "Nenhuma ficha a mais entra no pote agora."
+   "Pagam 56 piores e nenhuma melhor.",
+   "só mão melhor paga a aposta"
   ],
   [
-   "Aposta pequena: 23 bb (51% do pote)",
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
    0,
-   "Pagam 56 mãos piores e 0 melhores que a sua. Resultado médio: +21,5 bb."
+   "Não é igual: apostando você ganha mais 42,5 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
   ],
   [
-   "Aposta grande: 45,5 bb (100% do pote)",
+   "Aposta pequena: 23 bb (51% do pote). A grande faz as mãos piores largarem",
+   0,
+   "As mesmas 56 piores pagam a grande. A pequena rende +21,5 bb, e a grande, +42,5 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 45,5 bb (100% do pote). Pagam 56 piores e 0 melhores. EV de +42,5 bb",
    10,
-   "Certo. Pagam 56 mãos piores e 0 melhores que a sua. Resultado médio: +42,5 bb."
+   "Certo. Pagam 56 mãos piores e 0 melhores que a sua. Resultado médio: +42,5 bb. Conta: ganha 45,5 bb de cada pior que paga e perde 45,5 bb para cada melhor.",
+   "pagam 56 piores e 0 melhores. EV de +42,5 bb"
+  ],
+  [
+   "Aposta grande: 45,5 bb (100% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 56 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
   ]
  ],
  "fmt": "cash",
  "data": "2026-12-17",
- "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam."
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
 }

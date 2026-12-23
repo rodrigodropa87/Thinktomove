@@ -121,47 +121,79 @@
   },
   {
    "rua": "Turn",
-   "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto continua vivo.\nPote de 8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 273 combinações de mãos:\n• 44 projetos (16%): K8s, J5s, J7s\n• 103 pares fracos (38%): T7o, T8s, 22\n• 87 pares altos (32%): Q4o, Q8s, Q5s\n• 39 dois pares ou melhor (14%): Q3s, Q6o, Q6s\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto continua vivo.\nPote de 8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 273 combinações de mãos:\n• 44 projetos (16%): K8s, J5s, J7s\n• 103 pares fracos (38%): T7o, T8s, 22\n• 87 pares altos (32%): Q4o, Q8s, Q5s\n• 39 dois pares ou melhor (14%): Q3s, Q6o, Q6s\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: tenho 33% de equidade, e apostar pede 50%",
      0,
-     "Você vê a próxima carta de graça e fica na frente 33% das vezes. Resultado médio: +2,7 bb."
+     "Apostar não pede 50%: ele também larga 70% das vezes.",
+     "tenho 33% de equidade, e apostar pede 50%"
     ],
     [
-     "Aposta pequena: 4 bb (50% do pote)",
+     "Dar check: a carta de graça rende mais que a aposta",
      0,
-     "Ele larga 103 de 273 mãos (38%). Quando paga, você ainda fica na frente 38% das vezes. Resultado médio: +4,3 bb."
+     "O check rende +2,7 bb, e a aposta, +6,8 bb.",
+     "a carta de graça rende mais que a aposta"
     ],
     [
-     "Aposta grande: 8 bb (100% do pote)",
+     "Aposta pequena: 4 bb (50% do pote). Ele larga 38% e, pago, ganho 38%. EV de +6,8 bb",
+     0,
+     "Esse EV esqueceu de tirar os 4 bb que você põe quando ele paga. O certo é +4,3 bb.",
+     "ele larga 38% e, pago, ganho 38%. EV de +6,8 bb"
+    ],
+    [
+     "Aposta grande: 8 bb (100% do pote). Ele larga 70% e, pago, ganho 50%. EV de +6,8 bb",
      10,
-     "Certo. Ele larga 190 de 273 mãos (70%). Quando paga, você ainda fica na frente 50% das vezes. Resultado médio: +6,8 bb."
+     "Certo. Ele larga 190 de 273 mãos (70%). Quando paga, você ainda fica na frente 50% das vezes. Resultado médio: +6,8 bb. O check renderia +2,7 bb.",
+     "ele larga 70% e, pago, ganho 50%. EV de +6,8 bb"
+    ],
+    [
+     "Aposta grande: 8 bb (100% do pote). Quero que ele largue, porque pago eu perco",
+     5,
+     "A jogada é essa, mas a conta não. Pago, você ganha 50%. Aqui você quer ser pago.",
+     "quero que ele largue, porque pago eu perco"
     ]
    ],
-   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
   },
   {
    "rua": "River",
-   "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 24 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 273 combinações de mãos:\n• 39 projetos que não vieram (14%): K4s, K9s, J9s\n• 98 pares fracos (36%): A3s, J7s, 55\n• 78 pares altos (29%): Q2o, QJs, Q2s\n• 58 dois pares ou melhor (21%): Q7o, Q7s, T6o\nSem par, ele larga qualquer aposta.\nO que você faz?",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 24 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 273 combinações de mãos:\n• 39 projetos que não vieram (14%): K4s, K9s, J9s\n• 98 pares fracos (36%): A3s, J7s, 55\n• 78 pares altos (29%): Q2o, QJs, Q2s\n• 58 dois pares ou melhor (21%): Q7o, Q7s, T6o\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
    "opcoes": [
     [
-     "Dar check",
+     "Dar check: ele ainda paga 21% das vezes, então o blefe perde",
      0,
-     "Ninguém aposta mais, e você ganha 14% das vezes: só das mãos sem par menores que a sua. Resultado médio: +3,4 bb."
+     "Blefe não precisa funcionar sempre. Basta passar de 60%, e ele larga 79%.",
+     "ele ainda paga 21% das vezes, então o blefe perde"
     ],
     [
-     "Aposta pequena: 12 bb (50% do pote)",
+     "Dar check: sem par, blefe no river tem EV negativo",
+     0,
+     "Quem decide é quanto ele larga. Aqui o EV do blefe é +11,3 bb, contra +3,4 bb do check.",
+     "sem par, blefe no river tem EV negativo"
+    ],
+    [
+     "Aposta pequena: 12 bb (50% do pote). Ele larga 50%. EV de +12 bb",
      2,
-     "Ele larga 137 de 273 mãos (50%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: +6,1 bb."
+     "Isso é só 50% do pote. Falta tirar o que você perde quando ele paga: o EV é +6,1 bb.",
+     "ele larga 50%. EV de +12 bb"
     ],
     [
-     "Aposta grande: 36 bb (150% do pote)",
+     "Aposta grande: 36 bb (150% do pote). Ele larga 79%, e preciso de 60%. EV de +11,3 bb",
      10,
-     "Certo. Ele larga 215 de 273 mãos (79%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +11,3 bb."
+     "Certo. Ele larga 215 de 273 mãos (79%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +11,3 bb. Preço do blefe: 36 ÷ (24 + 36) = 60%.",
+     "ele larga 79%, e preciso de 60%. EV de +11,3 bb"
+    ],
+    [
+     "Aposta grande: 36 bb (150% do pote). Ele larga 79%, e todo blefe precisa de 50%",
+     5,
+     "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 36 ÷ (24 + 36) = 60%.",
+     "ele larga 79%, e todo blefe precisa de 50%"
     ]
    ],
-   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
   }
  ],
  "fmt": "hucash",

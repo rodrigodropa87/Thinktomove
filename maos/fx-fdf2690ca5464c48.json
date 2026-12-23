@@ -24,21 +24,42 @@
   }
  ],
  "board": [],
- "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 15 bb. Pote de 1,7 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 40% das mãos: 33+, A2s+, K2s+, Q5s+, J7s+, T8s+, A2o+, K5o+, Q8o+, J8o+\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 15 bb. Pote de 1,7 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 40% das mãos: 33+, A2s+, K2s+, Q5s+, J7s+, T8s+, A2o+, K5o+, Q8o+, J8o+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: quando pagam, perco 0,1 bb em média",
    0,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 60% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 48% das vezes. Resultado médio: +1 bb."
+   "Você esqueceu os 60% das vezes em que todos largam.",
+   "quando pagam, perco 0,1 bb em média"
   ],
   [
-   "All-in de 15 bb",
+   "Foldar: largam 60% e eu precisava de 90%",
+   0,
+   "Precisar de 90% só vale para quem nunca ganha quando pagam. Você ainda ganha 48%.",
+   "largam 60% e eu precisava de 90%"
+  ],
+  [
+   "Foldar: pago, ganho só 48%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 48%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 15 bb: largam 60% e, pago, ganho 48%. EV de +1 bb",
    10,
-   "Certo. Todos largam 60% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 48% das vezes. Resultado médio: +1 bb."
+   "Certo. Todos largam 60% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 48% das vezes. Resultado médio: +1 bb. Largam 60%, você leva 1,7 bb. Pagam 40%, e aí o resultado médio é -0,1 bb. Juntando os dois: +1 bb.",
+   "largam 60% e, pago, ganho 48%. EV de +1 bb"
+  ],
+  [
+   "All-in de 15 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 48%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
   ]
  ],
  "fmt": "hutorneio",
  "titulo": "HU torneio, 15 bb: QTs no SB contra BB, all-in ou fold?",
  "data": "2026-12-18",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

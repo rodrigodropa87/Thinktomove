@@ -33,21 +33,42 @@
   }
  ],
  "board": [],
- "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 10 bb. Pote de 3,3 bb.\nO SB paga na medida certa.\nAll-in ou fold?\nO SB aumenta com 50% das mãos. Contra all-in, ele paga com: 33+, A2s+, K3s+, Q7s+, J8s+, A2o+, K7o+, Q8o+, JTo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 10 bb. Pote de 3,3 bb.\nO SB paga na medida certa.\nAll-in ou fold?\nO SB aumenta com 50% das mãos. Contra all-in, ele paga com: 33+, A2s+, K3s+, Q7s+, J8s+, A2o+, K7o+, Q8o+, JTo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 30% e, pago, ganho 35%. EV do all-in de -0,3 bb",
    10,
-   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 30% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 35% das vezes. Resultado médio: -0,3 bb."
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 30% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 35% das vezes. Resultado médio: -0,3 bb. Largam 30%, você leva 3,3 bb. Pagam 70%, e aí o resultado médio é -1,8 bb. Juntando os dois: -0,3 bb.",
+   "largam 30% e, pago, ganho 35%. EV do all-in de -0,3 bb"
   ],
   [
-   "All-in de 10 bb",
+   "Foldar: pago, ganho 35%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 35%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 10 bb: EV de +1 bb, 30% de 3,3 bb",
    4,
-   "Todos largam 30% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 35% das vezes. Resultado médio: -0,3 bb."
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +1 bb, 30% de 3,3 bb"
+  ],
+  [
+   "All-in de 10 bb: pago, ganho 35%, e as fichas do pote cobrem o resto",
+   4,
+   "Elas não cobrem: quando pagam, o resultado médio é -1,8 bb.",
+   "pago, ganho 35%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 10 bb: EV de +0,3 bb",
+   4,
+   "O sinal está trocado.",
+   "EV de +0,3 bb"
   ]
  ],
  "fmt": "spin",
  "titulo": "Spin & Go, 10 bb: 76o no BB contra SB, all-in por cima do aumento?",
  "data": "2026-12-17",
- "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser."
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

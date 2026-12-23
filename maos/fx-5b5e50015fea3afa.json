@@ -36,21 +36,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no HJ.\nTodos têm 7 bb. Pote de 2,3 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• CO paga com 46% das mãos: 33+, A2s+, K2s+, Q2s+, J6s+, T8s+, 98s, A2o+, K2o+, Q6o+, J8o+, T9o\n• BTN paga com 46% das mãos: 33+, A2s+, K2s+, Q2s+, J6s+, T8s+, 98s, A2o+, K2o+, Q6o+, J8o+, T9o\n• SB paga com 46% das mãos: 33+, A2s+, K2s+, Q2s+, J6s+, T8s+, 98s, A2o+, K2o+, Q6o+, J8o+, T9o\n• BB paga com 61% das mãos: 22+, A2s+, K2s+, Q2s+, J2s+, T4s+, 96s+, 86s+, A2o+, K2o+, Q2o+, J4o+, T6o+, 98o\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no HJ.\nTodos têm 7 bb. Pote de 2,3 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• CO paga com 46% das mãos: 33+, A2s+, K2s+, Q2s+, J6s+, T8s+, 98s, A2o+, K2o+, Q6o+, J8o+, T9o\n• BTN paga com 46% das mãos: 33+, A2s+, K2s+, Q2s+, J6s+, T8s+, 98s, A2o+, K2o+, Q6o+, J8o+, T9o\n• SB paga com 46% das mãos: 33+, A2s+, K2s+, Q2s+, J6s+, T8s+, 98s, A2o+, K2o+, Q6o+, J8o+, T9o\n• BB paga com 61% das mãos: 22+, A2s+, K2s+, Q2s+, J2s+, T4s+, 96s+, 86s+, A2o+, K2o+, Q2o+, J4o+, T6o+, 98o\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 6% e eu precisava de 75%",
    0,
-   "Você não perde mais nada, mas deixa de ganhar. All-in: Todos largam 6% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 58% das vezes. Resultado médio: +2,2 bb."
+   "Precisar de 75% só vale para quem nunca ganha quando pagam. Você ainda ganha 58%.",
+   "largam 6% e eu precisava de 75%"
   ],
   [
-   "All-in de 7 bb",
+   "Foldar: EV do all-in é -2,2 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -2,2 bb"
+  ],
+  [
+   "All-in de 7 bb: largam 6% e, pago, ganho 58%. EV de +2,2 bb",
    10,
-   "Certo. Todos largam 6% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 58% das vezes. Resultado médio: +2,2 bb."
+   "Certo. Todos largam 6% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 58% das vezes. Resultado médio: +2,2 bb. Largam 6%, você leva 2,3 bb. Pagam 94%, e aí o resultado médio é +2,2 bb. Juntando os dois: +2,2 bb.",
+   "largam 6% e, pago, ganho 58%. EV de +2,2 bb"
+  ],
+  [
+   "All-in de 7 bb: só dá lucro porque todos largam",
+   5,
+   "A jogada é essa, mas a conta não. Mesmo pago, você ganha 58% das vezes.",
+   "só dá lucro porque todos largam"
+  ],
+  [
+   "All-in de 7 bb: EV de +0,1 bb, 6% de 2,3 bb",
+   5,
+   "A jogada é essa, mas a conta não. Isso conta só as vezes em que largam. Falta somar quando pagam.",
+   "EV de +0,1 bb, 6% de 2,3 bb"
   ]
  ],
  "fmt": "short",
  "titulo": "Short stack, 7 bb: A8s no HJ contra os 4 depois, all-in ou fold?",
  "data": "2026-12-17",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

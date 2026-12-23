@@ -24,21 +24,42 @@
   }
  ],
  "board": [],
- "pergunta": "Todos largam até você, no BTN.\nTodos têm 10 bb. Pote de 1,8 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• SB paga com 35% das mãos: 44+, A2s+, K3s+, Q7s+, J8s+, A2o+, K7o+, Q8o+, JTo\n• BB paga com 40% das mãos: 33+, A2s+, K2s+, Q5s+, J7s+, T8s+, A2o+, K5o+, Q8o+, J8o+\nA conta é em fichas, sem o peso do prêmio (ICM).\nO que você faz?",
+ "pergunta": "Todos largam até você, no BTN.\nTodos têm 10 bb. Pote de 1,8 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• SB paga com 35% das mãos: 44+, A2s+, K3s+, Q7s+, J8s+, A2o+, K7o+, Q8o+, JTo\n• BB paga com 40% das mãos: 33+, A2s+, K2s+, Q5s+, J7s+, T8s+, A2o+, K5o+, Q8o+, J8o+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: largam 39% e, pago, ganho 40%. EV do all-in de -0,3 bb",
    10,
-   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 39% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 40% das vezes. Resultado médio: -0,3 bb."
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 39% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 40% das vezes. Resultado médio: -0,3 bb. Largam 39%, você leva 1,8 bb. Pagam 61%, e aí o resultado médio é -1,6 bb. Juntando os dois: -0,3 bb.",
+   "largam 39% e, pago, ganho 40%. EV do all-in de -0,3 bb"
   ],
   [
-   "All-in de 10 bb",
+   "Foldar: pago, ganho 40%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 40%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 10 bb: EV de +0,7 bb, 39% de 1,8 bb",
    4,
-   "Todos largam 39% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 40% das vezes. Resultado médio: -0,3 bb."
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +0,7 bb, 39% de 1,8 bb"
+  ],
+  [
+   "All-in de 10 bb: pago, ganho 40%, e as fichas do pote cobrem o resto",
+   4,
+   "Elas não cobrem: quando pagam, o resultado médio é -1,6 bb.",
+   "pago, ganho 40%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 10 bb: EV de +0,3 bb",
+   4,
+   "O sinal está trocado.",
+   "EV de +0,3 bb"
   ]
  ],
  "fmt": "spin",
  "titulo": "Spin & Go, 10 bb: J8s no BTN contra os 2 depois, all-in ou fold?",
  "data": "2026-12-22",
- "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser."
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
 }

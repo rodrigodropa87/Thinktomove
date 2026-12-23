@@ -109,15 +109,36 @@
  "pergunta": "Mesa J♣ 7♠ 5♦ 2♠ 4♣. O botão abriu com os 42% melhores (pares 33+, A2s+, A2o+, K2s+, K4o+, Q4s+, Q7o+, J8s+, J9o+, T8s+, T9o+) e agora vai all-in. Range dele aqui: overpair ou melhor e projetos de flush que erraram e ficaram sem par (41 combos de valor, 18 de blefes). Você tem par baixo. Paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 31% de equidade e o preço pede 25%",
    10,
-   "Certo. Sua equidade contra esse range é 31% e você precisa de 25% (paga 12,7 bb para um pote final de 50,9 bb). A diferença é de 5,6 pontos a favor de pagar."
+   "Certo. Sua equidade contra esse range é 31% e você precisa de 25% (paga 12,7 bb para um pote final de 50,9 bb). A diferença é de 5,6 pontos a favor de pagar. Preço: 12,7 ÷ 50,9 (o pote já com a aposta dele e o seu call) = 25%.",
+   "tenho 31% de equidade e o preço pede 25%"
   ],
   [
-   "Foldar",
+   "Pagar: ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 31%. Não precisa de metade: basta passar do preço. Preço: 12,7 ÷ 50,9 (o pote já com a aposta dele e o seu call) = 25%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Foldar: tenho 31% de equidade e o preço pede 33%",
    0,
-   "A conta manda pagar. Sua equidade contra esse range é 31% e você precisa de 25% (paga 12,7 bb para um pote final de 50,9 bb)."
+   "Os 33% saem de uma conta sem somar o seu call no pote. Preço: 12,7 ÷ 50,9 (o pote já com a aposta dele e o seu call) = 25%.",
+   "tenho 31% de equidade e o preço pede 33%"
+  ],
+  [
+   "Foldar: tenho 31% de equidade, menos da metade",
+   0,
+   "Pagar não pede metade. Preço: 12,7 ÷ 50,9 (o pote já com a aposta dele e o seu call) = 25%.",
+   "tenho 31% de equidade, menos da metade"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
- "comentario": "Conta feita carta a carta: 31% de equidade contra 25% necessários. Os blefes são 31% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os blefes no range dele, não a força absoluta da sua mão."
+ "comentario": "Conta feita carta a carta: 31% de equidade contra 25% necessários. Os blefes são 31% do range dele. Contra só a parte de valor, sua equidade cairia para 0%. O que sustenta o call são os blefes no range dele, não a força absoluta da sua mão.",
+ "c5": 1
 }

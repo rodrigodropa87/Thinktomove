@@ -61,16 +61,37 @@
  "pergunta": "O MP vai all-in com cerca de 18% das mãos (pares 55+, A5s+, A7o+, K9s+, KTo+, QTs+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Foldar",
+   "Foldar: tenho 37% de equidade e o preço pede 39%",
    10,
-   "Certo. Você tem cerca de 37% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb)."
+   "Certo. Você tem cerca de 37% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb). Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 37% de equidade e o preço pede 39%"
   ],
   [
-   "Pagar",
+   "Foldar: tenho 37% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%. Você tem 37%, e é por isso que larga.",
+   "tenho 37% de equidade e pagar pede 50%"
+  ],
+  [
+   "Foldar: tenho 37% de equidade e o preço pede 63%",
+   5,
+   "A jogada é essa, mas a conta não. Os 63% saem de uma conta sem somar o seu call no pote. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 37% de equidade e o preço pede 63%"
+  ],
+  [
+   "Pagar: tenho 37% de equidade e o preço pede 27%",
    0,
-   "A conta diz foldar. Você tem cerca de 37% de equidade contra esse range e precisa de 39% (paga 5,9 bb para um pote final de 15,2 bb)."
+   "O preço está errado. Preço: 5,9 ÷ 15,2 (o pote já com a aposta dele e o seu call) = 39%.",
+   "tenho 37% de equidade e o preço pede 27%"
+  ],
+  [
+   "Pagar: o fold tem EV 0 e o call é positivo",
+   0,
+   "Você tem 37% e precisa de 39%. O call dá prejuízo.",
+   "o fold tem EV 0 e o call é positivo"
   ]
  ],
  "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (37%) contra o preço do pote (39%). É bem no limite: se o vilão for mais solto do que isso, o call passa a ser bom. Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
- "fim": null
+ "fim": null,
+ "c5": 1
 }

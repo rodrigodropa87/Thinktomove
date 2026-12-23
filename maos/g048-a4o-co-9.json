@@ -61,20 +61,36 @@
  "pergunta": "O cutoff vai all-in com cerca de 27% das mãos (pares 44+, A2s+, A4o+, K6s+, K8o+, Q8s+, QTo+, JTs+). Em ChipEV, você paga ou folda?",
  "opcoes": [
   [
-   "Pagar",
+   "Pagar: tenho 43% de equidade e o preço pede 41%",
    10,
-   "Certo. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
+   "Certo. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb). Preço: 7,9 ÷ 19,2 (o pote já com a aposta dele e o seu call) = 41%.",
+   "tenho 43% de equidade e o preço pede 41%"
   ],
   [
-   "Foldar",
-   0,
-   "A conta diz pagar. Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
+   "Pagar: ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 43%. Não precisa de metade: basta passar do preço. Preço: 7,9 ÷ 19,2 (o pote já com a aposta dele e o seu call) = 41%.",
+   "ganho mais da metade das vezes"
   ],
   [
-   "Foldar só",
+   "Foldar: tenho 43% de equidade e o preço pede 70%",
    0,
-   "Você tem cerca de 43% de equidade contra esse range e precisa de 41% (paga 7,9 bb para um pote final de 19,2 bb)."
+   "Os 70% saem de uma conta sem somar o seu call no pote. Preço: 7,9 ÷ 19,2 (o pote já com a aposta dele e o seu call) = 41%.",
+   "tenho 43% de equidade e o preço pede 70%"
+  ],
+  [
+   "Foldar: tenho 43% de equidade, menos da metade",
+   0,
+   "Pagar não pede metade. Preço: 7,9 ÷ 19,2 (o pote já com a aposta dele e o seu call) = 41%.",
+   "tenho 43% de equidade, menos da metade"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro.",
+   "o fold tem EV 0 e o do call é negativo"
   ]
  ],
- "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (43%) contra o preço do pote (41%). Atenção: perto da premiação (ICM), você precisaria de bem mais equidade, e este call viraria fold. Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece."
+ "comentario": "Acertar este tipo de spot é fazer a conta: equidade contra o range (43%) contra o preço do pote (41%). Atenção: perto da premiação (ICM), você precisaria de bem mais equidade, e este call viraria fold. Com stacks curtos, o preço do pote é bom, então dá para pagar mais largo do que parece.",
+ "c5": 1
 }
