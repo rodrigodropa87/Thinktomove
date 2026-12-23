@@ -303,7 +303,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
   <nav aria-label="Principal" id="mainnav">
     <a href="#aprenda">🎓 Aprenda a jogar poker</a>
     <a href="#sobre">Sobre</a>
-    <a href="#videos">Move do Mestre Quiz</a>
+    <a href="#quiz">Quiz Drills</a>
     <a href="#analise">Análise grátis</a>
     <a href="#team-quiz">Team Quiz</a>
     <a href="#ranking">Ranking</a>
@@ -311,7 +311,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#mao">Conte sua mão</a>
     <a href="#forum">Fórum RPG</a>
     <a href="/maos/moderador.html">🛡️ Avaliação de moderador</a>
-    <a href="#review">Vídeos</a>
+    <a href="#videos">Vídeos</a>
     <a href="#academy">Academy</a>
     <a href="#investir">Shark Nest</a>
     <a href="/pirata2027/">Elite Pirata</a>
@@ -374,7 +374,7 @@ const S={db:null,user:null,assets:null,uid:null,editor:false,owner:false,ready:f
   membro:null,inbox:[],flt:{forumTipo:"Todos",forumQ:"",forumSt:"Todas",ranking:"Geral",bib:"Todos",bibQ:"",videos:"Todos",forum:"Todas",grade:"Todas",inbox:"Todos"},painelTab:"recebidos",qdraft:[]};
 const PLANO_GRATIS_ATE="2027-02-03";
 const PLANOS={
- gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos Move do Mestre Quiz (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
+ gratuito:{nome:"Gratuito",preco:0,itens:["Assistir aos vídeos do Quiz Drills (sem participar dos quizzes)","Biblioteca de vídeos","Ler o fórum e as respostas gratuitas","Análise grátis de torneio (fila normal)","Academy no Discord"]},
  basico:{nome:"Básico",preco:20,itens:["Tudo do Gratuito","Participar dos quizzes e subir no ranking","Perguntar e comentar no fórum de dúvidas","Competições Move do Mestre","Responder no fórum cobrando pelo vídeo e receber o saldo"]},
  total:{nome:"Total",preco:100,itens:["Tudo do Básico","Conte sua mão sem limite","Membro VIP no Discord","5 reviews dos seus torneios por mês","Prioridade na análise dos seus torneios","Desconto nas análises com coaches"]}};
 const planoDe=c=>{if(PLANOS[c?.plano]&&!(c?.plano_ate&&new Date(c.plano_ate)<new Date()))return c.plano;return PLANOS[c?.vitalicio]?c.vitalicio:"gratuito";};
@@ -465,14 +465,14 @@ const AJUDA={
  buraco:["Buraco e canastra","O espaço de Buraco e canastra dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
  cubo:["Cubo mágico","O espaço de Cubo mágico dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
  sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça a equipe e a proposta da ThinktoMove.","Entenda como funcionam as análises de torneio, os professores (coaches) e a Academy.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
- videos:["Move do Mestre Quiz","Vídeos de torneios e mesas finais em que você joga junto, respondendo perguntas.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.",LIVRE()?"Os quizzes são grátis até 1º de fevereiro. Só precisa de uma conta.":"Para participar dos quizzes, você precisa do plano Básico ou Total."]],
+ quiz:["Quiz Drills","Vídeos de torneios e mesas finais em que você joga junto, respondendo perguntas.",["Escolha um vídeo e assista.","Quando o quiz aparecer, pense na melhor jogada e responda.","Cada acerto vale pontos. Quanto mais você acerta, mais sobe no ranking.",LIVRE()?"Os quizzes são grátis até 1º de fevereiro. Só precisa de uma conta.":"Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada jogada.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
- ranking:["Ranking","A classificação de quem mais acerta nos quizzes.",["Os pontos vêm dos quizzes do Move do Mestre Quiz.","Dá para ver o ranking geral e por tipo de vídeo.","Só entra no ranking quem tem o plano Básico ou Total."]],
- review:["Vídeos","A biblioteca de vídeos de poker, sem quiz e sem pontuação.",["Filtre por tipo de vídeo: torneios, bastidores, aulas e mais.","Clique em um vídeo para assistir.","Quer mandar o seu? Clique em Enviar vídeo."]],
+ ranking:["Ranking","A classificação de quem mais acerta nos quizzes.",["Os pontos vêm dos quizzes do Quiz Drills.","Dá para ver o ranking geral e por tipo de vídeo.","Só entra no ranking quem tem o plano Básico ou Total."]],
+ videos:["Vídeos","A biblioteca de vídeos de poker, sem quiz e sem pontuação.",["Filtre por tipo de vídeo: torneios, bastidores, aulas e mais.","Clique em um vídeo para assistir.","Quer mandar o seu? Clique em Enviar vídeo."]],
  enviar:["Enviar vídeo","Mande qualquer vídeo de poker para o arsenal.",["Arraste o vídeo (até 50 MB) ou cole o link do YouTube, Drive ou Vimeo.","Coach: escolha Sou coach e mande um torneio seu analisado por você.","A equipe assiste, aprova e publica na aba Vídeos. Nada aparece antes da aprovação."]],
  "team-quiz":["Team Quiz","Uma prova para descobrir o nível técnico real de cada jogador do seu time.",["O time inteiro responde ao mesmo quiz.","Você recebe a nota de cada jogador e os principais erros de cada um.","Peça o seu Team Quiz pelo formulário da página."]],
  analise:["Análise grátis","Mande o seu torneio e a gente analisa de graça.",["Pegue o arquivo de texto (TXT) do torneio no site onde você joga. O tutorial ensina, site por site.","Arraste o arquivo ou cole o texto e envie.","São 5 análises grátis por semana. Se a semana encheu, o seu continua na fila.","A equipe escolhe as jogadas mais importantes, monta um quiz e grava um vídeo explicando.","Quem tem o plano Total pode pedir até 5 análises por mês, na frente da fila."]],
- mao:["Conte sua mão","Conte a mão falando e o replay se monta sozinho.",["Toque no microfone grande e conte a mão completa: jogadores na mesa e na mão, tipo de torneio, ICM ou ChipEV, stacks e a ação de cada rua.","Se preferir, escreva no campo embaixo do microfone.","Precisa de ajuda? Toque em Passo a passo e preencha os campos obrigatórios (com asterisco vermelho).","Escolha: mostrar o showdown (vai para o Fórum RPG) ou deixar a comunidade adivinhar a mão do adversário (vai para o Move do Mestre Quiz).","Quando você termina de falar, o site pergunta se já pode montar a mão. Antes de dizer sim, confira as suas dúvidas e comentários em Observações.","Conversor: anexe o arquivo .txt da mão, ou cole o texto, e ela vira replay e vídeo. É grátis.","No fim, escolha se o vídeo vai só para o Fórum RPG ou também para a aba Vídeos.","Montar a mão falando: as primeiras são grátis; depois, R$ 0,30 em TM Money."]],
+ mao:["Conte sua mão","Conte a mão falando e o replay se monta sozinho.",["Toque no microfone grande e conte a mão completa: jogadores na mesa e na mão, tipo de torneio, ICM ou ChipEV, stacks e a ação de cada rua.","Se preferir, escreva no campo embaixo do microfone.","Precisa de ajuda? Toque em Passo a passo e preencha os campos obrigatórios (com asterisco vermelho).","Escolha: mostrar o showdown (vai para o Fórum RPG) ou deixar a comunidade adivinhar a mão do adversário (vai para o Quiz Drills).","Quando você termina de falar, o site pergunta se já pode montar a mão. Antes de dizer sim, confira as suas dúvidas e comentários em Observações.","Conversor: anexe o arquivo .txt da mão, ou cole o texto, e ela vira replay e vídeo. É grátis.","No fim, escolha se o vídeo vai só para o Fórum RPG ou também para a aba Vídeos.","Montar a mão falando: as primeiras são grátis; depois, R$ 0,30 em TM Money."]],
  forum:["Fórum RPG","Uma biblioteca de dúvidas de poker, separada por ramos.",["Procure a sua dúvida na busca ou abra um ramo: Modalidades, Spots e ruas, Estudo e ferramentas ou Fora da mesa.","Escolha o tema dentro do ramo para ver só as dúvidas dele. Use \"Sem resposta\" para ajudar quem ainda espera.","Não achou? Aperte o botão amarelo Enviar dúvida e escolha o ramo certo.","Responda em vídeo, com link ou arquivo, e cobre em TM Money se quiser.","Vote com Gostei ou Não gostei: as respostas de quem tem mais lucro conferido ficam no topo."]],
  coaches:["Coaches","Fale com professores de poker (coaches) e peça uma análise do seu torneio.",["Veja a foto, os resultados e quanto cada coach cobra por análise.","Clique em um coach para ver as aulas e pedir uma análise.","É coach? Mostre a sua qualidade pelo formulário da página."]],
  coach:["Página do coach","Tudo sobre o coach escolhido.",["Veja os resultados e como ele agrega e ensina.","Escolha uma aula ou peça uma análise de torneio.","Preencha o pedido e o coach entra em contato."]],
@@ -804,12 +804,12 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
     ["#aprenda","🎓","Aprenda a jogar poker","Curso grátis: vídeo curto e quiz em cada tema.","Abrir o curso"],
     ["#dicionario","📖","Dicionário do poker","Não entendeu uma palavra? Procure aqui.","Consultar"],
     ["#forum","💬","Fórum RPG","Leia dúvidas já respondidas ou mande a sua.","Ver as dúvidas"],
-    ["#review","📺","Vídeos","Aulas, sessões e torneios para assistir no site.","Assistir"]])}
+    ["#videos","📺","Vídeos","Aulas, sessões e torneios para assistir no site.","Assistir"]])}
   ${bloco("nv-medio","🟡 Médio","Para quem já conhece as regras e quer decidir melhor.",[
     ["/pregrind.html","🔥","Pré-grind","Vai jogar hoje? Escolha o jogo e receba 50 perguntas novas, feitas para ele.","Aquecer agora"],
     ["/maos/","🏆","Provas","Você vê 5 mãos, escolhe a jogada e ganha pontos. No fim, a conta de cada erro.","Fazer uma prova"],
     ["/maos/prova.html?n=S","🗓️","Prova da semana","Cinco mãos misturadas. O ranking recomeça toda segunda.","Jogar a desta semana"],
-    ["#videos","🎥","Move do Mestre Quiz","O vídeo para na hora da decisão e você responde.","Jogar"],
+    ["#quiz","🎥","Quiz Drills","O vídeo para na hora da decisão e você responde.","Jogar"],
     ["#mao","🃏","Conte sua mão","Fale a sua mão ou anexe o arquivo. Ela vira um replay para a comunidade comentar.","Contar a minha mão"]])}
   ${bloco("nv-avancado","🟣 Avançado","Para quem joga sempre e quer estudar a fundo.",[
     ["/maos/prova.html?n=A&p=1","🧠","Provas avançadas","A mesma mão no flop, no turn e no river, com os números.","Começar"],
@@ -912,7 +912,7 @@ setInterval(()=>{if(!document.hidden)dsfRk();},30000);
 function dsfBox(){setTimeout(dsfRk,0);return `<div class="panel"><h3>🏆 Desafio de testes</h3><p class="muted small">Encerrado em 16/12. Este é o resultado final.</p><div id="dsf-rk" class="tblw">Carregando…</div><p><b>Quer jogar agora?</b> Toda segunda tem prova nova, e o ranking recomeça.</p><p><a class="btn" href="/maos/prova.html?n=S">🗓️ Fazer a prova da semana</a></p></div><h3 style="margin:0">Ranking dos vídeos</h3>`;}
 function rankingTable(){
   const dur=S.flt.ranking||"Geral";const rows=rankingRows(dur);
-  const vazio=dur==="Geral"?"Ninguém pontuou ainda. Assim que alguém completar um Move do Mestre Quiz, o ranking começa a aparecer aqui.":`Ninguém completou um vídeo de ${dur} ainda.`;
+  const vazio=dur==="Geral"?"Ninguém pontuou ainda. Assim que alguém completar um vídeo do Quiz Drills, o ranking começa a aparecer aqui.":`Ninguém completou um vídeo de ${dur} ainda.`;
   const tabs=`<div class="chips">${["Geral",...DURS].map(t=>`<button class="chip" aria-pressed="${t===dur}" data-flt="ranking" data-v="${t}">${t==="Geral"?"Ranking geral":t+" · peso "+PESO[t]}</button>`).join("")}</div>`;
   if(!rows.length) return `<div class="stack" style="gap:12px">${tabs}<div class="empty">${vazio}</div></div>`;
   const tbl=dur==="Geral"
@@ -926,13 +926,14 @@ function mmProvas(){const el=document.getElementById("mmProvas");if(!el)return;
   if(c%T)f+=`${e} ${n}: faltam ${T-c%T} mãos para a próxima prova. `;});
   el.innerHTML=`<a class="panel" style="display:block;text-decoration:none;color:inherit;border-color:#b026ff" href="/maos/#formatos"><b>🎯 Quiz por formato</b><p class="muted small" style="margin:4px 0 0">Spin, 6-max, cash, torneio, HU, blind war e short stack</p></a>`+(h||`<div class="empty">A primeira prova sai com 5 mãos do mesmo nível.</div>`)+(f?`<p class="muted small" style="grid-column:1/-1;margin:0">${f.trim()}</p>`:"");};
  if(window.__mmL)return pr(window.__mmL);fetch("/maos/lista.json?v="+Date.now()).then(r=>r.json()).then(L=>{L=L.filter(m=>!(/^(g\d|curso-)/.test(m.id)||m.nivel==="Fácil"||m.oculta||m.fmt));window.__mmL=L;pr(L);}).catch(()=>{el.innerHTML=`<div class="empty">Não deu para carregar agora. <a href="/maos/">Abrir as mãos</a></div>`;});}
-V.videos=()=>{
+V.quiz=()=>{
   const ex=[["Fold",0],["Limp",0],["Raise para 2,2x",10],["Raise para 3x",7],["All-in",6]];
   const list=S.videos.filter(v=>v.tipo!=="Team Quiz"&&v.tipo!=="Aula"&&!isBib(v)&&(S.flt.videos==="Todos"||v.duracao===S.flt.videos)).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
   return `<section class="band"><div class="wrap stack">
-  <div class="head"><span class="eyebrow" style="font-size:16px">Move do Mestre Quiz</span><h2>Não é só assistir. É jogar junto.</h2>
+  <div class="head"><span class="eyebrow" style="font-size:16px">Quiz Drills</span><h2>Não é só assistir. É jogar junto.</h2>
     <p class="lead">Cada vídeo traz a análise de uma mesa final ou o review completo de um torneio no PokerTracker 4, com perguntas ao longo dele. Em minutos marcados, a gente para e mostra as alternativas, como numa prova. Cada alternativa tem um peso diferente, porque no poker existem jogadas ótimas, boas e ruins. Os seus pontos e o seu percentual aparecem no fim do vídeo.</p>
     <p class="note"><b>Responda enquanto assiste.</b> Só a primeira vez que você assiste conta para o ranking. Se assistir de novo, não pontua mais.</p></div>
+  <div class="panel" style="border:2px solid #b026ff;gap:12px"><h3 style="margin:0">Treine agora, mão por mão</h3><p style="margin:0">Uma decisão por vez, com a conta de cada resposta.</p><div class="row" style="gap:10px;flex-wrap:wrap"><a class="btn" href="/maos/prova.html?f=completa&amp;p=1">🎬 Mão completa</a><a class="btn" href="/maos/prova.html?f=preflop&amp;p=1">🃏 Só pré-flop</a><a class="btn ghost" href="/maos/">Todas as provas</a><a class="btn ghost" href="/pregrind.html">🔥 Pré-grind</a></div></div>
   ${(()=>{const qz=S.perguntas.filter(q=>q.mao?.sdQuiz).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm))).slice(0,12);return qz.length?`<div class="head"><span class="eyebrow">🎯 Adivinhe o showdown</span><h3 style="margin:0">Mãos da comunidade: qual era a mão do vilão?</h3><p class="small muted" style="margin:0">Veja a mão até o fim, dê o seu palpite nos comentários e toque em "Revelar o showdown".</p></div><div class="stack" style="gap:14px">${qz.map(q=>maoCard(q)).join("")}</div>`:"";})()}
   <div class="panel"><div class="head" style="margin:0"><span class="badge">Novo</span><h3 style="margin:8px 0 4px">Provas e mãos com quiz</h3>
     <p class="muted small" style="margin:0">Veja a mão no replayer, escolha a jogada e confira os pontos. Só mãos de verdade e sem repetição, nos níveis médio, difícil e avançado. Para começar do zero, use a aba Aprenda a jogar poker. A cada 5 mãos do mesmo nível sai uma prova daquele nível, e tem mãos novas todo dia.</p></div>
@@ -961,11 +962,11 @@ V.videos=()=>{
 
 V.ranking=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Temporada</span><h2>Ranking</h2>
-    <p class="lead">Quem tem o plano Básico ou Total e completa um Move do Mestre Quiz já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
+    <p class="lead">Quem tem o plano Básico ou Total e completa um vídeo do Quiz Drills já entra no ranking, sem precisar se inscrever. Há um ranking para cada duração de vídeo e um ranking geral, em que os vídeos mais longos pesam mais. Quem está no topo tem prioridade na análise dos seus torneios.</p></div>
   <div class="cols">
     <div class="stack" style="gap:16px">${dsfBox()}${rankingTable()}</div>
     <div class="panel"><h3>Como funciona a pontuação</h3><ul class="muted" style="margin:0;padding-left:18px;display:grid;gap:8px">
-      <li>Você participa automaticamente com o plano Básico ou Total. Basta completar um Move do Mestre Quiz.</li>
+      <li>Você participa automaticamente com o plano Básico ou Total. Basta completar um vídeo do Quiz Drills.</li>
       <li>Em minutos marcados do vídeo, aparece uma pergunta com alternativas. Cada alternativa vale um peso de pontos diferente, porque no poker existem jogadas ótimas, boas e ruins.</li>
       <li>Os pontos não aparecem na hora. No fim do vídeo você vê quanto fez e o seu percentual em relação ao perfeito (100%).</li>
       <li>Só a primeira vez que você assiste conta. Assistir de novo não pontua mais, então fique atento.</li>
@@ -978,7 +979,7 @@ V.ranking=()=>`<section class="band"><div class="wrap stack">
 
 V.video=id=>{
   const v=S.videos.find(x=>x.id===id);
-  if(!v) return `<section class="band"><div class="wrap stack"><div class="empty">${S.ready?"Vídeo não encontrado.":LOAD+"Carregando…"} <a href="#videos">Voltar aos vídeos</a></div></div></section>`;
+  if(!v) return `<section class="band"><div class="wrap stack"><div class="empty">${S.ready?"Vídeo não encontrado.":LOAD+"Carregando…"} <a href="#quiz">Voltar aos vídeos</a></div></div></section>`;
   const link=safeUrl(v.url);const qs=qsOf(v);const pv=me()?.porVideo?.[v.id];const resp=pv?.resp||{};const sc=videoScore(v,pv);
   let prova="";
   if(!qs.length) prova=`<p class="muted">Este vídeo ainda não tem perguntas.</p>`;
@@ -1845,7 +1846,7 @@ function miaPainel(){const M=miaSt();
     <textarea id="mia-txt" rows="5" maxlength="4000" placeholder="Ex.: mesa de 9, KO, ICM, 3 jogadores na mão. Eu tenho 19 blinds no UTG com Ás e 10 de copas e abro para 2. O Carlos do botão, com 25, dá 3-bet para 5, o BB com 30 sai, eu pago. Flop 10, 6, 2: check, ele vai all-in. Quero que adivinhem o range dele.">${esc(M.t.completa||"")}</textarea>
     ${miaConfirma(M)}
     <div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${chipQ(M.sd==="mostrar","mostrar","Mostrar o showdown")}${chipQ(M.sd==="quiz","quiz","🎯 A comunidade adivinha")}</div>
-    <p class="tiny muted" style="margin:0">${M.sd==="quiz"?"Vai para o Move do Mestre Quiz e a dúvida fica: qual é a mão ou o range do adversário?":"Vai para o Fórum RPG."}</p>
+    <p class="tiny muted" style="margin:0">${M.sd==="quiz"?"Vai para o Quiz Drills e a dúvida fica: qual é a mão ou o range do adversário?":"Vai para o Fórum RPG."}</p>
     <div class="acts"><button type="button" class="btn grad" data-act="mia-montar" ${S.miaLoad?"disabled":""} ${S.miaConf?"hidden":""}>${S.miaLoad?"Montando a mesa…":"Montar a mão"}</button>
       <button type="button" class="btn sm ghost" data-act="mia-modo" data-v="guiado">Precisa de ajuda? Passo a passo</button></div>
     ${espera}${S.miaMsg?`<p class="small" style="margin:0">${S.miaMsg}</p>`:""}</div>`;
@@ -1865,7 +1866,7 @@ function miaPainel(){const M=miaSt();
     <div style="padding:10px 12px;border-radius:12px;background:rgba(176,38,255,.12);border:1px solid rgba(176,38,255,.35)"><b class="small">Fale, nesta ordem:</b><ol class="small" style="margin:6px 0 0;padding-left:20px;display:grid;gap:3px"><li>Qual foi a ação no pré-flop?</li><li>O que aconteceu no flop?</li><li>E no turn?</li><li>E no river?</li><li>Se a mão acabou antes, é só falar.</li><li>Quer que as pessoas adivinhem a mão ou o range do adversário? Diga, e escolha abaixo.</li></ol></div>
     <div class="lbl small"><b>Ou escreva aqui</b></div>`;
   if(P.k==="mao")extra2=`<div class="chips" style="display:flex;flex-wrap:wrap;gap:6px">${chip(M.sd==="mostrar","mia-sd","mostrar","Mostrar o showdown")}${chip(M.sd==="quiz","mia-sd","quiz","🎯 A comunidade adivinha")}</div>
-    ${M.sd==="quiz"?`<p class="tiny muted" style="margin:0">A mão vai para o Move do Mestre Quiz e a dúvida fica: qual é a mão ou o range do adversário? Se souber as cartas dele, conte mesmo assim: elas ficam escondidas até alguém tocar em "Revelar o showdown".</p>`:`<p class="tiny muted" style="margin:0">A mão vai para o Fórum RPG.</p>`}`;
+    ${M.sd==="quiz"?`<p class="tiny muted" style="margin:0">A mão vai para o Quiz Drills e a dúvida fica: qual é a mão ou o range do adversário? Se souber as cartas dele, conte mesmo assim: elas ficam escondidas até alguém tocar em "Revelar o showdown".</p>`:`<p class="tiny muted" style="margin:0">A mão vai para o Fórum RPG.</p>`}`;
   return `<div class="panel" id="mao-ia" style="gap:10px;border-color:rgba(176,38,255,.6)">
     <h3 style="margin:0">🎙️ Passo a passo</h3>
     <button type="button" class="btn sm ghost" data-act="mia-modo" data-v="rapido" style="justify-self:start">← Prefiro contar a mão completa de uma vez</button>
@@ -1983,7 +1984,8 @@ V.coach=id=>{
 
 const bibText=v=>[v.titulo,v.tipo,v.duracao,v.time,v.descricao,(S.coaches.find(c=>c.id===v.coach)||{}).nome].filter(Boolean).join(" ").toLowerCase();
 function bibMatch(v){const q=(S.flt.bibQ||"").trim().toLowerCase();return !q||q.split(/\s+/).every(w=>bibText(v).includes(w));}
-V.review=()=>{
+V.review=()=>{history.replaceState(null,"","#videos");setTimeout(render,0);return "";}; // endereço antigo
+V.videos=()=>{
   const all=S.videos.filter(isBib);
   const list=all.filter(v=>S.flt.bib==="Todos"||bibCat(v)===S.flt.bib).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
   const cnt=t=>t==="Todos"?all.length:all.filter(v=>bibCat(v)===t).length;
@@ -2004,7 +2006,7 @@ V.enviar=()=>`<section class="band"><div class="wrap stack">
   <p class="lead">Mesa final, review, aula, bastidores, estudo ou entretenimento. Arraste o arquivo (até ${VLIM_MB} MB) ou cole o link do YouTube, Drive ou Vimeo. A equipe assiste, aprova e coloca no arsenal de vídeos. Nada aparece para o público antes da aprovação.</p>
   <p class="small muted" style="margin:0">É coach? Escolha <b>Sou coach</b> e mande um torneio seu analisado por você. Quer só um review grátis do seu torneio? Use a <a href="#analise">Análise grátis</a>.</p></div>
   ${videoForm(!!S.evCoach)}
-  <div class="acts"><a class="btn ghost" href="#review">Voltar para os vídeos</a></div>
+  <div class="acts"><a class="btn ghost" href="#videos">Voltar para os vídeos</a></div>
 </div></section>`;
 
 V.aprovar=()=>{
@@ -2032,7 +2034,7 @@ V.academy=()=>{const dc=safeUrl(S.config.discord)||DISCORD_DEF;return `
     <p class="lead">A Academy é a nossa comunidade no Discord. Ali tem chat entre amigos e membros, revisão de mãos e acompanhamento de quem quer evoluir no jogo.</p>
     <div class="acts">${dc?`<a class="btn grad" href="${esc(dc)}" target="_blank" rel="noopener">Conhecer a Academy no Discord</a>`:`<span class="btn" aria-disabled="true" style="opacity:.5">Conhecer a Academy no Discord (link em breve)</span>`}</div></div>
     <div class="panel"><span class="eyebrow">O caminho</span><ol class="flow">
-      <li><span class="n">1</span><div><b>Entre no Discord</b><span>Participe do chat, das revisões e dos Move do Mestre Quiz.</span></div></li>
+      <li><span class="n">1</span><div><b>Entre no Discord</b><span>Participe do chat, das revisões e dos Quiz Drills.</span></div></li>
       <li><span class="n">2</span><div><b>Mostre o seu jogo</b><span>Mande torneios, faça as provas, suba no ranking.</span></div></li>
       <li><span class="n">3</span><div><b>Avaliação</b><span>A equipe avalia capacidade técnica e honestidade.</span></div></li>
       <li><span class="n">4</span><div><b>Time da Academy</b><span>O time ainda está em formação. Quando abrir, a gente avisa aqui e no Discord.</span></div></li></ol></div>
@@ -2200,7 +2202,7 @@ MENTE.forEach(([h,i,t,d,l])=>{V[h]=()=>`<section class="band"><div class="wrap s
   <div class="head"><span class="eyebrow"><a href="#mente" style="color:inherit">Esportes da Mente</a> · Em breve</span><h2>${i} ${t}</h2><p class="muted" style="margin:0">${d}</p></div>
   <div class="grid">
     <div class="panel"><h3>🎥 Vídeos e aulas</h3><p class="muted small" style="margin:0">Partidas comentadas, aulas e análises para estudar ${t.toLowerCase()==="go"?"Go":t.toLowerCase()}.</p></div>
-    <div class="panel"><h3>🧩 Quiz</h3><p class="muted small" style="margin:0">O vídeo para, você escolhe a melhor ${l}, acerta e sobe no ranking. Como no Move do Mestre Quiz.</p></div>
+    <div class="panel"><h3>🧩 Quiz</h3><p class="muted small" style="margin:0">O vídeo para, você escolhe a melhor ${l}, acerta e sobe no ranking. Como no Quiz Drills.</p></div>
     <div class="panel"><h3>📚 Estudo</h3><p class="muted small" style="margin:0">Material para evoluir: fundamentos, exercícios e conteúdo dos parceiros.</p></div>
     <div class="panel"><h3>🤝 Comunidade</h3><p class="muted small" style="margin:0">Jogadores trocando ideias, estudando juntos e divulgando torneios e eventos.</p></div></div>
   ${menteGrade(t)}
@@ -2436,7 +2438,7 @@ V.afiliados=()=>`<section class="band"><div class="wrap stack">
       <div class="fld"><label for="pf-m">Mensagem</label><textarea id="pf-m" name="mensagem" maxlength="2000"></textarea></div>
       <button class="btn" type="submit" style="justify-self:start">Enviar proposta</button><p class="status"></p>
     </form>
-    <div class="panel"><h3>Anuncie na ThinktoMove</h3><p class="muted small">Banners em todas as páginas do site, com link direto para a sua plataforma, além de menção nos Move do Mestre Quiz e no Discord da Academy.</p>${banner("rodape")}</div>
+    <div class="panel"><h3>Anuncie na ThinktoMove</h3><p class="muted small">Banners em todas as páginas do site, com link direto para a sua plataforma, além de menção nos Quiz Drills e no Discord da Academy.</p>${banner("rodape")}</div>
   </div>
 </div></section>`;
 
@@ -2839,7 +2841,7 @@ function render(){
   MP.poe(app,html,h);app.dataset.view=h;
   if(sameView){app.querySelectorAll("details").forEach((d,i)=>{if(openD[i])d.open=true;});app.querySelectorAll("form[data-form] .status").forEach((x,i)=>{if(stats[i])x.innerHTML=stats[i];});for(const[k,v]of Object.entries(keep)){if(k.startsWith("r:")){const[,n,val]=k.split(":");const r=app.querySelector(`input[type=radio][name="${n}"][value="${val}"]`);if(r)r.checked=true;}else{const el=document.getElementById(k);if(el&&el.type!=="file")el.value=v;}}
     if(focusId){const f=document.getElementById(focusId);if(f)f.focus({preventScroll:true});}}
-  document.querySelectorAll("#mainnav a").forEach(a=>{if(a.getAttribute("href")==="#"+h||(h==="enviar"&&a.getAttribute("href")==="#review")||(h.startsWith("coach-")&&a.getAttribute("href")==="#coaches")||(h.startsWith("mao-")&&a.getAttribute("href")==="#mao"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.querySelectorAll("#mainnav a").forEach(a=>{if(a.getAttribute("href")==="#"+h||(h==="enviar"&&a.getAttribute("href")==="#videos")||(h.startsWith("coach-")&&a.getAttribute("href")==="#coaches")||(h.startsWith("mao-")&&a.getAttribute("href")==="#mao"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   bibFilter();fqFilter();
   try{glosMarcar();}catch{}
   
