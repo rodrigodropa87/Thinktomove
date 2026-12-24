@@ -807,6 +807,7 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
     ["#forum","💬","Fórum RPG","Leia dúvidas já respondidas ou mande a sua.","Ver as dúvidas"],
     ["#videos","📺","Vídeos","Aulas, sessões e torneios para assistir no site.","Assistir"]])}
   ${bloco("nv-medio","🟡 Médio","Para quem já conhece as regras e quer decidir melhor.",[
+    ["/treino.html","🎯","Treino sob medida","Conte onde você mais erra e receba um treino de 7 dias feito para isso. Um professor lê o seu pedido.","Montar o meu treino"],
     ["/pregrind.html","🔥","Pré-grind","Vai jogar hoje? Escolha o jogo e receba 50 perguntas novas, feitas para ele.","Aquecer agora"],
     ["/maos/#medio","🏆","Série Médio","Episódios de 5 mãos: você escolhe a jogada, ganha pontos e vê a conta de cada erro.","Ver os episódios"],
     ["/maos/prova.html?n=S","🗓️","Prova da semana","Cinco mãos misturadas. O ranking recomeça toda segunda.","Jogar a desta semana"],
@@ -940,7 +941,7 @@ V.quiz=()=>{
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow" style="font-size:16px">Quiz Drills</span><h2>Treine a sua próxima decisão.</h2>
     <p class="lead">Escolha um treino, veja a mão e decida a jogada. No fim, você vê os seus pontos, onde errou e por quê.</p></div>
-  <div class="tt"><a class="tc pre larga" data-n="♠" href="/pregrind.html"><h3>Pré-grind</h3><p>Vai jogar hoje? Clique aqui, faça vários exercícios e treine antes da sua sessão.</p><span class="go">Começar o pré-grind</span></a>
+  <div class="tt"><a class="tc pre larga" data-n="♠" href="/pregrind.html"><h3>Pré-grind</h3><p>Vai jogar hoje? Clique aqui, faça vários exercícios e treine antes da sua sessão.</p><span class="go">Começar o pré-grind</span></a><a class="tc uva larga" data-n="♦" href="/treino.html"><h3>Treino sob medida</h3><p>Conte onde você mais erra e receba um treino de 7 dias feito para isso.</p><span class="go">Montar o meu treino</span></a>
   <a class="tc morango" data-n="♥" href="/maos/prova.html?f=completa&amp;p=1"><b>Mão completa</b><p>Você joga a mesma mão do começo ao fim: pré-flop, flop, turn e river.</p><span class="go">Jogar a mão toda</span></a>
   <a class="tc laranja" data-n="♦" href="/maos/prova.html?f=preflop&amp;p=1"><b>Só pré-flop</b><p>Treino só da primeira decisão: largar, pagar ou aumentar com as suas 2 cartas.</p><span class="go">Treinar pré-flop</span></a>
   <a class="tc uva" data-n="♣" href="/maos/#formatos"><b>Escolher o meu treino</b><p>Só o jogo que você joga: cash, torneio, Spin, 6-max, mano a mano, short stack.</p><span class="go">Ver a lista</span></a></div>
@@ -2502,6 +2503,7 @@ V.conta=()=>{
   </form>
   <div class="acts">${S.lgModo!=="criar"?`<button type="button" class="btn sm ghost" data-act="lg-esqueci">Esqueci a senha</button>`:""}<button type="button" class="btn sm ghost" data-act="lg-link">Entrar sem senha (link no e-mail)</button></div>`:`<p class="note">O login está indisponível agora. Tente de novo em instantes.</p>`}</div></div></section>`;
   return `<section class="band"><div class="wrap stack">
+  <div data-fracos></div>
   <div class="cols">
     <form class="panel" data-form="membro">
       <span class="eyebrow">Área de membros</span><h2>${m?"Seu perfil":"Criar minha conta"}</h2>
@@ -3108,7 +3110,7 @@ document.addEventListener("submit",async e=>{
 render();boot().then(()=>{if(S.editor)loadInbox();});
 }
 </script>
-<script src="/fb.js?v=2" defer></script>
+<script src="/erros.js?v=3" defer></script><script src="/fb.js?v=2" defer></script>
 <script>document.addEventListener("click",e=>{const b=e.target.closest("[data-vspd]");if(!b)return;e.preventDefault();e.stopPropagation();const w=b.parentElement,pv=w.previousElementSibling,v=pv&&pv.tmEl||pv;if(v&&v.tagName==="VIDEO"){v.playbackRate=+b.dataset.vspd;w.querySelectorAll("[data-vspd]").forEach(x=>{x.classList.toggle("az",x===b);x.classList.toggle("ghost",x!==b)});}},true);</script>
 
 <dialog id="recado" aria-label="Vídeo: um recado da ThinktoMove" style="border:2px solid #b026ff;border-radius:16px;padding:0;background:#000;overflow:hidden;width:min(92vw,calc(84vh*9/16));max-width:none"><video id="recado-v" controls playsinline preload="none" poster="/media/recado-thinktomove.jpg" style="display:block;width:100%;aspect-ratio:9/16"></video><button type="button" id="recado-x" aria-label="Fechar vídeo" style="position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font:700 22px/44px sans-serif;padding:0;cursor:pointer">×</button></dialog>

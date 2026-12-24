@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Treino sob medida · ThinktoMove</title><script src="/fb.js" defer></script><script src="/erros.js?v=3"></script>
+<meta name="description" content="Conte o que você quer melhorar no poker e onde mais erra. Receba na hora um treino de 7 dias com exercícios sobre o seu erro. Grátis.">
+<meta property="og:title" content="Qual erro está te custando fichas?"><meta property="og:description" content="Conte onde você mais erra e receba um treino de 7 dias feito para isso. Grátis."><meta property="og:image" content="https://thinktomove.com.br/og.jpg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 80% 0%,rgba(176,38,255,.35),transparent 70%),#05030a;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:24px 16px 70px}.top{font-weight:800;font-size:22px;color:#fff;text-decoration:none}.top span,a{color:#c77dff}h1{font-size:34px;line-height:1.1;margin:18px 0 8px}h2{font-size:20px;margin:26px 0 8px}p{color:rgba(255,255,255,.85);margin:8px 0}small{color:rgba(255,255,255,.72)}
+label.t{display:block;font-weight:800;font-size:18px;margin:24px 0 8px}textarea,input[type=text]{width:100%;padding:12px;border-radius:12px;border:2px solid rgba(176,38,255,.5);background:#0b0713;color:#fff;font:16px Inter,system-ui,sans-serif}textarea{min-height:92px}
+.op{display:grid;grid-template-columns:1fr 1fr;gap:10px}.op.tres{grid-template-columns:repeat(3,1fr)}.op button{text-align:left;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;border-radius:14px;padding:12px;font:600 15.5px/1.3 Inter,system-ui,sans-serif;cursor:pointer;min-height:54px}.op button[aria-pressed=true]{border-color:#e6ff00;background:rgba(230,255,0,.1)}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 20px;font:800 16px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer;margin:6px 6px 4px 0}.btn.neo{background:#e6ff00;color:#120a00}.btn.g{background:none;border:2px solid rgba(255,255,255,.4)}.btn[disabled]{opacity:.5}#go{width:100%;font-size:19px;padding:18px;margin-top:22px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.card{border:2px solid rgba(176,38,255,.5);background:rgba(176,38,255,.08);border-radius:14px;padding:14px;margin:14px 0}.dia{border-left:4px solid #e6ff00;padding:4px 0 4px 14px;margin:18px 0}.dia b{font-size:18px}.ck{display:flex;gap:10px;align-items:flex-start;margin:18px 0;font-size:15px}.ck input{width:22px;height:22px;flex:none}.st{color:#ffd60a;font-weight:700;min-height:1.4em}
+.hp{position:absolute;left:-9999px}@media(max-width:420px){.op{grid-template-columns:1fr}.op.tres{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.tmfb-b{position:static!important;display:block;margin:0 auto 24px;transform:none!important;padding:10px 18px!important;writing-mode:horizontal-tb!important;border:2px solid #fff3c4!important;border-radius:20px!important}}</style></head><body><main>
+<a class="top" href="/">Thinkto<span>Move</span></a><div id="tela"></div></main>
+<script type="module">
+const URL_SB="https://yvffwarzvxiniwtbqkiv.supabase.co",KEY="sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx";
+const T=document.getElementById("tela"),$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* Cada erro: nome, como achar as mãos na lista e a dica de treino */
+const ERROS={
+ preflop:["Escolher as mãos no começo",h=>h.rua==="Pré-flop"&&!/all-in ou fold/i.test(h.titulo),"Antes de entrar na mão, diga em voz alta a sua posição. Quanto mais cedo você fala, mais forte a mão precisa ser."],
+ pagar:["Pagar demais, não saber largar",h=>/pagar ou largar/i.test(h.titulo),"Antes de pagar, conte quantas mãos piores que a sua apostariam assim. Se não achar nenhuma, largue."],
+ valor:["Ganhar pouco com mão boa",h=>/apostar por valor|valor fino|aposta pequena no river|Check ou aposta pequena/i.test(h.titulo),"Com mão boa, pense em quais mãos piores pagam. Escolha o maior valor que elas ainda pagariam."],
+ projeto:["Jogar quando falta uma carta",h=>/projeto contra aposta|apostar com projeto|projeto de/i.test(h.titulo),"Divida o que você paga pelo pote final. Só pague se a sua chance de acertar for maior que essa conta."],
+ blefe:["Blefar na hora errada",h=>/não veio, e agora|blefe|blefar/i.test(h.titulo),"Blefe só quando você consegue dizer qual mão boa está contando e qual mão melhor vai largar."],
+ varios:["Jogar contra dois ou mais",h=>/contra dois|4 jogadores|3way|4way/i.test(h.titulo+h.id),"Contra dois ou mais, alguém quase sempre tem alguma coisa. Blefe menos e aposte com mãos mais fortes."],
+ curto:["Jogar com poucas fichas",h=>h.fmt==="short"||/all-in ou fold/i.test(h.titulo),"Com 10 blinds ou menos, decida antes: all-in ou largar. Pagar para ver o flop gasta fichas que você não tem."],
+ blinds:["Defender os blinds",h=>h.fmt==="blindwar"||/no BB contra (SB|BTN)/.test(h.titulo),"No big blind você já pôs fichas, então paga mais barato. Mesmo assim, mão fraca fora de posição perde dinheiro."],
+ tilt:["Perder a cabeça depois de uma mão ruim",null,"Escreva antes de sentar quanto aceita perder hoje. Chegou lá, feche as mesas. Sem negociar."],
+ naosei:["Ainda não sei",()=>true,"Não saber é um bom começo: as primeiras provas vão mostrar onde você perde mais pontos."]};
+const JOGO={torneio:["Torneio",["torneio","short","completa"],"torneio"],cash:["Cash game",["cash","sixmax"],"cash"],spin:["Spin ou Sit & Go",["spin","hutorneio","short"],"spin"]};
+const NIVEL={iniciante:["Estou começando",["Fácil","Médio"]],medio:["Já jogo sempre",["Médio","Difícil"]],avancado:["Jogo e estudo",["Difícil","Avançado"]]};
+const FR=(window.tmErros?.fracos?.()||[]).filter(x=>ERROS[x.k]);
+const E={erros:FR.slice(0,2).map(x=>x.k),jogo:"torneio",nivel:"iniciante",min:15,dias:5};
+const op=(g,v,t,on)=>`<button type="button" data-g="${g}" data-v="${v}" aria-pressed="${!!on}">${t}</button>`;
+function form(){T.innerHTML=`<h1>Qual erro está te custando fichas?</h1><p>Conte onde você quer melhorar. Você recebe na hora um treino de 7 dias, com exercícios sobre o seu erro. Depois, um professor lê o seu pedido e ajusta o cronograma com você.</p>${FR.length?`<div class="card" style="border-color:#ffd60a"><b>Pelas suas provas, é aqui que você mais erra</b>${FR.map(x=>`<p>${esc(x.nome)}: ${x.n===1?"1 mão errada":x.n+" mãos erradas"}</p>`).join("")}<small>Conta feita com o caderno de erros deste aparelho. Já marcamos para você abaixo, e você pode trocar.</small></div>`:""}
+ <form id="f" novalidate><label class="t" for="melhorar">O que você quer melhorar?</label><textarea id="melhorar" maxlength="800" placeholder="Ex.: quero parar de cair antes da mesa final."></textarea>
+ <label class="t" for="erro">O que você acha que mais erra?</label><textarea id="erro" maxlength="800" placeholder="Ex.: pago all-in no river mesmo achando que estou perdendo."></textarea>
+ <h2 id="he">Com o que isso parece? <small>Escolha 1 ou 2.</small></h2><div class="op" role="group" aria-labelledby="he">${Object.entries(ERROS).map(([k,[n]])=>op("erros",k,n,E.erros.includes(k))).join("")}</div>
+ <h2>O que você joga mais?</h2><div class="op tres">${Object.entries(JOGO).map(([k,[n]])=>op("jogo",k,n,k===E.jogo)).join("")}</div>
+ <h2>Como você está hoje?</h2><div class="op tres">${Object.entries(NIVEL).map(([k,[n]])=>op("nivel",k,n,k===E.nivel)).join("")}</div>
+ <h2>Quanto tempo por dia?</h2><div class="op tres">${[15,30,60].map(n=>op("min",n,n+" minutos",n===E.min)).join("")}</div>
+ <h2>Quantos dias por semana?</h2><div class="op tres">${[3,5,7].map(n=>op("dias",n,n+" dias",n===E.dias)).join("")}</div>
+ <label class="t" for="nome">Seu nome ou nick</label><input type="text" id="nome" maxlength="60" autocomplete="nickname">
+ <label class="t" for="contato">WhatsApp ou e-mail</label><input type="text" id="contato" maxlength="120" autocomplete="email"><small>É por aqui que o professor fala com você. Não aparece para ninguém no site.</small>
+ <div class="hp" aria-hidden="true"><label>Site<input id="site" tabindex="-1" autocomplete="off"></label></div>
+ <div class="card" style="border-color:#e6ff00"><label class="ck" style="margin:0;font-size:16px"><input type="checkbox" id="cron" checked><span><b>Quero um cronograma de estudo feito pelos professores da ThinktoMove.</b><br>É grátis até 1º de fevereiro.</span></label></div>
+ <label class="ck"><input type="checkbox" id="ok"><span>Tenho 18 anos ou mais e aceito que a equipe ThinktoMove guarde estes dados e fale comigo sobre o meu treino. <a href="/privacidade.html">Privacidade</a></span></label>
+ <p class="st" id="st" role="status"></p><button class="btn neo" id="go">Montar o meu treino</button></form>`;
+ T.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const g=b.dataset.g,v=b.dataset.v;if(g==="erros"){const i=E.erros.indexOf(v);if(i>=0)E.erros.splice(i,1);else{E.erros.push(v);if(E.erros.length>2)E.erros.shift();}}else E[g]=g==="min"||g==="dias"?+v:v;
+  T.querySelectorAll(`[data-g="${g}"]`).forEach(x=>x.setAttribute("aria-pressed",g==="erros"?E.erros.includes(x.dataset.v):String(E[g])===x.dataset.v));});
+ $("f").onsubmit=envia;}
+const mist=(a,s)=>{let r=s;const x=a.slice();for(let i=x.length-1;i>0;i--){r=(r*1103515245+12345)%2147483648;const j=r%(i+1);[x[i],x[j]]=[x[j],x[i]];}return x;};
+async function monta(){const l=await fetch("/maos/lista.json").then(r=>r.json()),L=(Array.isArray(l)?l:l.maos||Object.values(l)[0]).filter(h=>!h.oculta&&!/^omaha/.test(h.fmt||""));
+ const jg=JOGO[E.jogo][1],nv=NIVEL[E.nivel][1],n=E.min===15?5:E.min===30?7:10,usadas=new Set(),seed=Date.now()%2147483648;
+ const pega=k=>{const f=ERROS[k][1]||ERROS.naosei[1],p=h=>(jg.includes(h.fmt)?0:h.fmt?2:1)+(nv.includes(h.nivel)?0:3);
+  const c=mist(L.filter(h=>f(h)&&!usadas.has(h.id)&&!/no BB contra o all-in/.test(h.titulo)),seed+usadas.size).sort((a,b)=>p(a)-p(b)).slice(0,n);c.forEach(h=>usadas.add(h.id));return "/maos/prova.html?treino="+c.map(h=>h.id).join(",");};
+ const [a,b=a]=E.erros,nm=k=>ERROS[k][1]&&k!=="naosei"?ERROS[k][0].toLowerCase():"vários assuntos",na=nm(a),nb=nm(b),p1=pega(a),pg="/pregrind.html?jogo=texas&f="+JOGO[E.jogo][2],D=[];
+ const add=(dia,t,x,url,bt)=>D.push({dia,titulo:t,texto:x,url,botao:bt});
+ if(a==="tilt"||b==="tilt")add(1,"Prepare a cabeça","Assista ao vídeo e escreva o seu limite de perda do dia. Depois faça a primeira prova.","/#video-narr-mente-de-jogador","Ver o vídeo");
+ add(1,"Descubra o tamanho do erro",`${n} mãos sobre: ${na}. Anote a sua nota: ela é o seu ponto de partida.`,p1,"Fazer a prova 1");
+ if(E.dias>=5)add(2,"Entenda por que errou","Abra o caderno de erros e leia a explicação de cada mão. Escreva com as suas palavras o que faria diferente.","/maos/erros.html","Abrir o caderno");
+ add(3,b===a?"Repita com mãos novas":"Ataque o segundo ponto",`${n} mãos novas sobre: ${nb}.`,pega(b),"Fazer a prova 2");
+ if(E.nivel==="iniciante"&&E.dias>=5)add(4,"Volte à base","Faça um tema do curso grátis. É curto e tem quiz.","/#aprenda","Abrir o curso");else if(E.dias===7)add(4,"Misture tudo","Pré-grind do seu jogo, com 10 perguntas.",pg,"Fazer o pré-grind");
+ if(E.dias>=5)add(5,"Mais uma volta",`${n} mãos diferentes sobre: ${na}. Tente passar da nota do dia 1.`,pega(a),"Fazer a prova 3");
+ if(E.dias===7)add(6,"Traga uma mão sua","Conte uma mão real em que você ficou na dúvida. A comunidade analisa.","/#mao","Contar a minha mão");
+ add(7,"A prova dos nove","Refaça a prova 1 e compare com a primeira nota. Subiu? Você aprendeu. Não subiu? É isso que o professor vai trabalhar com você.",p1,"Refazer a prova 1");
+ return{erros:E.erros.map(k=>ERROS[k][0]),dicas:E.erros.map(k=>ERROS[k][2]),jogo:JOGO[E.jogo][0],nivel:NIVEL[E.nivel][0],minutos:E.min,dias:E.dias,plano:D};}
+let ped=null,plano=null;
+async function manda(){let tok=KEY;try{const k=Object.keys(localStorage).find(x=>/^sb-.*-auth-token$/.test(x)),j=k&&JSON.parse(localStorage.getItem(k));if(j?.access_token&&j.expires_at*1000>Date.now())tok=j.access_token;}catch{}
+ const r=await fetch(URL_SB+"/rest/v1/tm_treinos",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+tok,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({...ped,recomendado:plano})});if(!r.ok)throw new Error(r.status);}
+async function envia(e){e.preventDefault();const v=i=>$(i).value.trim(),st=$("st"),falta=(m,i)=>{st.textContent=m;$(i)?.focus();};
+ if(v("melhorar").length<5)return falta("Conte o que você quer melhorar.","melhorar");if(v("erro").length<5)return falta("Conte o que você acha que mais erra.","erro");if(!E.erros.length)return falta("Escolha com o que o seu erro parece.");if(v("nome").length<2)return falta("Escreva o seu nome ou nick.","nome");
+ const c=v("contato");if(!/^\S+@\S+\.\S+$/.test(c)&&c.replace(/\D/g,"").length<10)return falta("Escreva um e-mail, ou o WhatsApp com DDD.","contato");if(!$("ok").checked)return falta("Marque a caixa para continuar.","ok");
+ if(v("site"))return;$("go").disabled=true;st.textContent="Montando…";
+ try{plano=await monta();}catch{$("go").disabled=false;st.textContent="Não deu para montar agora. Tente de novo.";return;}
+ ped={nome:v("nome"),contato:c,melhorar:v("melhorar"),erro:v("erro"),jogo:E.jogo,nivel:E.nivel,minutos:E.min,dias:E.dias,quer_cronograma:$("cron").checked,fracos:FR.length?FR:null};let ok=true;try{await manda();}catch{ok=false;}
+ try{localStorage.setItem("tm_treino",JSON.stringify({nome:ped.nome,plano,ok}));}catch{}mostra(ped.nome,plano,ok);}
+function mostra(nome,p,ok){T.innerHTML=`<h1>${esc(nome)}, este é o seu treino</h1><p>7 dias, ${p.dias} de treino, uns ${p.minutos} minutos por dia. Foco: <b>${p.erros[0]==="Ainda não sei"?"descobrir onde você mais erra":p.erros.map(esc).join(" e ")}</b>.</p>
+ <div class="card"><b>Leve para a mesa</b>${p.dicas.map(d=>`<p>${esc(d)}</p>`).join("")}</div>${p.plano.map(d=>`<div class="dia"><b>Dia ${+d.dia}: ${esc(d.titulo)}</b><p>${esc(d.texto)}</p><a class="btn" href="${esc(d.url)}">${esc(d.botao)}</a></div>`).join("")}
+ <div class="card" style="border-color:#ffd60a">${ok?`<b>Seu pedido chegou à equipe</b><p>Este é um treino prévio, montado pelo site. ${ped&&!ped.quer_cronograma?"A equipe vai ler o que você escreveu.":"Um professor vai ler o que você escreveu e falar com você pelo contato que deixou, para montar o cronograma. É grátis até 1º de fevereiro."} A ThinktoMove nunca pede senha, código ou Pix por mensagem.</p>`:`<b>O treino está pronto, mas o pedido não chegou ao professor</b><p>Você já pode treinar. Para falar com o professor, envie de novo.</p>${ped?`<button class="btn neo" id="re">Enviar de novo</button>`:""}`}</div>
+ <button class="btn g" id="novo">Montar outro treino</button><p><small>O treino fica guardado neste aparelho. O estudo ajuda a decidir melhor, mas não garante lucro.</small></p>`;
+ $("novo").onclick=()=>{E.erros=FR.slice(0,2).map(x=>x.k);form();scrollTo(0,0);};if($("re"))$("re").onclick=async e=>{e.target.disabled=true;try{await manda();localStorage.setItem("tm_treino",JSON.stringify({nome,plano:p,ok:true}));mostra(nome,p,true);}catch{e.target.disabled=false;e.target.textContent="Não foi. Tentar de novo";}};scrollTo(0,0);}
+let g=null;try{g=JSON.parse(localStorage.getItem("tm_treino"));}catch{}if(g?.plano?.plano)mostra(g.nome,g.plano,g.ok);else form();
+</script></body></html>
