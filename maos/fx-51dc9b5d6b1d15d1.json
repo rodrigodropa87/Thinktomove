@@ -1,0 +1,105 @@
+{
+ "id": "fx-51dc9b5d6b1d15d1",
+ "titulo": "HU cash, 100 bb: J8s no SB contra BB, vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "J♥",
+  "8♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "6♠",
+    "3♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 10 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 219 combinações de mãos:\n• 11 projetos (5%): A2s, Q2s, Q5s\n• 96 pares fracos (44%): Q6o, J6s, 44\n• 82 pares altos (37%): K8s, KQo, K5o\n• 30 dois pares ou melhor (14%): K3o, K7s, 33\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: tenho 25% de equidade, e apostar pede 50%",
+   0,
+   "Apostar não pede 50%: ele também larga 81% das vezes.",
+   "tenho 25% de equidade, e apostar pede 50%"
+  ],
+  [
+   "Dar check: a carta de graça rende mais que a aposta",
+   0,
+   "O check rende +2,5 bb, e a aposta, +7 bb.",
+   "a carta de graça rende mais que a aposta"
+  ],
+  [
+   "Aposta pequena: 3,5 bb (35% do pote). Ele larga 44% e, pago, ganho 21%. EV de +6,4 bb",
+   1,
+   "Esse EV esqueceu de tirar os 3,5 bb que você põe quando ele paga. O certo é +4,4 bb.",
+   "ele larga 44% e, pago, ganho 21%. EV de +6,4 bb"
+  ],
+  [
+   "Aposta grande: 15 bb (150% do pote). Ele larga 81% e, pago, ganho 22%. EV de +7 bb",
+   10,
+   "Certo. Ele larga 178 de 219 mãos (81%). Quando paga, você ainda fica na frente 22% das vezes. Resultado médio: +7 bb. O check renderia +2,5 bb.",
+   "ele larga 81% e, pago, ganho 22%. EV de +7 bb"
+  ],
+  [
+   "Aposta grande: 15 bb (150% do pote). Quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 22%. O lucro vem de somar isso com as vezes em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-24",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+ "c5": 1
+}

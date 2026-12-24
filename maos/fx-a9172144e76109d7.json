@@ -1,0 +1,95 @@
+{
+ "id": "fx-a9172144e76109d7",
+ "titulo": "HU torneio, 50 bb: QTo no BB contra SB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU torneio · 1 contra 1 · 50 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "Q♠",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♦",
+    "J♣",
+    "A♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de sequência.\nPote de 8,2 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 406 combinações de mãos:\n• 21 projetos (5%): QTs, T8o, T8s\n• 227 pares fracos (56%): K9s, QJo, J8s\n• 99 pares altos (24%): A4o, A4s, A6s\n• 59 dois pares ou melhor (15%): AA, J3o, J9o\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: EV de +2,1 bb. Na melhor aposta, ele larga 0%",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 25% das vezes. Resultado médio: +2,1 bb. Apostando 2,5 bb, ele larga 0% e, pago, você ganha 25%: EV de +0,8 bb.",
+   "EV de +2,1 bb. Na melhor aposta, ele larga 0%"
+  ],
+  [
+   "Dar check: tenho 25% de equidade, e apostar pede 50%",
+   5,
+   "Dar check é certo, mas apostar não pede 50%. O que pesa é que ele larga só 0%."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote). Ele larga 0% e, pago, ganho 25%. EV de +3,3 bb",
+   4,
+   "Esse EV esqueceu de tirar os 2,5 bb que você põe quando ele paga. O certo é +0,8 bb.",
+   "ele larga 0% e, pago, ganho 25%. EV de +3,3 bb"
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote). Ponho pouco para ver a próxima carta mais barato",
+   4,
+   "Mais barato que isso é o check, que mostra a carta de graça."
+  ],
+  [
+   "Aposta grande: 6 bb (73% do pote). Ele larga 0% e, pago, ganho 25%. EV de +5,1 bb",
+   0,
+   "Esse EV esqueceu de tirar os 6 bb que você põe quando ele paga. O certo é -0,9 bb.",
+   "ele larga 0% e, pago, ganho 25%. EV de +5,1 bb"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-24",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+ "c5": 1
+}

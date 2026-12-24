@@ -1,0 +1,103 @@
+{
+ "id": "fx-fc404aaaa4125e8d",
+ "nivel": "Difícil",
+ "mesa": "Omaha 4 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "J♥",
+  "10♠",
+  "9♣",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♠",
+    "K♥",
+    "7♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "Você abriu no BTN, e o BB pagou.\nVocê tem um par, com projeto: 8 cartas completam sequência ou melhor.\nPote de 7,5 bb. Ele aposta 4 bb (50% do pote).\nEle só aposta com trinca ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• trinca: 100%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Pagar daria -1,2 bb: você ganha só 18% das vezes e precisa de 26%."
+  ],
+  [
+   "Pagar 4 bb (50% do pote)",
+   5,
+   "Você ganha 18% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 26%. Resultado médio: -1,2 bb."
+  ],
+  [
+   "Aumentar o pote: 19,5 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 18%. Resultado médio: -11,1 bb."
+  ]
+ ],
+ "fmt": "omaha4",
+ "titulo": "Omaha 4 cartas: J♥ 10♠ 9♣ 6♣ no BTN contra BB, o projeto paga a conta?",
+ "data": "2026-12-24",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

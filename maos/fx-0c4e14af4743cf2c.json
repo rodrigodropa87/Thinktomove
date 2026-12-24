@@ -1,0 +1,122 @@
+{
+ "id": "fx-0c4e14af4743cf2c",
+ "nivel": "Difícil",
+ "mesa": "Omaha 5 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♣",
+  "Q♦",
+  "9♣",
+  "8♥",
+  "2♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "Q♠",
+    "5♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem sequência.\nPote de 7 bb. Ele aposta 7 bb (100% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 33%\n• trinca: 11%\n• sequência: 57%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   3,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 7 bb (100% do pote)",
+   10,
+   "Certo. Você ganha 48% das vezes. Para pagar, precisa de 33%. Resultado médio: +3 bb."
+  ],
+  [
+   "Aumentar o pote: 28 bb",
+   6,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 48%. Resultado médio: +2 bb."
+  ]
+ ],
+ "fmt": "omaha5",
+ "titulo": "Omaha 5 cartas: A♣ Q♦ 9♣ 8♥ 2♣ no SB contra BB, sua mão é boa o bastante?",
+ "data": "2026-12-24",
+ "comentario": "No Omaha, todo mundo tem mais combinações. Mão que é ótima no Hold'em vira só uma mão média."
+}

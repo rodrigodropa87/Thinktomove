@@ -1,0 +1,140 @@
+{
+ "id": "fx-6d87411b544caaf6",
+ "titulo": "Short stack, 20 bb: KJs no BTN contra LJ, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 8 · 20 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "K♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "J♦",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu, e você pagou no BTN.\nVocê tem dois pares: reis e valetes.\nPote de 12,3 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 117 combinações de mãos:\n• 30 pares fracos (26%): 66, 55, 44 → você ganha\n• 87 dois pares ou melhor (74%): AKo, AQo, AKs → ganha de 7 e perde de 76\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, pagam 7 piores e 76 melhores",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 6 bb, pagam 7 piores e 76 melhores: EV de -3,5 bb.",
+   "na melhor aposta, pagam 7 piores e 76 melhores"
+  ],
+  [
+   "Dar check: não ganho de nenhuma mão dele",
+   5,
+   "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
+  ],
+  [
+   "Aposta pequena: 6 bb (49% do pote). Pagam 76 piores e 7 melhores",
+   1,
+   "Está invertido: pagam 7 piores e 76 melhores. O EV é -3,5 bb.",
+   "pagam 76 piores e 7 melhores"
+  ],
+  [
+   "Aposta pequena: 6 bb (49% do pote). Ganho de mais mãos do que perco, então aposto",
+   1,
+   "O que conta não é quem você vence, é quem paga: 7 piores e 76 melhores."
+  ],
+  [
+   "Aposta grande: 9 bb (73% do pote). Faz as mãos melhores largarem",
+   0,
+   "76 melhores ainda pagam a grande, e só 7 piores. O EV é -5,3 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-24",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

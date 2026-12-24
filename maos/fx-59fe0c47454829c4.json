@@ -1,0 +1,115 @@
+{
+ "id": "fx-59fe0c47454829c4",
+ "titulo": "HU torneio, 40 bb: 66 no SB contra BB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 40 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "6♣",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♠",
+    "5♠",
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 6.\nPote de 4,2 bb. Ele aposta 3 bb (71% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 61 dois pares ou melhor: A3o, Q9s, 55 → você perde\n• 226 blefes: todos os sem par (A8o, A6o, K3o) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro: +5 bb.",
+   "o fold tem EV 0 e o do call é negativo"
+  ],
+  [
+   "Pagar 3 bb (71% do pote): tenho 79% de equidade e o preço pede 29%",
+   10,
+   "Certo. Você ganha de 226 em 287 mãos (79%). Para pagar, precisa de 29%. Resultado médio: +5 bb. Preço: 3 ÷ 10,2 (o pote já com a aposta dele e o seu call) = 29%.",
+   "tenho 79% de equidade e o preço pede 29%"
+  ],
+  [
+   "Pagar 3 bb (71% do pote): tenho 79% de equidade e o preço pede 71%",
+   5,
+   "A jogada é essa, mas a conta não. Os 71% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 3 ÷ 10,2 (o pote já com a aposta dele e o seu call) = 29%.",
+   "tenho 79% de equidade e o preço pede 71%"
+  ],
+  [
+   "Pagar 3 bb (71% do pote): já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 3 ÷ 10,2 (o pote já com a aposta dele e o seu call) = 29%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Aumentar para 9 bb (59% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +3,8 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-24",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

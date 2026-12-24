@@ -1,0 +1,135 @@
+{
+ "id": "fx-556e17366c267a58",
+ "titulo": "Torneio, 60 bb: 44 no LJ contra HJ, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 8 · 60 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "4♣",
+  "4♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♥",
+    "2♦",
+    "8♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o HJ pagou.\nVocê tem trinca de 4.\nPote de 14,7 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 55 combinações de mãos:\n• 42 pares fracos (76%): JJ, 87s, 77 → você ganha\n• 13 dois pares ou melhor (24%): 88, 33, 22 → ganha de 6 e perde de 7\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 7 piores e 48 melhores. EV de -8,2 bb",
+   0,
+   "Está invertido: pagam 48 piores e 7 melhores.",
+   "apostando, pagam 7 piores e 48 melhores. EV de -8,2 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 8,2 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 7,5 bb (51% do pote). A grande faz as mãos piores largarem",
+   3,
+   "As mesmas 48 piores pagam a grande. A pequena rende +5,6 bb, e a grande, +8,2 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 11 bb (75% do pote). Pagam 48 piores e 7 melhores. EV de +8,2 bb",
+   10,
+   "Certo. Pagam 48 mãos piores e 7 melhores que a sua. Resultado médio: +8,2 bb. Conta: ganha 11 bb de cada pior que paga e perde 11 bb para cada melhor.",
+   "pagam 48 piores e 7 melhores. EV de +8,2 bb"
+  ],
+  [
+   "Aposta grande: 11 bb (75% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 48 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-24",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

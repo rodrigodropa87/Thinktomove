@@ -1,0 +1,108 @@
+{
+ "id": "bt01-kqo-co-bounty-nao-force-flop",
+ "titulo": "Flop: o curto do BTN vale recompensa e você errou. All-in ou check? (torneio)",
+ "nivel": "Difícil",
+ "data": "2026-12-24",
+ "mesa": "Torneio com bounty · Mesa de 6 · ante 0,1 · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 40,
+  "BTN": 11
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "K♦",
+  "Q♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "6♦",
+    "3♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "allin"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "A♥",
+    "7♥"
+   ]
+  }
+ ],
+ "fim": "O BTN tinha A♥7♥ e foi all-in. Hero larga e guarda 37,7 bb.",
+ "pergunta": "Ele tem 8,7 bb e vale recompensa. Você não acertou nada. A recompensa paga o all-in?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu 2,2 bb no CO com K♦Q♣. O BTN, com 11 bb, só pagou. Ele vale uma recompensa: se você tirar ele do torneio, ganha o mesmo que 5 bb em fichas.\nFlop 9♣6♦3♠. Pote de 6,5 bb. Ele tem 8,7 bb. Você fala primeiro.\nCom 11 bb, ele vai all-in com as mãos boas antes do flop. Quando só paga, tem mão média.\nEle chega aqui com 144 combinações de mãos:\n• 56 com ás alto (39%): A5o, A8o, A2s → ganham de você\n• 45 pares (31%): 22, 44, 55, A6o, A3s → ganham de você\n• 36 sem nada (25%): KJo, QJo, JTs, KTs → perdem de você\n• 4 projetos (3%): 87s\n• 3 trincas (2%): 33\nContra o seu all-in, ele paga com tudo, menos as 36 sem nada. Contra as 108 mãos que pagam, você ganha só 25% das vezes.\nSe você der check, ele vai all-in com as mesmas 108 mãos e dá check com as 36 sem nada.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Se ele for all-in, você larga: pagar 8,7 bb para ganhar 28,9 bb (com a recompensa) pede 30%, e você tem 25%. Se ele der check, você ganha 82% das vezes. Resultado médio: +1,3 bb."
+    ],
+    [
+     "All-in: 8,7 bb (134% do pote)",
+     4,
+     "Ele larga só 25% das vezes. Nas outras, você ganha 25%. Mesmo com os 5 bb da recompensa, o resultado médio é +0,5 bb. Sem a recompensa, seria -0,4 bb."
+    ],
+    [
+     "Apostar 2 bb (31% do pote)",
+     4,
+     "Ele vai all-in com as mesmas 108 mãos, e aí a recompensa faz o call valer um pouco. É o mesmo que o all-in: +0,5 bb."
+    ]
+   ],
+   "comentario": "A recompensa ajuda, mas não faz milagre. Contra quem paga com ás alto, não force o all-in sem par."
+  }
+ ]
+}

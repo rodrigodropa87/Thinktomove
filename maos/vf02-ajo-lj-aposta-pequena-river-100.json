@@ -1,0 +1,133 @@
+{
+ "id": "vf02-ajo-lj-aposta-pequena-river-100",
+ "titulo": "River: AJ no LJ depois do turn sem apostas. Check ou aposta pequena? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-24",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♠",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "7♠",
+    "4♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "mostra",
+   "cartas": [
+    "9♥",
+    "9♦"
+   ]
+  }
+ ],
+ "fim": "O CO tinha 99 e pagou. Hero ganha o pote de 17,9 bb com par de valete.",
+ "pergunta": "Ele deu check no turn. No river você fala primeiro com par de valete e ás. Vale apostar?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no LJ com A♠J♣ e o CO pagou. No flop J♦7♠4♣ você apostou 2,2 bb e ele pagou. No turn 2♥ os dois deram check.\nRiver 2♣. Pote de 10,9 bb. Você fala primeiro.\nQuem só paga no CO quase nunca tem AA, KK, QQ ou AJ: com elas ele aumenta antes do flop. E com trinca ele teria apostado no turn.\nEle chega aqui com 70 combinações de mãos:\n• 30 pares menores (43%): TT, 99, 88, 66, 55 → você ganha\n• 8 valetes piores (11%): KJs, QJs, JTs, J9s → você ganha\n• 9 pares de 7 (13%): 87s, 76s, A7s → você ganha\n• 22 sem par (31%): KQs, AQs, T9s, 98s, 65s, A5s → você ganha\n• 1 quadra (1%): 22 → você perde\nSe você der check, ele dá check com tudo, e você ganha o pote na mostra.\nContra 3,5 bb, ele paga com qualquer par. Contra 8 bb, só paga com valete e com a quadra.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 3,5 bb (32% do pote)",
+     10,
+     "Certo. Pagam 47 mãos piores e só 1 melhor. Você ganha 3,5 bb a mais de quase todas. Resultado médio: +2,3 bb a mais do que o check."
+    ],
+    [
+     "Apostar 8 bb (73% do pote)",
+     5,
+     "Grande demais. Os pares largam e só pagam 8 valetes piores e a quadra. Resultado médio: +0,8 bb a mais do que o check."
+    ],
+    [
+     "Dar check",
+     3,
+     "Você ganha o pote, mas perde o valor dos 47 pares e valetes que pagariam uma aposta pequena. Resultado: +0 bb a mais."
+    ]
+   ],
+   "comentario": "Quando ele não aposta no turn, ele mostrou que tem mão média. Mão média paga aposta pequena, não aposta grande."
+  }
+ ]
+}

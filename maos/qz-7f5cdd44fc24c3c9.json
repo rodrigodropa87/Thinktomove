@@ -1,0 +1,109 @@
+{
+ "id": "qz-7f5cdd44fc24c3c9",
+ "titulo": "AJs no MP contra LJ e CO: apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Cash · Mesa de 9 · 120 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "MP",
+ "cartas": [
+  "A♦",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♣",
+    "K♦",
+    "5♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no MP. O LJ e o CO pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• LJ: 25% sem nada, 51% com par fraco\n• CO: 25% sem nada, 51% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: os dois largam juntos só 29%, e preciso de 44%",
+   2,
+   "76% de 76% dá 58%, e isso passa do preço.",
+   "os dois largam juntos só 29%, e preciso de 44%"
+  ],
+  [
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   2,
+   "Aqui os dois largam juntos 58%, mais do que os 44% do preço.",
+   "contra dois, todo blefe tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 4,5 bb (50% do pote). 25% + 25% dá 50% de folds, e preciso de 33%",
+   0,
+   "Não se soma: os dois têm que largar juntos. Multiplique: 25% de 25% dá 6%.",
+   "25% + 25% dá 50% de folds, e preciso de 33%"
+  ],
+  [
+   "Aposta grande: 7 bb (78% do pote). Os dois largam juntos 58%, e preciso de 44%",
+   10,
+   "Certo. Os dois precisam largar: 76% de 76% dá 58%. Para dar lucro, essa aposta precisa de 44%. Preço do blefe: 7 ÷ (9 + 7) = 44%.",
+   "os dois largam juntos 58%, e preciso de 44%"
+  ],
+  [
+   "Aposta grande: 7 bb (78% do pote). Eles largam 76% em média, e preciso de 44%",
+   5,
+   "A jogada é essa, mas a conta não. Não vale a média. Multiplique: 76% de 76% dá 58%.",
+   "eles largam 76% em média, e preciso de 44%"
+  ]
+ ],
+ "data": "2026-12-24",
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos.",
+ "c5": 1
+}

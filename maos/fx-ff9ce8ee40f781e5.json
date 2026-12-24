@@ -1,0 +1,65 @@
+{
+ "id": "fx-ff9ce8ee40f781e5",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "HU torneio · 1 contra 1 · 15 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 15
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "8♠",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 15 bb. Pote de 1,7 bb.\nO BB larga demais contra all-in.\nAll-in ou fold?\n• BB paga com 19% das mãos: 55+, A4s+, K8s+, QTs+, A7o+, KTo+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: quando pagam, perco 4,6 bb em média",
+   3,
+   "Você esqueceu os 81% das vezes em que todos largam.",
+   "quando pagam, perco 4,6 bb em média"
+  ],
+  [
+   "Foldar: largam 81% e eu precisava de 90%",
+   3,
+   "Precisar de 90% só vale para quem nunca ganha quando pagam. Você ainda ganha 33%.",
+   "largam 81% e eu precisava de 90%"
+  ],
+  [
+   "Foldar: pago, ganho só 33%, e all-in pede 50%",
+   3,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 33%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 15 bb: largam 81% e, pago, ganho 33%. EV de +0,5 bb",
+   10,
+   "Certo. Todos largam 81% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: +0,5 bb. Largam 81%, você leva 1,7 bb. Pagam 19%, e aí o resultado médio é -4,6 bb. Juntando os dois: +0,5 bb.",
+   "largam 81% e, pago, ganho 33%. EV de +0,5 bb"
+  ],
+  [
+   "All-in de 15 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 33%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "titulo": "HU torneio, 15 bb: 86o no SB contra BB, all-in ou fold?",
+ "data": "2026-12-24",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

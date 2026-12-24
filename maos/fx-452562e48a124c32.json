@@ -1,0 +1,143 @@
+{
+ "id": "fx-452562e48a124c32",
+ "titulo": "Torneio, 40 bb: QJs no CO contra LJ, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 40 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "Q♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♦",
+    "2♣",
+    "J♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu, e você pagou no CO.\nVocê tem par de valetes.\nPote de 6,8 bb. Ele aposta 7 bb (103% do pote).\nEle blefa muito, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 33 pares altos: AKs, KTs, KQs → você perde\n• 20 dois pares ou melhor: KK, KJo, 44 → você perde\n• 66 blefes: todos os sem par (A8s, QTs, T9s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 55% de equidade e o preço pede 103%",
+   0,
+   "Os 103% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 7 ÷ 20,8 (o pote já com a aposta dele e o seu call) = 34%.",
+   "tenho 55% de equidade e o preço pede 103%"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro: +4,5 bb.",
+   "o fold tem EV 0 e o do call é negativo"
+  ],
+  [
+   "Pagar 7 bb (103% do pote): tenho 55% de equidade e o preço pede 34%",
+   10,
+   "Certo. Você ganha de 66 em 119 mãos (55%). Para pagar, precisa de 34%. Resultado médio: +4,5 bb. Preço: 7 ÷ 20,8 (o pote já com a aposta dele e o seu call) = 34%.",
+   "tenho 55% de equidade e o preço pede 34%"
+  ],
+  [
+   "Pagar 7 bb (103% do pote): já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 7 ÷ 20,8 (o pote já com a aposta dele e o seu call) = 34%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Aumentar para 21 bb (67% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -1,7 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-24",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

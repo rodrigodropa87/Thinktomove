@@ -1,0 +1,142 @@
+{
+ "id": "cr02-j9h-bb-checkraise-projeto-100",
+ "titulo": "J9 de copas no BB: projeto duplo contra a aposta pequena do BTN (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-24",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "J♥",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "8♥",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 15
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "A♣",
+    "10♦"
+   ]
+  }
+ ],
+ "fim": "O BTN tinha A♣10♦. No river veio a dama: hero faz sequência e ganha o pote de 50,5 bb.",
+ "pergunta": "Você tem projeto de flush e de sequência, e ele apostou pouco. Pagar ou dar check-raise?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O BTN abriu 2,5 bb e você pagou no BB com J♥9♥.\nFlop 10♥8♥3♣. Pote de 5,5 bb. Você deu check e ele apostou 1,8 bb (33% do pote).\nVocê tem projeto de flush e de sequência: 15 cartas melhoram a sua mão (9 copas, 3 damas e 3 setes).\nCom aposta tão pequena, ele aposta com tudo o que abriu no BTN: 456 combinações.\n• 237 sem par e sem projeto (52%): A5o, K9o, Q9o → largam um aumento\n• 43 pares baixos (9%): 22, 55, 77 → largam um aumento\n• 129 pares de 10 e de 8, e 99 (28%): AT, KT, A8 → pagam\n• 35 projetos (8%): J9o, 97s, A de copas com outra copa → pagam\n• 12 trincas e dois pares (3%): TT, 88, 33, T8s → pagam\nSe você aumentar para 7,5 bb, ele larga 280 (61%) e paga com 176.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 7,5 bb (check-raise, 100% do pote)",
+     10,
+     "Certo. Em 61% das vezes ele larga e você leva 7,3 bb na hora. Quando ele paga, você ainda ganha 60% das vezes, num pote de 20,5 bb. Resultado médio: +6,3 bb (conta simples, com as cartas até o fim)."
+    ],
+    [
+     "Pagar 1,8 bb (33% do pote)",
+     6,
+     "Bom, mas pior. Você ganha 64% das vezes num pote de 9,1 bb. Resultado médio: +4,0 bb. Você deixa de usar as 280 mãos que largariam."
+    ],
+    [
+     "Foldar",
+     0,
+     "Você joga fora 64% de equidade para não pagar 1,8 bb. O call valia +4,0 bb e o aumento, +6,3 bb."
+    ]
+   ],
+   "comentario": "Projeto grande contra aposta pequena: aumente. Você ganha de dois jeitos: ele larga agora, ou você acerta depois."
+  }
+ ]
+}

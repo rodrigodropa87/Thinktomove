@@ -1,0 +1,145 @@
+{
+ "id": "lp02-kjo-btn-isolou-limp-flop-100",
+ "titulo": "Flop: você isolou o limp no BTN e acertou o valete. Quanto apostar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-24",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "K♠",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 4.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "8♦",
+    "3♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 14
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "mostra",
+   "cartas": [
+    "8♠",
+    "7♠"
+   ]
+  }
+ ],
+ "fim": "O LJ tinha 87 de espadas. Hero ganha o pote de 53,5 bb com par de valete.",
+ "pergunta": "Ele deu limp e pagou o seu aumento. Ele paga muito. Aposta pequena ou grande?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O LJ só pagou o big blind (limp). Você aumentou para 4,5 bb no BTN com K♠J♦ e ele pagou.\nFlop J♣8♦3♠. Pote de 10,5 bb. Ele deu check.\nQuem dá limp e paga não tem TT, JJ, QQ, KK, AA nem AK: com elas ele teria aumentado. Ele é do tipo que paga demais.\nEle chega aqui com 287 combinações de mãos:\n• 112 com ás alto, sem par (39%): A5o, A7o, A2s → você ganha\n• 50 pares de valete ou de 8 (17%): QJo, JTo, A8o, 98s → você ganha da maioria\n• 48 pares baixos (17%): 22, 55, 66, A3o → você ganha\n• 43 sem nada (15%): KQo, KTo, 76s, 65s → você ganha\n• 28 projetos de sequência (10%): QTo, T9s, 97s → você ganha\n• 6 trincas (2%): 33, 88 → você perde\nContra 3,5 bb, ele paga com tudo, menos as 43 sem nada. Contra 7,5 bb, ele larga ás alto, mas ainda paga com qualquer par e projeto: 132 mãos.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 7,5 bb (71% do pote)",
+     10,
+     "Certo. Pagam 132 mãos, e você ganha 75% delas. Resultado médio: +11,0 bb (conta simples, com as cartas até o fim)."
+    ],
+    [
+     "Apostar 3,5 bb (33% do pote)",
+     7,
+     "Bom, mas cobra pouco. Ele paga com 244 mãos, só que muitas são ás alto, que valem pouco. Resultado médio: +10,5 bb."
+    ],
+    [
+     "Dar check",
+     3,
+     "Você ganha 81% das vezes, mas o pote fica pequeno. Resultado médio: +8,5 bb. Contra quem paga demais, é preciso apostar."
+    ]
+   ],
+   "comentario": "Contra quem paga demais, aposte maior com mão boa. Ele paga com par baixo do mesmo jeito."
+  }
+ ]
+}

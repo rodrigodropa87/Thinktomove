@@ -1,0 +1,139 @@
+{
+ "id": "fx-ce2d2ea726c6a266",
+ "titulo": "Torneio, 30 bb: 99 no BTN contra CO, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 8 · 30 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "9♦",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "2♠",
+    "6♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "Q♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu, e você pagou no BTN.\nVocê tem par de 9.\nPote de 6,3 bb. Ele aposta 3 bb (48% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 17 dois pares ou melhor: QQ, 66, 22 → você perde\n• 128 blefes: todos os sem par (A5s, K7s, J9s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro: +7,9 bb.",
+   "o fold tem EV 0 e o do call é negativo"
+  ],
+  [
+   "Pagar 3 bb (48% do pote): tenho 88% de equidade e o preço pede 24%",
+   10,
+   "Certo. Você ganha de 128 em 145 mãos (88%). Para pagar, precisa de 24%. Resultado médio: +7,9 bb. Preço: 3 ÷ 12,3 (o pote já com a aposta dele e o seu call) = 24%.",
+   "tenho 88% de equidade e o preço pede 24%"
+  ],
+  [
+   "Pagar 3 bb (48% do pote): tenho 88% de equidade e o preço pede 48%",
+   5,
+   "A jogada é essa, mas a conta não. Os 48% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 3 ÷ 12,3 (o pote já com a aposta dele e o seu call) = 24%.",
+   "tenho 88% de equidade e o preço pede 48%"
+  ],
+  [
+   "Pagar 3 bb (48% do pote): já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 3 ÷ 12,3 (o pote já com a aposta dele e o seu call) = 24%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Aumentar para 9 bb (49% do pote): EV maior que o do call, porque mão pior paga",
+   5,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +7,2 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-24",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

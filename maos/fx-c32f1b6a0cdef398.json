@@ -1,0 +1,140 @@
+{
+ "id": "fx-c32f1b6a0cdef398",
+ "titulo": "Cash game, 100 bb: QJo no CO contra BB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♥",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "J♥",
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem dois pares: damas e valetes.\nPote de 27,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 144 combinações de mãos:\n• 14 projetos que não vieram (10%): A3s, K9s, T7s → você ganha\n• 95 pares fracos (66%): A6s, KJo, K6s → você ganha\n• 2 pares altos (1%): QTs, Q9s → você ganha\n• 33 dois pares ou melhor (23%): QJo, 88, 66 → ganha de 4 e perde de 25\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 25 piores e 101 melhores. EV de -21,9 bb",
+   0,
+   "Está invertido: pagam 101 piores e 25 melhores.",
+   "apostando, pagam 25 piores e 101 melhores. EV de -21,9 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 21,9 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 9 bb (33% do pote). A grande faz as mãos piores largarem",
+   0,
+   "As mesmas 101 piores pagam a grande. A pequena rende +4,8 bb, e a grande, +21,9 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 41,5 bb (151% do pote). Pagam 101 piores e 25 melhores. EV de +21,9 bb",
+   10,
+   "Certo. Pagam 101 mãos piores e 25 melhores que a sua. Resultado médio: +21,9 bb. Conta: ganha 41,5 bb de cada pior que paga e perde 41,5 bb para cada melhor.",
+   "pagam 101 piores e 25 melhores. EV de +21,9 bb"
+  ],
+  [
+   "Aposta grande: 41,5 bb (151% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 101 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-24",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

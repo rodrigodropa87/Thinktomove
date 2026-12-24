@@ -1,0 +1,133 @@
+{
+ "id": "fx-489805f243adf3e1",
+ "titulo": "Short stack, 22 bb: KTs no UTG contra HJ, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 9 · 22 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG",
+ "cartas": [
+  "K♦",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♦",
+    "3♦",
+    "J♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "UTG",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG, e o HJ pagou.\nVocê tem projeto de flush.\nPote de 6,4 bb. Ele aposta 3 bb (47% do pote).\nSe você melhorar e passar na frente, ele paga mais 9,5 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 28% das vezes.\nEle aposta com 43 combinações de mãos:\n• 27 pares fracos (63%): 99, 88, 77\n• 10 pares altos (23%): AJs, KJs, JTs\n• 6 dois pares ou melhor (14%): JJ, 55\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 28% de equidade e o preço pede 47%",
+   3,
+   "Os 47% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 3 ÷ 12,4 (o pote já com a aposta dele e o seu call) = 24%.",
+   "tenho 28% de equidade e o preço pede 47%"
+  ],
+  [
+   "Foldar: tenho 28% de equidade, menos da metade",
+   3,
+   "Pagar não pede metade. Preço: 3 ÷ 12,4 (o pote já com a aposta dele e o seu call) = 24%.",
+   "tenho 28% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 3 bb (47% do pote): tenho 28% de equidade e o preço pede 24%, e acertando ganho mais 9,5 bb",
+   10,
+   "Certo. Você ganha 28% das vezes. Em 8% das vezes, ganha ainda mais 9,5 bb. Resultado médio: +1,2 bb. Preço: 3 ÷ 12,4 (o pote já com a aposta dele e o seu call) = 24%.",
+   "tenho 28% de equidade e o preço pede 24%, e acertando ganho mais 9,5 bb"
+  ],
+  [
+   "Pagar 3 bb (47% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 28%. Não precisa de metade: basta passar do preço. Preço: 3 ÷ 12,4 (o pote já com a aposta dele e o seu call) = 24%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 10,5 bb (60% do pote): ele larga e levo o pote agora",
+   0,
+   "Ele larga 0% das vezes. Pago, você ganha 28%.",
+   "ele larga e levo o pote agora"
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-24",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

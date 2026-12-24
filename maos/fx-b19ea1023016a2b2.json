@@ -1,0 +1,119 @@
+{
+ "id": "fx-b19ea1023016a2b2",
+ "titulo": "HU cash, 100 bb: AJs no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♥",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "8♥",
+    "4♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 11 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 229 combinações de mãos:\n• 10 projetos que não vieram (4%): QTs, T6s, 97s\n• 99 pares fracos (43%): A4o, J4o, T4s\n• 75 pares altos (33%): KTo, K9o, K7o\n• 45 dois pares ou melhor (20%): K2o, K5o, K8s\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: ele ainda paga 20% das vezes, então o blefe perde",
+   0,
+   "Blefe não precisa funcionar sempre. Basta passar de 60%, e ele larga 80%.",
+   "ele ainda paga 20% das vezes, então o blefe perde"
+  ],
+  [
+   "Dar check: sem par, blefe no river tem EV negativo",
+   0,
+   "Quem decide é quanto ele larga. Aqui o EV do blefe é +5,6 bb, contra +0,5 bb do check.",
+   "sem par, blefe no river tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 3,5 bb (32% do pote). Ele larga 48%. EV de +5,3 bb",
+   3,
+   "Isso é só 48% do pote. Falta tirar o que você perde quando ele paga: o EV é +3,4 bb.",
+   "ele larga 48%. EV de +5,3 bb"
+  ],
+  [
+   "Aposta grande: 16,5 bb (150% do pote). Ele larga 80%, e preciso de 60%. EV de +5,6 bb",
+   10,
+   "Certo. Ele larga 184 de 229 mãos (80%). Para dar lucro, essa aposta precisa de 60%. Resultado médio: +5,6 bb. Preço do blefe: 16,5 ÷ (11 + 16,5) = 60%.",
+   "ele larga 80%, e preciso de 60%. EV de +5,6 bb"
+  ],
+  [
+   "Aposta grande: 16,5 bb (150% do pote). Ele larga 80%, e todo blefe precisa de 50%",
+   5,
+   "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 16,5 ÷ (11 + 16,5) = 60%.",
+   "ele larga 80%, e todo blefe precisa de 50%"
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-24",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

@@ -1,0 +1,65 @@
+{
+ "id": "fx-83da71ed24ea0a4b",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "HU torneio · 1 contra 1 · 15 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 15
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♣",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 15 bb. Pote de 1,7 bb.\nO BB paga na medida certa.\nAll-in ou fold?\n• BB paga com 30% das mãos: 44+, A2s+, K6s+, Q8s+, J9s+, A3o+, K7o+, Q9o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 70% e eu precisava de 90%",
+   0,
+   "Precisar de 90% só vale para quem nunca ganha quando pagam. Você ainda ganha 49%.",
+   "largam 70% e eu precisava de 90%"
+  ],
+  [
+   "Foldar: pago, ganho só 49%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 49%, e all-in pede 50%"
+  ],
+  [
+   "Foldar: EV do all-in é -1,3 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -1,3 bb"
+  ],
+  [
+   "All-in de 15 bb: largam 70% e, pago, ganho 49%. EV de +1,3 bb",
+   10,
+   "Certo. Todos largam 70% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 49% das vezes. Resultado médio: +1,3 bb. Largam 70%, você leva 1,7 bb. Pagam 30%, e aí o resultado médio é +0,4 bb. Juntando os dois: +1,3 bb.",
+   "largam 70% e, pago, ganho 49%. EV de +1,3 bb"
+  ],
+  [
+   "All-in de 15 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 49%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "titulo": "HU torneio, 15 bb: A6s no SB contra BB, all-in ou fold?",
+ "data": "2026-12-24",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

@@ -1,0 +1,134 @@
+{
+ "id": "fx-7d6e248e528c0791",
+ "titulo": "Blind war, 100 bb: KJo no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Blind war · Mesa de 8 · 100 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♥",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♣",
+    "10♦",
+    "Q♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de sequência não veio.\nPote de 22,8 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 211 combinações de mãos:\n• 21 projetos que não vieram (10%): KJs, KJo, J9o\n• 77 pares fracos (36%): T6s, T7s, 33\n• 75 pares altos (36%): Q9s, Q6o, Q6s\n• 38 dois pares ou melhor (18%): Q2s, QTo, 55\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, ele larga 46%, e preciso de 50%",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 8% das vezes: só das mãos sem par menores que a sua. Resultado médio: +1,8 bb. Apostando 23 bb, ele larga 46%, e o preço do blefe é 50%: EV de -1,7 bb.",
+   "na melhor aposta, ele larga 46%, e preciso de 50%"
+  ],
+  [
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Ninguém aposta mais, e você ganha 8% das vezes: só das mãos sem par menores que a sua. Resultado médio: +1,8 bb."
+  ],
+  [
+   "Aposta pequena: 7,5 bb (33% do pote). Ele larga 10%. EV de +2,3 bb",
+   1,
+   "Isso é só 10% do pote. Falta tirar o que você perde quando ele paga: o EV é -4,5 bb.",
+   "ele larga 10%. EV de +2,3 bb"
+  ],
+  [
+   "Aposta pequena: 7,5 bb (33% do pote). Só ganho se ele largar, então preciso blefar",
+   1,
+   "Blefe só vale se ele larga o bastante. Ele larga 10%, e a aposta precisa de 25%."
+  ],
+  [
+   "Aposta grande: 23 bb (101% do pote). Ele larga 46%. EV de +10,5 bb",
+   4,
+   "Isso é só 46% do pote. Falta tirar o que você perde quando ele paga: o EV é -1,7 bb.",
+   "ele larga 46%. EV de +10,5 bb"
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-24",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

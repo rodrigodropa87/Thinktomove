@@ -1,0 +1,92 @@
+{
+ "id": "fx-e5297c0dffec4dde",
+ "titulo": "Spin & Go, 22 bb: K6s no BTN contra SB e BB, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "K♣",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♠",
+    "J♥",
+    "8♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN. O SB e o BB pagaram.\nVocê não acertou a mesa.\nPote de 6,3 bb, com três jogadores. O SB e o BB deram check.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• SB: 0% sem nada, 31% com par fraco\n• BB: 17% sem nada, 44% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, os dois largam 0%, e preciso de 32%",
+   10,
+   "Certo. Os dois precisam largar juntos: 0% de 17% dá 0%. A aposta de 3 bb só dá lucro com 32%.",
+   "na melhor aposta, os dois largam 0%, e preciso de 32%"
+  ],
+  [
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   5,
+   "Dar check é certo aqui, mas não por regra. Blefe contra dois dá lucro quando os dois largam juntos mais do que o preço. Aqui: 0% contra 32%."
+  ],
+  [
+   "Aposta pequena: 3 bb (48% do pote). Basta um deles largar",
+   0,
+   "Os dois precisam largar juntos: 0%. A aposta precisa de 32%.",
+   "basta um deles largar"
+  ],
+  [
+   "Aposta pequena: 3 bb (48% do pote). Arrisco pouco, então o EV é positivo",
+   0,
+   "Barata ou não, ela precisa de 32% de folds e tem 0%."
+  ],
+  [
+   "Aposta grande: 9,5 bb (151% do pote). 31% + 61% dá 92% de folds, e preciso de 60%",
+   0,
+   "Não se soma: os dois têm que largar juntos. Multiplique: 31% de 61% dá 19%.",
+   "31% + 61% dá 92% de folds, e preciso de 60%"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-24",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos.",
+ "c5": 1
+}
