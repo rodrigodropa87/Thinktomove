@@ -1,0 +1,121 @@
+{
+ "id": "fx-8069b03eab272364",
+ "nivel": "Difícil",
+ "mesa": "Omaha 4 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♣",
+  "K♣",
+  "10♦",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "3♥",
+    "K♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "Você abriu no HJ, e o CO pagou.\nVocê tem dois pares.\nPote de 8,5 bb. Ele aposta 6,5 bb (75% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 59%\n• trinca: 11%\n• sequência: 16%\n• full house: 13%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 6,5 bb (75% do pote)",
+   5,
+   "Você ganha 53% das vezes. Para pagar, precisa de 30%. Resultado médio: +4,9 bb."
+  ],
+  [
+   "Aumentar o pote: 28 bb",
+   10,
+   "Certo. Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 53%. Resultado médio: +6,2 bb."
+  ]
+ ],
+ "fmt": "omaha4",
+ "titulo": "Omaha 4 cartas: A♣ K♣ 10♦ 8♠ no HJ contra CO, sua mão é boa o bastante?",
+ "data": "2026-12-25",
+ "comentario": "No Omaha, todo mundo tem mais combinações. Mão que é ótima no Hold'em vira só uma mão média."
+}

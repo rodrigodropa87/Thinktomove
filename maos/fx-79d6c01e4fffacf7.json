@@ -1,0 +1,139 @@
+{
+ "id": "fx-79d6c01e4fffacf7",
+ "titulo": "Torneio, 40 bb: JJ no BTN contra HJ, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 8 · 40 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "J♣",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "8♦",
+    "9♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ abriu, e você pagou no BTN.\nVocê tem par de valetes.\nPote de 6,7 bb. Ele aposta 5 bb (75% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 27 pares altos: KJs, KTs, KJo → você perde\n• 32 dois pares ou melhor: KK, QQ, 99 → você perde\n• 17 blefes: um terço dos sem par (AJo, A2s, 65s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 22% de equidade e o preço pede 30%",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 5 ÷ 16,7 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 22% de equidade e o preço pede 30%"
+  ],
+  [
+   "Foldar: tenho 22% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 5 ÷ 16,7 (o pote já com a aposta dele e o seu call) = 30%. Você tem 22%, e é por isso que larga.",
+   "tenho 22% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 5 bb (75% do pote): 1 dos 3 grupos dele eu venço, dá 33%, e o preço pede 30%",
+   3,
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 22%.",
+   "1 dos 3 grupos dele eu venço, dá 33%, e o preço pede 30%"
+  ],
+  [
+   "Pagar 5 bb (75% do pote): tenho 22% de equidade e o preço pede 21%",
+   3,
+   "O preço está errado. Preço: 5 ÷ 16,7 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 22% de equidade e o preço pede 21%"
+  ],
+  [
+   "Aumentar para 15 bb (60% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -9 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-25",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

@@ -1,0 +1,74 @@
+{
+ "id": "fx-c0fb4e7306e7f8c0",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Spin & Go · Mesa de 3 · 12 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "5♦"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 12 bb. Pote de 3,3 bb.\nO SB paga all-in demais.\nAll-in ou fold?\nO SB aumenta com 50% das mãos. Contra all-in, ele paga com: 33+, A2s+, K2s+, Q5s+, J7s+, T8s+, A2o+, K4o+, Q8o+, J8o+.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 18% e eu precisava de 78%",
+   0,
+   "Precisar de 78% só vale para quem nunca ganha quando pagam. Você ainda ganha 50%.",
+   "largam 18% e eu precisava de 78%"
+  ],
+  [
+   "Foldar: EV do all-in é -1,5 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -1,5 bb"
+  ],
+  [
+   "All-in de 12 bb: largam 18% e, pago, ganho 50%. EV de +1,5 bb",
+   10,
+   "Certo. Todos largam 18% das vezes, e você leva 3,3 bb sem mostrar. Quando alguém paga, você ganha 50% das vezes. Resultado médio: +1,5 bb. Largam 18%, você leva 3,3 bb. Pagam 82%, e aí o resultado médio é +1,1 bb. Juntando os dois: +1,5 bb.",
+   "largam 18% e, pago, ganho 50%. EV de +1,5 bb"
+  ],
+  [
+   "All-in de 12 bb: só dá lucro porque todos largam",
+   5,
+   "A jogada é essa, mas a conta não. Mesmo pago, você ganha 50% das vezes.",
+   "só dá lucro porque todos largam"
+  ],
+  [
+   "All-in de 12 bb: EV de +0,6 bb, 18% de 3,3 bb",
+   5,
+   "A jogada é essa, mas a conta não. Isso conta só as vezes em que largam. Falta somar quando pagam.",
+   "EV de +0,6 bb, 18% de 3,3 bb"
+  ]
+ ],
+ "fmt": "spin",
+ "titulo": "Spin & Go, 12 bb: A5o no BB contra SB, all-in por cima do aumento?",
+ "data": "2026-12-25",
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

@@ -1,0 +1,101 @@
+{
+ "id": "fx-431cd8ba9865ab73",
+ "titulo": "HU cash, 100 bb: A9s no SB contra BB, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♥",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "4♥",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 5 bb. Ele aposta 1,5 bb (30% do pote).\nSe você melhorar e passar na frente, ele paga mais 5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 26% das vezes.\nEle aposta com 284 combinações de mãos:\n• 149 pares fracos (52%): A7o, J5s, J8s\n• 87 pares altos (31%): Q3s, QTs, Q6s\n• 48 dois pares ou melhor (17%): QJs, J4s, 44\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: se eu aumentar, pago ganho só 23%",
+   0,
+   "Você esqueceu os 52% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 23%"
+  ],
+  [
+   "Foldar: tenho 26% de equidade e o preço pede 30%",
+   0,
+   "Os 30% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 1,5 ÷ 8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 26% de equidade e o preço pede 30%"
+  ],
+  [
+   "Pagar 1,5 bb (30% do pote): tenho 26% de equidade e o preço pede 19%",
+   1,
+   "Os números estão certos e pagar não é ruim, mas o aumento rende mais.",
+   "tenho 26% de equidade e o preço pede 19%"
+  ],
+  [
+   "Aumentar para 5,5 bb (50% do pote): ele larga 52% e, pago, ganho 23%. EV de +2,5 bb",
+   10,
+   "Certo. Ele larga 52% das vezes. Quando paga, você só ganha 23%. Resultado médio: +2,5 bb. Pagar daria +1,1 bb.",
+   "ele larga 52% e, pago, ganho 23%. EV de +2,5 bb"
+  ],
+  [
+   "Aumentar para 5,5 bb (50% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 23%. O lucro vem de somar isso com os 52% em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-25",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

@@ -1,0 +1,69 @@
+{
+ "id": "fx-fc2bee764c3a0449",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "Spin & Go · Mesa de 3 · 10 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 10
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♣",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos largam até você, no SB.\nTodos têm 10 bb. Pote de 1,8 bb.\nO BB paga na medida certa.\nAll-in ou fold?\n• BB paga com 41% das mãos: 33+, A2s+, K2s+, Q5s+, J7s+, T8s+, A2o+, K4o+, Q8o+, J8o+, T9o\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 59% e eu precisava de 85%",
+   0,
+   "Precisar de 85% só vale para quem nunca ganha quando pagam. Você ainda ganha 54%.",
+   "largam 59% e eu precisava de 85%"
+  ],
+  [
+   "Foldar: EV do all-in é -1,6 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -1,6 bb"
+  ],
+  [
+   "All-in de 10 bb: largam 59% e, pago, ganho 54%. EV de +1,6 bb",
+   10,
+   "Certo. Todos largam 59% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 54% das vezes. Resultado médio: +1,6 bb. Largam 59%, você leva 1,8 bb. Pagam 41%, e aí o resultado médio é +1,3 bb. Juntando os dois: +1,6 bb.",
+   "largam 59% e, pago, ganho 54%. EV de +1,6 bb"
+  ],
+  [
+   "All-in de 10 bb: só dá lucro porque todos largam",
+   5,
+   "A jogada é essa, mas a conta não. Mesmo pago, você ganha 54% das vezes.",
+   "só dá lucro porque todos largam"
+  ],
+  [
+   "All-in de 10 bb: EV de +1,1 bb, 59% de 1,8 bb",
+   5,
+   "A jogada é essa, mas a conta não. Isso conta só as vezes em que largam. Falta somar quando pagam.",
+   "EV de +1,1 bb, 59% de 1,8 bb"
+  ]
+ ],
+ "fmt": "spin",
+ "titulo": "Spin & Go, 10 bb: KTs no SB contra BB, all-in ou fold?",
+ "data": "2026-12-25",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

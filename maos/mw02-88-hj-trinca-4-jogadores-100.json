@@ -1,0 +1,154 @@
+{
+ "id": "mw02-88-hj-trinca-4-jogadores-100",
+ "titulo": "Flop: trinca de 8 no HJ com 4 jogadores no pote. Pagar ou aumentar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-25",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 4 jogadores no flop · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "8♠",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "8♥",
+    "4♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 13
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 18
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "mostra",
+   "cartas": [
+    "A♠",
+    "J♣"
+   ]
+  }
+ ],
+ "fim": "O LJ tinha A♠J♣. Trinca de 8 ganha o pote de 72,5 bb.",
+ "pergunta": "Mão muito forte, mesa com 4 jogadores. Deixar todo mundo entrar barato, ou cobrar?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O LJ abriu 2,5 bb. Você pagou no HJ com 8♠8♣, e o BTN e o BB também pagaram.\nFlop J♦8♥4♣. Pote de 10,5 bb. O BB deu check, e o LJ apostou 3,5 bb (33% do pote). O BTN e o BB ainda falam depois de você.\nO LJ abriu primeiro, então o range dele é forte. Com aposta pequena, ele aposta com 86 combinações:\n• 18 pares altos (21%): AA, KK, QQ → pagam um aumento. Você tem 91%\n• 24 valetes (28%): AJ, KJ → pagam um aumento. Você tem 98%\n• 44 que erraram (51%): AK, AQ, TT, 99 → largam um aumento\nO BTN e o BB pagaram antes do flop com mãos como Q10 e 109. Contra elas você tem 79%: elas ainda acertam a sequência.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 13 bb (93% do pote)",
+     10,
+     "Certo. 42 mãos pagam, e você ganha 95% delas num pote de 36,5 bb. As outras 44 largam, e você leva 14 bb. Os projetos do BTN e do BB pagam caro ou saem. Resultado: +17,8 bb."
+    ],
+    [
+     "Pagar 3,5 bb",
+     4,
+     "Rende +12,8 bb agora, mas deixa BTN e BB verem o turn barato, com projetos de sequência. Cada um que entra tira um pedaço dos seus 79%."
+    ],
+    [
+     "Ir all-in com 97,5 bb (696% do pote)",
+     4,
+     "Todo mundo pior larga. Você leva só os 14 bb do pote e perde o dinheiro das 42 mãos que pagariam."
+    ]
+   ],
+   "comentario": "Com muita gente no pote, mão forte cobra já. Quanto mais jogadores, mais projetos, e mais caro deve ser ver a próxima carta."
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "id": "fx-371274234965b58d",
+ "titulo": "Blind war, 30 bb: J8s no BB contra SB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Blind war · Mesa de 6 · 30 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "J♠",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "J♦",
+    "6♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de valetes.\nPote de 6,6 bb. Ele aposta 6,5 bb (98% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 95 dois pares ou melhor: A9s, Q9o, Q9s → você perde\n• 80 blefes: todos os sem par (K4s, K8o, K2o) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 46% de equidade e o preço pede 98%",
+   0,
+   "Os 98% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 6,5 ÷ 19,6 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 46% de equidade e o preço pede 98%"
+  ],
+  [
+   "Foldar: tenho 46% de equidade, menos da metade",
+   0,
+   "Pagar não pede metade. Preço: 6,5 ÷ 19,6 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 46% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 6,5 bb (98% do pote): tenho 46% de equidade e o preço pede 33%",
+   10,
+   "Certo. Você ganha de 80 em 175 mãos (46%). Para pagar, precisa de 33%. Resultado médio: +2,5 bb. Preço: 6,5 ÷ 19,6 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 46% de equidade e o preço pede 33%"
+  ],
+  [
+   "Pagar 6,5 bb (98% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 46%. Não precisa de metade: basta passar do preço. Preço: 6,5 ÷ 19,6 (o pote já com a aposta dele e o seu call) = 33%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 19,5 bb (66% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -4,6 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-25",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

@@ -1,0 +1,137 @@
+{
+ "id": "fx-87a1360ec4c0825b",
+ "titulo": "Cash game, 200 bb: AQo no LJ contra CO, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 200 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♠",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "8♣",
+    "10♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o CO pagou.\nSeu projeto de sequência não veio.\nPote de 25,5 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 81 combinações de mãos:\n• 13 projetos que não vieram (16%): AQs, AQo, KQs\n• 29 pares fracos (36%): 76s, 55, 33\n• 7 pares altos (9%): AJs, KJs, QJs\n• 32 dois pares ou melhor (40%): JJ, 99, 88\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, ele larga 16%, e preciso de 25%",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 10% das vezes: só das mãos sem par menores que a sua. Resultado médio: +2,7 bb. Apostando 8,5 bb, ele larga 16%, e o preço do blefe é 25%: EV de -3 bb.",
+   "na melhor aposta, ele larga 16%, e preciso de 25%"
+  ],
+  [
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Ninguém aposta mais, e você ganha 10% das vezes: só das mãos sem par menores que a sua. Resultado médio: +2,7 bb."
+  ],
+  [
+   "Aposta pequena: 8,5 bb (33% do pote). Ele larga 16%. EV de +4,1 bb",
+   2,
+   "Isso é só 16% do pote. Falta tirar o que você perde quando ele paga: o EV é -3 bb.",
+   "ele larga 16%. EV de +4,1 bb"
+  ],
+  [
+   "Aposta pequena: 8,5 bb (33% do pote). Só ganho se ele largar, então preciso blefar",
+   2,
+   "Blefe só vale se ele larga o bastante. Ele larga 16%, e a aposta precisa de 25%."
+  ],
+  [
+   "Aposta grande: 38,5 bb (151% do pote). Aposta maior faz ele largar mais",
+   0,
+   "Aqui não: ele larga 16% nas duas. O EV é -28,2 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-25",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

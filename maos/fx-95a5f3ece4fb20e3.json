@@ -1,0 +1,133 @@
+{
+ "id": "fx-95a5f3ece4fb20e3",
+ "titulo": "Short stack, 20 bb: J9s no HJ contra BTN, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 9 · 20 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "J♣",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♦",
+    "8♥",
+    "10♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nVocê tem projeto de sequência.\nPote de 6,4 bb. Ele aposta 3 bb (47% do pote).\nSe você melhorar e passar na frente, ele paga mais 3 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 24% das vezes.\nEle aposta com 62 combinações de mãos:\n• 35 pares fracos (56%): 98s, 77, 22\n• 15 pares altos (24%): QTs, JTs, T9s\n• 12 dois pares ou melhor (19%): 88, 66, 44\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: se eu aumentar, pago ganho só 19%",
+   3,
+   "Você esqueceu os 56% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 19%"
+  ],
+  [
+   "Foldar: tenho 24% de equidade e o preço pede 47%",
+   3,
+   "Os 47% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 3 ÷ 12,4 (o pote já com a aposta dele e o seu call) = 24%.",
+   "tenho 24% de equidade e o preço pede 47%"
+  ],
+  [
+   "Pagar 3 bb (47% do pote): tenho 24% de equidade e o preço pede 24%",
+   4,
+   "Os números estão certos e pagar não é ruim, mas o aumento rende mais.",
+   "tenho 24% de equidade e o preço pede 24%"
+  ],
+  [
+   "All-in de 17,9 bb (120% do pote): ele larga 56% e, pago, ganho 19%. EV de +1,1 bb",
+   10,
+   "Certo. Ele larga 56% das vezes. Quando paga, você só ganha 19%. Resultado médio: +1,1 bb. Pagar daria +0,2 bb.",
+   "ele larga 56% e, pago, ganho 19%. EV de +1,1 bb"
+  ],
+  [
+   "All-in de 17,9 bb (120% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 19%. O lucro vem de somar isso com os 56% em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-25",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

@@ -1,0 +1,108 @@
+{
+ "id": "fx-c1ef0ce6ff188fe5",
+ "nivel": "Difícil",
+ "mesa": "Omaha 5 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♣",
+  "K♠",
+  "J♠",
+  "10♥",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♣",
+    "3♠",
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem um par, com projeto: 11 cartas completam sequência ou melhor.\nPote de 7 bb. Ele aposta 3,5 bb (50% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 68%\n• trinca: 12%\n• full house: 19%\n• quadra: 1%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   6,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 3,5 bb (50% do pote)",
+   10,
+   "Certo. Você ganha 31% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 25%. Resultado médio: +0,9 bb."
+  ],
+  [
+   "Aumentar o pote: 17,5 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 31%. Resultado médio: -4,4 bb."
+  ]
+ ],
+ "fmt": "omaha5",
+ "titulo": "Omaha 5 cartas: A♣ K♠ J♠ 10♥ 5♠ no SB contra BB, o projeto paga a conta?",
+ "data": "2026-12-25",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

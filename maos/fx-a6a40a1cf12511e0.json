@@ -1,0 +1,109 @@
+{
+ "id": "fx-a6a40a1cf12511e0",
+ "nivel": "Difícil",
+ "mesa": "Omaha 6 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♥",
+  "Q♠",
+  "10♠",
+  "9♣",
+  "6♦",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♠",
+    "3♣",
+    "8♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 6.5
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "Você abriu no LJ, e o CO pagou.\nVocê tem carta alta, com projeto: 20 cartas completam sequência ou melhor.\nPote de 8,5 bb. Ele aposta 6,5 bb (75% do pote).\nEle só aposta com trinca ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• trinca: 100%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   3,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 6,5 bb (75% do pote)",
+   10,
+   "Certo. Você ganha 46% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 30%. Resultado médio: +3,4 bb."
+  ],
+  [
+   "Aumentar o pote: 28 bb",
+   5,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 46%. Resultado médio: +1,8 bb."
+  ]
+ ],
+ "fmt": "omaha6",
+ "titulo": "Omaha 6 cartas: A♥ Q♠ 10♠ 9♣ 6♦ 5♥ no LJ contra CO, o projeto paga a conta?",
+ "data": "2026-12-25",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

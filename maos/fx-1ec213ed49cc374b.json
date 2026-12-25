@@ -1,0 +1,140 @@
+{
+ "id": "fx-1ec213ed49cc374b",
+ "titulo": "Cash game, 100 bb: AKs no BTN contra HJ, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♥",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "K♦",
+    "10♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ abriu. Você aumentou de novo (3-bet) no BTN, e ele pagou.\nVocê tem par de reis.\nPote de 36,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 74 combinações de mãos:\n• 4 projetos que não vieram (5%): 98s → você ganha\n• 34 pares fracos (46%): AJs, ATs, QQ → você ganha\n• 14 pares altos (19%): AKo, KQs, KQo → você ganha\n• 22 dois pares ou melhor (30%): AQs, AQo, JTs → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 22 piores e 42 melhores. EV de -14,9 bb",
+   0,
+   "Está invertido: pagam 42 piores e 22 melhores.",
+   "apostando, pagam 22 piores e 42 melhores. EV de -14,9 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 14,9 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 12 bb (33% do pote). A grande faz as mãos piores largarem",
+   0,
+   "As mesmas 42 piores pagam a grande. A pequena rende +3,2 bb, e a grande, +14,9 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 55 bb (151% do pote). Pagam 42 piores e 22 melhores. EV de +14,9 bb",
+   10,
+   "Certo. Pagam 42 mãos piores e 22 melhores que a sua. Resultado médio: +14,9 bb. Conta: ganha 55 bb de cada pior que paga e perde 55 bb para cada melhor.",
+   "pagam 42 piores e 22 melhores. EV de +14,9 bb"
+  ],
+  [
+   "Aposta grande: 55 bb (151% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 42 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-25",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

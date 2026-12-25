@@ -1,0 +1,150 @@
+{
+ "id": "sq02-aqh-btn-squeeze-pago-flop-100",
+ "titulo": "Flop: você deu squeeze no BTN com AQ e o CO pagou. Quanto apostar? (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-25",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de 3-bet · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♥",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 12
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "7♣",
+    "3♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 20
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "mostra",
+   "cartas": [
+    "J♣",
+    "J♦"
+   ]
+  }
+ ],
+ "fim": "O CO tinha J♣J♦ e pagou. Par de damas ganha o pote de 68 bb.",
+ "pergunta": "Squeeze pago: o pote já é grande, e sobram só 88 bb. Qual tamanho rende mais?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O HJ abriu 2,5 bb, o CO pagou e você deu squeeze para 12 bb no BTN com A♥Q♥. Só o CO pagou.\nFlop Q♦7♣3♠. Pote de 28 bb. Sobram 88 bb para cada um. O CO deu check.\nQuem paga um squeeze sem reaumentar quase nunca tem AA, KK ou AQ: essas ele aumentaria. Ele chega com 32 combinações:\n• 24 pares médios (75%): JJ, TT, 99, 88 → você tem 91% contra eles\n• 3 AK do mesmo naipe (9%): só tem ás alto → larga qualquer aposta\n• 2 KQ do mesmo naipe (6%): par de damas pior → paga\n• 3 trincas de 7 (9%): ganham de você em qualquer linha, então ficam fora da conta\nJJ e TT pagam até uma aposta grande. 99 e 88 só pagam aposta pequena.\nA conta abaixo é o que cada jogada rende a mais nesta rua, nas 29 mãos sem o 77.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 20 bb (71% do pote)",
+     10,
+     "Certo. JJ, TT e KQ pagam (14 mãos), e você ganha 91% delas. 99 e 88 largam, e você leva o pote sem risco. Resultado: +9,4 bb a mais."
+    ],
+    [
+     "Apostar 8 bb (29% do pote)",
+     6,
+     "Bom, mas rende menos: todos os pares pagam, só que pagam pouco. Resultado: +6,4 bb a mais."
+    ],
+    [
+     "Dar check",
+     2,
+     "Você não cobra nada de 26 mãos piores que pagariam. Resultado: 0 bb a mais."
+    ],
+    [
+     "Ir all-in com 88 bb",
+     1,
+     "Todo mundo pior larga. Só fica o 77, que ganha de você. Resultado: +2,8 bb a mais."
+    ]
+   ],
+   "comentario": "Com mão forte num pote de 3-bet, aposte o tamanho que a mão pior ainda paga. Grande demais, ninguém paga. Pequeno demais, você deixa dinheiro na mesa."
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "id": "fx-99770a3ce0a4c8f7",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "Blind war · Mesa de 8 · 15 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 15
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♣",
+  "3♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos largam até você, no SB.\nTodos têm 15 bb. Pote de 2,3 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 55% das mãos: 22+, A2s+, K2s+, Q2s+, J3s+, T6s+, 97s+, A2o+, K2o+, Q3o+, J7o+, T8o+, 98o\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 45% e eu precisava de 87%",
+   0,
+   "Precisar de 87% só vale para quem nunca ganha quando pagam. Você ainda ganha 51%.",
+   "largam 45% e eu precisava de 87%"
+  ],
+  [
+   "Foldar: EV do all-in é -1,8 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -1,8 bb"
+  ],
+  [
+   "All-in de 15 bb: largam 45% e, pago, ganho 51%. EV de +1,8 bb",
+   10,
+   "Certo. Todos largam 45% das vezes, e você leva 2,3 bb sem mostrar. Quando alguém paga, você ganha 51% das vezes. Resultado médio: +1,8 bb. Largam 45%, você leva 2,3 bb. Pagam 55%, e aí o resultado médio é +1,4 bb. Juntando os dois: +1,8 bb.",
+   "largam 45% e, pago, ganho 51%. EV de +1,8 bb"
+  ],
+  [
+   "All-in de 15 bb: só dá lucro porque todos largam",
+   5,
+   "A jogada é essa, mas a conta não. Mesmo pago, você ganha 51% das vezes.",
+   "só dá lucro porque todos largam"
+  ],
+  [
+   "All-in de 15 bb: EV de +1 bb, 45% de 2,3 bb",
+   5,
+   "A jogada é essa, mas a conta não. Isso conta só as vezes em que largam. Falta somar quando pagam.",
+   "EV de +1 bb, 45% de 2,3 bb"
+  ]
+ ],
+ "fmt": "blindwar",
+ "titulo": "Blind war, 15 bb: A3o no SB contra BB, all-in ou fold?",
+ "data": "2026-12-25",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

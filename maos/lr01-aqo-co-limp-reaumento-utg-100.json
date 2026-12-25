@@ -1,0 +1,100 @@
+{
+ "id": "lr01-aqo-co-limp-reaumento-utg-100",
+ "titulo": "O UTG deu limp, você aumentou com AQ e ele reaumentou. E agora? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-25",
+ "mesa": "Cash · Mesa de 9 · 100 bb · Pote com limp · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♣",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 17
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero folda e guarda 95 bb.",
+ "pergunta": "O limp que vira reaumento: AQ é bonita, mas contra quem?",
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "O UTG só pagou o blind (limp). Você aumentou para 5 bb no CO com A♣Q♦. Todos largaram, e o UTG reaumentou para 17 bb.\nPote de 23,5 bb. Para pagar, faltam 12 bb.\nQuem dá limp no UTG e depois reaumenta quase sempre armou uma armadilha. Mão fraca não faz isso: ela não quer um pote grande, fora de posição. Ele tem 24 combinações:\n• 3 AA (13%): seu A♣ tira uma → você tem 7%\n• 6 KK (25%) → você tem 28%\n• 3 QQ (13%): sua Q♦ tira três → você tem 30%\n• 12 AK (50%) → você tem 25%\nNo total, você ganha 24% das vezes.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. Os 5 bb já não são seus. Pagar pede 34% (12 ÷ 35,5 do pote final), e você tem 24%."
+    ],
+    [
+     "Pagar 12 bb (51% do pote)",
+     3,
+     "Você ganha 24% e precisa de 34%. Resultado: -3,5 bb, e fica pior no flop: quando você acerta a dama, ele tem KK, AK ou AA e você perde mais."
+    ],
+    [
+     "Aumentar para 40 bb (170% do pote)",
+     0,
+     "Ele não larga nada: AA, KK e AK vão all-in, e QQ paga. Você perde os 40 bb ou entra no all-in com 24%."
+    ]
+   ],
+   "comentario": "Limp seguido de reaumento, nas primeiras posições, é a jogada mais forte da mesa. Antes de olhar a sua mão, olhe a história dele."
+  }
+ ]
+}

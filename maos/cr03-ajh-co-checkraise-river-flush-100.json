@@ -1,0 +1,142 @@
+{
+ "id": "cr03-ajh-co-checkraise-river-flush-100",
+ "titulo": "River: o flush de ás veio, você deu check e o BTN apostou. Quanto aumentar? (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-25",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♥",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "8♥",
+    "3♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 24
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "Q♥",
+    "10♥"
+   ]
+  }
+ ],
+ "fim": "O BTN tinha Q♥10♥ e pagou. Flush de ás ganha o pote de 58,5 bb.",
+ "pergunta": "Você tem a melhor mão possível. Qual aumento tira mais dinheiro dele?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "Você abriu 2,5 bb no CO com A♥J♥, e o BTN pagou.\nFlop K♥8♥3♣: você apostou 2 bb, ele pagou. Turn 5♦: os dois deram check.\nRiver 2♥: você fez flush de ás, a melhor mão possível. Você deu check, e ele apostou 7 bb (67% do pote de 10,5 bb).\nEle pagou o flop e não apostou o turn. Agora aposta com 56 combinações:\n• 7 flushes (13%): Q♥10♥ e 10♥9♥ pagam tudo; os 5 flushes baixos largam um all-in\n• 6 sequências (11%): A4 e 64 do mesmo naipe\n• 6 trincas (11%): 88 e 33\n• 6 dois pares (11%): K8 e K3 do mesmo naipe → metade paga um aumento\n• 21 reis (38%): KQ, KJ → largam um aumento\n• 10 blefes (18%): projetos que erraram → largam um aumento\nSe você aumentar para 24 bb, pagam 22: flushes, sequências, trincas e metade dos dois pares.\nO pote já é seu. A conta é quanto você ganha a mais.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 24 bb (137% do pote)",
+     10,
+     "Certo. 22 mãos pagam mais 17 bb, e as outras 34 deixam os 7 bb. Resultado: +13,7 bb a mais em média."
+    ],
+    [
+     "Ir all-in com 95,5 bb (546% do pote)",
+     5,
+     "Só 2 flushes pagam. As outras 54 largam. Resultado: +10,2 bb a mais."
+    ],
+    [
+     "Pagar 7 bb",
+     3,
+     "Você ganha só a aposta dele, sempre. Resultado: +7 bb a mais."
+    ]
+   ],
+   "comentario": "Com a melhor mão no river, escolha o aumento que as mãos boas dele ainda pagam. O check-raise só funciona porque ele aposta tudo isso quando você dá check."
+  }
+ ]
+}

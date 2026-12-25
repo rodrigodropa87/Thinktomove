@@ -1,0 +1,149 @@
+{
+ "id": "qz-c4ebaca690a3125f",
+ "titulo": "AQo no BTN contra MP: o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "J♦",
+    "9♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no BTN.\nSeu projeto de sequência não veio.\nPote de 24,8 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 88 combinações de mãos:\n• 9 projetos que não vieram (10%): AQo, AQs\n• 25 pares fracos (28%): ATs, KTs, 88\n• 26 pares altos (30%): KK, QJs, QQ\n• 28 dois pares ou melhor (32%): KQo, T9s, 55\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, ele larga 39%, e preciso de 43%",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 5% das vezes: só das mãos sem par menores que a sua. Resultado médio: +1,3 bb. Apostando 18,5 bb, ele larga 39%, e o preço do blefe é 43%: EV de -1,8 bb.",
+   "na melhor aposta, ele larga 39%, e preciso de 43%"
+  ],
+  [
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Ninguém aposta mais, e você ganha 5% das vezes: só das mãos sem par menores que a sua. Resultado médio: +1,3 bb."
+  ],
+  [
+   "Aposta pequena: 12,5 bb (50% do pote). Ele larga 10%. EV de +2,5 bb",
+   0,
+   "Isso é só 10% do pote. Falta tirar o que você perde quando ele paga: o EV é -8,7 bb.",
+   "ele larga 10%. EV de +2,5 bb"
+  ],
+  [
+   "Aposta pequena: 12,5 bb (50% do pote). Só ganho se ele largar, então preciso blefar",
+   0,
+   "Blefe só vale se ele larga o bastante. Ele larga 10%, e a aposta precisa de 34%."
+  ],
+  [
+   "Aposta grande: 18,5 bb (75% do pote). Ele larga 39%. EV de +9,7 bb",
+   4,
+   "Isso é só 39% do pote. Falta tirar o que você perde quando ele paga: o EV é -1,8 bb.",
+   "ele larga 39%. EV de +9,7 bb"
+  ]
+ ],
+ "data": "2026-12-25",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

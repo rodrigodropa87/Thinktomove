@@ -1,0 +1,139 @@
+{
+ "id": "qz-8aa76616223d73c5",
+ "titulo": "JJ no MP contra CO: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "J♣",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♣",
+    "J♦",
+    "2♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♦"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no MP, e o CO pagou.\nVocê tem trinca de valetes.\nPote de 27,4 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 34 combinações de mãos:\n• 24 pares fracos (71%): TT, 99, 88 → você ganha\n• 4 pares altos (12%): AJs, QJs, JTs → você ganha\n• 6 dois pares ou melhor (18%): 77, 66 → você ganha\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: só mão melhor paga a aposta",
+   0,
+   "Pagam 34 piores e nenhuma melhor.",
+   "só mão melhor paga a aposta"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 27,5 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 13,5 bb (49% do pote). A grande faz as mãos piores largarem",
+   0,
+   "As mesmas 34 piores pagam a grande. A pequena rende +13,5 bb, e a grande, +27,5 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 27,5 bb (100% do pote). Pagam 34 piores e 0 melhores. EV de +27,5 bb",
+   10,
+   "Certo. Pagam 34 mãos piores e 0 melhores que a sua. Resultado médio: +27,5 bb. Conta: ganha 27,5 bb de cada pior que paga e perde 27,5 bb para cada melhor.",
+   "pagam 34 piores e 0 melhores. EV de +27,5 bb"
+  ],
+  [
+   "Aposta grande: 27,5 bb (100% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 34 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "data": "2026-12-25",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}
