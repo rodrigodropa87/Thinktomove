@@ -305,6 +305,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <a href="#aprenda">🎓 Aprenda a jogar poker</a>
     <a href="#sobre">Sobre</a>
     <a href="#quiz">Quiz Drills</a>
+    <a href="#videos-drills">Vídeos Drills</a>
     <a href="#analise">Análise grátis</a>
     <a href="#team-quiz">Team Quiz</a>
     <a href="#ranking">Ranking</a>
@@ -467,6 +468,7 @@ const AJUDA={
  cubo:["Cubo mágico","O espaço de Cubo mágico dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
  sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça a equipe e a proposta da ThinktoMove.","Entenda como funcionam as análises de torneio, os professores (coaches) e a Academy.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
  quiz:["Quiz Drills","Treinos de poker em que você vê a mão e escolhe a jogada.",["Vai jogar hoje? Comece pelo Pré-grind.","Ou escolha um treino: mão completa, só pré-flop, pelo jogo ou pela dificuldade.","No fim, você vê os seus pontos, onde errou e por quê. Com a conta aberta, os pontos entram no ranking.",LIVRE()?"Os quizzes são grátis até 1º de fevereiro. Só precisa de uma conta.":"Para participar dos quizzes, você precisa do plano Básico ou Total."]],
+ "videos-drills":["Vídeos Drills","Uma mão contada em dois vídeos curtos: a pergunta e a resposta.",["Assista ao primeiro vídeo e decida: call ou fold?","Depois veja a resposta, com a conta e a tabela de mãos.","Quer treinar a mesma mão? Toque em Jogar esta mão."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada jogada.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
  ranking:["Ranking","A classificação de quem mais acerta e mais ajuda no site.",["Entra todo mundo que terminou um treino com a conta aberta.","Os pontos vêm dos quizzes, do pré-grind e dos votos no fórum.","Só a primeira vez em cada quiz conta. Refazer é treino."]],
  videos:["Vídeos","A biblioteca de vídeos de poker, sem quiz e sem pontuação.",["Filtre por tipo de vídeo: torneios, bastidores, aulas e mais.","Clique em um vídeo para assistir.","Quer mandar o seu? Clique em Enviar vídeo."]],
@@ -812,6 +814,7 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
     ["/maos/#medio","🏆","Série Médio","Episódios de 5 mãos: você escolhe a jogada, ganha pontos e vê a conta de cada erro.","Ver os episódios"],
     ["/maos/prova.html?n=S","🗓️","Prova da semana","Cinco mãos misturadas. O ranking recomeça toda segunda.","Jogar a desta semana"],
     ["#quiz","🎥","Quiz Drills","O vídeo para na hora da decisão e você responde.","Jogar"],
+    ["#videos-drills","🎬","Vídeos Drills","Uma mão em dois vídeos curtos: você decide e depois vê a resposta.","Assistir"],
     ["#mao","🃏","Conte sua mão","Fale a sua mão ou anexe o arquivo. Ela vira um replay para a comunidade comentar.","Contar a minha mão"]])}
   ${bloco("nv-avancado","🟣 Avançado","Para quem joga sempre e quer estudar a fundo.",[
     ["/maos/#dificil","🎯","Série Difícil","Mãos perto do limite, em que o erro custa caro.","Ver os episódios"],["/maos/#avancado","🧠","Série Avançado","A mesma mão no flop, no turn e no river, com os números.","Ver os episódios"],
@@ -1713,6 +1716,18 @@ document.addEventListener("click",e=>{const g=e.target.closest?.(".glos");if(!g)
 document.addEventListener("keydown",e=>{if(e.key==="Escape")glosFechar();else if(e.key==="Enter"&&e.target.classList?.contains("glos"))e.target.click();});
 addEventListener("scroll",glosFechar,{passive:true});
 addEventListener("scroll",()=>document.body.classList.toggle("rolou",scrollY>250),{passive:true});
+/* Vídeos Drills: para pôr uma mão nova, copie um item no começo da lista. "libera" = quando a resposta aparece (opcional). */
+const VDR=[{id:"av03",titulo:"Top pair contra o terceiro barril",resumo:"Cash, 100 bb. Você tem A♥\uFE0E 10♣\uFE0E no big blind. No river, o botão aposta 22,5 bb num pote de 22,5 bb.",mao:"av03-ato-river-bloqueio",libera:"2026-12-25T22:00:00-03:00"}];
+const vdrCss=`<style>.vdr{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}@media(max-width:620px){.vdr{grid-template-columns:minmax(0,1fr);max-width:400px}.vdr .esp{aspect-ratio:auto!important;min-height:170px}}.vdr figure{margin:0;display:grid;gap:10px;align-content:start}.vdr figcaption{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}.vdr figcaption i{font-style:normal;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#b026ff;color:#fff;font-size:15px}.vdr .esp{width:100%;aspect-ratio:9/16;border-radius:18px;border:1px solid rgba(176,38,255,.5);background:#07040d;display:block}.vdr .esp{display:grid;place-content:center;gap:8px;text-align:center;padding:22px;box-sizing:border-box;color:#fff}.vdr .esp b{font-size:24px;color:#e6ff00}</style>`;
+V["videos-drills"]=()=>`<section class="band"><div class="wrap stack">${vdrCss}
+  <div class="head"><span class="eyebrow" style="font-size:16px">Vídeos Drills</span><h2>Uma mão, dois vídeos curtos.</h2>
+  <p class="lead">No primeiro, você vê a mão e decide. No segundo, vê a resposta com a conta. Errou? Tudo bem: é assim que se aprende.</p></div>
+  ${VDR.map(d=>{const on=!d.libera||Date.now()>=Date.parse(d.libera);if(!on&&!d.tm){d.tm=1;const q=Date.parse(d.libera)-Date.now();if(q<864e5)setTimeout(()=>{if(location.hash==="#videos-drills")render();},q+1000);}const v=k=>`<video class="player" id="vdr-${d.id}-${k}" style="width:100%;aspect-ratio:9/16;border-radius:18px;border:1px solid rgba(176,38,255,.5);background:#07040d;display:block;box-sizing:border-box" controls playsinline preload="none" poster="/ig/reels/${d.id}-${k}.jpg" src="/ig/reels/${d.id}-${k}.mp4" aria-label="${k==="pergunta"?"A pergunta":"A resposta"}: ${esc(d.titulo)}"></video>`;
+  return `<article class="panel stack" style="gap:16px"><div><h3 style="margin:0 0 6px">${esc(d.titulo)}</h3><p class="muted" style="margin:0">${esc(d.resumo)}</p></div>
+    <div class="vdr"><figure><figcaption><i>1</i><span>A pergunta: call ou fold?</span></figcaption>${v("pergunta")}</figure>
+    <figure><figcaption><i>2</i>A resposta</figcaption>${on?v("resposta"):`<div class="esp"><b>Sai hoje às 22h</b><span>Enquanto isso, pense na sua jogada: call ou fold?</span></div>`}</figure></div>
+    <div class="acts"><a class="btn neo" href="/maos/mao.html?m=${d.mao}">Jogar esta mão e comentar</a><a class="btn ghost" href="/pregrind.html">Fazer o pré-grind</a></div></article>`;}).join("")}
+</div></section>`;
 V.dicionario=()=>`<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow">Dicionário do poker</span><h2>As palavras do poker, explicadas de um jeito simples</h2>
   <p class="lead">No site, as palavras com um sublinhado pontilhado têm explicação: é só tocar nelas.</p></div>
