@@ -1,0 +1,87 @@
+{
+ "id": "lp03-76h-sb-completa-3-limps-100",
+ "titulo": "Pré-flop: três limps e você tem 7♥6♥ no SB. Completar, aumentar ou largar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-26",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote com limp · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "7♥",
+  "6♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♥",
+    "5♣",
+    "2♥"
+   ]
+  }
+ ],
+ "fim": "Hero completa. Flop 8♥5♣2♥: projeto de flush e de sequência, num pote de 5 bb com 5 jogadores.",
+ "pergunta": "Três jogadores só pagaram o blind. Falta meio bb para você entrar. Vale?",
+ "rua": "Pré-flop",
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "O LJ, o CO e o BTN deram limp de 1 bb. Você tem 7♥6♥ no SB. Pote de 4,5 bb.\nPara completar, faltam 0,5 bb.\nQuem dá limp quase nunca tem AA, KK ou AK: com elas, aumentaria.\nO que eles costumam ter:\n• LJ: 200 combinações (pares de 22 a 99, ases do mesmo naipe até AJ, AT, AJ, KJ, QJ e cartas que se ligam, como T9s e 87s)\n• CO: as mesmas 200 combinações\n• BTN: 320 combinações, mais solto (entra também com K2s, Q8s, T7s, 96s)\n• BB: qualquer mão, porque vê o flop de graça\nContra os quatro, 7♥6♥ ganha 18% das vezes.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     3,
+     "Você não perde mais nada. Mas larga um preço muito bom."
+    ],
+    [
+     "Completar 0,5 bb (11% do pote)",
+     10,
+     "Certo. Você paga 0,5 bb para um pote de 5 bb: precisa ganhar 10% (0,5 ÷ 5). Você ganha 18%. Fora de posição você perde um pouco disso, mas sobra margem. E quando faz flush, sequência ou dois pares, ganha um pote grande."
+    ],
+    [
+     "Aumentar para 6 bb (133% do pote)",
+     3,
+     "Você arrisca 5,5 bb para ganhar 4,5 bb: os quatro precisam largar juntos 55% das vezes (5,5 ÷ 10). Mesmo que cada um largue 6 de cada 10 vezes, os quatro juntos largam só 13% (60% × 60% × 60% × 60%). Quem paga deixa você fora de posição num pote grande."
+    ]
+   ],
+   "comentario": "Em pote com muitos limps, mão que se liga e é do mesmo naipe entra barato. Aumentar para tirar quatro jogadores quase nunca dá certo."
+  }
+ ]
+}

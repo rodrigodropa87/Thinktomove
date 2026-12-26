@@ -1,0 +1,132 @@
+{
+ "id": "qz-db16dcc0b5555954",
+ "titulo": "AJo no BTN contra BB: vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♥",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "8♦",
+    "10♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 12,8 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 182 combinações de mãos:\n• 25 projetos (14%): AJo, KJo, 65s\n• 110 pares fracos (60%): A8o, T9s, 97s\n• 21 pares altos (12%): KQo, QJs, Q9s\n• 26 dois pares ou melhor (14%): J9s, 88, 77\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: tenho 30% de equidade, e apostar pede 50%",
+   0,
+   "Apostar não pede 50%: ele também larga 72% das vezes.",
+   "tenho 30% de equidade, e apostar pede 50%"
+  ],
+  [
+   "Dar check: a carta de graça rende mais que a aposta",
+   0,
+   "O check rende +3,9 bb, e a aposta, +10,4 bb.",
+   "a carta de graça rende mais que a aposta"
+  ],
+  [
+   "Aposta pequena: 6,5 bb (51% do pote). Ele larga 60% e, pago, ganho 37%. EV de +11,5 bb",
+   4,
+   "Esse EV esqueceu de tirar os 6,5 bb que você põe quando ele paga. O certo é +8,9 bb.",
+   "ele larga 60% e, pago, ganho 37%. EV de +11,5 bb"
+  ],
+  [
+   "Aposta grande: 9,5 bb (74% do pote). Ele larga 72% e, pago, ganho 43%. EV de +10,4 bb",
+   10,
+   "Certo. Ele larga 131 de 182 mãos (72%). Quando paga, você ainda fica na frente 43% das vezes. Resultado médio: +10,4 bb. O check renderia +3,9 bb.",
+   "ele larga 72% e, pago, ganho 43%. EV de +10,4 bb"
+  ],
+  [
+   "Aposta grande: 9,5 bb (74% do pote). Quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 43%. O lucro vem de somar isso com as vezes em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "data": "2026-12-26",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+ "c5": 1
+}

@@ -1,0 +1,139 @@
+{
+ "id": "qz-b972577f218262be",
+ "titulo": "KTs no UTG contra UTG+1: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 120 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG",
+ "cartas": [
+  "K♦",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♣",
+    "5♦",
+    "K♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG, e o UTG+1 pagou.\nVocê tem dois pares: reis e 10.\nPote de 27,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 43 combinações de mãos:\n• 4 projetos que não vieram (9%): QJs → você ganha\n• 28 pares fracos (65%): ATs, JTs, 99 → você ganha\n• 4 pares altos (9%): KQs, KJs → você ganha\n• 7 dois pares ou melhor (16%): TT, 77, 55 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 7 piores e 32 melhores. EV de -8,1 bb",
+   0,
+   "Está invertido: pagam 32 piores e 7 melhores.",
+   "apostando, pagam 7 piores e 32 melhores. EV de -8,1 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 8,1 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 14 bb (51% do pote). Pagam 32 piores e 7 melhores. EV de +8,1 bb",
+   10,
+   "Certo. Pagam 32 mãos piores e 7 melhores que a sua. Resultado médio: +8,1 bb. Conta: ganha 14 bb de cada pior que paga e perde 14 bb para cada melhor.",
+   "pagam 32 piores e 7 melhores. EV de +8,1 bb"
+  ],
+  [
+   "Aposta pequena: 14 bb (51% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 32 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 27,5 bb (100% do pote). As mesmas 32 piores pagam mais fichas. EV de +15,9 bb",
+   0,
+   "Só 4 piores pagam a grande. O EV dela é -1,9 bb.",
+   "as mesmas 32 piores pagam mais fichas. EV de +15,9 bb"
+  ]
+ ],
+ "data": "2026-12-26",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

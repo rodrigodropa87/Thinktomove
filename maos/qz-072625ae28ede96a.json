@@ -1,0 +1,127 @@
+{
+ "id": "qz-072625ae28ede96a",
+ "titulo": "98s no HJ contra BTN: o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 6 · 80 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "9♣",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "7♥",
+    "5♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nSeu projeto de sequência não veio.\nPote de 28,1 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 69 combinações de mãos:\n• 6 projetos que não vieram (9%): AJs, QJs, 98s\n• 49 pares fracos (71%): JTs, JJ, 65s\n• 2 pares altos (3%): KJs, KQs\n• 12 dois pares ou melhor (17%): TT, 77, 55\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: ele ainda paga 20% das vezes, então o blefe perde",
+   0,
+   "Blefe não precisa funcionar sempre. Basta passar de 33%, e ele larga 80%.",
+   "ele ainda paga 20% das vezes, então o blefe perde"
+  ],
+  [
+   "Dar check: sem par, blefe no river tem EV negativo",
+   0,
+   "Quem decide é quanto ele larga. Aqui o EV do blefe é +19,6 bb, contra +0,6 bb do check.",
+   "sem par, blefe no river tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 14 bb (50% do pote). Ele larga 80%, e preciso de 33%. EV de +19,6 bb",
+   10,
+   "Certo. Ele larga 55 de 69 mãos (80%). Para dar lucro, essa aposta precisa de 33%. Resultado médio: +19,6 bb. Preço do blefe: 14 ÷ (28,1 + 14) = 33%.",
+   "ele larga 80%, e preciso de 33%. EV de +19,6 bb"
+  ],
+  [
+   "Aposta pequena: 14 bb (50% do pote). Ele larga 80%, e todo blefe precisa de 50%",
+   5,
+   "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 14 ÷ (28,1 + 14) = 33%.",
+   "ele larga 80%, e todo blefe precisa de 50%"
+  ],
+  [
+   "Aposta grande: 42 bb (149% do pote). Ele larga 83%. EV de +23,3 bb",
+   4,
+   "Isso é só 83% do pote. Falta tirar o que você perde quando ele paga: o EV é +15,9 bb.",
+   "ele larga 83%. EV de +23,3 bb"
+  ]
+ ],
+ "data": "2026-12-26",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

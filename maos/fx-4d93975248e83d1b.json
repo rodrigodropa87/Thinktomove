@@ -1,0 +1,194 @@
+{
+ "id": "fx-4d93975248e83d1b",
+ "titulo": "HU cash, 150 bb: A2s no SB contra BB, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível avançado",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "2♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "8♠",
+    "4♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 5 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n9 cartas em 47 completam o seu projeto (19%).\nEle chega aqui com 527 combinações de mãos:\n• 305 sem par (58%): A9o, Q9o, T5s\n• 37 projetos (7%): K7s, QJs, Q3s\n• 116 pares fracos (22%): A4s, K4o, 33\n• 63 pares altos (12%): K8o, Q8o, Q8s\n• 6 dois pares ou melhor (1%): 86s, 44\nSem nada, ele larga. Com projeto, ele paga.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     0,
+     "Você vê a próxima carta de graça e fica na frente 61% das vezes. Resultado médio: +3 bb."
+    ],
+    [
+     "Aposta pequena: 2,5 bb (50% do pote)",
+     4,
+     "Ele larga 421 de 527 mãos (80%). Quando paga, você ainda fica na frente 44% das vezes. Resultado médio: +4,4 bb."
+    ],
+    [
+     "Aposta grande: 7,5 bb (150% do pote)",
+     10,
+     "Certo. Ele larga 484 de 527 mãos (92%). Quando paga, você ainda fica na frente 71% das vezes. Resultado médio: +5,1 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto continua vivo.\nPote de 20 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 222 combinações de mãos:\n• 32 projetos (14%): Q9s, J9s, 97s\n• 152 pares fracos (68%): Q4s, T8s, 98o\n• 5 pares altos (2%): KJs, K3s, K9s\n• 33 dois pares ou melhor (15%): K4o, 86s, 44\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: EV de +6,3 bb. Na melhor aposta, ele larga 0%",
+     10,
+     "Certo. Você vê a próxima carta de graça e fica na frente 32% das vezes. Resultado médio: +6,3 bb. Apostando 10 bb, ele larga 0% e, pago, você ganha 32%: EV de +2,7 bb.",
+     "EV de +6,3 bb. Na melhor aposta, ele larga 0%"
+    ],
+    [
+     "Dar check: tenho 32% de equidade, e apostar pede 50%",
+     5,
+     "Dar check é certo, mas apostar não pede 50%. O que pesa é que ele larga só 0%."
+    ],
+    [
+     "Aposta pequena: 10 bb (50% do pote). Ele larga 0% e, pago, ganho 32%. EV de +12,8 bb",
+     3,
+     "Esse EV esqueceu de tirar os 10 bb que você põe quando ele paga. O certo é +2,7 bb.",
+     "ele larga 0% e, pago, ganho 32%. EV de +12,8 bb"
+    ],
+    [
+     "Aposta pequena: 10 bb (50% do pote). Ponho pouco para ver a próxima carta mais barato",
+     3,
+     "Mais barato que isso é o check, que mostra a carta de graça."
+    ],
+    [
+     "Aposta grande: 20 bb (100% do pote). Ele larga 0% e, pago, ganho 32%. EV de +19,2 bb",
+     0,
+     "Esse EV esqueceu de tirar os 20 bb que você põe quando ele paga. O certo é -1 bb.",
+     "ele larga 0% e, pago, ganho 32%. EV de +19,2 bb"
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 20 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 222 combinações de mãos:\n• 10 projetos que não vieram (5%): J7s, JTs, J5s\n• 147 pares fracos (66%): A4s, T8o, 97s\n• 4 pares altos (2%): K7s, K5s, KJs\n• 61 dois pares ou melhor (27%): K6o, K4o, 98o\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: ele ainda paga 29% das vezes, então o blefe perde",
+     0,
+     "Blefe não precisa funcionar sempre. Basta passar de 25%, e ele larga 71%.",
+     "ele ainda paga 29% das vezes, então o blefe perde"
+    ],
+    [
+     "Dar check: sem par, blefe no river tem EV negativo",
+     0,
+     "Quem decide é quanto ele larga. Aqui o EV do blefe é +12,2 bb, contra +0,9 bb do check.",
+     "sem par, blefe no river tem EV negativo"
+    ],
+    [
+     "Aposta pequena: 6,5 bb (33% do pote). Ele larga 71%, e preciso de 25%. EV de +12,2 bb",
+     10,
+     "Certo. Ele larga 157 de 222 mãos (71%). Para dar lucro, essa aposta precisa de 25%. Resultado médio: +12,2 bb. Preço do blefe: 6,5 ÷ (20 + 6,5) = 25%.",
+     "ele larga 71%, e preciso de 25%. EV de +12,2 bb"
+    ],
+    [
+     "Aposta pequena: 6,5 bb (33% do pote). Ele larga 71%, e todo blefe precisa de 50%",
+     5,
+     "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 6,5 ÷ (20 + 6,5) = 25%.",
+     "ele larga 71%, e todo blefe precisa de 50%"
+    ],
+    [
+     "Aposta grande: 20 bb (100% do pote). Ele larga 73%. EV de +14,6 bb",
+     3,
+     "Isso é só 73% do pote. Falta tirar o que você perde quando ele paga: o EV é +9 bb.",
+     "ele larga 73%. EV de +14,6 bb"
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
+  }
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-26"
+}

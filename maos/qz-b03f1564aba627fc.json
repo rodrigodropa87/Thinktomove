@@ -1,0 +1,135 @@
+{
+ "id": "qz-b03f1564aba627fc",
+ "titulo": "KTs no LJ contra HJ: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "K♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "6♣",
+    "7♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o HJ pagou.\nVocê tem par de reis.\nPote de 13,8 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 60 combinações de mãos:\n• 36 pares fracos (60%): TT, 88, 87s → você ganha\n• 4 pares altos (7%): KQs, KJs → você perde\n• 20 dois pares ou melhor (33%): 76s, 66, 65s → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, pagam 0 piores e 24 melhores",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 7 bb, pagam 0 piores e 24 melhores: EV de -2,8 bb.",
+   "na melhor aposta, pagam 0 piores e 24 melhores"
+  ],
+  [
+   "Dar check: não ganho de nenhuma mão dele",
+   5,
+   "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
+  ],
+  [
+   "Aposta pequena: 7 bb (51% do pote). Pagam 24 piores e 0 melhores",
+   3,
+   "Está invertido: pagam 0 piores e 24 melhores. O EV é -2,8 bb.",
+   "pagam 24 piores e 0 melhores"
+  ],
+  [
+   "Aposta pequena: 7 bb (51% do pote). Ganho de mais mãos do que perco, então aposto",
+   3,
+   "O que conta não é quem você vence, é quem paga: 0 piores e 24 melhores."
+  ],
+  [
+   "Aposta grande: 10,5 bb (76% do pote). Faz as mãos melhores largarem",
+   1,
+   "20 melhores ainda pagam a grande, e só 0 piores. O EV é -3,5 bb."
+  ]
+ ],
+ "data": "2026-12-26",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

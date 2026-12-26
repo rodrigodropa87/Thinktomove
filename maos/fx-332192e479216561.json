@@ -1,0 +1,144 @@
+{
+ "id": "fx-332192e479216561",
+ "titulo": "Cash game, 200 bb: AQo no SB contra UTG, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 200 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♣",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 13.5
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♠",
+    "7♥",
+    "A♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 17
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu. Você aumentou de novo (3-bet) no SB, e ele pagou.\nVocê tem dois pares: ases e damas.\nPote de 62 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 50 combinações de mãos:\n• 4 projetos que não vieram (8%): KJs, T9s, 98s → você ganha\n• 26 pares fracos (52%): KQs, JJ, 99 → você ganha\n• 12 pares altos (24%): AKs, ATs, AJs → você ganha\n• 8 dois pares ou melhor (16%): AQo, QQ, 77 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 4 piores e 38 melhores. EV de -42,2 bb",
+   0,
+   "Está invertido: pagam 38 piores e 4 melhores.",
+   "apostando, pagam 4 piores e 38 melhores. EV de -42,2 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 42,2 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 20,5 bb (33% do pote). A grande faz as mãos piores largarem",
+   0,
+   "As mesmas 38 piores pagam a grande. A pequena rende +13,9 bb, e a grande, +42,2 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 62 bb (100% do pote). Pagam 38 piores e 4 melhores. EV de +42,2 bb",
+   10,
+   "Certo. Pagam 38 mãos piores e 4 melhores que a sua. Resultado médio: +42,2 bb. Conta: ganha 62 bb de cada pior que paga e perde 62 bb para cada melhor.",
+   "pagam 38 piores e 4 melhores. EV de +42,2 bb"
+  ],
+  [
+   "Aposta grande: 62 bb (100% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 38 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-26",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

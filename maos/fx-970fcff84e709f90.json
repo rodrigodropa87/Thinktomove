@@ -1,0 +1,114 @@
+{
+ "id": "fx-970fcff84e709f90",
+ "titulo": "Torneio, 30 bb: QTo no BTN contra SB e BB, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 8 · 30 bb · Nível médio",
+ "jogadores": 8,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "Q♠",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♥",
+    "5♣",
+    "9♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN. O SB e o BB pagaram.\nVocê não acertou a mesa.\nPote de 6,8 bb, com três jogadores. O SB e o BB deram check.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• SB: 52% sem nada, 24% com par fraco\n• BB: 59% sem nada, 17% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: os dois largam juntos só 29%, e preciso de 42%",
+   1,
+   "76% de 76% dá 58%, e isso passa do preço.",
+   "os dois largam juntos só 29%, e preciso de 42%"
+  ],
+  [
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   1,
+   "Aqui os dois largam juntos 58%, mais do que os 42% do preço.",
+   "contra dois, todo blefe tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 3,5 bb (51% do pote). Eles largam 56% em média, e preciso de 34%",
+   0,
+   "Não vale a média: os dois têm que largar juntos. 52% de 59% dá 31%.",
+   "eles largam 56% em média, e preciso de 34%"
+  ],
+  [
+   "Aposta grande: 5 bb (74% do pote). Os dois largam juntos 58%, e preciso de 42%",
+   10,
+   "Certo. Os dois precisam largar: 76% de 76% dá 58%. Para dar lucro, essa aposta precisa de 42%. Preço do blefe: 5 ÷ (6,8 + 5) = 42%.",
+   "os dois largam juntos 58%, e preciso de 42%"
+  ],
+  [
+   "Aposta grande: 5 bb (74% do pote). Eles largam 76% em média, e preciso de 42%",
+   5,
+   "A jogada é essa, mas a conta não. Não vale a média. Multiplique: 76% de 76% dá 58%.",
+   "eles largam 76% em média, e preciso de 42%"
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-26",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos.",
+ "c5": 1
+}

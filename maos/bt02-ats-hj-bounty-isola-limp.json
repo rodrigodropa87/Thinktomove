@@ -1,0 +1,118 @@
+{
+ "id": "bt02-ats-hj-bounty-isola-limp",
+ "titulo": "Pré-flop: o curto do LJ vale recompensa e deu limp. Quanto aumentar com AT? (torneio)",
+ "nivel": "Médio",
+ "data": "2026-12-26",
+ "mesa": "Torneio com bounty · Mesa de 6 · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 40,
+  "LJ": 8
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "A♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 8
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "4♥",
+    "2♣"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "mostra",
+   "cartas": [
+    "K♣",
+    "7♦"
+   ]
+  }
+ ],
+ "fim": "O LJ tinha K♣7♦. Hero ganha com par de 10, leva 17,5 bb e a recompensa. Fica com 49,5 bb.",
+ "pergunta": "Ele tem 8 bb, vale recompensa e só pagou o blind. Limp, aumento pequeno ou aumento grande?",
+ "rua": "Pré-flop",
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "O LJ tem 8 bb e vale uma recompensa: se você tirar ele do torneio, ganha o mesmo que 5 bb em fichas.\nEle deu limp de 1 bb. Você tem A♠10♠ no HJ, com 40 bb. Pote de 2,5 bb.\nCom 8 bb, quem tem AA ou AK vai all-in. Quem só paga o blind tem mão fraca ou média.\nEle chega aqui com 322 combinações de mãos:\n• 131 cartas médias (41%): QJ, T9s, 75s\n• 96 ases fracos (30%): A2 a A9\n• 53 reis fracos (16%): K2s a K9s, KT, KJ\n• 42 pares de 22 a 88 (13%)\nCom só 7 bb atrás, ele paga qualquer aumento.\nContra essas mãos, A♠10♠ ganha 65% das vezes.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     0,
+     "Você ganha dele 65% das vezes e larga uma recompensa barata."
+    ],
+    [
+     "Pagar 1 bb (limp)",
+     2,
+     "O SB e o BB entram quase de graça. Com 4 na mão, a sua chance de ganhar cai para 34%."
+    ],
+    [
+     "Aumentar para 3 bb (120% do pote)",
+     5,
+     "Ele paga, e o BB paga muito por 2 bb a mais. Com três na mão, você ganha 44% e tira a recompensa 44% das vezes. Conta até o fim, sem mais apostas: +3,4 bb."
+    ],
+    [
+     "Aumentar para 8 bb, o stack todo dele (320% do pote)",
+     10,
+     "Certo. Os outros quase sempre largam, e fica só você contra ele. Você ganha 65% das vezes. Pote de 17,5 bb mais 5 bb de recompensa: 65% × 22,5 − 8 = +6,6 bb."
+    ]
+   ],
+   "comentario": "Contra o curto que vale recompensa, aumente o bastante para ficar só contra ele. Cada jogador a mais divide a sua chance de ganhar a recompensa."
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "id": "fx-2230975aacb6c688",
+ "titulo": "Torneio, 50 bb: QJs no BB contra CO, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 50 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "Q♦",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "A♠",
+    "8♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu, e você pagou no BB.\nSeu projeto de sequência não veio.\nPote de 12,8 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 203 combinações de mãos:\n• 18 projetos que não vieram (9%): K9s, QJo, 54s\n• 88 pares fracos (43%): QTo, JTs, 65s\n• 54 pares altos (27%): AQs, AQo, AKs\n• 43 dois pares ou melhor (21%): A6s, A3s, T8s\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: ele ainda paga 21% das vezes, então o blefe perde",
+   0,
+   "Blefe não precisa funcionar sempre. Basta passar de 43%, e ele larga 79%.",
+   "ele ainda paga 21% das vezes, então o blefe perde"
+  ],
+  [
+   "Dar check: sem par, blefe no river tem EV negativo",
+   0,
+   "Quem decide é quanto ele larga. Aqui o EV do blefe é +8,1 bb, contra +0,6 bb do check.",
+   "sem par, blefe no river tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 4 bb (31% do pote). Ele larga 52%. EV de +6,7 bb",
+   1,
+   "Isso é só 52% do pote. Falta tirar o que você perde quando ele paga: o EV é +4,8 bb.",
+   "ele larga 52%. EV de +6,7 bb"
+  ],
+  [
+   "Aposta grande: 9,5 bb (74% do pote). Ele larga 79%, e preciso de 43%. EV de +8,1 bb",
+   10,
+   "Certo. Ele larga 160 de 203 mãos (79%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +8,1 bb. Preço do blefe: 9,5 ÷ (12,8 + 9,5) = 43%.",
+   "ele larga 79%, e preciso de 43%. EV de +8,1 bb"
+  ],
+  [
+   "Aposta grande: 9,5 bb (74% do pote). Ele larga 79%, e todo blefe precisa de 50%",
+   5,
+   "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 9,5 ÷ (12,8 + 9,5) = 43%.",
+   "ele larga 79%, e todo blefe precisa de 50%"
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-26",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

@@ -1,0 +1,86 @@
+{
+ "id": "fx-af8188f0ff01eda3",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Short stack · Mesa de 6 · 20 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 20 bb. Pote de 3,6 bb.\nO SB larga demais contra all-in.\nAll-in ou fold?\nO SB aumenta com 40% das mãos. Contra all-in, ele paga com: 55+, A7s+, K9s+, A9o+, KJo+.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: quando pagam, perco 1,8 bb em média",
+   0,
+   "Você esqueceu os 65% das vezes em que todos largam.",
+   "quando pagam, perco 1,8 bb em média"
+  ],
+  [
+   "Foldar: largam 65% e eu precisava de 85%",
+   0,
+   "Precisar de 85% só vale para quem nunca ganha quando pagam. Você ainda ganha 42%.",
+   "largam 65% e eu precisava de 85%"
+  ],
+  [
+   "Foldar: pago, ganho só 42%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 42%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 20 bb: largam 65% e, pago, ganho 42%. EV de +1,7 bb",
+   10,
+   "Certo. Todos largam 65% das vezes, e você leva 3,6 bb sem mostrar. Quando alguém paga, você ganha 42% das vezes. Resultado médio: +1,7 bb. Largam 65%, você leva 3,6 bb. Pagam 35%, e aí o resultado médio é -1,8 bb. Juntando os dois: +1,7 bb.",
+   "largam 65% e, pago, ganho 42%. EV de +1,7 bb"
+  ],
+  [
+   "All-in de 20 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 42%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "short",
+ "titulo": "Short stack, 20 bb: KQo no BB contra SB, all-in por cima do aumento?",
+ "data": "2026-12-26",
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

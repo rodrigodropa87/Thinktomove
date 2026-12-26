@@ -1,0 +1,115 @@
+{
+ "id": "mw03-a5d-btn-flush-4-jogadores-100",
+ "titulo": "Flop: flush de ás em projeto no BTN, com 4 jogadores no pote. Pagar ou aumentar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-26",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 4 jogadores no flop · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "5♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "9♦",
+    "4♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♦"
+   ]
+  }
+ ],
+ "fim": "Hero paga, e o 7♦ no turn completa o flush mais alto. Fica com 94 bb, num pote de 21 bb.",
+ "pergunta": "Projeto do flush mais alto contra três. O preço é bom. Pagar ou aumentar?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O HJ abriu 2,5 bb. O CO, você (BTN, com A♦5♦) e o BB pagaram.\nFlop K♦9♦4♣. Pote de 10,5 bb.\nO BB deu check. O HJ apostou 3,5 bb (33% do pote) e o CO pagou. O BB ainda fala depois de você.\nVocê tem projeto do flush mais alto: 9 cartas de ouros completam.\nQuem abre no HJ joga mãos boas, e aposta pequeno com quase tudo nesta mesa.\nO HJ chega aqui com 195 combinações de mãos:\n• 78 sem nada (40%): AQ, AJ, QJ\n• 44 com par de 9 ou menor (23%): 22 a 88, T9s, 98s\n• 36 com um rei (18%): AK, KQ, KJ\n• 21 pares de 10 até ás (11%): TT, JJ, QQ, AA\n• 12 trincas ou dois pares (6%): KK, 99, 44, K9s\n• 4 projetos de flush (2%): QTs, JTs, 87s\nContra um aumento, ele larga as 78 sem nada e os 44 pares baixos.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     0,
+     "Você larga o projeto do flush mais alto quando o preço pede só 17%."
+    ],
+    [
+     "Pagar 3,5 bb (20% do pote)",
+     10,
+     "Certo. Você paga 3,5 bb para um pote de 21 bb: precisa ganhar 17% (3,5 ÷ 21). Só o turn já completa o flush 19% das vezes (9 em 47). Até o river, 35%. Se o BB pagar também, o preço fica melhor."
+    ],
+    [
+     "Aumentar para 12 bb (69% do pote)",
+     4,
+     "O HJ larga 63% (122 de 195). Para o aumento dar lucro sozinho, os três teriam de largar juntos 41% (12 ÷ 29,5). Mesmo se o CO e o BB largassem 6 de cada 10 vezes, os três juntos largariam só 23% (63% × 60% × 60%)."
+    ]
+   ],
+   "comentario": "Com muita gente no pote, o projeto forte quer pagar barato e ganhar o pote grande. Aumentar só funciona se todos largarem, e com 3 adversários isso é raro."
+  }
+ ]
+}

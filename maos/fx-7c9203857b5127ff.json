@@ -1,0 +1,93 @@
+{
+ "id": "fx-7c9203857b5127ff",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "Blind war · Mesa de 9 · 15 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 15
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "7♥",
+  "4♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos largam até você, no SB.\nTodos têm 15 bb. Pote de 2,4 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 58% das mãos: 22+, A2s+, K2s+, Q2s+, J3s+, T6s+, 97s+, 87s, A2o+, K2o+, Q3o+, J7o+, T7o+, 98o\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 42% e, pago, ganho 33%. EV do all-in de -1,4 bb",
+   10,
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 42% das vezes, e você leva 2,4 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: -1,4 bb. Largam 42%, você leva 2,4 bb. Pagam 58%, e aí o resultado médio é -4,2 bb. Juntando os dois: -1,4 bb.",
+   "largam 42% e, pago, ganho 33%. EV do all-in de -1,4 bb"
+  ],
+  [
+   "Foldar: pago, ganho 33%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 33%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 15 bb: EV de +1 bb, 42% de 2,4 bb",
+   0,
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +1 bb, 42% de 2,4 bb"
+  ],
+  [
+   "All-in de 15 bb: pago, ganho 33%, e as fichas do pote cobrem o resto",
+   0,
+   "Elas não cobrem: quando pagam, o resultado médio é -4,2 bb.",
+   "pago, ganho 33%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 15 bb: EV de +1,4 bb",
+   0,
+   "O sinal está trocado.",
+   "EV de +1,4 bb"
+  ]
+ ],
+ "fmt": "blindwar",
+ "titulo": "Blind war, 15 bb: 74o no SB contra BB, all-in ou fold?",
+ "data": "2026-12-26",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

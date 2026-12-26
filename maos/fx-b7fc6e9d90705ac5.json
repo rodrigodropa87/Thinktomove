@@ -1,0 +1,121 @@
+{
+ "id": "fx-b7fc6e9d90705ac5",
+ "titulo": "6-max, 150 bb: K9s no HJ contra BTN, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "K♥",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♦",
+    "5♥",
+    "6♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 7,5 bb. Ele aposta 4 bb (53% do pote).\nSe você melhorar e passar na frente, ele paga mais 7,5 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 29% das vezes.\nEle aposta com 74 combinações de mãos:\n• 39 pares fracos (53%): JJ, 87s, 44\n• 18 pares altos (24%): AJs, AQs, ATs\n• 17 dois pares ou melhor (23%): 76s, 66, 65s\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 29% de equidade e o preço pede 53%",
+   3,
+   "Os 53% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 4 ÷ 15,5 (o pote já com a aposta dele e o seu call) = 26%.",
+   "tenho 29% de equidade e o preço pede 53%"
+  ],
+  [
+   "Foldar: tenho 29% de equidade, menos da metade",
+   3,
+   "Pagar não pede metade. Preço: 4 ÷ 15,5 (o pote já com a aposta dele e o seu call) = 26%.",
+   "tenho 29% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 4 bb (53% do pote): tenho 29% de equidade e o preço pede 26%, e acertando ganho mais 7,5 bb",
+   10,
+   "Certo. Você ganha 29% das vezes. Em 11% das vezes, ganha ainda mais 7,5 bb. Resultado médio: +1,4 bb. Preço: 4 ÷ 15,5 (o pote já com a aposta dele e o seu call) = 26%.",
+   "tenho 29% de equidade e o preço pede 26%, e acertando ganho mais 7,5 bb"
+  ],
+  [
+   "Pagar 4 bb (53% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 29%. Não precisa de metade: basta passar do preço. Preço: 4 ÷ 15,5 (o pote já com a aposta dele e o seu call) = 26%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 14 bb (65% do pote): ele larga e levo o pote agora",
+   0,
+   "Ele larga 0% das vezes. Pago, você ganha 29%.",
+   "ele larga e levo o pote agora"
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-26",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

@@ -1,0 +1,139 @@
+{
+ "id": "qz-da869db17935a24c",
+ "titulo": "AA no CO contra BTN: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "A♣",
+  "A♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "J♣",
+    "10♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem par de ases.\nPote de 27,8 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 95 combinações de mãos:\n• 26 projetos que não vieram (27%): AQs, KQo, 65s → você ganha\n• 44 pares fracos (46%): QTs, T9s, 87s → você ganha\n• 8 pares altos (8%): AJs, KJs, QJs → você ganha\n• 17 dois pares ou melhor (18%): JTs, JJ, TT → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 17 piores e 52 melhores. EV de -10,3 bb",
+   0,
+   "Está invertido: pagam 52 piores e 17 melhores.",
+   "apostando, pagam 17 piores e 52 melhores. EV de -10,3 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 10,3 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 9 bb (32% do pote). A grande faz as mãos piores largarem",
+   1,
+   "As mesmas 52 piores pagam a grande. A pequena rende +3,3 bb, e a grande, +10,3 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 28 bb (101% do pote). Pagam 52 piores e 17 melhores. EV de +10,3 bb",
+   10,
+   "Certo. Pagam 52 mãos piores e 17 melhores que a sua. Resultado médio: +10,3 bb. Conta: ganha 28 bb de cada pior que paga e perde 28 bb para cada melhor.",
+   "pagam 52 piores e 17 melhores. EV de +10,3 bb"
+  ],
+  [
+   "Aposta grande: 28 bb (101% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 52 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "data": "2026-12-26",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

@@ -1,0 +1,232 @@
+{
+ "id": "qz-97d263c1acd648d4",
+ "titulo": "55 no BTN contra HJ: três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "5♣",
+  "5♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♣",
+    "Q♠",
+    "5♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 20.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O HJ abriu, e você pagou no BTN.\nVocê tem trinca de 5.\nPote de 6,5 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 198 combinações de mãos:\n• 100 sem par (51%): A2s, AJo, 76s → você ganha\n• 44 pares fracos (22%): A5s, TT, 54s → você ganha\n• 48 pares altos (24%): KQs, KQo, KK → você ganha\n• 6 dois pares ou melhor (3%): QQ, 33 → ganha de 3 e perde de 3\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: apostando, pagam 3 piores e 51 melhores. EV de -0,8 bb",
+     4,
+     "Está invertido: pagam 51 piores e 3 melhores.",
+     "apostando, pagam 3 piores e 51 melhores. EV de -0,8 bb"
+    ],
+    [
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     4,
+     "Não é igual: apostando você ganha mais 0,8 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 3,5 bb (54% do pote). Pagam 51 piores e 3 melhores. EV de +0,8 bb",
+     10,
+     "Certo. Pagam 51 mãos piores e 3 melhores que a sua. Resultado médio: +0,8 bb. Conta: ganha 3,5 bb de cada pior que paga e perde 3,5 bb para cada melhor.",
+     "pagam 51 piores e 3 melhores. EV de +0,8 bb"
+    ],
+    [
+     "Aposta pequena: 3,5 bb (54% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 51 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
+    ],
+    [
+     "Aposta grande: 5 bb (77% do pote). As mesmas 51 piores pagam mais fichas. EV de +1,1 bb",
+     4,
+     "Só 3 piores pagam a grande. O EV dela é 0 bb.",
+     "as mesmas 51 piores pagam mais fichas. EV de +1,1 bb"
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "O HJ abriu, e você pagou no BTN.\nVocê tem trinca de 5.\nPote de 13,5 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 98 combinações de mãos:\n• 77 pares fracos (79%): KK, QJs, 77 → você ganha\n• 21 dois pares ou melhor (21%): AQo, A3s, QQ → ganha de 15 e perde de 6\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: apostando, pagam 6 piores e 15 melhores. EV de -1,9 bb",
+     4,
+     "Está invertido: pagam 15 piores e 6 melhores.",
+     "apostando, pagam 6 piores e 15 melhores. EV de -1,9 bb"
+    ],
+    [
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     4,
+     "Não é igual: apostando você ganha mais 1,9 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 4,5 bb (33% do pote). A grande faz as mãos piores largarem",
+     5,
+     "As mesmas 15 piores pagam a grande. A pequena rende +0,4 bb, e a grande, +1,9 bb.",
+     "a grande faz as mãos piores largarem"
+    ],
+    [
+     "Aposta grande: 20,5 bb (152% do pote). Pagam 15 piores e 6 melhores. EV de +1,9 bb",
+     10,
+     "Certo. Pagam 15 mãos piores e 6 melhores que a sua. Resultado médio: +1,9 bb. Conta: ganha 20,5 bb de cada pior que paga e perde 20,5 bb para cada melhor.",
+     "pagam 15 piores e 6 melhores. EV de +1,9 bb"
+    ],
+    [
+     "Aposta grande: 20,5 bb (152% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 15 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
+  },
+  {
+   "rua": "River",
+   "pergunta": "O HJ abriu, e você pagou no BTN.\nVocê tem trinca de 5.\nPote de 54,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 98 combinações de mãos:\n• 73 pares fracos (74%): KK, QJo, TT → você ganha\n• 25 dois pares ou melhor (26%): AQo, AQs, 33 → ganha de 16 e perde de 9\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: apostando, pagam 9 piores e 89 melhores. EV de -33,5 bb",
+     0,
+     "Está invertido: pagam 89 piores e 9 melhores.",
+     "apostando, pagam 9 piores e 89 melhores. EV de -33,5 bb"
+    ],
+    [
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     0,
+     "Não é igual: apostando você ganha mais 33,5 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 27,5 bb (50% do pote). A grande faz as mãos piores largarem",
+     3,
+     "As mesmas 89 piores pagam a grande. A pequena rende +22,4 bb, e a grande, +33,5 bb.",
+     "a grande faz as mãos piores largarem"
+    ],
+    [
+     "Aposta grande: 41 bb (75% do pote). Pagam 89 piores e 9 melhores. EV de +33,5 bb",
+     10,
+     "Certo. Pagam 89 mãos piores e 9 melhores que a sua. Resultado médio: +33,5 bb. Conta: ganha 41 bb de cada pior que paga e perde 41 bb para cada melhor.",
+     "pagam 89 piores e 9 melhores. EV de +33,5 bb"
+    ],
+    [
+     "Aposta grande: 41 bb (75% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 89 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
+  }
+ ],
+ "data": "2026-12-26"
+}

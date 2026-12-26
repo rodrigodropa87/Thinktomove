@@ -1,0 +1,122 @@
+{
+ "id": "qz-f00e480b3b859d0d",
+ "titulo": "KTs no UTG+1 contra HJ: vale apostar com projeto?",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash · Mesa de 9 · 150 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "UTG+1",
+ "cartas": [
+  "K♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "2♥",
+    "6♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no UTG+1, e o HJ pagou.\nVocê tem projeto de flush.\nPote de 15,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n9 cartas em 46 completam o seu projeto (20%).\nEle chega aqui com 30 combinações de mãos:\n• 3 projetos (10%): AQs, AJs, QJs\n• 6 pares fracos (20%): 77\n• 12 pares altos (40%): JJ, TT, 99\n• 9 dois pares ou melhor (30%): 88, 66, 55\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: EV de +4,2 bb. Na melhor aposta, ele larga 0%",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 27% das vezes. Resultado médio: +4,2 bb. Apostando 8 bb, ele larga 0% e, pago, você ganha 27%: EV de +0,5 bb.",
+   "EV de +4,2 bb. Na melhor aposta, ele larga 0%"
+  ],
+  [
+   "Dar check: tenho 27% de equidade, e apostar pede 50%",
+   5,
+   "Dar check é certo, mas apostar não pede 50%. O que pesa é que ele larga só 0%."
+  ],
+  [
+   "Aposta pequena: 8 bb (52% do pote). Ele larga 0% e, pago, ganho 27%. EV de +8,5 bb",
+   2,
+   "Esse EV esqueceu de tirar os 8 bb que você põe quando ele paga. O certo é +0,5 bb.",
+   "ele larga 0% e, pago, ganho 27%. EV de +8,5 bb"
+  ],
+  [
+   "Aposta pequena: 8 bb (52% do pote). Ponho pouco para ver a próxima carta mais barato",
+   2,
+   "Mais barato que isso é o check, que mostra a carta de graça."
+  ],
+  [
+   "Aposta grande: 23,5 bb (152% do pote). Ele larga 20% e, pago, ganho 26%. EV de +16,1 bb",
+   0,
+   "Esse EV esqueceu de tirar os 23,5 bb que você põe quando ele paga. O certo é -2,9 bb.",
+   "ele larga 20% e, pago, ganho 26%. EV de +16,1 bb"
+  ]
+ ],
+ "data": "2026-12-26",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+ "c5": 1
+}

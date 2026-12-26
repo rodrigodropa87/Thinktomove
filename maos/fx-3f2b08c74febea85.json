@@ -1,0 +1,115 @@
+{
+ "id": "fx-3f2b08c74febea85",
+ "titulo": "Spin & Go, 25 bb: AQs no SB contra BB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♦",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "3♣",
+    "7♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de damas.\nPote de 7,3 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 153 combinações de mãos:\n• 72 pares fracos (47%): A3s, K3o, T7s → você ganha\n• 48 pares altos (31%): Q4o, QJs, QJo → você ganha\n• 33 dois pares ou melhor (22%): Q3o, Q5s, Q7s → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 33 piores e 120 melhores. EV de -4,3 bb",
+   0,
+   "Está invertido: pagam 120 piores e 33 melhores.",
+   "apostando, pagam 33 piores e 120 melhores. EV de -4,3 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 4,3 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 3,5 bb (48% do pote). A grande faz as mãos piores largarem",
+   0,
+   "As mesmas 120 piores pagam a grande. A pequena rende +2 bb, e a grande, +4,3 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 7,5 bb (103% do pote). Pagam 120 piores e 33 melhores. EV de +4,3 bb",
+   10,
+   "Certo. Pagam 120 mãos piores e 33 melhores que a sua. Resultado médio: +4,3 bb. Conta: ganha 7,5 bb de cada pior que paga e perde 7,5 bb para cada melhor.",
+   "pagam 120 piores e 33 melhores. EV de +4,3 bb"
+  ],
+  [
+   "Aposta grande: 7,5 bb (103% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 120 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-26",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

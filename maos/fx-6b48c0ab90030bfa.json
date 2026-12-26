@@ -1,0 +1,135 @@
+{
+ "id": "fx-6b48c0ab90030bfa",
+ "titulo": "Short stack, 20 bb: KTo no SB contra BB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 6 · 20 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♥",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "10♥",
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 10.\nPote de 4,6 bb. Ele aposta 4,5 bb (98% do pote).\nEle blefa pouco, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 35 dois pares ou melhor: 86s, 66, 64s → você perde\n• 29 blefes: um terço dos sem par (AJo, KJs, K7s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 45% de equidade e o preço pede 98%",
+   0,
+   "Os 98% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 4,5 ÷ 13,6 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 45% de equidade e o preço pede 98%"
+  ],
+  [
+   "Foldar: tenho 45% de equidade, menos da metade",
+   0,
+   "Pagar não pede metade. Preço: 4,5 ÷ 13,6 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 45% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 4,5 bb (98% do pote): tenho 45% de equidade e o preço pede 33%",
+   10,
+   "Certo. Você ganha de 29 em 64 mãos (45%). Para pagar, precisa de 33%. Resultado médio: +1,7 bb. Preço: 4,5 ÷ 13,6 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 45% de equidade e o preço pede 33%"
+  ],
+  [
+   "Pagar 4,5 bb (98% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 45%. Não precisa de metade: basta passar do preço. Preço: 4,5 ÷ 13,6 (o pote já com a aposta dele e o seu call) = 33%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 13,5 bb (66% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -3,3 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-26",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

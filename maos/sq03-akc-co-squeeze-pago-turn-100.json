@@ -1,0 +1,146 @@
+{
+ "id": "sq03-akc-co-squeeze-pago-turn-100",
+ "titulo": "Turn: seu squeeze com A♣K♣ foi pago, você errou e tem projeto. Quanto apostar? (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-26",
+ "mesa": "Cash · Mesa de 9 · 100 bb · Pote de squeeze · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♣",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 11
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "7♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 28
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  }
+ ],
+ "fim": "O LJ larga. Hero ganha o pote de 42 bb e fica com 123 bb.",
+ "pergunta": "Ele pagou o squeeze e a aposta do flop. Você tem projeto de flush e duas cartas altas. Check, aposta pequena, grande ou all-in?",
+ "rua": "Turn",
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "O UTG+1 abriu 2,5 bb e o LJ pagou. Você deu squeeze para 11 bb no CO com A♣K♣. O UTG+1 largou e o LJ pagou.\nFlop Q♣7♦3♣: você apostou 8 bb e ele pagou. Turn 2♥.\nPote de 42 bb. Você tem 81 bb. Ele deu check.\nQuem só paga um squeeze quase nunca tem AA ou KK: com elas, ele aumentaria.\nDepois do flop, ele chega aqui com 42 combinações de mãos:\n• 24 pares de 88 a JJ (57%): largam aposta grande\n• 12 com dama (29%): 9 AQ e 3 KQ, pagam\n• 6 trincas (14%): QQ e 77, pagam\nContra os pares, você tem 15 cartas boas: 9 de paus, 3 ases e 3 reis.\nA conta considera só até o river ser virado.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     5,
+     "Você vê o river de graça e ganha 29% das vezes: +12,1 bb. Mas deixa os 24 pares, que hoje ganham de você, verem o river de graça."
+    ],
+    [
+     "Apostar 14 bb (33% do pote)",
+     2,
+     "Aposta pequena: os pares pagam. Ele não larga nada, e você ganha só 29%: +6,2 bb."
+    ],
+    [
+     "Apostar 28 bb (67% do pote)",
+     10,
+     "Certo. Ele larga os 24 pares (57%). Quando paga, você ainda ganha 23% (flush ou rei). Resultado: +21,9 bb, quase o dobro do check."
+    ],
+    [
+     "All-in: 81 bb (193% do pote)",
+     3,
+     "Ele larga os mesmos 57%. Mas quando AQ ou trinca paga, você perde 81 bb quase 8 de cada 10 vezes: +9,8 bb."
+    ]
+   ],
+   "comentario": "Um bom semiblefe tira as mãos que ganham de você agora e ainda tem cartas para ganhar quando pagam. O tamanho certo é o menor que faz os pares largarem."
+  }
+ ]
+}

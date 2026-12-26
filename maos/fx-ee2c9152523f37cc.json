@@ -1,0 +1,128 @@
+{
+ "id": "fx-ee2c9152523f37cc",
+ "titulo": "Blind war, 100 bb: ATo no SB contra BB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Blind war · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♦",
+    "3♣",
+    "A♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de ases.\nPote de 29,6 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 133 combinações de mãos:\n• 8 projetos que não vieram (6%): J5s, J6s, 98s → você ganha\n• 29 pares fracos (22%): Q7s, Q6s, Q9s → você ganha\n• 48 pares altos (36%): A9o, A4o, A6s → você ganha\n• 48 dois pares ou melhor (36%): A3s, A3o, K2o → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 48 piores e 77 melhores. EV de -3,3 bb",
+   5,
+   "Está invertido: pagam 77 piores e 48 melhores.",
+   "apostando, pagam 48 piores e 77 melhores. EV de -3,3 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   5,
+   "Não é igual: apostando você ganha mais 3,3 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 15 bb (51% do pote). Pagam 77 piores e 48 melhores. EV de +3,3 bb",
+   10,
+   "Certo. Pagam 77 mãos piores e 48 melhores que a sua. Resultado médio: +3,3 bb. Conta: ganha 15 bb de cada pior que paga e perde 15 bb para cada melhor.",
+   "pagam 77 piores e 48 melhores. EV de +3,3 bb"
+  ],
+  [
+   "Aposta pequena: 15 bb (51% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 77 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 29,5 bb (100% do pote). As mesmas 77 piores pagam mais fichas. EV de +6,5 bb",
+   5,
+   "Só 48 piores pagam a grande. O EV dela é 0 bb.",
+   "as mesmas 77 piores pagam mais fichas. EV de +6,5 bb"
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-26",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}
