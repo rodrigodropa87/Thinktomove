@@ -37,3 +37,6 @@ Lá você encontra várias mãos, várias dúvidas e várias contestações. Esc
 
 👉 thinktomove.com.br (link na bio) > Fórum RPG
 ```
+
+## Depois do reel 2: 3 stories fixos (pedido do Dropa em 25/dez, fazem parte da dupla, sem pedir ok de novo)
+Logo após o reel 2 e o comentário, publique nesta ordem (Windsor, instagram_create_story, image_url = link raw do GitHub com o hash do commit): `stories/forum-rpg-story-1.jpg`, `stories/forum-rpg-story-2.jpg`, `stories/moderador-story.jpg`. A partir de 1º/fev/2027, refaça o story 2 sem "a partir de 1º de fevereiro". Se as regras de maos/moderador.html mudarem, refaça o do moderador.
