@@ -30,6 +30,9 @@ Quem tem mais profit conferido. Assim, você sabe de quem está ouvindo a respos
 💰 Dá para vender a sua resposta?
 Sim. Profissionais verificados e moderadores escolhem o preço das próprias respostas, e a comunidade paga para assistir às melhores. As vendas começam a valer em 1º de fevereiro. Até lá, é tudo grátis.
 
+🛡️ Como virar moderador?
+Só com prova. São 20 perguntas inéditas: quem acerta 80% ou mais vira moderador e ganha o direito de cobrar pelas próprias respostas.
+
 Lá você encontra várias mãos, várias dúvidas e várias contestações. Escolha uma e dê a sua opinião. 👊
 
 👉 thinktomove.com.br (link na bio) > Fórum RPG
