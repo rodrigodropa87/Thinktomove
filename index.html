@@ -467,7 +467,7 @@ const AJUDA={
  buraco:["Buraco e canastra","O espaço de Buraco e canastra dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
  cubo:["Cubo mágico","O espaço de Cubo mágico dentro de Esportes da Mente.",["Em breve: vídeos, quizzes e material de estudo.","Federações e clubes podem pedir para fazer parte."]],
  sobre:["Sobre","Quem somos e como o projeto funciona.",["Conheça a equipe e a proposta da ThinktoMove.","Entenda como funcionam as análises de torneio, os professores (coaches) e a Academy.","Use o Fale comigo para mandar uma mensagem para a equipe."]],
- quiz:["Quiz Drills","Treinos de poker em que você vê a mão e escolhe a jogada.",["Vai jogar hoje? Comece pelo Pré-grind.","Ou escolha um treino: mão completa, só pré-flop, pelo jogo ou pela dificuldade.","No fim, você vê os seus pontos, onde errou e por quê. Com a conta aberta, os pontos entram no ranking.",LIVRE()?"Os quizzes são grátis até 1º de fevereiro. Só precisa de uma conta.":"Para participar dos quizzes, você precisa do plano Básico ou Total."]],
+ quiz:["Quiz Drills","Treinos de poker em que você vê a mão e escolhe a jogada.",["Vai jogar hoje? Comece pelo Pré-grind.","Escolha a classe: média, difícil ou avançada. Ou treine a mão completa, só o pré-flop ou o jogo que você joga.","No fim, você vê os seus pontos, onde errou e por quê. Com a conta aberta, os pontos entram no ranking.",LIVRE()?"Os quizzes são grátis até 1º de fevereiro. Só precisa de uma conta.":"Para participar dos quizzes, você precisa do plano Básico ou Total."]],
  "videos-drills":["Vídeos Drills","Uma mão contada em dois vídeos curtos: a pergunta e a resposta.",["Assista ao primeiro vídeo e decida: call ou fold?","Depois veja a resposta, com a conta e a tabela de mãos.","Quer treinar a mesma mão? Toque em Jogar esta mão."]],
  video:["Vídeo com quiz","Assista e responda às perguntas de cada jogada.",["Dê play no vídeo.","Responda a cada pergunta escolhendo a sua jogada.","Veja a explicação e a sua pontuação no fim.","A sua posição no ranking aparece depois da prova."]],
  ranking:["Ranking","A classificação de quem mais acerta e mais ajuda no site.",["Entra todo mundo que terminou um treino com a conta aberta.","Os pontos vêm dos quizzes, do pré-grind e dos votos no fórum.","Só a primeira vez em cada quiz conta. Refazer é treino."]],
@@ -811,13 +811,13 @@ V.inicio=()=>{const bloco=(id,t,d,L)=>`<div class="head" id="${id}" style="scrol
   ${bloco("nv-medio","🟡 Médio","Para quem já conhece as regras e quer decidir melhor.",[
     ["/treino.html","🎯","Personal de Poker","Conte o que te incomoda no seu jogo. Primeiro a gente escuta, depois monta o seu treino.","Montar o meu treino"],
     ["/pregrind.html","🔥","Pré-grind","Vai jogar hoje? Escolha o jogo e receba 50 perguntas novas, feitas para ele.","Aquecer agora"],
-    ["/maos/#medio","🏆","Série Médio","Episódios de 5 mãos: você escolhe a jogada, ganha pontos e vê a conta de cada erro.","Ver os episódios"],
+    ["/maos/#medio","🏆","Drills de classe média","Episódios de 5 mãos: você escolhe a jogada, ganha pontos e vê a conta de cada erro.","Ver os episódios"],
     ["/maos/prova.html?n=S","🗓️","Prova da semana","Cinco mãos misturadas. O ranking recomeça toda segunda.","Jogar a desta semana"],
     ["#quiz","🎥","Quiz Drills","O vídeo para na hora da decisão e você responde.","Jogar"],
     ["#videos-drills","🎬","Vídeos Drills","Uma mão em dois vídeos curtos: você decide e depois vê a resposta.","Assistir"],
     ["#mao","🃏","Conte sua mão","Fale a sua mão ou anexe o arquivo. Ela vira um replay para a comunidade comentar.","Contar a minha mão"]])}
   ${bloco("nv-avancado","🟣 Avançado","Para quem joga sempre e quer estudar a fundo.",[
-    ["/maos/#dificil","🎯","Série Difícil","Mãos perto do limite, em que o erro custa caro.","Ver os episódios"],["/maos/#avancado","🧠","Série Avançado","A mesma mão no flop, no turn e no river, com os números.","Ver os episódios"],
+    ["/maos/#dificil","🎯","Drills de classe difícil","Mãos perto do limite, em que o erro custa caro.","Ver os episódios"],["/maos/#avancado","🧠","Drills de classe avançada","A mesma mão no flop, no turn e no river, com os números.","Ver os episódios"],
     ["/maos/moderador.html","🛡️","Avaliação de moderador","20 perguntas inéditas. Acertou 80%? Vira moderador e ganha o plano Básico vitalício.","Você passa?"],
     ["#ferramentas","📊","Calculadoras e conversor","Chance de ganhar, conta do pote e arquivo de mão que vira replay.","Usar agora"],
     ["#analise","🔍","Análise grátis","Mande o arquivo do seu torneio. A equipe analisa 5 por semana.","Mandar o meu"],
@@ -938,19 +938,20 @@ function rankingTable(){
   return `<div class="stack" style="gap:12px">${tabs}<div class="tblw">${tbl}</div></div>`;
 }
 /* As três séries por dificuldade; a lista de episódios fica em /maos/ */
-const SERIES_CARDS=()=>[["M","medio","esmeralda","Médio","As decisões de toda sessão: pagar, largar ou apostar por valor."],["D","dificil","laranja","Difícil","Mãos perto do limite, em que o erro custa caro."],["A","avancado","morango","Avançado","A mesma mão no flop, no turn e no river, e mãos famosas."]].map(([k,h,c,n,d],i)=>`<a class="tc ${c}" data-n="${i+1}" href="/maos/#${h}"><b>Série ${n}</b><p>${d}</p><span class="go">Ver os episódios</span></a>`).join("");
+const SERIES_CARDS=()=>[["M","medio","esmeralda","média","As decisões de toda sessão: pagar, largar ou apostar por valor."],["D","dificil","laranja","difícil","Mãos perto do limite, em que o erro custa caro."],["A","avancado","morango","avançada","A mesma mão no flop, no turn e no river, e mãos famosas."]].map(([k,h,c,n,d],i)=>`<a class="tc ${c}" data-n="${i+1}" href="/maos/#${h}"><b>Drills de classe ${n}</b><p>${d}</p><span class="go">Jogar os drills</span></a>`).join("");
 V.quiz=()=>{
   const list=S.videos.filter(v=>v.tipo!=="Team Quiz"&&v.tipo!=="Aula"&&!isBib(v)).sort((a,b)=>String(b.publicadoEm).localeCompare(String(a.publicadoEm)));
   return `<section class="band"><div class="wrap stack">
   <div class="head"><span class="eyebrow" style="font-size:16px">Quiz Drills</span><h2>Treine a sua próxima decisão.</h2>
     <p class="lead">Escolha um treino, veja a mão e decida a jogada. No fim, você vê os seus pontos, onde errou e por quê.</p></div>
+  <div class="tt">${SERIES_CARDS()}</div>
+  <p class="muted" style="margin:0">Cada episódio tem 5 mãos e vale pontos. Jogue na ordem, no seu ritmo.</p>
+  <div class="head"><h3 style="margin:0;font-size:28px">Mais treinos</h3></div>
   <div class="tt"><a class="tc pre larga" data-n="♠" href="/pregrind.html"><h3>Pré-grind</h3><p>Vai jogar hoje? Clique aqui, faça vários exercícios e treine antes da sua sessão.</p><span class="go">Começar o pré-grind</span></a><a class="tc uva larga" data-n="♦" href="/treino.html"><h3>Personal de Poker</h3><p>Conte o que te incomoda no seu jogo. Primeiro a gente escuta, depois monta o seu treino.</p><span class="go">Montar o meu treino</span></a><a class="tc laranja larga" data-n="♣" href="#analise"><h3>Mande o seu torneio</h3><p>Em TXT ou em vídeo. A equipe analisa as suas decisões de graça, 5 por semana. O vídeo você manda na aba Enviar vídeo.</p><span class="go">Quero a minha análise</span></a>
   <a class="tc morango" data-n="♥" href="/maos/prova.html?f=completa&amp;p=1"><b>Mão completa</b><p>Você joga a mesma mão do começo ao fim: pré-flop, flop, turn e river.</p><span class="go">Jogar a mão toda</span></a>
   <a class="tc laranja" data-n="♦" href="/maos/prova.html?f=preflop&amp;p=1"><b>Só pré-flop</b><p>Treino só da primeira decisão: largar, pagar ou aumentar com as suas 2 cartas.</p><span class="go">Treinar pré-flop</span></a>
   <a class="tc uva" data-n="♣" href="/maos/#formatos"><b>Escolher o meu treino</b><p>Só o jogo que você joga: cash, torneio, Spin, 6-max, mano a mano, short stack.</p><span class="go">Ver a lista</span></a></div>
   ${(()=>{const qz=S.perguntas.filter(q=>q.mao?.sdQuiz).sort((a,b)=>String(b.criadaEm).localeCompare(String(a.criadaEm))).slice(0,12);return qz.length?`<div class="head"><span class="eyebrow">🎯 Adivinhe o showdown</span><h3 style="margin:0">Mãos da comunidade: qual era a mão do vilão?</h3><p class="small muted" style="margin:0">Veja a mão até o fim, dê o seu palpite nos comentários e toque em "Revelar o showdown".</p></div><div class="stack" style="gap:14px">${qz.map(q=>maoCard(q)).join("")}</div>`:"";})()}
-  <div class="head"><h3 style="margin:0;font-size:28px">Séries por dificuldade</h3><p class="muted" style="margin:0">Cada episódio tem 5 mãos e vale pontos. Jogue na ordem, no seu ritmo.</p></div>
-  <div class="tt">${SERIES_CARDS()}</div>
   ${list.length?`<div class="grid">${list.map(videoCard).join("")}</div>`:""}
   ${banner("meio")}
 </div></section>`;};
