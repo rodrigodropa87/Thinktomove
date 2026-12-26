@@ -136,6 +136,7 @@ let RUN=0;const dorme=ms=>new Promise(r=>setTimeout(r,ms));
 async function play(){const my=++RUN;RES=[];["q","quiz","res"].forEach(i=>$(i).classList.remove("on"));$("cbx").innerHTML="";build();
  const [sb,bb]=H.blinds,L=POS[H.jogadores];put("SB",sb);put("BB",bb);
  if(H.ante){L.forEach(p=>{st[p]-=H.ante;potv+=H.ante;show(p)});$("pot").textContent=f(potv)+" bb";}
+ if(H.anteBB){st.BB-=H.anteBB;potv+=H.anteBB;show("BB");$("pot").textContent=f(potv)+" bb";}
  const SS=steps();if(prm.get("dur")){let tot=0;for(const x of SS){tot+=x[0];if(x.q)break;}SPD=tot/(+prm.get("dur")*1000);}
  for(const [d,fn] of SS){await dorme(d/SPD);if(my!==RUN)return;const r=fn();if(r&&r.then)await r;if(my!==RUN)return;}}
 $("re").onclick=play;
