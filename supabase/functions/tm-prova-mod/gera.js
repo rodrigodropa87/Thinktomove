@@ -47,6 +47,8 @@ const CEDO = L_("22 33 44 55 66 77 88 99 TT JJ QQ KK AA AKs AQs AJs ATs A5s A4s 
 const MEIO = [...CEDO, ...L_("A9s A8s A7s A6s A3s A2s K9s Q9s J9s 76s 65s 54s ATo KJo QJo")];
 const TARDE = [...MEIO, ...L_("K8s K7s K6s K5s Q8s J8s T8s 97s 86s 75s A9o A8o A7o KTo QTo JTo T9o")];
 const PAGA3 = L_("77 88 99 TT JJ QQ AKs AQs AJs ATs KQs KJs QJs JTs T9s 98s AKo AQo KQo");
+// O herói só paga 3-bet com mão que não gera discussão no pré-flop (pedido de 27/dez). O range do adversário segue em PAGA3.
+const HEROI3 = L_("99 TT JJ QQ AKs AQs AJs ATs KQs JTs AKo");
 const TRES = L_("TT JJ QQ KK AA AKs AQs AJs A5s A4s KQs KJs QJs JTs 76s AKo AQo");
 const sem = (F, fora) => F.filter((m) => !L_(fora).includes(m));
 const CEDO1 = sem(CEDO, "22 33 44 55 98s 87s T9s QTs"), MP_ = sem(CEDO, "22 33 44 98s 87s"), LJ_ = sem(MEIO, "22 33 QJo 65s 54s A2s"), HJ_ = sem(MEIO, "22"), CO_ = sem(TARDE, "A7o T9o K5s K6s 75s 86s J8s");
@@ -179,7 +181,7 @@ export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
     }
     if (F?.par) [i, j] = F.par.map((p) => L.indexOf(p));
     const A = L[i], B = L[j], op = F?.op || tamanho(A, S, cash, n), jA = joga(A, "abriu", B), s3 = !tres && so3(B, A), jB = s3 || joga(B, "pagou", A); if (!jA && (tres || !jB)) throw new Error("mão fora da faixa");
-    const heroAbre = tres || (jA && jB ? rf() < .5 : jA), tri = (!heroAbre && s3) || (pode3 && (heroAbre ? PAGA3 : TRES).includes(mao) && rf() < .35), hero = heroAbre ? A : B, V = heroAbre ? B : A;
+    const heroAbre = tres || (jA && jB ? rf() < .5 : jA), tri = (!heroAbre && s3) || (pode3 && (heroAbre ? HEROI3 : TRES).includes(mao) && rf() < .35), hero = heroAbre ? A : B, V = heroAbre ? B : A;
     const para = tri ? meio(op * vezes3(POSF.indexOf(B) > POSF.indexOf(A), S, A)) : op, dentro = tres ? [A, B, L[k]] : [A, B];
     const ac = L.map((p) => p === A ? { p, a: "raise", to: op } : p === B && tri ? { p, a: "raise", to: para } : dentro.includes(p) ? { p, a: "call" } : { p, a: "fold" }); if (tri) ac.push({ p: A, a: "call" });
     const antes = POSF.indexOf(V) < POSF.indexOf(hero);
@@ -231,4 +233,4 @@ export function geraProva(nM = 7, nD = 7, nA = 2, F = null) {
   const tipos = () => mistura(["blefe", "valor", "catch", "projeto", "semi", ...(F?.semMulti ? [] : ["multi"])]), lista = (n) => [...tipos(), ...tipos(), ...tipos()].slice(0, n), ini = ri(0, 1);
   return mistura([...lista(nM).map((t) => com(() => simples(t, "M"))), ...lista(nD).map((t) => com(() => simples(t, "D"))), ...Array.from({ length: nA }, (_, i) => com(() => avancada(i + ini)))]);
 }
-export { faixa, PAGA3, TRES, grupo, monta, P9, POSG, RK as RKG };
+export { faixa, HEROI3, PAGA3, TRES, grupo, monta, P9, POSG, RK as RKG };
