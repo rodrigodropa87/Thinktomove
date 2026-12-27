@@ -1,4 +1,5 @@
 # Reels em dupla (modelo: mão av03, 25/dez/2026)
+**Antes de escolher a mão: leia ferramentas/solver/LEIA-ME.md. Toda mão passa pelo solver.**
 Os arquivos são o que gerou o par av03. Estão com os dados daquela mão: copie, troque a mão, os combos, os cortes e os tempos.
 1. `1-combos.py`: enumera combos do range contra o board, descontando board e mão. Sempre rodar; não confiar na conta do JSON.
 2. `2-captura-mesa.js`: grava o replay do site (servir o repo na porta 8765). Parar ANTES de "Hero pensa".
