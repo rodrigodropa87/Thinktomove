@@ -2,3 +2,4 @@
 - av03: BB contra BTN, cash 100 bb, A♠9♦4♣8♥2♠, river, fold
 - sq03: CO, squeeze pago, cash, Q♣7♦3♣2♥, turn
 - av05-k7o-bvb-river (26/dez/2026, scripts entregues, aguardando áudio): BB contra SB, torneio 15 bb, K♠8♥4♦5♣2♥, river, call. Combos: ganha 68, perde 83, 45,0% contra 43,3%, EV +0,5 bb. Sem descontar as cartas do hero: 68 x 96 (41,5%).
+- r014-a7s-co-49 (27/dez/2026, scripts entregues, aguardando áudio): CO contra SB, pote de 3-bet, 49 bb, 5♠J♥7♣9♠2♥, river all-in, fold. Combos: ganha 7 (A8s 3, KTs 4), perde 22 (QQ 6, KK 6, AA 3, JJ 3, 99 3, 77 1), 24,1% contra 25,7%, EV -1,5 bb. Sem descontar as cartas do hero: 8 x 27 (22,9%). Com 1 blefe a mais (8 x 22) vira call.
