@@ -1,0 +1,15 @@
+import json
+s=open('/home/claude/site/index.html').read();i=s.index('<svg viewBox="0 0 120 120"');g=s[i:s.index('</svg>',i)+6]
+R,B,G,K='#d11a2a','#1d4ed8','#15803d','#111'
+V=[('DmRHlmqQoR4','PROJETO','A ThinktoMove<br><y>por dentro</y>','A♥,K♠'),('hOLFVGniy8I','SESSÃO','Grind de<br><y>sábado</y>','K♦,Q♦'),('9A8qdrdS7BU','MENTALIDADE','Reprograme<br>a mente<br><y>contra o tilt</y>','7♠,2♦'),
+('pzriUF2BBu0','RAKEBACK','Rakeback e CPA:<br><y>como funciona</y>','A♦,A♣'),('5JrNgLDoblM','PLO5 · GTO','Cold call<br>do SB<br><y>contra open</y>','A♠,K♠,Q♥,J♥,10♠'),('XU2NS2J_gpA','PLO5 · GTO','Open raise<br><y>do MP</y>','A♥,A♦,K♥,Q♦,J♣'),('ZvhRed7Rac0','PLO5 · GTO','Open raise<br><y>do UTG</y>','K♠,K♥,Q♠,J♥,10♣'),
+('Zaz7pT0MOfo','GRIND','Vale a pena<br><y>volumar?</y>','9♣,8♣'),('o8gdVuFsXJA','PLO5 · GTO','Estudando PLO5<br><y>com o Vision</y>','A♣,K♣,J♦,10♦,9♣'),('9-o6Rg1KJZc','FERRAMENTAS','PokerTracker 4<br><y>e o HUD</y>','Q♠,Q♥'),
+('-8IzxJGSwXc','5K TITANS','Análise completa<br><y>Parte 1</y>','A♠,K♥'),('rp4CHzHmA08','5K TITANS','Análise completa<br><y>Parte 2</y>','A♠,K♥'),('u7lvGwUCFJo','5K TITANS','Análise completa<br><y>Parte 3</y>','A♠,K♥'),('eqa3-VnSxEg','5K TITANS','Análise completa<br><y>Parte 4 · final</y>','A♠,K♥'),
+('WqjWbjV4V7E','APRENDA','Poker do zero<br><y>em 1 hora</y>','A♥,A♠'),('kiF5CqikBr0','AFILIADOS','Projeto de afiliado:<br><y>como funciona</y>','J♦,J♠')]
+C={'♥':R,'♦':B,'♣':G,'♠':K}
+def pg(l,t,cs):
+    cs=cs.split(',');n=len(cs);w=190 if n==2 else 140;h=int(w*1.4);st=150 if n==2 else 78;x0=1230-(st*(n-1)+w)-(15 if n==2 else 0)
+    k=''.join(f'<div class=k style="left:{x0+j*st}px;top:{400-(0 if n==2 else -20)}px;width:{w}px;height:{h}px;font-size:{int(w*.55)}px;color:{C[c[-1]]};transform:rotate({(j-(n-1)/2)*(14 if n==2 else 6)}deg)">{c[:-1]}<br>{c[-1]}&#xFE0E;</div>' for j,c in enumerate(cs))
+    return f'<div class=l>{g}</div><div class=b>Thinkto<b>Move</b></div><div class=e>{l}</div><h1>{t}</h1>{k}'
+css='<meta charset=utf-8><style>*{margin:0;box-sizing:border-box}body{width:1280px;height:720px;font-family:Inter;color:#fff;background:radial-gradient(800px 600px at 95% 5%,#5a1a9c,transparent),radial-gradient(700px 500px at 0 100%,#35105f,transparent),#07040d;position:relative;overflow:hidden;border:10px solid #b026ff}.l{position:absolute;left:46px;top:36px;width:84px;height:84px}.b{position:absolute;left:148px;top:52px;font-size:44px;font-weight:900;letter-spacing:-1px}.b b{color:#c77dff}.e{position:absolute;left:50px;top:166px;background:#b026ff;border-radius:14px;padding:10px 24px;font-size:36px;font-weight:900;letter-spacing:2px}h1{position:absolute;left:50px;top:262px;font-size:106px;font-weight:900;line-height:1.04;letter-spacing:-4px;text-shadow:0 4px 24px #000}y{color:#e6ff00}.k{position:absolute;background:#fff;border-radius:20px;text-align:center;font-weight:900;line-height:1.08;padding-top:14px;box-shadow:0 8px 40px #000a,0 0 40px #b026ff66}</style><body>'
+json.dump([[v,css+pg(l,t,c)] for v,l,t,c in V],open('th.json','w'))
