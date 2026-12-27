@@ -1,0 +1,146 @@
+{
+ "id": "qz-88e0b2096c1cdc98",
+ "titulo": "KTo no BB contra CO: pagar ou largar a aposta no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 150 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "K♦",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♠",
+    "10♣",
+    "J♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu, e você pagou no BB.\nVocê tem par de 10.\nPote de 6,5 bb. Ele aposta 2 bb (31% do pote).\nEle blefa de vez em quando, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 54 dois pares ou melhor: KQo, TT, 55 → você perde\n• 7 blefes: metade dos sem par (K8s, Q9s, Q8s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 11% de equidade e o preço pede 19%",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 2 ÷ 10,5 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 11% de equidade e o preço pede 19%"
+  ],
+  [
+   "Foldar: tenho 11% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 2 ÷ 10,5 (o pote já com a aposta dele e o seu call) = 19%. Você tem 11%, e é por isso que larga.",
+   "tenho 11% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 2 bb (31% do pote): 1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 19%",
+   4,
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 11%.",
+   "1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 19%"
+  ],
+  [
+   "Pagar 2 bb (31% do pote): o fold tem EV 0 e o call é positivo",
+   4,
+   "Você tem 11% e precisa de 19%. O call dá prejuízo: -0,8 bb.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Aumentar para 6 bb (38% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -4,3 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "data": "2026-12-27",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

@@ -1,0 +1,111 @@
+{
+ "id": "fx-33c94fcfcd121533",
+ "titulo": "HU torneio, 60 bb: KTo no BB contra SB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 60 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♠",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♣",
+    "8♥",
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem dois pares: reis e 10.\nPote de 7,2 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 307 combinações de mãos:\n• 32 projetos que não vieram (10%): 97o, 76o, 76s → você ganha\n• 190 pares fracos (62%): T9s, 86o, 87o → você ganha\n• 6 pares altos (2%): AA → você ganha\n• 79 dois pares ou melhor (26%): KK, KTs, 88 → ganha de 48 e perde de 27\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 27 piores e 244 melhores. EV de -2,5 bb",
+   0,
+   "Está invertido: pagam 244 piores e 27 melhores.",
+   "apostando, pagam 27 piores e 244 melhores. EV de -2,5 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 2,5 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 3,5 bb (49% do pote). Pagam 244 piores e 27 melhores. EV de +2,5 bb",
+   10,
+   "Certo. Pagam 244 mãos piores e 27 melhores que a sua. Resultado médio: +2,5 bb. Conta: ganha 3,5 bb de cada pior que paga e perde 3,5 bb para cada melhor.",
+   "pagam 244 piores e 27 melhores. EV de +2,5 bb"
+  ],
+  [
+   "Aposta pequena: 3,5 bb (49% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 244 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 5,5 bb (76% do pote). As mesmas 244 piores pagam mais fichas. EV de +3,9 bb",
+   1,
+   "Só 54 piores pagam a grande. O EV dela é +0,5 bb.",
+   "as mesmas 244 piores pagam mais fichas. EV de +3,9 bb"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-27",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

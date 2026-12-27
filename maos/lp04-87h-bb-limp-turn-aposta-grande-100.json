@@ -1,0 +1,119 @@
+{
+ "id": "lp04-87h-bb-limp-turn-aposta-grande-100",
+ "titulo": "Turn: pote de limp, par do meio no BB contra aposta grande (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-27",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de limp · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "8♥",
+  "7♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "8♦",
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 1
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero larga. O HJ leva o pote de 9 bb.",
+ "pergunta": "Pote de limp. Você tem par do meio e ele apostou o pote no turn. Pagar, aumentar ou largar?",
+ "rua": "Turn",
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "O HJ deu limp (só pagou 1 bb) e você deu check no BB com 8♥7♥.\nFlop K♣8♦4♠: ele apostou 1 bb e você pagou. Turn 2♥.\nPote de 4,5 bb. Você deu check e ele apostou 4,5 bb (100% do pote).\nQuem dá limp quase nunca tem AA, KK ou AK: com elas, ele aumentaria.\nEsse jogador só aposta grande no turn com rei bom ou melhor. Às vezes blefa com projeto.\nEle chega aqui com 64 combinações de mãos:\n• 36 reis bons: KQ, KJ, K10 → você perde\n• 12 dois pares e trincas: K8, K4, K2 do mesmo naipe, 88, 44, 22 → você perde\n• 16 projetos: 65, A5, A3 e 53 do mesmo naipe → você ganha quase sempre\nPagar pede 33%: 4,5 ÷ 13,5 (o pote final).\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. Você ganha só 28% das vezes e precisa de 33%. Pagar daria -0,7 bb."
+    ],
+    [
+     "Pagar 4,5 bb (100% do pote)",
+     4,
+     "Contra 48 mãos você ganha 10%. Contra os 16 projetos, 84%. Somando: 28%. Falta pouco, mas falta. Resultado médio: -0,7 bb."
+    ],
+    [
+     "Aumentar para 15 bb (167% do pote)",
+     0,
+     "Os projetos largam e os reis pagam. Você só ganha quando ele larga. Resultado médio: -6,5 bb."
+    ]
+   ],
+   "comentario": "Antes de pagar, separe as mãos dele em 'ganham de mim' e 'perdem'. Depois compare com o pot odds."
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "id": "qz-d352cd388d58b8ad",
+ "titulo": "KJs no MP contra UTG+1: projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "K♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "8♣",
+    "6♠"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 13
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG+1 abriu. Você aumentou de novo (3-bet) no MP, e ele pagou.\nVocê tem projeto de flush.\nPote de 17,4 bb. Ele aposta 13 bb (75% do pote).\nSe você melhorar e passar na frente, ele paga mais 26 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 26% das vezes.\nEle aposta com 29 combinações de mãos:\n• 20 pares altos (69%): QQ, 99, 98s\n• 9 dois pares ou melhor (31%): T9s, 88, 77\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 26% de equidade e o preço pede 30%",
+   1,
+   "Os números estão certos, mas falta o que você ganha depois: em 26% das vezes, mais 26 bb.",
+   "tenho 26% de equidade e o preço pede 30%"
+  ],
+  [
+   "Foldar: tenho 26% de equidade e o preço pede 75%",
+   1,
+   "Os 75% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 13 ÷ 43,4 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 26% de equidade e o preço pede 75%"
+  ],
+  [
+   "Pagar 13 bb (75% do pote): tenho 26% de equidade e o preço pede 30%, e acertando ganho mais 26 bb",
+   10,
+   "Certo. Você ganha 26% das vezes. Em 26% das vezes, ganha ainda mais 26 bb. Resultado médio: +5 bb. Preço: 13 ÷ 43,4 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 26% de equidade e o preço pede 30%, e acertando ganho mais 26 bb"
+  ],
+  [
+   "Pagar 13 bb (75% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 26%. Não precisa de metade: basta passar do preço. Preço: 13 ÷ 43,4 (o pote já com a aposta dele e o seu call) = 30%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 45,5 bb (75% do pote): ele larga e levo o pote agora",
+   0,
+   "Ele larga 0% das vezes. Pago, você ganha 26%.",
+   "ele larga e levo o pote agora"
+  ]
+ ],
+ "data": "2026-12-27",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

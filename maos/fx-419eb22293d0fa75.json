@@ -1,0 +1,124 @@
+{
+ "id": "fx-419eb22293d0fa75",
+ "titulo": "Short stack, 20 bb: J9s no LJ contra CO, o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 6 · 20 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "J♣",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "2♥",
+    "8♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o CO pagou.\nSeu projeto de sequência não veio.\nPote de 12,1 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 54 combinações de mãos:\n• 26 pares fracos (48%): 98s, 66, 44\n• 13 pares altos (24%): ATs, QTs, T9s\n• 15 dois pares ou melhor (28%): 55, 33, 22\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, ele larga 0%, e preciso de 33%",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. Apostando 6 bb, ele larga 0%, e o preço do blefe é 33%: EV de -6 bb.",
+   "na melhor aposta, ele larga 0%, e preciso de 33%"
+  ],
+  [
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 6 bb (50% do pote). Ele larga mais do que os 33% de que preciso",
+   0,
+   "Ele larga só 0%. O EV é -6 bb.",
+   "ele larga mais do que os 33% de que preciso"
+  ],
+  [
+   "Aposta pequena: 6 bb (50% do pote). Só ganho se ele largar, então preciso blefar",
+   0,
+   "Blefe só vale se ele larga o bastante. Ele larga 0%, e a aposta precisa de 33%."
+  ],
+  [
+   "Aposta grande: 9 bb (74% do pote). Aposta maior faz ele largar mais",
+   0,
+   "Aqui não: ele larga 0% nas duas. O EV é -9 bb."
+  ]
+ ],
+ "fmt": "short",
+ "data": "2026-12-27",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

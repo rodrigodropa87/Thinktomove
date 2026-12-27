@@ -1,0 +1,65 @@
+{
+ "id": "fx-7393f889275f388f",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "Short stack · Mesa de 9 · 20 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG",
+ "cartas": [
+  "A♥",
+  "3♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos largam até você, no UTG.\nTodos têm 20 bb. Pote de 2,4 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• UTG+1 paga com 6% das mãos: 77+, ATs+, AQo+\n• MP paga com 6% das mãos: 77+, ATs+, AQo+\n• LJ paga com 6% das mãos: 77+, ATs+, AQo+\n• HJ paga com 6% das mãos: 77+, ATs+, AQo+\n• CO paga com 6% das mãos: 77+, ATs+, AQo+\n• BTN paga com 6% das mãos: 77+, ATs+, AQo+\n• SB paga com 6% das mãos: 77+, ATs+, AQo+\n• BB paga com 7% das mãos: 66+, ATs+, KQs, AQo+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 60% e, pago, ganho 28%. EV do all-in de -1,9 bb",
+   10,
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 60% das vezes, e você leva 2,4 bb sem mostrar. Quando alguém paga, você ganha 28% das vezes. Resultado médio: -1,9 bb. Largam 60%, você leva 2,4 bb. Pagam 40%, e aí o resultado médio é -8,3 bb. Juntando os dois: -1,9 bb.",
+   "largam 60% e, pago, ganho 28%. EV do all-in de -1,9 bb"
+  ],
+  [
+   "Foldar: pago, ganho 28%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 28%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 20 bb: EV de +1,4 bb, 60% de 2,4 bb",
+   0,
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +1,4 bb, 60% de 2,4 bb"
+  ],
+  [
+   "All-in de 20 bb: pago, ganho 28%, e as fichas do pote cobrem o resto",
+   0,
+   "Elas não cobrem: quando pagam, o resultado médio é -8,3 bb.",
+   "pago, ganho 28%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 20 bb: EV de +1,9 bb",
+   0,
+   "O sinal está trocado.",
+   "EV de +1,9 bb"
+  ]
+ ],
+ "fmt": "short",
+ "titulo": "Short stack, 20 bb: A3o no UTG contra os 8 depois, all-in ou fold?",
+ "data": "2026-12-27",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

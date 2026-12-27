@@ -1,0 +1,151 @@
+{
+ "id": "qz-264d949c5e6e412a",
+ "titulo": "QQ no CO contra LJ: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 120 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♦",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "5♦",
+    "8♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O LJ abriu. Você aumentou de novo (3-bet) no CO, e ele pagou.\nVocê tem trinca de damas.\nPote de 27,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 44 combinações de mãos:\n• 3 projetos que não vieram (7%): KJs, JTs, T9s → você ganha\n• 32 pares fracos (73%): KQs, TT, 98s → você ganha\n• 3 pares altos (7%): AKs, ATs, AJs → você ganha\n• 6 dois pares ou melhor (14%): AQo, 88 → você ganha\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: só mão melhor paga a aposta",
+   0,
+   "Pagam 41 piores e nenhuma melhor.",
+   "só mão melhor paga a aposta"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 19,1 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 9 bb (33% do pote). A grande faz as mãos piores largarem",
+   0,
+   "As mesmas 41 piores pagam a grande. A pequena rende +8,4 bb, e a grande, +19,1 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 20,5 bb (75% do pote). Pagam 41 piores e 0 melhores. EV de +19,1 bb",
+   10,
+   "Certo. Pagam 41 mãos piores e 0 melhores que a sua. Resultado médio: +19,1 bb. Conta: ganha 20,5 bb de cada pior que paga e perde 20,5 bb para cada melhor.",
+   "pagam 41 piores e 0 melhores. EV de +19,1 bb"
+  ],
+  [
+   "Aposta grande: 20,5 bb (75% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 41 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "data": "2026-12-27",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

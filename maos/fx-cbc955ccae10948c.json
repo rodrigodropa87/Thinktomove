@@ -1,0 +1,128 @@
+{
+ "id": "fx-cbc955ccae10948c",
+ "titulo": "6-max, 150 bb: K8s no SB contra BB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♦",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♥",
+    "7♣",
+    "8♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 9.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: reis e 8.\nPote de 35 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 110 combinações de mãos:\n• 4 projetos que não vieram (4%): 65s → você ganha\n• 79 pares fracos (72%): 86s, 75s, 66 → você ganha\n• 27 dois pares ou melhor (25%): K8s, 88, 77 → ganha de 3 e perde de 23\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 23 piores e 82 melhores. EV de -9,4 bb",
+   1,
+   "Está invertido: pagam 82 piores e 23 melhores.",
+   "apostando, pagam 23 piores e 82 melhores. EV de -9,4 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   1,
+   "Não é igual: apostando você ganha mais 9,4 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 17,5 bb (50% do pote). Pagam 82 piores e 23 melhores. EV de +9,4 bb",
+   10,
+   "Certo. Pagam 82 mãos piores e 23 melhores que a sua. Resultado médio: +9,4 bb. Conta: ganha 17,5 bb de cada pior que paga e perde 17,5 bb para cada melhor.",
+   "pagam 82 piores e 23 melhores. EV de +9,4 bb"
+  ],
+  [
+   "Aposta pequena: 17,5 bb (50% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 82 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 26,5 bb (76% do pote). As mesmas 82 piores pagam mais fichas. EV de +14,2 bb",
+   0,
+   "Só 3 piores pagam a grande. O EV dela é -4,8 bb.",
+   "as mesmas 82 piores pagam mais fichas. EV de +14,2 bb"
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-27",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

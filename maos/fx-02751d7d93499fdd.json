@@ -1,0 +1,65 @@
+{
+ "id": "fx-02751d7d93499fdd",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "HU torneio · 1 contra 1 · 12 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 12 bb. Pote de 1,7 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 51% das mãos: 22+, A2s+, K2s+, Q2s+, J5s+, T7s+, 97s+, A2o+, K2o+, Q4o+, J7o+, T8o+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 49% e eu precisava de 88%",
+   0,
+   "Precisar de 88% só vale para quem nunca ganha quando pagam. Você ainda ganha 55%.",
+   "largam 49% e eu precisava de 88%"
+  ],
+  [
+   "Foldar: EV do all-in é -1,7 bb",
+   0,
+   "O sinal está trocado.",
+   "EV do all-in é -1,7 bb"
+  ],
+  [
+   "All-in de 12 bb: largam 49% e, pago, ganho 55%. EV de +1,7 bb",
+   10,
+   "Certo. Todos largam 49% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 55% das vezes. Resultado médio: +1,7 bb. Largam 49%, você leva 1,7 bb. Pagam 51%, e aí o resultado médio é +1,7 bb. Juntando os dois: +1,7 bb.",
+   "largam 49% e, pago, ganho 55%. EV de +1,7 bb"
+  ],
+  [
+   "All-in de 12 bb: só dá lucro porque todos largam",
+   5,
+   "A jogada é essa, mas a conta não. Mesmo pago, você ganha 55% das vezes.",
+   "só dá lucro porque todos largam"
+  ],
+  [
+   "All-in de 12 bb: EV de +0,8 bb, 49% de 1,7 bb",
+   5,
+   "A jogada é essa, mas a conta não. Isso conta só as vezes em que largam. Falta somar quando pagam.",
+   "EV de +0,8 bb, 49% de 1,7 bb"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "titulo": "HU torneio, 12 bb: A8o no SB contra BB, all-in ou fold?",
+ "data": "2026-12-27",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

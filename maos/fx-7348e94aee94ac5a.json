@@ -1,0 +1,136 @@
+{
+ "id": "fx-7348e94aee94ac5a",
+ "titulo": "Cash game, 200 bb: KQo no MP contra LJ, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 9 · 200 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "MP",
+ "cartas": [
+  "K♠",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "3♠",
+    "Q♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no MP, e o LJ pagou.\nVocê tem dois pares: reis e damas.\nPote de 16,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 56 combinações de mãos:\n• 40 pares fracos (71%): TT, 66, 55 → você ganha\n• 2 pares altos (4%): ATs, AJs → você ganha\n• 14 dois pares ou melhor (25%): AQs, JTs, 99 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, pagam 2 piores e 13 melhores",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 8,5 bb, pagam 2 piores e 13 melhores: EV de -1,7 bb.",
+   "na melhor aposta, pagam 2 piores e 13 melhores"
+  ],
+  [
+   "Dar check: não ganho de nenhuma mão dele",
+   5,
+   "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
+  ],
+  [
+   "Aposta pequena: 8,5 bb (52% do pote). Pagam 13 piores e 2 melhores",
+   5,
+   "Está invertido: pagam 2 piores e 13 melhores. O EV é -1,7 bb.",
+   "pagam 13 piores e 2 melhores"
+  ],
+  [
+   "Aposta pequena: 8,5 bb (52% do pote). Ganho de mais mãos do que perco, então aposto",
+   5,
+   "O que conta não é quem você vence, é quem paga: 2 piores e 13 melhores."
+  ],
+  [
+   "Aposta grande: 25 bb (152% do pote). Faz as mãos melhores largarem",
+   0,
+   "13 melhores ainda pagam a grande, e só 0 piores. O EV é -5,8 bb."
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-27",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

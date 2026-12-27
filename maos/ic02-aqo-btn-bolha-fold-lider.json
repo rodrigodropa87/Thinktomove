@@ -1,0 +1,75 @@
+{
+ "id": "ic02-aqo-btn-bolha-fold-lider",
+ "titulo": "Bolha: AQ no BTN contra o líder no CO. All-in ou fold? (torneio)",
+ "nivel": "Avançado",
+ "data": "2026-12-27",
+ "mesa": "Torneio · Mesa de 4 · Bolha: 4 jogadores e 3 prêmios · Nível avançado",
+ "jogadores": 4,
+ "stacks": {
+  "CO": 55,
+  "BTN": 18,
+  "SB": 25,
+  "BB": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero larga. O CO leva o pote de 3,7 bb, e o BB, com 11 bb, continua sendo o mais curto.",
+ "pergunta": "Bolha de 4 para 3 prêmios. O líder abriu e você tem AQ com 18 bb. All-in, pagar ou largar?",
+ "rua": "Pré-flop",
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Bolha: faltam 4 jogadores e 3 ganham prêmio (50%, 30% e 20%). Quem sair agora não ganha nada.\nStacks: CO 55 bb (líder), você no BTN 18 bb, SB 25 bb, BB 12 bb.\nO CO abriu 2,2 bb. Você tem A♣Q♦.\nEle abre com 228 combinações. Contra o seu all-in, ele paga com 143 (63%): 44+, A7s+, A9o+, K10s+ e KQo.\nEle paga largo porque tem fichas de sobra: perder para você não tira o prêmio dele.\nContra essas 143 mãos, AQ ganha 53%.\nSe você largar, sua parte do prêmio fica em 21,7%.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. Você guarda 21,7% do prêmio. O all-in daria 19,3%. O BB tem só 11 bb: deixe ele cair primeiro."
+    ],
+    [
+     "Ir all-in com 18 bb",
+     3,
+     "Em fichas é bom: +2,6 bb. Em prêmio é ruim: cai de 21,7% para 19,3%. Na bolha, perder custa mais do que ganhar rende. Para valer, AQ precisaria ganhar 65%."
+    ],
+    [
+     "Pagar 2,2 bb",
+     2,
+     "O SB e o BB ainda podem aumentar. E AQ erra o flop 68% das vezes. Você gasta 12% das suas fichas e quase sempre larga depois."
+    ]
+   ],
+   "comentario": "Na bolha, ficha perdida vale mais que ficha ganha. Contra o líder, que paga largo, até AQ larga."
+  }
+ ]
+}

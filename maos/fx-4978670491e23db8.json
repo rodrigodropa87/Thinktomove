@@ -1,0 +1,117 @@
+{
+ "id": "fx-4978670491e23db8",
+ "titulo": "Cash game, 200 bb: K9s no HJ contra SB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Cash game · Mesa de 6 · 200 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 200
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "K♠",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♠",
+    "2♦",
+    "J♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o SB pagou.\nVocê tem projeto de flush.\nPote de 7 bb. Ele aposta 7 bb (100% do pote).\nSe você melhorar e passar na frente, ele paga mais 7 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 27% das vezes.\nEle aposta com 27 combinações de mãos:\n• 18 pares fracos (67%): 99, 88, 77\n• 6 pares altos (22%): AJs, KJs\n• 3 dois pares ou melhor (11%): JJ\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 27% de equidade e o preço pede 33%, e os ganhos depois não cobrem",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 7 ÷ 21 (o pote já com a aposta dele e o seu call) = 33%. Mesmo com mais 7 bb em 7% das vezes, o EV do call é -0,9 bb.",
+   "tenho 27% de equidade e o preço pede 33%, e os ganhos depois não cobrem"
+  ],
+  [
+   "Foldar: tenho 27% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 7 ÷ 21 (o pote já com a aposta dele e o seu call) = 33%. Você tem 27%, e é por isso que larga.",
+   "tenho 27% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 7 bb (100% do pote): 9 cartas ajudam, vezes 4 dá 36%, e o preço pede 33%",
+   4,
+   "Vezes 4 é para o flop, com duas cartas por vir. No turn só falta uma: use vezes 2. A sua equidade é 27%.",
+   "9 cartas ajudam, vezes 4 dá 36%, e o preço pede 33%"
+  ],
+  [
+   "Pagar 7 bb (100% do pote): tenho 27% de equidade e o preço pede 23%",
+   4,
+   "O preço está errado. Preço: 7 ÷ 21 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 27% de equidade e o preço pede 23%"
+  ],
+  [
+   "Aumentar para 24,5 bb (83% do pote): ele larga e levo o pote agora",
+   0,
+   "Ele larga 0% das vezes. Pago, você ganha 27%.",
+   "ele larga e levo o pote agora"
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2026-12-27",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

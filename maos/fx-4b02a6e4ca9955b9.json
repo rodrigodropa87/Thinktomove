@@ -1,0 +1,226 @@
+{
+ "id": "fx-4b02a6e4ca9955b9",
+ "titulo": "Torneio, 60 bb: KQo no UTG+1 contra CO, três decisões com mão forte",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 8 · 60 bb · Nível avançado",
+ "jogadores": 8,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG+1",
+ "cartas": [
+  "K♦",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♠",
+    "4♦",
+    "K♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no UTG+1, e o CO pagou.\nVocê tem par de reis.\nPote de 6,7 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 66 combinações de mãos:\n• 27 sem par (41%): AJs, AQo, QJs → você ganha\n• 33 pares fracos (50%): TT, 99, 88 → você ganha\n• 3 pares altos (5%): KJs, KQs → você ganha\n• 3 dois pares ou melhor (5%): 77 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: apostando, pagam 3 piores e 35 melhores. EV de -1 bb",
+     4,
+     "Está invertido: pagam 35 piores e 3 melhores.",
+     "apostando, pagam 3 piores e 35 melhores. EV de -1 bb"
+    ],
+    [
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     4,
+     "Não é igual: apostando você ganha mais 1 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 2 bb (30% do pote). Pagam 35 piores e 3 melhores. EV de +1 bb",
+     10,
+     "Certo. Pagam 35 mãos piores e 3 melhores que a sua. Resultado médio: +1 bb. Conta: ganha 2 bb de cada pior que paga e perde 2 bb para cada melhor.",
+     "pagam 35 piores e 3 melhores. EV de +1 bb"
+    ],
+    [
+     "Aposta pequena: 2 bb (30% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 35 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
+    ],
+    [
+     "Aposta grande: 10 bb (149% do pote). As mesmas 35 piores pagam mais fichas. EV de +5 bb",
+     3,
+     "Só 2 piores pagam a grande. O EV dela é -0,2 bb.",
+     "as mesmas 35 piores pagam mais fichas. EV de +5 bb"
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no UTG+1, e o CO pagou.\nVocê tem par de reis.\nPote de 10,7 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 39 combinações de mãos:\n• 33 pares fracos (85%): JJ, TT, 99 → você ganha\n• 3 pares altos (8%): KQs, KJs → você ganha\n• 3 dois pares ou melhor (8%): 77 → você perde\nSem nada, ele larga. Com projeto, ele paga.\nA conta considera só o dinheiro desta aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: apostando, pagam 3 piores e 35 melhores. EV de -2,9 bb",
+     1,
+     "Está invertido: pagam 35 piores e 3 melhores.",
+     "apostando, pagam 3 piores e 35 melhores. EV de -2,9 bb"
+    ],
+    [
+     "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+     1,
+     "Não é igual: apostando você ganha mais 2,9 bb em média.",
+     "ganho o mesmo sem arriscar, o EV é igual"
+    ],
+    [
+     "Aposta pequena: 3,5 bb (33% do pote). Pagam 35 piores e 3 melhores. EV de +2,9 bb",
+     10,
+     "Certo. Pagam 35 mãos piores e 3 melhores que a sua. Resultado médio: +2,9 bb. Conta: ganha 3,5 bb de cada pior que paga e perde 3,5 bb para cada melhor.",
+     "pagam 35 piores e 3 melhores. EV de +2,9 bb"
+    ],
+    [
+     "Aposta pequena: 3,5 bb (33% do pote). É blefe, preciso que mão melhor largue",
+     5,
+     "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 35 piores paguem.",
+     "é blefe, preciso que mão melhor largue"
+    ],
+    [
+     "Aposta grande: 8 bb (75% do pote). As mesmas 35 piores pagam mais fichas. EV de +6,6 bb",
+     1,
+     "Só 2 piores pagam a grande. O EV dela é -0,2 bb.",
+     "as mesmas 35 piores pagam mais fichas. EV de +6,6 bb"
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no UTG+1, e o CO pagou.\nVocê tem par de reis.\nPote de 17,7 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 39 combinações de mãos:\n• 24 pares fracos (62%): JJ, 99, 88 → você ganha\n• 3 pares altos (8%): KJs, KQs → você ganha\n• 12 dois pares ou melhor (31%): 77, 66, 55 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: na melhor aposta, pagam 2 piores e 12 melhores",
+     10,
+     "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 9 bb, pagam 2 piores e 12 melhores: EV de -2,3 bb.",
+     "na melhor aposta, pagam 2 piores e 12 melhores"
+    ],
+    [
+     "Dar check: não ganho de nenhuma mão dele",
+     5,
+     "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
+    ],
+    [
+     "Aposta pequena: 9 bb (51% do pote). Pagam 12 piores e 2 melhores",
+     4,
+     "Está invertido: pagam 2 piores e 12 melhores. O EV é -2,3 bb.",
+     "pagam 12 piores e 2 melhores"
+    ],
+    [
+     "Aposta pequena: 9 bb (51% do pote). Ganho de mais mãos do que perco, então aposto",
+     4,
+     "O que conta não é quem você vence, é quem paga: 2 piores e 12 melhores."
+    ],
+    [
+     "Aposta grande: 17,5 bb (99% do pote). Faz as mãos melhores largarem",
+     0,
+     "12 melhores ainda pagam a grande, e só 0 piores. O EV é -5,4 bb."
+    ]
+   ],
+   "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+   "c5": 1
+  }
+ ],
+ "fmt": "torneio",
+ "data": "2026-12-27"
+}

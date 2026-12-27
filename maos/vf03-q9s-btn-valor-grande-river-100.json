@@ -1,0 +1,148 @@
+{
+ "id": "vf03-q9s-btn-valor-grande-river-100",
+ "titulo": "River: dama fraca no BTN contra quem paga demais. Quanto apostar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-27",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "Q♣",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "7♠",
+    "4♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 10.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "mostra",
+   "cartas": [
+    "8♠",
+    "8♦"
+   ]
+  }
+ ],
+ "fim": "O LJ tinha 88 e pagou. Hero ganha o pote de 31,5 bb e fica com 116,5 bb.",
+ "pergunta": "Você tem par de dama com kicker fraco no river, e ele paga demais. Check, aposta pequena ou grande?",
+ "rua": "River",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O LJ abriu 2,5 bb e você pagou no BTN com Q♣9♣.\nFlop Q♥7♠4♦: ele apostou 2 bb e você pagou. Turn 3♣: os dois deram check.\nRiver 2♥: ele deu check. Pote de 10,5 bb. Você tem 95,5 bb.\nEle é um jogador que paga demais: com qualquer par, paga até uma aposta do tamanho do pote. Contra mais que isso, só paga com dama.\nCom AQ, dois pares ou trinca ele teria apostado no turn.\nEle chega aqui com 85 combinações de mãos:\n• 33 pares menores: 88, 99, 10-10, JJ, 55, 66 → pagam, você ganha\n• 36 sem par: AK, AJ, A10 → largam qualquer aposta\n• 12 damas melhores: KQ, QJ e Q10 do mesmo naipe → pagam, você perde\n• 4 sequências: A5 do mesmo naipe → aumentam, e você larga\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 10,5 bb (100% do pote)",
+     10,
+     "Certo. Pagam 33 mãos piores e 12 melhores. Cada 1 bb apostado rende 0,2 bb. Resultado: +2,1 bb a mais que o check."
+    ],
+    [
+     "Apostar 8 bb (76% do pote)",
+     8,
+     "Boa, mas pequena para quem paga tudo. Resultado: +1,6 bb a mais que o check."
+    ],
+    [
+     "Apostar 3,5 bb (33% do pote)",
+     5,
+     "Os mesmos 33 pares pagariam o triplo. Resultado: +0,7 bb a mais que o check."
+    ],
+    [
+     "Dar check",
+     3,
+     "Você ganha 69 de 85 vezes na mostra, mas não ganha nada dos 33 pares. Resultado: +0 bb."
+    ],
+    [
+     "Ir all-in com 95,5 bb",
+     0,
+     "Os pares largam. Só pagam as 16 mãos que ganham de você. Resultado: 18 bb a menos que o check."
+    ]
+   ],
+   "comentario": "Valor fino: aposte o maior tamanho que as mãos piores ainda pagam. Contra quem paga demais, esse tamanho é grande."
+  }
+ ]
+}

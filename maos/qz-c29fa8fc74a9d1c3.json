@@ -1,0 +1,97 @@
+{
+ "id": "qz-c29fa8fc74a9d1c3",
+ "titulo": "KQo no HJ contra CO e BTN: apostar contra dois?",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "K♥",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♠",
+    "5♥",
+    "10♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ. O CO e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• CO: 20% sem nada, 60% com par fraco\n• BTN: 25% sem nada, 56% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: os dois largam juntos só 33%, e preciso de 60%",
+   4,
+   "80% de 81% dá 65%, e isso passa do preço.",
+   "os dois largam juntos só 33%, e preciso de 60%"
+  ],
+  [
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   4,
+   "Aqui os dois largam juntos 65%, mais do que os 60% do preço.",
+   "contra dois, todo blefe tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 3 bb (33% do pote). 20% + 25% dá 45% de folds, e preciso de 25%",
+   0,
+   "Não se soma: os dois têm que largar juntos. Multiplique: 20% de 25% dá 5%.",
+   "20% + 25% dá 45% de folds, e preciso de 25%"
+  ],
+  [
+   "Aposta grande: 13,5 bb (150% do pote). Os dois largam juntos 65%, e preciso de 60%",
+   10,
+   "Certo. Os dois precisam largar: 80% de 81% dá 65%. Para dar lucro, essa aposta precisa de 60%. Preço do blefe: 13,5 ÷ (9 + 13,5) = 60%.",
+   "os dois largam juntos 65%, e preciso de 60%"
+  ],
+  [
+   "Aposta grande: 13,5 bb (150% do pote). Eles largam 81% em média, e preciso de 60%",
+   5,
+   "A jogada é essa, mas a conta não. Não vale a média. Multiplique: 80% de 81% dá 65%.",
+   "eles largam 81% em média, e preciso de 60%"
+  ]
+ ],
+ "data": "2026-12-27",
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos.",
+ "c5": 1
+}

@@ -1,0 +1,119 @@
+{
+ "id": "cr04-66-co-checkraise-pote-3bet-100",
+ "titulo": "Flop: trinca de 6 num pote de 3-bet. Pagar ou dar check-raise? (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-27",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de 3-bet · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "6♠",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 8
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♥",
+    "10♥",
+    "6♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 20
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "Q♠",
+    "Q♦"
+   ]
+  }
+ ],
+ "fim": "O BTN pagou com Q♠Q♦. Pote de 57,5 bb, e os dois têm 72 bb: o resto entra fácil no turn.",
+ "pergunta": "Pote de 3-bet. Você tem trinca numa mesa com projetos e o BTN apostou pouco. Pagar ou aumentar?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu 2,5 bb no CO com 6♠6♦. O BTN aumentou para 8 bb (3-bet) e você pagou.\nFlop J♥10♥6♣. Pote de 17,5 bb. Você tem 92 bb.\nVocê deu check e o BTN apostou 6 bb (34% do pote).\nQuem dá 3-bet no BTN contra o CO tem mãos fortes e alguns ases para blefar.\nEle chega aqui com 71 combinações de mãos:\n• 18 pares altos: AA, KK, QQ → pagam um aumento\n• 6 trincas: JJ e 10-10 → ganham de você\n• 3 AJ do mesmo naipe (par de valete) → pagam\n• 4 KQ do mesmo naipe (projeto de sequência) → pagam\n• 4 ases de copas com projeto de flush → pagam\n• 36 sem nada: AK, AQ, A5 e A4 sem copas → largam um aumento\nA conta considera só o dinheiro desta rua.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 20 bb (85% do pote)",
+     10,
+     "Certo. Ele larga 36 de 71 mãos (51%) e você leva 23,5 bb. Quando paga, você ainda ganha 69% das vezes. Resultado médio: +21,6 bb. E o resto (72 bb) entra fácil no turn."
+    ],
+    [
+     "Pagar 6 bb",
+     6,
+     "Você ganha 78% contra tudo. Mas deixa 36 mãos e muitos projetos verem o turn barato. Resultado médio: +17,0 bb. São 4,6 bb a menos que o aumento."
+    ],
+    [
+     "Foldar",
+     0,
+     "Você joga fora a terceira melhor mão possível aqui. Resultado: 0 bb, contra +21,6 bb do aumento."
+    ]
+   ],
+   "comentario": "Mesa com muitos projetos pede aumento com trinca: você cobra dos projetos e dos pares altos, e prepara o all-in no turn."
+  }
+ ]
+}
