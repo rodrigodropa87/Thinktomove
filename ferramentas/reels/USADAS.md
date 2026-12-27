@@ -5,4 +5,4 @@
 - (REPROVADA pelo Dropa, não usar) r014-a7s-co-49 (27/dez/2026, scripts entregues, aguardando áudio): CO contra SB, pote de 3-bet, 49 bb, 5♠J♥7♣9♠2♥, river all-in, fold. Combos: ganha 7 (A8s 3, KTs 4), perde 22 (QQ 6, KK 6, AA 3, JJ 3, 99 3, 77 1), 24,1% contra 25,7%, EV -1,5 bb. Sem descontar as cartas do hero: 8 x 27 (22,9%). Com 1 blefe a mais (8 x 22) vira call.
 - pf01-88-trinca-flush-river-100 (vídeos sem voz prontos, na reserva): BTN contra BB, cash 100 bb, K♣8♥4♣2♦10♣, river all-in, fold. Solver: ganha 21,4%, precisa 34,9%, EV do call -27 bb.
 - rl01-aa-co-river-qj (27/dez/2026, aprovada, aguardando áudio): CO contra BB, cash 100 bb, A♥A♣ em J♠7♥4♦2♥Q♣, river all-in, fold. Solver: 26,8% contra 32,7%, call -12 bb.
-- rl02-kk-co-river-bloqueio (28/dez/2026, aprovada, aguardando áudio; é a dupla do dia 28): CO contra BB, cash 100 bb, K♥K♣ em Q♥9♦5♠4♣10♦, river all-in, call. Solver: 39,4% contra 32,7%, call +13 bb.
+- rl02-kk-co-river-bloqueio (27/dez/2026, aprovada, aguardando áudio; vai ao ar no mesmo dia dos ases): CO contra BB, cash 100 bb, K♥K♣ em Q♥9♦5♠4♣10♦, river all-in, call. Solver: 39,4% contra 32,7%, call +13 bb.
