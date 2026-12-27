@@ -1,0 +1,14 @@
+import fs from "fs";import {forca} from "/home/claude/thinktomove/supabase/functions/tm-prova-mod/gera.js";
+const R="/home/claude/thinktomove/maos/",RK="23456789TJQKA",NP="♠♥♦♣",C=s=>RK.indexOf(s.slice(0,-1).replace("10","T"))*4+NP.indexOf(s.slice(-1));
+const exp=s=>{const S=new Set();for(let t of s.split(",").map(x=>x.trim()).filter(Boolean)){const p=t.endsWith("+");t=t.replace("+","");const a=RK.indexOf(t[0]),b=RK.indexOf(t[1]),k=t[2]||"";if(a<0||b<0)throw t;if(a===b)for(let i=a;i<(p?13:a+1);i++)S.add(RK[i]+RK[i]);else for(let i=b;i<(p?a:b+1);i++)for(const z of k?[k]:["s","o"])S.add(RK[a]+RK[i]+z)}return S};
+const cl=(x,y)=>{const a=Math.max(x>>2,y>>2),b=Math.min(x>>2,y>>2);return a===b?RK[a]+RK[a]:RK[a]+RK[b]+((x&3)===(y&3)?"s":"o")};
+const ids=JSON.parse(fs.readFileSync("fora.json"))["pre-flop"],N=+process.argv[2];let ok=0,out=[],nc=[];
+for(const id of ids){const m=JSON.parse(fs.readFileSync(R+id+".json"));const L=[...(m.pergunta||"").matchAll(/^• (\S+) paga com .*?: (.+)$/gm)];
+ if(m.perguntas||!L.length||!/All-in ou fold/.test(m.pergunta)){nc.push([id,m.fmt||""]);continue}
+ let Z;try{Z=L.map(x=>[x[1],exp(x[2])])}catch(e){nc.push([id,"faixa "+e]);continue}
+ const S=m.stacks["*"],pot=parseFloat(m.pergunta.match(/Pote de ([\d,]+) bb/)[1].replace(",",".")),ante=m.ante||0,bl=p=>p==="SB"?m.blinds[0]:p==="BB"?m.blinds[1]:0,h=m.cartas.map(C),rest=S-ante-bl(m.hero);const pay=Object.fromEntries(Z.map(([p])=>[p,S-ante-bl(p)]));
+ const D0=[...Array(52).keys()].filter(x=>!h.includes(x));let s=0,s2=0,fo=0;for(let t=0;t<N;t++){const D=D0.slice();let k=D.length;const dr=()=>{const i=Math.floor(Math.random()*k);const v=D[i];D[i]=D[--k];return v};const cal=[];for(const[p,F]of Z){const a=dr(),b=dr();if(F.has(cl(a,b))&&!(cal.length&&false))cal.push([p,a,b])}
+  let g;if(!cal.length){g=pot;fo++}else{const B=[dr(),dr(),dr(),dr(),dr()],e=forca([...h,...B]);let best=0,emp=1,P=pot+rest;for(const[p,a,b]of cal){P+=pay[p];const v=forca([a,b,...B]);if(v>e)best=1;else if(v===e)emp++}g=(best?0:P/emp)-rest}s+=g;s2+=g*g}
+ const ev=s/N,se=Math.sqrt((s2/N-ev*ev)/N),c=m.opcoes.find(o=>o[1]===10)[0],cert=/^All-in/.test(c),certo=ev>0;const tx=c.match(/EV[^+\-\d]*(?:do all-in de )?([+-]?[\d,]+)/);const site=tx?parseFloat(tx[1].replace(",",".")):NaN;
+ if(cert===certo||Math.abs(ev)<2*se)ok++;out.push([id,m.fmt,m.hero,m.cartas.join(""),S,"sim",ev.toFixed(2),"±"+(2*se).toFixed(2),"site",site,cert?"allin":"fold",(cert===certo)?"":Math.abs(ev)<2*se?"empate":"ERRADA",Math.abs(ev)<.1?"limite":""].join(" "))}
+console.log("conferidas",out.length,"ok",ok,"nao cobertas",nc.length);console.log(out.filter(x=>/ERRADA|empate|limite/.test(x)).join("\n"));const d=out.map(x=>x.split(" ")).filter(x=>Math.abs(+x[6]-(+x[9]))>.25);console.log("diferenca > 0,25 bb:",d.length);console.log(d.slice(0,12).map(x=>x.join(" ")).join("\n"));fs.writeFileSync("pre.txt",out.join("\n"))
