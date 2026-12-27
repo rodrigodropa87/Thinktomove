@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+for(const k of ['aa','kk']){await p.goto(`file:///home/claude/w/${k}/p2.html`);await p.evaluate(()=>document.fonts.ready);let i=0;for(const t of [1,4,10,18,31.5,41]){await p.evaluate(t=>at(t),t);await p.screenshot({path:`${k}/s${i++}.jpg`,type:'jpeg'})}}await b.close()})()
