@@ -1,0 +1,166 @@
+{
+ "id": "rl02-kk-co-river-bloqueio",
+ "titulo": "KK no CO: check-raise all-in e os blockers (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-27",
+ "rua": "Mão inteira",
+ "mesa": "Cash · Mesa de 6 · 100 bb · pote simples · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "K♥",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♥",
+    "9♦",
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 8.3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 20.8
+  },
+  {
+   "p": "BB",
+   "a": "allin"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 1
+  }
+ ],
+ "board": [],
+ "pergunta": "De cada 100 all-ins dele, 61 são mãos melhores (TT e KJ) e 39 são piores (JT e KQ). E agora?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O pote tinha 27,7 bb. Você apostou 20,8 e o big blind foi all-in de 86,4 bb. Faltam 65,6 bb para você pagar. Quanto de equidade você precisa?",
+   "opcoes": [
+    [
+     "33%",
+     10,
+     "Certo. 65,6 dividido por 200,5 (o pote final) dá 32,7%."
+    ],
+    [
+     "49%",
+     2,
+     "Essa conta divide pelo pote de agora. O certo é dividir pelo pote já com o seu call."
+    ],
+    [
+     "43%",
+     3,
+     "Você usou os 86,4 bb dele. Os 20,8 que você já apostou não contam mais: faltam 65,6."
+    ],
+    [
+     "50%",
+     0,
+     "Só precisaria de 50% se não houvesse nada no pote."
+    ]
+   ],
+   "comentario": "Conta: 27,7 do pote + 20,8 seus + 86,4 dele + 65,6 do call = 200,5 bb."
+  },
+  {
+   "rua": "River",
+   "pergunta": "De cada 100 all-ins dele, 61 são mãos melhores (TT e KJ) e 39 são piores (JT e KQ). E agora?",
+   "opcoes": [
+    [
+     "Pagar",
+     10,
+     "Certo. Você ganha 39% das vezes e precisa de 33%. O call ganha 13 bb em média."
+    ],
+    [
+     "Foldar",
+     0,
+     "Um par só parece pouco, mas 39% passa dos 33% necessários. Foldar deixa 13 bb na mesa, em média."
+    ]
+   ],
+   "comentario": "Os seus dois reis bloqueiam o KJ, que fez sequência. Com menos valor no range dele, os blefes pesam mais. Conferido em solver, com ranges de pré-flop aproximados."
+  }
+ ]
+}
