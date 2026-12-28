@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convite para profissionais · ThinktoMove</title>
+<meta name="description" content="Grupo de estudos ThinktoMove: comunidade gratuita de poker. Profissionais entram como moderadores vitalícios.">
+<meta property="og:title" content="Convite: grupo de estudos ThinktoMove"><meta property="og:description" content="Entre agora, de graça e para sempre, como moderador. Responda dúvidas, treine com drills e monetize o seu conhecimento."><meta property="og:image" content="https://thinktomove.com.br/og.jpg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png"><script src="/naipes.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(60% 40% at 80% 0%,rgba(176,38,255,.35),transparent 70%),#05030a;color:#fff;font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:600px;margin:0 auto;padding:24px 16px 70px}.top{font-weight:800;font-size:22px;color:#fff;text-decoration:none}.top span,a{color:#c77dff}
+h1{font-size:32px;line-height:1.1;margin:18px 0 8px}h2{font-size:21px;margin:26px 0 8px}p,li{color:rgba(255,255,255,.86)}small{color:rgba(255,255,255,.65)}
+.card{border:2px solid rgba(176,38,255,.5);background:rgba(176,38,255,.08);border-radius:14px;padding:16px;margin:14px 0}
+.btn{display:inline-block;border:0;border-radius:999px;padding:14px 22px;font:800 16px Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#b026ff,#c77dff);text-decoration:none;cursor:pointer}
+.btn.neo{background:#e6ff00;color:#0a0612;box-shadow:0 0 14px rgba(230,255,0,.75)}.btn:disabled{opacity:.5}
+.ops{display:grid;gap:10px;margin-top:12px}.op{width:100%;text-align:left;border:2px solid rgba(199,125,255,.55);background:rgba(255,255,255,.04);color:#fff;border-radius:12px;padding:15px 16px;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}
+.op:hover,.op:focus{border-color:#e6ff00;outline:none}.op small{display:block;font-weight:500;margin-top:2px}
+.barra{height:8px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden;margin:4px 0 14px}.barra i{display:block;height:100%;background:linear-gradient(90deg,#b026ff,#e6ff00)}
+input{width:100%;padding:14px;border-radius:12px;border:2px solid rgba(199,125,255,.55);background:#0d0817;color:#fff;font:600 17px Inter,system-ui,sans-serif}
+.nivel{font-size:56px;font-weight:900;line-height:1;margin:6px 0;color:#e6ff00}.voltar{background:none;border:0;color:#c77dff;font:600 15px Inter,system-ui,sans-serif;cursor:pointer;padding:8px 0;margin-top:6px}
+ul{padding-left:20px}li{margin:6px 0}</style></head><body><main>
+<a class="top" href="/">Thinkto<span>Move</span></a>
+<h1>🏅 Convite para profissionais</h1>
+<p>O <b>grupo de estudos ThinktoMove</b> é uma comunidade de poker gratuita, feita para evoluir. Estamos construindo um GTO nacional, com mãos reais e explicação em português.</p>
+<div class="card"><b>Se você entrar agora:</b><ul>
+<li>🛡️ <b>Moderador vitalício</b>, sem pagar nada, nem depois de 1º de fevereiro (quando o site passa a ser pago).</li>
+<li>💰 <b>Venda as suas respostas</b> no Fórum RPG e monetize o que você sabe.</li>
+<li>🎯 <b>Acesso total aos drills</b> de vários tipos e estilos.</li>
+<li>🎬 <b>O que você errar vira vídeo</b> com a correção, de graça.</li></ul>
+<small>São 7 perguntas de tocar, sem digitar, e o seu nick. Leva 1 minuto.</small></div>
+<div id="box" class="card">Carregando…</div>
+<p><small>Os seus números ficam guardados na sua conta. O público vê só o seu nível e o selo, nunca o valor do lucro. A equipe confere no Sharkscope ou no link que você mostrar. Só para maiores de 18 anos.</small></p>
+</main>
+<script>
+const sb=supabase.createClient("https://yvffwarzvxiniwtbqkiv.supabase.co","sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx");
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NIVEIS=["Iniciante","Iniciante pouco perdedor","Empatado","Algo ganhador","Ganhador","Profissional"];
+/* Mesma conta do servidor (tm_nivel_por_jogo): nível pelo lucro por torneio (ou por 100 mãos no cash) */
+function nivelPor(p,n){if(!(n>0))return 0;if(p>=1e6)return Math.round((6+0.9*Math.min(1,Math.log10(p/1e6)))*10)/10;const r=p/n;
+ const v=r>=1.5?5+0.9*Math.min(1,Math.log10(r/1.5)):r>=0.3?4+0.9*(r-0.3)/1.2:r>=-0.3?3+0.9*(r+0.3)/0.6:r>=-2?2+0.9*(r+2)/1.7:1.9*Math.max(0,1-Math.log10(-r/2));return Math.round(v*10)/10;}
+const nomeNivel=b=>NIVEIS[Math.min(6,Math.max(1,Math.floor(b)))-1];
+const fmt=v=>String(v).replace(".",",");
+/* Perguntas. Cada opção guarda um valor médio da faixa */
+const Q={
+ jogo:{t:"Qual é o seu jogo principal?",o:[["Torneios (MTT)","mtt"],["Spin & Go e Sit & Go","spin"],["Cash game de Hold'em","cash"],["Omaha (PLO)","plo"]]},
+ tn:{t:"Quantos torneios você já jogou?",s:"Pense no total que aparece no Sharkscope.",o:[["Menos de 1 mil",500],["De 1 mil a 5 mil",3000],["De 5 mil a 20 mil",12000],["De 20 mil a 50 mil",35000],["Mais de 50 mil",80000]]},
+ abi:{t:"Qual é o seu buy-in médio (ABI)?",o:[["Até US$ 5",3],["De US$ 5 a US$ 15",10],["De US$ 15 a US$ 50",30],["De US$ 50 a US$ 150",90],["Mais de US$ 150",250]]},
+ roi:{t:"Qual é o seu ROI no total?",s:"ROI é quanto você ganha em cima do que pagou de inscrição.",o:[["Negativo",-0.15],["De 0% a 5%",0.025],["De 5% a 15%",0.10],["De 15% a 30%",0.22],["Mais de 30%",0.40]]},
+ maos:{t:"Quantas mãos você já jogou?",o:[["Menos de 100 mil",50000],["De 100 mil a 500 mil",250000],["De 500 mil a 1 milhão",750000],["Mais de 1 milhão",1500000]]},
+ lim:{t:"Qual limite você mais joga?",s:"O valor do big blind.",o:[["NL2 a NL10 (até US$ 0,10)",0.06],["NL25 a NL50",0.35],["NL100 a NL200",1.5],["NL500 ou mais",5]]},
+ wr:{t:"Qual é o seu winrate?",s:"Em big blinds a cada 100 mãos (bb/100).",o:[["Negativo",-3],["De 0 a 2 bb/100",1],["De 2 a 5 bb/100",3.5],["De 5 a 10 bb/100",7],["Mais de 10 bb/100",12]]},
+ tempo:{t:"Há quanto tempo você joga?",o:[["Menos de 1 ano","Menos de 1 ano"],["De 1 a 3 anos","1 a 3 anos"],["De 3 a 5 anos","3 a 5 anos"],["Mais de 5 anos","Mais de 5 anos"]]},
+ prova:{t:"Onde a equipe confere os seus resultados?",o:[["Sharkscope","Sharkscope"],["Hendon Mob","Hendon Mob"],["Print ou relatório da sala","Print da sala"],["Não tenho como mostrar agora","Sem prova"]]},
+ sala:{t:"Em qual sala você mais joga?",o:[["GGPoker","GGPoker"],["WPN (ACR, YaPoker)","WPN"],["888poker","888poker"],["partypoker","partypoker"],["Suprema e clubes","Suprema"],["Outra","Outra"]]}};
+let R={},passo=[],uid=null,membro=null;
+const ordem=()=>R.jogo==="cash"||R.jogo==="plo"?["jogo","maos","lim","wr","tempo","prova","sala"]:["jogo","tn","abi","roi","tempo","prova","sala"];
+function conta(){if(R.jogo==="cash"||R.jogo==="plo"){const n=R.maos/100;return{n,p:Math.round(n*R.wr*R.lim),un:"100 mãos"};}return{n:R.tn,p:Math.round(R.tn*R.abi*R.roi),un:"torneios"};}
+function mostra(){const L=ordem(),i=L.findIndex(k=>R[k]===undefined);if(i<0)return fim();const k=L[i],q=Q[k];
+ $("box").innerHTML=`<small>Pergunta ${i+1} de ${L.length}</small><div class="barra"><i style="width:${100*i/L.length}%"></i></div><h2 style="margin:4px 0">${esc(q.t)}</h2>${q.s?`<small>${esc(q.s)}</small>`:""}<div class="ops">${q.o.map((o,j)=>`<button class="op" data-j="${j}">${esc(o[0])}</button>`).join("")}</div>${i?`<button class="voltar" id="vt">← Voltar</button>`:""}`;
+ $("box").querySelectorAll(".op").forEach(b=>b.onclick=()=>{R[k]=q.o[+b.dataset.j][1];passo.push(k);mostra();});
+ if($("vt"))$("vt").onclick=()=>{const u=passo.pop();if(u)delete R[u];if(u==="jogo")R={};mostra();};}
+function fim(){const c=conta(),b=nivelPor(c.p,c.n);
+ $("box").innerHTML=`<small>Quase lá</small><h2 style="margin:4px 0">Seu nível no Fórum RPG</h2><div class="nivel">${fmt(b.toFixed(1))}</div><b>${esc(nomeNivel(b))}</b>
+ <p><small>Calculado pelo que você marcou. A equipe confere ${R.prova==="Sem prova"?"quando você puder mostrar":"no "+esc(R.prova)} e ajusta, se precisar.</small></p>
+ <label for="nk"><b>Seu nick na sala</b> <small>(o único campo para digitar)</small></label><input id="nk" maxlength="40" value="${esc(membro?.nick||"")}" placeholder="Ex.: 22VeryNuts" autocomplete="nickname">
+ <p><button class="btn" id="ok">Entrar no grupo de estudos</button></p><p id="st"><small></small></p><button class="voltar" id="vt">← Voltar</button>`;
+ $("vt").onclick=()=>{const u=passo.pop();if(u)delete R[u];mostra();};
+ $("ok").onclick=salva;}
+async function salva(){const nk=$("nk").value.trim();if(nk.length<2){$("st").innerHTML="<small>Escreva o seu nick para a equipe conferir.</small>";$("nk").focus();return;}
+ $("ok").disabled=true;$("st").innerHTML="<small>Salvando…</small>";const c=conta(),b=nivelPor(c.p,c.n);
+ const jogo={mtt:"Torneios (MTT)",spin:"Spin & Go e Sit & Go",cash:"Cash game de Hold'em",plo:"Omaha (PLO)"}[R.jogo];
+ const fx=k=>Q[k].o.find(o=>o[1]===R[k])?.[0]||"";
+ const resumo=R.jogo==="cash"||R.jogo==="plo"?`${fx("maos")} mãos · ${fx("lim")} · winrate ${fx("wr")}`:`${fx("tn")} torneios · ABI ${fx("abi")} · ROI ${fx("roi")}`;
+ const d={...(membro||{}),nick:nk,nome:membro?.nome||nk,moderarJogos:c.n,moderarProfit:c.p,moderarUnidade:c.un,moderarTempo:R.tempo,moderarJogo:`${jogo} · sala: ${R.sala}`,
+  moderarResultados:`Convite profissional: ${resumo}. Conferir em: ${R.prova}.`,querModerar:true,convitePro:new Date().toISOString(),desde:membro?.desde||new Date().toISOString(),plano:membro?.plano||"gratuito"};
+ const{error}=await sb.from("docs").upsert({path:"membros/"+uid,data:d,atualizado_em:new Date().toISOString()});
+ if(error){$("ok").disabled=false;$("st").innerHTML="<small>Não deu para salvar agora. Tente de novo em instantes.</small>";return;}
+ $("box").innerHTML=`<h2 style="margin:0">✅ Bem-vindo ao grupo de estudos, ${esc(nk)}!</h2><p>Seu nível <b>${fmt(b.toFixed(1))} (${esc(nomeNivel(b))})</b> já está no Fórum RPG.</p><p>A equipe confere os seus resultados e liga o selo de <b>🛡️ Moderador</b>. Ele aparece ao lado do seu nome assim que for conferido.</p>
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/#forum">Ver o Fórum RPG</a><a class="btn" href="/maos/">Fazer os drills</a></p>`;}
+(async()=>{const{data:{session}}=await sb.auth.getSession();
+ if(!session){$("box").innerHTML=`<b>Primeiro, entre ou crie a sua conta.</b><p>É grátis e leva segundos: com o Google é um toque. Depois você volta direto para cá.</p><a class="btn" href="/#conta" id="ent">Entrar ou criar conta</a>`;
+  $("ent").onclick=()=>{try{localStorage.setItem("tm_volta",JSON.stringify(["/pro.html",Date.now()]));}catch{}};return;}
+ uid=session.user.id;try{const{data}=await sb.from("docs").select("data").eq("path","membros/"+uid).maybeSingle();membro=data?.data||null;}catch{}
+ if(membro?.convitePro){$("box").innerHTML=`<b>✅ Você já está no grupo de estudos.</b><p>Quer refazer as perguntas? Os números novos trocam os antigos.</p><button class="btn" id="re">Refazer</button>`;$("re").onclick=mostra;return;}
+ mostra();})();
+</script></body></html>
