@@ -17,7 +17,7 @@ table{border-collapse:collapse;width:100%;margin-top:8px}th,td{text-align:left;b
 @media print{@page{size:A4;margin:0}body{background:#fff}.tp{display:none}.w{max-width:none;padding:0}.fo{margin:0;border-radius:0;min-height:297mm;page-break-after:always;padding:14mm;font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ca svg{max-width:215px}#pl{gap:14px 30px;grid-template-columns:repeat(2,minmax(0,1fr))}.dis li{padding:2px 0;font-size:14px}.dis small{font-size:12px}.dis h3{font-size:23px}.fo h2{font-size:44px}}
 @media(max-width:560px){th,td{font-size:16px;padding-right:6px}td:first-child{width:36px}}
 </style></head><body><div class="w"><div class="tp"><a href="/pirata2027/">← Elite Pirata 2027</a><select id="ed" aria-label="Edição"></select><button class="b" type="button" onclick="print()">Salvar em PDF</button></div><main id="j"></main></div>
-<script src="/pirata2027/boneco.js?v=1"></script><script src="/pirata2027/cartas.js?v=2"></script>
+<script src="/pirata2027/boneco.js?v=1"></script><script src="/pirata2027/cartas.js?v=3"></script>
 <script>
 const $=i=>document.getElementById(i),NP={capitao:"Capitão",sobrevivente:"Sobrevivente",bolha:"Bolha",afogado:"Afogado","":""},par=t=>String(t).split("\n").filter(Boolean).map(x=>`<p>${EPesc(x)}</p>`).join(""),corta=t=>`<i class="${/[♥♦]/.test(t)?"v":""}">${EPesc(t)}</i>`;
 /* Só aparecem na edição de exemplo. Na edição real vêm de guerras.json: mao, cronica, lenda, ajudou */
