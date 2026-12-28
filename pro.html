@@ -20,11 +20,12 @@ ul{padding-left:20px}li{margin:6px 0}</style></head><body><main>
 <h1>🏅 Convite para profissionais</h1>
 <p>O <b>grupo de estudos ThinktoMove</b> é uma comunidade de poker gratuita, feita para evoluir. Estamos construindo um GTO nacional, com mãos reais e explicação em português.</p>
 <div class="card"><b>Se você entrar agora:</b><ul>
-<li>🛡️ <b>Moderador vitalício</b>, sem pagar nada, nem depois de 1º de fevereiro (quando o site passa a ser pago).</li>
+<li>🛡️ <b>Moderador vitalício</b>, sem pagar nada, nem depois de 1º de fevereiro (quando o site passa a ser pago). A equipe confere os seus resultados e liga o selo.</li>
 <li>💰 <b>Venda as suas respostas</b> no Fórum RPG e monetize o que você sabe.</li>
 <li>🎯 <b>Acesso total aos drills</b> de vários tipos e estilos.</li>
 <li>🎬 <b>O que você errar vira vídeo</b> com a correção, de graça.</li></ul>
-<small>São 7 perguntas de tocar, sem digitar, e o seu nick. Leva 1 minuto.</small></div>
+<small>São 7 perguntas de tocar, depois o seu nick, uma biografia curta e uma foto. Leva 2 minutos.</small></div>
+<p><small>Não quer esperar a equipe conferir? <a href="/maos/moderador.html">Faça a Avaliação de moderador</a>: com 80% ou mais, o selo liga na hora.</small></p>
 <div id="box" class="card">Carregando…</div>
 <p><small>Os seus números ficam guardados na sua conta. O público vê só o seu nível e o selo, nunca o valor do lucro. A equipe confere no Sharkscope ou no link que você mostrar. Só para maiores de 18 anos.</small></p>
 </main>
@@ -60,19 +61,27 @@ function fim(){const c=conta(),b=nivelPor(c.p,c.n);
  $("box").innerHTML=`<small>Quase lá</small><h2 style="margin:4px 0">Seu nível no Fórum RPG</h2><div class="nivel">${fmt(b.toFixed(1))}</div><b>${esc(nomeNivel(b))}</b>
  <p><small>Calculado pelo que você marcou. A equipe confere ${R.prova==="Sem prova"?"quando você puder mostrar":"no "+esc(R.prova)} e ajusta, se precisar.</small></p>
  <label for="nk"><b>Seu nick na sala</b> <small>(o único campo para digitar)</small></label><input id="nk" maxlength="40" value="${esc(membro?.nick||"")}" placeholder="Ex.: 22VeryNuts" autocomplete="nickname">
+ <p style="margin:14px 0 0"><label for="bi"><b>Biografia curta</b> <small>(até 300 letras, aparece no seu perfil)</small></label><textarea id="bi" maxlength="300" rows="3" style="width:100%;padding:14px;border-radius:12px;border:2px solid rgba(199,125,255,.55);background:#0d0817;color:#fff;font:500 16px Inter,system-ui,sans-serif" placeholder="Ex.: Jogo MTT há 6 anos, foco em ABI de US$ 30. Gosto de estudar ICM e mesa final.">${esc(membro?.bio||"")}</textarea></p>
+ <p style="margin:14px 0 0"><label for="ft"><b>Sua foto</b></label>${membro?.foto?`<img src="${esc(membro.foto)}" alt="Sua foto" style="width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin:6px 0"><small>Escolha outra só se quiser trocar.</small>`:""}<input id="ft" type="file" accept="image/*" style="margin-top:6px;font-size:15px"></p>
  <p><button class="btn" id="ok">Entrar no grupo de estudos</button></p><p id="st"><small></small></p><button class="voltar" id="vt">← Voltar</button>`;
  $("vt").onclick=()=>{const u=passo.pop();if(u)delete R[u];mostra();};
  $("ok").onclick=salva;}
 async function salva(){const nk=$("nk").value.trim();if(nk.length<2){$("st").innerHTML="<small>Escreva o seu nick para a equipe conferir.</small>";$("nk").focus();return;}
- $("ok").disabled=true;$("st").innerHTML="<small>Salvando…</small>";const c=conta(),b=nivelPor(c.p,c.n);
+ const bio=$("bi").value.trim(),fi=$("ft").files[0];
+ if(bio.length<10){$("st").innerHTML="<small>Escreva uma biografia curta, com pelo menos uma frase.</small>";$("bi").focus();return;}
+ if(!fi&&!membro?.foto){$("st").innerHTML="<small>Escolha uma foto sua.</small>";return;}
+ if(fi&&(!/^image\//.test(fi.type)||fi.size>8*1048576)){$("st").innerHTML="<small>A foto precisa ser uma imagem de até 8 MB.</small>";return;}
+ $("ok").disabled=true;$("st").innerHTML="<small>Salvando…</small>";const c=conta(),b=nivelPor(c.p,c.n);let foto=membro?.foto||"";
+ if(fi){const key=uid+"/"+Date.now().toString(36)+"-foto-"+String(fi.name||"foto").normalize("NFD").replace(/[^\w.-]+/g,"_").slice(-60);const{error:ue}=await sb.storage.from("uploads").upload(key,fi,{contentType:fi.type,upsert:false});
+  if(ue){$("ok").disabled=false;$("st").innerHTML="<small>Não deu para enviar a foto. Tente de novo.</small>";return;}foto="https://yvffwarzvxiniwtbqkiv.supabase.co/storage/v1/object/public/uploads/"+key.split("/").map(encodeURIComponent).join("/");}
  const jogo={mtt:"Torneios (MTT)",spin:"Spin & Go e Sit & Go",cash:"Cash game de Hold'em",plo:"Omaha (PLO)"}[R.jogo];
  const fx=k=>Q[k].o.find(o=>o[1]===R[k])?.[0]||"";
  const resumo=R.jogo==="cash"||R.jogo==="plo"?`${fx("maos")} mãos · ${fx("lim")} · winrate ${fx("wr")}`:`${fx("tn")} torneios · ABI ${fx("abi")} · ROI ${fx("roi")}`;
- const d={...(membro||{}),nick:nk,nome:membro?.nome||nk,moderarJogos:c.n,moderarProfit:c.p,moderarUnidade:c.un,moderarTempo:R.tempo,moderarJogo:`${jogo} · sala: ${R.sala}`,
+ const d={...(membro||{}),nick:nk,bio:bio.slice(0,300),foto,nome:membro?.nome||nk,moderarJogos:c.n,moderarProfit:c.p,moderarUnidade:c.un,moderarTempo:R.tempo,moderarJogo:`${jogo} · sala: ${R.sala}`,
   moderarResultados:`Convite profissional: ${resumo}. Conferir em: ${R.prova}.`,querModerar:true,convitePro:new Date().toISOString(),desde:membro?.desde||new Date().toISOString(),plano:membro?.plano||"gratuito"};
  const{error}=await sb.from("docs").upsert({path:"membros/"+uid,data:d,atualizado_em:new Date().toISOString()});
  if(error){$("ok").disabled=false;$("st").innerHTML="<small>Não deu para salvar agora. Tente de novo em instantes.</small>";return;}
- $("box").innerHTML=`<h2 style="margin:0">✅ Bem-vindo ao grupo de estudos, ${esc(nk)}!</h2><p>Seu nível <b>${fmt(b.toFixed(1))} (${esc(nomeNivel(b))})</b> já está no Fórum RPG.</p><p>A equipe confere os seus resultados e liga o selo de <b>🛡️ Moderador</b>. Ele aparece ao lado do seu nome assim que for conferido.</p>
+ $("box").innerHTML=`<h2 style="margin:0">✅ Bem-vindo ao grupo de estudos, ${esc(nk)}!</h2><p>Seu nível <b>${fmt(b.toFixed(1))} (${esc(nomeNivel(b))})</b> já está no Fórum RPG.</p><p>A equipe confere os seus resultados e liga o selo de <b>🛡️ Moderador</b>. Ele aparece ao lado do seu nome assim que for conferido.</p><p><small>Quer o selo na hora? <a href="/maos/moderador.html">Faça a Avaliação de moderador</a> (80% ou mais).</small></p>
  <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/#forum">Ver o Fórum RPG</a><a class="btn" href="/maos/">Fazer os drills</a></p>`;}
 (async()=>{const{data:{session}}=await sb.auth.getSession();
  if(!session){$("box").innerHTML=`<b>Primeiro, entre ou crie a sua conta.</b><p>É grátis e leva segundos: com o Google é um toque. Depois você volta direto para cá.</p><a class="btn" href="/#conta" id="ent">Entrar ou criar conta</a>`;
