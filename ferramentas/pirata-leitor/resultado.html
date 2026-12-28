@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Leitor da Guerra · Elite Pirata</title>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Pirata+One&display=swap" rel="stylesheet">
+<style>
+:root{--mar:#06343a;--fundo:#042328;--areia:#f1ddb0;--ink:#f6efdd;--mut:#b5cfcb;--rubro:#e8432a;--lin:#1d5a60;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--fundo);color:var(--ink);font:500 18px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pirata One",Georgia,serif;font-weight:400;line-height:1.05;margin:0}h1{font-size:clamp(42px,11vw,72px)}h2{font-size:36px}p{margin:0;max-width:62ch}
+.w{max-width:900px;margin:auto;padding:0 18px}header{background:var(--mar);padding:22px 0 28px}header p{margin-top:10px;font-size:20px}.vo{color:var(--areia);display:inline-block;padding:10px 0}section{padding:30px 0}.mut{color:var(--mut);font-size:16px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:8px;border:2px solid var(--rubro);background:var(--rubro);color:#1c0500;font:800 17px "Alegreya Sans",sans-serif;cursor:pointer}.b.g{background:none;color:var(--ink);border-color:var(--ink)}.b:disabled{opacity:.45;cursor:default}.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+label{font-weight:800;display:block;margin:16px 0 6px}select,textarea,input:not([type=file]){width:100%;min-height:48px;border:0;border-radius:8px;background:#fff6df;color:#2a1408;padding:8px 12px;font:700 17px "Alegreya Sans",sans-serif}textarea{min-height:110px}
+.up{border:3px dashed var(--areia);border-radius:12px;padding:24px 18px;text-align:center;cursor:pointer;margin:16px 0 0;position:relative}.up.so{background:#0b565c}.up input{position:absolute;inset:0;opacity:0;cursor:pointer}.up:focus-within{outline:3px solid #fff}.up b{font:400 28px/1.1 "Pirata One",serif;color:var(--areia);display:block}
+.av{border-radius:8px;padding:12px 14px;margin-top:14px;font-weight:700}.av:empty{display:none}.av.r{background:#5c1309}.av.v{background:#1f4f35}
+.li{display:grid;grid-template-columns:44px minmax(0,1fr) 62px 44px;gap:8px;align-items:center;margin-top:8px}.li>span{font:400 26px/1 "Pirata One",serif;color:var(--areia);text-align:center}.li input{min-height:44px}.li .e{text-align:center;padding:0}.li button{min-height:44px;border:2px solid var(--lin);background:none;color:var(--ink);border-radius:8px;font-size:18px;cursor:pointer}.li.f input:first-of-type{outline:3px solid var(--rubro)}.li small{grid-column:2/5;margin-top:-4px}.li small button{min-height:36px;border:0;color:#ffcf5c;text-decoration:underline;font:700 15px "Alegreya Sans";padding:0}
+.ce{border-radius:12px;overflow:hidden;background:#0b565c;margin-top:16px}.ce svg{display:block;width:100%}.an{animation:prancha 5s ease-in-out infinite}@keyframes prancha{0%,8%{transform:translate(0,0)}60%{transform:translate(118px,0)}72%{transform:translate(118px,0) rotate(6deg)}92%,100%{transform:translate(150px,170px) rotate(70deg)}}@media(prefers-reduced-motion:reduce){.an{animation:none}}
+.pa{display:grid;gap:12px;margin-top:14px}.pa div{border-radius:10px;padding:14px 16px}.pa h3{font:400 28px/1 "Pirata One",serif;margin:0 0 6px}@media(min-width:700px){.pa{grid-template-columns:1fr 1fr}}
+:focus-visible{outline:3px solid var(--areia);outline-offset:2px}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="w"><a class="vo" href="/pirata2027/">← Elite Pirata 2027</a><h1>Leitor da Guerra</h1><p>Anexe o resultado do PokerStars. O sistema diz quem é Capitão, Sobrevivente, Bolha e Afogado.</p></div></header>
+<section><div class="w"><h2>1. Anexe o resultado</h2>
+<label for="et">Qual Guerra?</label><select id="et"></select>
+<div class="up" id="up"><b>Print ou arquivo</b><span>Toque para escolher, ou arraste até aqui. Pode mandar vários prints da mesma lista.</span><input type="file" id="fi" multiple accept="image/*,.txt" aria-label="Escolher prints ou arquivo de texto"></div>
+<label for="tx">Ou cole o texto</label><textarea id="tx" placeholder="1 PirataNuts&#10;2 Outro nick&#10;3 ..."></textarea>
+<div class="acts"><button class="b" id="le" type="button">Ler o texto</button><button class="b g" id="ex" type="button">Ver um exemplo</button></div>
+<div class="av v" id="st" role="status"></div></div></section>
+<section style="background:var(--mar)" id="s2" hidden><div class="w"><h2>2. Confira a lista</h2><p class="mut" style="margin-top:6px">O leitor pode trocar letras parecidas, como l e I. Corrija aqui antes de publicar. A coluna da direita é quantas pessoas cada um eliminou, se você souber.</p>
+<label for="to">Quantas pessoas jogaram?</label><input id="to" type="number" inputmode="numeric" min="1" max="500"><div class="av r" id="er" role="alert"></div><div id="ls"></div><div class="acts"><button class="b g" id="ad" type="button">Acrescentar pessoa no fim</button><button class="b g" id="lp" type="button">Limpar tudo</button></div></div></section>
+<section id="s3" hidden><div class="w"><h2>3. O que aconteceu</h2><div class="ce" id="ce"></div><div class="pa" id="pa"></div>
+<div class="acts"><button class="b g" id="cp" type="button">Copiar o resumo para o WhatsApp</button><button class="b" id="pu" type="button">Salvar esta Guerra</button></div><p class="mut" id="pt" role="status" style="margin-top:10px"></p></div></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/pirata2027/boneco.js?v=1"></script><script src="/pirata2027/cartas.js?v=1"></script><script src="/pirata2027/leitor.js?v=1"></script>
+</body></html>
