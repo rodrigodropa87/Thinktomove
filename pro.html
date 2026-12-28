@@ -20,12 +20,11 @@ ul{padding-left:20px}li{margin:6px 0}</style></head><body><main>
 <h1>🏅 Convite para profissionais</h1>
 <p>O <b>grupo de estudos ThinktoMove</b> é uma comunidade de poker gratuita, feita para evoluir. Estamos construindo um GTO nacional, com mãos reais e explicação em português.</p>
 <div class="card"><b>Se você entrar agora:</b><ul>
-<li>🛡️ <b>Moderador vitalício</b>, sem pagar nada, nem depois de 1º de fevereiro (quando o site passa a ser pago). A equipe confere os seus resultados e liga o selo.</li>
+<li>🛡️ <b>Moderador vitalício</b>, sem pagar nada, nem depois de 1º de fevereiro (quando o site passa a ser pago). Para isso: este cadastro e a prova prática.</li>
 <li>💰 <b>Venda as suas respostas</b> no Fórum RPG e monetize o que você sabe.</li>
 <li>🎯 <b>Acesso total aos drills</b> de vários tipos e estilos.</li>
 <li>🎬 <b>O que você errar vira vídeo</b> com a correção, de graça.</li></ul>
-<small>São 7 perguntas de tocar, depois o seu nick, uma biografia curta e uma foto. Leva 2 minutos.</small></div>
-<p><small>Não quer esperar a equipe conferir? <a href="/maos/moderador.html">Faça a Avaliação de moderador</a>: com 80% ou mais, o selo liga na hora.</small></p>
+<b>Como entrar, em 2 passos:</b><ol style="margin:6px 0 0;padding-left:20px"><li><b>Cadastro:</b> 8 perguntas de tocar sobre os seus resultados, o seu nick, uma biografia curta e uma foto. Leva 2 minutos.</li><li><b>Prova prática:</b> 20 mãos para resolver, médias, difíceis e avançadas. Com 80% ou mais, você vira moderador na hora.</li></ol></div>
 <div id="box" class="card">Carregando…</div>
 <p><small>Os seus números ficam guardados na sua conta. O público vê só o seu nível e o selo, nunca o valor do lucro. A equipe confere no Sharkscope ou no link que você mostrar. Só para maiores de 18 anos.</small></p>
 </main>
@@ -49,9 +48,10 @@ const Q={
  wr:{t:"Qual é o seu winrate?",s:"Em big blinds a cada 100 mãos (bb/100).",o:[["Negativo",-3],["De 0 a 2 bb/100",1],["De 2 a 5 bb/100",3.5],["De 5 a 10 bb/100",7],["Mais de 10 bb/100",12]]},
  tempo:{t:"Há quanto tempo você joga?",o:[["Menos de 1 ano","Menos de 1 ano"],["De 1 a 3 anos","1 a 3 anos"],["De 3 a 5 anos","3 a 5 anos"],["Mais de 5 anos","Mais de 5 anos"]]},
  prova:{t:"Onde a equipe confere os seus resultados?",o:[["Sharkscope","Sharkscope"],["Hendon Mob","Hendon Mob"],["Print ou relatório da sala","Print da sala"],["Não tenho como mostrar agora","Sem prova"]]},
+ anuncio:{t:"Podemos anunciar no Instagram da ThinktoMove que você é moderador?",s:"Só depois que você passar na prova.",o:[["Sim, e pode me marcar","Sim, marcando"],["Sim, mas sem me marcar","Sim, sem marcar"],["Prefiro que não","Não"]]},
  sala:{t:"Em qual sala você mais joga?",o:[["GGPoker","GGPoker"],["WPN (ACR, YaPoker)","WPN"],["888poker","888poker"],["partypoker","partypoker"],["Suprema e clubes","Suprema"],["Outra","Outra"]]}};
 let R={},passo=[],uid=null,membro=null;
-const ordem=()=>R.jogo==="cash"||R.jogo==="plo"?["jogo","maos","lim","wr","tempo","prova","sala"]:["jogo","tn","abi","roi","tempo","prova","sala"];
+const ordem=()=>R.jogo==="cash"||R.jogo==="plo"?["jogo","maos","lim","wr","tempo","prova","sala","anuncio"]:["jogo","tn","abi","roi","tempo","prova","sala","anuncio"];
 function conta(){if(R.jogo==="cash"||R.jogo==="plo"){const n=R.maos/100;return{n,p:Math.round(n*R.wr*R.lim),un:"100 mãos"};}return{n:R.tn,p:Math.round(R.tn*R.abi*R.roi),un:"torneios"};}
 function mostra(){const L=ordem(),i=L.findIndex(k=>R[k]===undefined);if(i<0)return fim();const k=L[i],q=Q[k];
  $("box").innerHTML=`<small>Pergunta ${i+1} de ${L.length}</small><div class="barra"><i style="width:${100*i/L.length}%"></i></div><h2 style="margin:4px 0">${esc(q.t)}</h2>${q.s?`<small>${esc(q.s)}</small>`:""}<div class="ops">${q.o.map((o,j)=>`<button class="op" data-j="${j}">${esc(o[0])}</button>`).join("")}</div>${i?`<button class="voltar" id="vt">← Voltar</button>`:""}`;
@@ -63,7 +63,7 @@ function fim(){const c=conta(),b=nivelPor(c.p,c.n);
  <label for="nk"><b>Seu nick na sala</b> <small>(o único campo para digitar)</small></label><input id="nk" maxlength="40" value="${esc(membro?.nick||"")}" placeholder="Ex.: 22VeryNuts" autocomplete="nickname">
  <p style="margin:14px 0 0"><label for="bi"><b>Biografia curta</b> <small>(até 300 letras, aparece no seu perfil)</small></label><textarea id="bi" maxlength="300" rows="3" style="width:100%;padding:14px;border-radius:12px;border:2px solid rgba(199,125,255,.55);background:#0d0817;color:#fff;font:500 16px Inter,system-ui,sans-serif" placeholder="Ex.: Jogo MTT há 6 anos, foco em ABI de US$ 30. Gosto de estudar ICM e mesa final.">${esc(membro?.bio||"")}</textarea></p>
  <p style="margin:14px 0 0"><label for="ft"><b>Sua foto</b></label>${membro?.foto?`<img src="${esc(membro.foto)}" alt="Sua foto" style="width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;margin:6px 0"><small>Escolha outra só se quiser trocar.</small>`:""}<input id="ft" type="file" accept="image/*" style="margin-top:6px;font-size:15px"></p>
- <p><button class="btn" id="ok">Entrar no grupo de estudos</button></p><p id="st"><small></small></p><button class="voltar" id="vt">← Voltar</button>`;
+ <p><button class="btn" id="ok">Salvar e ir para a prova</button></p><p id="st"><small></small></p><button class="voltar" id="vt">← Voltar</button>`;
  $("vt").onclick=()=>{const u=passo.pop();if(u)delete R[u];mostra();};
  $("ok").onclick=salva;}
 async function salva(){const nk=$("nk").value.trim();if(nk.length<2){$("st").innerHTML="<small>Escreva o seu nick para a equipe conferir.</small>";$("nk").focus();return;}
@@ -78,15 +78,16 @@ async function salva(){const nk=$("nk").value.trim();if(nk.length<2){$("st").inn
  const fx=k=>Q[k].o.find(o=>o[1]===R[k])?.[0]||"";
  const resumo=R.jogo==="cash"||R.jogo==="plo"?`${fx("maos")} mãos · ${fx("lim")} · winrate ${fx("wr")}`:`${fx("tn")} torneios · ABI ${fx("abi")} · ROI ${fx("roi")}`;
  const d={...(membro||{}),nick:nk,bio:bio.slice(0,300),foto,nome:membro?.nome||nk,moderarJogos:c.n,moderarProfit:c.p,moderarUnidade:c.un,moderarTempo:R.tempo,moderarJogo:`${jogo} · sala: ${R.sala}`,
-  moderarResultados:`Convite profissional: ${resumo}. Conferir em: ${R.prova}.`,querModerar:true,convitePro:new Date().toISOString(),desde:membro?.desde||new Date().toISOString(),plano:membro?.plano||"gratuito"};
+  moderarResultados:`Convite profissional: ${resumo}. Conferir em: ${R.prova}.`,querModerar:true,podeAnunciar:R.anuncio,convitePro:new Date().toISOString(),desde:membro?.desde||new Date().toISOString(),plano:membro?.plano||"gratuito"};
  const{error}=await sb.from("docs").upsert({path:"membros/"+uid,data:d,atualizado_em:new Date().toISOString()});
  if(error){$("ok").disabled=false;$("st").innerHTML="<small>Não deu para salvar agora. Tente de novo em instantes.</small>";return;}
- $("box").innerHTML=`<h2 style="margin:0">✅ Bem-vindo ao grupo de estudos, ${esc(nk)}!</h2><p>Seu nível <b>${fmt(b.toFixed(1))} (${esc(nomeNivel(b))})</b> já está no Fórum RPG.</p><p>A equipe confere os seus resultados e liga o selo de <b>🛡️ Moderador</b>. Ele aparece ao lado do seu nome assim que for conferido.</p><p><small>Quer o selo na hora? <a href="/maos/moderador.html">Faça a Avaliação de moderador</a> (80% ou mais).</small></p>
- <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/#forum">Ver o Fórum RPG</a><a class="btn" href="/maos/">Fazer os drills</a></p>`;}
+ $("box").innerHTML=`<h2 style="margin:0">✅ Passo 1 feito, ${esc(nk)}!</h2><p>Seu nível <b>${fmt(b.toFixed(1))} (${esc(nomeNivel(b))})</b> já está no Fórum RPG.</p>
+ <h2>Passo 2: a prova prática</h2><p>20 mãos para resolver. Com <b>80% ou mais</b>, você vira <b>🛡️ moderador vitalício</b> na hora. Você tem 24 horas para terminar depois de começar.</p>
+ <p><a class="btn" href="/maos/moderador.html">Fazer a prova prática agora</a></p><p><small>Não dá agora? O link fica aqui nesta página: é só voltar quando puder.</small></p>`;}
 (async()=>{const{data:{session}}=await sb.auth.getSession();
  if(!session){$("box").innerHTML=`<b>Primeiro, entre ou crie a sua conta.</b><p>É grátis e leva segundos: com o Google é um toque. Depois você volta direto para cá.</p><a class="btn" href="/#conta" id="ent">Entrar ou criar conta</a>`;
   $("ent").onclick=()=>{try{localStorage.setItem("tm_volta",JSON.stringify(["/pro.html",Date.now()]));}catch{}};return;}
  uid=session.user.id;try{const{data}=await sb.from("docs").select("data").eq("path","membros/"+uid).maybeSingle();membro=data?.data||null;}catch{}
- if(membro?.convitePro){$("box").innerHTML=`<b>✅ Você já está no grupo de estudos.</b><p>Quer refazer as perguntas? Os números novos trocam os antigos.</p><button class="btn" id="re">Refazer</button>`;$("re").onclick=mostra;return;}
+ if(membro?.convitePro){$("box").innerHTML=`<b>✅ O seu cadastro já está feito.</b><p>Falta a prova prática? Com 80% ou mais, você vira moderador na hora.</p><p><a class="btn" href="/maos/moderador.html">Fazer a prova prática</a></p><button class="voltar" id="re">Refazer as perguntas do cadastro</button>`;$("re").onclick=mostra;return;}
  mostra();})();
 </script></body></html>
