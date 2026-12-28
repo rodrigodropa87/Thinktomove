@@ -390,7 +390,7 @@ const saldoDe=c=>(c?.lancamentos||[]).filter(l=>l.status!=="pago").reduce((s,l)=
 
 /* ---------- Supabase: banco, login e arquivos ---------- */
 const SB_URL="https://yvffwarzvxiniwtbqkiv.supabase.co",SB_KEY="sb_publishable_Nr2TZLkMElYFxNMkW_9pWw_li_PrHxx";
-const sb=window.supabase?.createClient?window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,detectSessionInUrl:true}}):null;
+const sb=window.supabase?.createClient?window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:"pkce",persistSession:true,detectSessionInUrl:true}}):null;window.tmSb=sb;
 const STORE=SB_URL+"/storage/v1/object/public/uploads/";
 const TTM=(()=>{if(!sb)return null;
   const snapDocs=rows=>({docs:rows.map(r=>({id:r.id,data:()=>r.data||{}})),metadata:{fromCache:false}});
@@ -3150,3 +3150,17 @@ const ed=()=>{const p=document.getElementById("nav-painel");return !!(p&&!p.hidd
 const esconde=()=>{if(ed())return;document.querySelectorAll('a[href^="#"]').forEach(a=>{const h=a.getAttribute("href").slice(1);if(OCULTO.has(h))a.style.display="none"});};
 const guarda=()=>{const h=(location.hash||"").slice(1);if(OCULTO.has(h)&&!ed())location.replace("#inicio");};
 window.addEventListener("hashchange",guarda);guarda();esconde();new MutationObserver(esconde).observe(document.body,{childList:true,subtree:true});})();</script>
+<script>/* Vídeos só com conta grátis: qualquer vídeo do site pede cadastro antes de tocar (menos a apresentação da página inicial) */
+(()=>{const LIVRE=new Set(["tmVidV","recado-v"]);let logado=null;const sb=window.tmSb,temSb=!!sb;if(!temSb)logado=true;const ok=()=>logado!==false;
+const css=document.createElement("style");css.textContent=".vtrava{position:relative;min-height:220px}.vtrava-c{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:rgba(10,7,16,.92);color:#fff;font:600 17px Barlow,sans-serif;border-radius:inherit}.vtrava-c b{font-size:20px}";document.head.appendChild(css);
+const volta=()=>{try{sessionStorage.setItem("tm_vvolta",location.hash||"#videos")}catch{}};
+const capa=()=>{const d=document.createElement("div");d.className="vtrava-c";d.innerHTML='<b>Crie sua conta grátis para assistir</b><span>Leva menos de 1 minuto. Com a conta, você também faz os quizzes e entra no ranking.</span><a class="btn" href="#conta">Criar conta ou entrar</a>';d.querySelector("a").addEventListener("click",volta);return d;};
+const embrulha=el=>{let w=el.parentElement;if(!(w&&w.classList.contains("vtrava"))){w=document.createElement("div");w.className="vtrava";el.parentNode.insertBefore(w,el);w.appendChild(el);}if(!w.querySelector(":scope>.vtrava-c"))w.appendChild(capa());};
+const trava=()=>{if(ok())return;document.querySelectorAll('iframe[src*="youtube"]:not([data-vtrava])').forEach(f=>{f.dataset.vtrava=f.getAttribute("src");f.setAttribute("src","about:blank");embrulha(f);});
+document.querySelectorAll("video:not([data-vtrava])").forEach(v=>{if(LIVRE.has(v.id))return;v.dataset.vtrava="1";embrulha(v);});};
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="youtube.com/watch"],a[href*="youtu.be/"],a[href*="youtube.com/shorts"]');if(a&&!ok()){e.preventDefault();volta();location.hash="#conta";}},true);
+const solta=()=>{document.querySelectorAll(".vtrava-c").forEach(c=>c.remove());document.querySelectorAll("iframe[data-vtrava]").forEach(f=>{f.setAttribute("src",f.dataset.vtrava);f.removeAttribute("data-vtrava")});document.querySelectorAll("video[data-vtrava]").forEach(v=>v.removeAttribute("data-vtrava"));};
+document.addEventListener("play",e=>{const v=e.target;if(v instanceof HTMLVideoElement&&!ok()&&!LIVRE.has(v.id)){v.pause();trava();}},true);
+let t=0;new MutationObserver(()=>{if(ok()){if(document.querySelector(".vtrava-c,[data-vtrava]"))solta();return;}clearTimeout(t);t=setTimeout(trava,60);}).observe(document.body,{childList:true,subtree:true});
+if(temSb){sb.auth.getSession().then(r=>{logado=!!r?.data?.session;logado?solta():trava();},()=>{logado=true;});
+sb.auth.onAuthStateChange((ev,ses)=>{logado=!!ses;if(ev==="SIGNED_IN")setTimeout(()=>{solta();try{const h=sessionStorage.getItem("tm_vvolta");if(h){sessionStorage.removeItem("tm_vvolta");location.hash=h;}}catch{}},700);});}})();</script>
