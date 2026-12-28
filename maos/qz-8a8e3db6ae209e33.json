@@ -1,0 +1,111 @@
+{
+ "id": "qz-8a8e3db6ae209e33",
+ "titulo": "97s no CO contra BB e BTN: apostar contra dois?",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "9♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♥",
+    "4♥",
+    "K♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO. O BB e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 8 bb, com três jogadores. O BB deu check. O BTN fala depois de você.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• BB: 57% sem nada, 14% com par fraco\n• BTN: 36% sem nada, 37% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, os dois largam 52%, e preciso de 60%",
+   10,
+   "Certo. Os dois precisam largar juntos: 71% de 73% dá 52%. A aposta de 12 bb só dá lucro com 60%.",
+   "na melhor aposta, os dois largam 52%, e preciso de 60%"
+  ],
+  [
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   5,
+   "Dar check é certo aqui, mas não por regra. Blefe contra dois dá lucro quando os dois largam juntos mais do que o preço. Aqui: 52% contra 60%."
+  ],
+  [
+   "Aposta pequena: 4 bb (50% do pote). 57% + 36% dá 93% de folds, e preciso de 33%",
+   3,
+   "Não se soma: os dois têm que largar juntos. Multiplique: 57% de 36% dá 21%.",
+   "57% + 36% dá 93% de folds, e preciso de 33%"
+  ],
+  [
+   "Aposta pequena: 4 bb (50% do pote). Arrisco pouco, então o EV é positivo",
+   3,
+   "Barata ou não, ela precisa de 33% de folds e tem 21%."
+  ],
+  [
+   "Aposta grande: 12 bb (150% do pote). Eles largam 72% em média, e preciso de 60%",
+   3,
+   "Não vale a média: os dois têm que largar juntos. 71% de 73% dá 52%.",
+   "eles largam 72% em média, e preciso de 60%"
+  ]
+ ],
+ "data": "2026-12-28",
+ "comentario": "Contra dois, os dois precisam largar. Por isso blefe em pote com mais gente funciona menos.",
+ "c5": 1
+}

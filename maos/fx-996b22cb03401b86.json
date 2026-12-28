@@ -1,0 +1,101 @@
+{
+ "id": "fx-996b22cb03401b86",
+ "titulo": "HU cash, 100 bb: K2s no SB contra BB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♦",
+  "2♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♥",
+    "4♦",
+    "J♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 5 bb. Ele aposta 4 bb (80% do pote).\nSe você melhorar e passar na frente, ele paga mais 7,5 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 23% das vezes.\nEle aposta com 271 combinações de mãos:\n• 168 pares fracos (62%): K8s, JTs, 86s\n• 66 pares altos (24%): A6s, A2o, A7s\n• 37 dois pares ou melhor (14%): A8o, A4o, J8s\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 23% de equidade e o preço pede 31%, e os ganhos depois não cobrem",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 4 ÷ 13 (o pote já com a aposta dele e o seu call) = 31%. Mesmo com mais 7,5 bb em 7% das vezes, o EV do call é -0,5 bb.",
+   "tenho 23% de equidade e o preço pede 31%, e os ganhos depois não cobrem"
+  ],
+  [
+   "Foldar: tenho 23% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 4 ÷ 13 (o pote já com a aposta dele e o seu call) = 31%. Você tem 23%, e é por isso que larga.",
+   "tenho 23% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 4 bb (80% do pote): 9 cartas ajudam, vezes 4 dá 36%, e o preço pede 31%",
+   5,
+   "Vezes 4 é para o flop, com duas cartas por vir. No turn só falta uma: use vezes 2. A sua equidade é 23%.",
+   "9 cartas ajudam, vezes 4 dá 36%, e o preço pede 31%"
+  ],
+  [
+   "Pagar 4 bb (80% do pote): tenho 23% de equidade e o preço pede 22%",
+   5,
+   "O preço está errado. Preço: 4 ÷ 13 (o pote já com a aposta dele e o seu call) = 31%.",
+   "tenho 23% de equidade e o preço pede 22%"
+  ],
+  [
+   "Aumentar para 14 bb (77% do pote): ele larga e levo o pote agora",
+   0,
+   "Ele larga 0% das vezes. Pago, você ganha 23%.",
+   "ele larga e levo o pote agora"
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-28",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

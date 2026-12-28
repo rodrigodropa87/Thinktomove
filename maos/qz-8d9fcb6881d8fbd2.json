@@ -1,0 +1,146 @@
+{
+ "id": "qz-8d9fcb6881d8fbd2",
+ "titulo": "T8s no CO contra BTN: pagar ou largar a aposta no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "10♣",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♠",
+    "Q♥",
+    "5♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem par de 10.\nPote de 7,4 bb. Ele aposta 2,5 bb (34% do pote).\nEle blefa pouco, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 27 pares altos: AQs, KQs, QJs → você perde\n• 18 dois pares ou melhor: QTs, 98s, 55 → você perde\n• 3 blefes: um terço dos sem par (AJs, KJs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 6% de equidade e o preço pede 20%",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 2,5 ÷ 12,4 (o pote já com a aposta dele e o seu call) = 20%.",
+   "tenho 6% de equidade e o preço pede 20%"
+  ],
+  [
+   "Foldar: tenho 6% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 2,5 ÷ 12,4 (o pote já com a aposta dele e o seu call) = 20%. Você tem 6%, e é por isso que larga.",
+   "tenho 6% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 2,5 bb (34% do pote): 1 dos 3 grupos dele eu venço, dá 33%, e o preço pede 20%",
+   2,
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 6%.",
+   "1 dos 3 grupos dele eu venço, dá 33%, e o preço pede 20%"
+  ],
+  [
+   "Pagar 2,5 bb (34% do pote): o fold tem EV 0 e o call é positivo",
+   2,
+   "Você tem 6% e precisa de 20%. O call dá prejuízo: -1,7 bb.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Aumentar para 7,5 bb (40% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -6,4 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "data": "2026-12-28",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

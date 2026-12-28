@@ -1,0 +1,106 @@
+{
+ "id": "sq04-ajs-co-paga-squeeze-flop-100",
+ "titulo": "Flop: você pagou o squeeze do SB com A♠J♠ e veio projeto do flush mais alto (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-28",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de squeeze · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 13
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "7♦",
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero paga. Pote de 49,5 bb, e cada um tem 77 bb atrás.",
+ "pergunta": "Você pagou o squeeze e tem projeto do flush mais alto. Pagar ou ir all-in?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu 2,5 bb no CO. O BTN pagou. O SB aumentou para 13 bb (squeeze). Você pagou e o BTN largou.\nFlop K♠7♦4♠. Pote de 29,5 bb. Cada um tem 87 bb.\nO SB aposta 10 bb (34% do pote). Você está em posição.\nVocê tem A♠J♠: projeto do flush mais alto, mais o ás.\nQuem dá squeeze do SB contra dois jogadores joga forte, com poucos blefes.\nO SB chega aqui com 33 combinações de mãos:\n• 18 com rei ou melhor (55%): KK, AA, AK, KQs\n• 15 sem rei (45%): QQ, AQs, A5s, A4s\nContra um all-in, ele paga com as 18 e larga as 15.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     0,
+     "Você ganha 45% das vezes contra tudo o que ele tem. O preço pede só 20%."
+    ],
+    [
+     "Pagar 10 bb (25% do pote)",
+     10,
+     "Certo. Pote final de 49,5 bb: você precisa de 20% (10 ÷ 49,5) e tem 45%. Resultado médio: +12 bb. Você arrisca só 10 bb, fica em posição e deixa as 15 mãos fracas dele continuarem blefando."
+    ],
+    [
+     "Ir all-in com 87 bb",
+     7,
+     "Também dá lucro, mas menos. Ele larga 45% e você leva 39,5 bb. Nas outras 55%, ele paga e você só ganha 37%: perde 12 bb em média. Resultado médio: +11 bb, arriscando o stack todo."
+    ]
+   ],
+   "comentario": "Projeto forte em posição gosta de pagar. O all-in só seria melhor se ele largasse mais mãos com rei."
+  }
+ ]
+}

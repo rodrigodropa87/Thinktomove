@@ -1,0 +1,103 @@
+{
+ "id": "fx-202f5cd2383c641e",
+ "nivel": "Difícil",
+ "mesa": "Omaha 4 cartas · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "Q♥",
+  "10♦",
+  "8♥",
+  "2♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "5♣",
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "Você abriu no HJ, e o SB pagou.\nVocê tem carta alta, com projeto: 9 cartas deixam sua mão bem mais forte (sequência, flush ou full house).\nPote de 8 bb. Ele aposta 4 bb (50% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 50%\n• trinca: 16%\n• sequência: 33%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Pagar daria -1,1 bb: você ganha só 18% das vezes e precisa de 25%."
+  ],
+  [
+   "Pagar 4 bb (50% do pote)",
+   6,
+   "Você ganha 18% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 25%. Resultado médio: -1,1 bb."
+  ],
+  [
+   "Aumentar o pote: 20 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 18%. Resultado médio: -11,4 bb."
+  ]
+ ],
+ "fmt": "omaha4",
+ "titulo": "Omaha 4 cartas: Q♥ 10♦ 8♥ 2♦ no HJ contra SB, o projeto paga a conta?",
+ "data": "2026-12-28",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

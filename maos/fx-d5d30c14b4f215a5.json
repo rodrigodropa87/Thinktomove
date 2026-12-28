@@ -1,0 +1,94 @@
+{
+ "id": "fx-d5d30c14b4f215a5",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Short stack · Mesa de 9 · 18 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 18
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO aumenta para 2 bb, e você fala no SB.\nTodos têm 18 bb. Pote de 4,4 bb.\nO CO paga na medida certa.\nAll-in ou fold?\nO CO aumenta com 40% das mãos. Contra all-in, ele paga com: 55+, A2s+, K6s+, Q9s+, JTs, A5o+, K9o+, QTo+. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: quando pagam, perco 0,8 bb em média",
+   0,
+   "Você esqueceu os 38% das vezes em que todos largam.",
+   "quando pagam, perco 0,8 bb em média"
+  ],
+  [
+   "Foldar: largam 38% e eu precisava de 80%",
+   0,
+   "Precisar de 80% só vale para quem nunca ganha quando pagam. Você ainda ganha 44%.",
+   "largam 38% e eu precisava de 80%"
+  ],
+  [
+   "Foldar: pago, ganho só 44%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 44%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 18 bb: largam 38% e, pago, ganho 44%. EV de +1,2 bb",
+   10,
+   "Certo. Todos largam 38% das vezes, e você leva 4,4 bb sem mostrar. Quando alguém paga, você ganha 44% das vezes. Resultado médio: +1,2 bb. Largam 38%, você leva 4,4 bb. Pagam 62%, e aí o resultado médio é -0,8 bb. Juntando os dois: +1,2 bb.",
+   "largam 38% e, pago, ganho 44%. EV de +1,2 bb"
+  ],
+  [
+   "All-in de 18 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 44%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "short",
+ "titulo": "Short stack, 18 bb: A7o no SB contra CO, all-in por cima do aumento?",
+ "data": "2026-12-28",
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

@@ -1,0 +1,110 @@
+{
+ "id": "lp05-86d-sb-limp-checkraise-dois-pares",
+ "titulo": "Flop: pote de limp no SB, dois pares e o BB apostou. Pagar ou aumentar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-28",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de limp · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "8♦",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "6♠",
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero aumenta para 5 bb e o BB paga. Pote de 12 bb, e cada um tem 94 bb.",
+ "pergunta": "Você só completou no SB, acertou dois pares e deu check. O BB apostou. E agora?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Todos largaram até você. Você completou o SB com 8♦6♦ e o BB deu check.\nFlop 8♣6♠2♥. Pote de 2 bb. Você deu check.\nO BB apostou 1,5 bb (75% do pote).\nVocê tem dois pares.\nO BB não aumentou antes do flop, então ele não tem as mãos muito fortes (AA, KK, AK). Ele aposta com quase tudo que acertou e com os projetos.\nO BB chega aqui com 135 combinações de mãos:\n• 40 com par de 8 (30%): A8, K8, Q8, J8, T8, 98, 87, 85s\n• 50 com par de 6 ou par na mão (37%): 99, TT, JJ, 77 a 33, A6s, K6s, 76s, 65s\n• 40 projetos de sequência (30%): 75, 97, 54s, T7s\n• 5 trincas (4%): 88, 66, 22\nContra um aumento, ele paga com 99 combinações (pares de 8, 99 a JJ, os projetos e as trincas) e larga 36.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     0,
+     "Você ganha de 130 das 135 mãos dele."
+    ],
+    [
+     "Pagar 1,5 bb (30% do pote)",
+     6,
+     "Lucra, mas pouco. Você ganha 76% de um pote de 5 bb. Resultado médio: +2,3 bb. E dá carta barata para os 40 projetos."
+    ],
+    [
+     "Aumentar para 5 bb (o pote vira 8,5 bb)",
+     10,
+     "Certo. Ele larga 27% e você leva 3,5 bb. Nas outras 73%, ele paga e você ainda ganha 72% de um pote de 12 bb. Resultado médio: +3,6 bb, mais que pagar."
+    ],
+    [
+     "Ir all-in com 99 bb",
+     1,
+     "Só paga quem tem trinca ou um par de 8 teimoso. Todo o resto larga e você ganha só 3,5 bb."
+    ]
+   ],
+   "comentario": "Pote pequeno de limp também se ganha no flop. Mão forte contra quem aposta com muita coisa: aumente para fazer o pote crescer."
+  }
+ ]
+}

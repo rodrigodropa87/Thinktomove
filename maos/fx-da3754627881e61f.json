@@ -1,0 +1,105 @@
+{
+ "id": "fx-da3754627881e61f",
+ "titulo": "Spin & Go, 25 bb: J8s no BTN contra SB, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "J♦",
+  "8♦"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♣",
+    "9♦",
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o SB pagou.\nVocê tem projeto de sequência.\nPote de 5,3 bb. Ele aposta 5,5 bb (104% do pote).\nSe você melhorar e passar na frente, ele paga mais 2,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 18% das vezes.\nEle aposta com 103 combinações de mãos:\n• 47 pares fracos (46%): ATo, A9o, Q9s\n• 26 pares altos (25%): K7s, K8s, KJs\n• 30 dois pares ou melhor (29%): K9s, KTs, QJo\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 18% de equidade e o preço pede 34%, e os ganhos depois não cobrem",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 5,5 ÷ 16,3 (o pote já com a aposta dele e o seu call) = 34%. Mesmo com mais 2,5 bb em 8% das vezes, o EV do call é -2,4 bb.",
+   "tenho 18% de equidade e o preço pede 34%, e os ganhos depois não cobrem"
+  ],
+  [
+   "Foldar: tenho 18% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 5,5 ÷ 16,3 (o pote já com a aposta dele e o seu call) = 34%. Você tem 18%, e é por isso que larga.",
+   "tenho 18% de equidade e pagar pede 50%"
+  ],
+  [
+   "Foldar: tenho 18% de equidade e o preço pede 104%",
+   5,
+   "A jogada é essa, mas a conta não. Os 104% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 5,5 ÷ 16,3 (o pote já com a aposta dele e o seu call) = 34%.",
+   "tenho 18% de equidade e o preço pede 104%"
+  ],
+  [
+   "Pagar 5,5 bb (104% do pote): o fold tem EV 0 e o call é positivo",
+   0,
+   "Você tem 18% e precisa de 34%. O call dá prejuízo: -2,4 bb.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Aumentar para 19,5 bb (86% do pote): ele larga 46%, e isso já dá lucro",
+   0,
+   "Falta o outro lado: pago, você ganha só 14%, e o EV do aumento é -2,4 bb.",
+   "ele larga 46%, e isso já dá lucro"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-28",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

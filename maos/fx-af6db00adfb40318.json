@@ -1,0 +1,65 @@
+{
+ "id": "fx-af6db00adfb40318",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "HU torneio · 1 contra 1 · 8 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 8
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "J♠",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 8 bb. Pote de 1,7 bb.\nO BB paga all-in demais.\nAll-in ou fold?\n• BB paga com 65% das mãos: 22+, A2s+, K2s+, Q2s+, J2s+, T3s+, 96s+, 86s+, 76s, A2o+, K2o+, Q2o+, J4o+, T6o+, 97o+, 87o\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 35% e, pago, ganho 39%. EV do all-in de -0,2 bb",
+   10,
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 35% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 39% das vezes. Resultado médio: -0,2 bb. Largam 35%, você leva 1,7 bb. Pagam 65%, e aí o resultado médio é -1,2 bb. Juntando os dois: -0,2 bb.",
+   "largam 35% e, pago, ganho 39%. EV do all-in de -0,2 bb"
+  ],
+  [
+   "Foldar: pago, ganho 39%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 39%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 8 bb: EV de +0,6 bb, 35% de 1,7 bb",
+   6,
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +0,6 bb, 35% de 1,7 bb"
+  ],
+  [
+   "All-in de 8 bb: pago, ganho 39%, e as fichas do pote cobrem o resto",
+   6,
+   "Elas não cobrem: quando pagam, o resultado médio é -1,2 bb.",
+   "pago, ganho 39%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 8 bb: EV de +0,2 bb",
+   6,
+   "O sinal está trocado.",
+   "EV de +0,2 bb"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "titulo": "HU torneio, 8 bb: J6o no SB contra BB, all-in ou fold?",
+ "data": "2026-12-28",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

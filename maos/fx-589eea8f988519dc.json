@@ -1,0 +1,96 @@
+{
+ "id": "fx-589eea8f988519dc",
+ "titulo": "6-max, 100 bb: A3s no LJ contra CO e BTN, apostar contra dois?",
+ "nivel": "Difícil",
+ "rua": "Flop",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♦",
+  "3♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♣",
+    "J♣",
+    "6♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ. O CO e o BTN pagaram.\nVocê não acertou a mesa.\nPote de 9 bb, com três jogadores. Você fala primeiro.\nSem par, eles largam. Com par fraco, pagam a aposta pequena e largam a grande.\nO que cada um costuma ter nesta mesa:\n• CO: 19% sem nada, 52% com par fraco\n• BTN: 28% sem nada, 46% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, os dois largam 53%, e preciso de 60%",
+   10,
+   "Certo. Os dois precisam largar juntos: 71% de 74% dá 53%. A aposta de 13,5 bb só dá lucro com 60%.",
+   "na melhor aposta, os dois largam 53%, e preciso de 60%"
+  ],
+  [
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   5,
+   "Dar check é certo aqui, mas não por regra. Blefe contra dois dá lucro quando os dois largam juntos mais do que o preço. Aqui: 53% contra 60%."
+  ],
+  [
+   "Aposta pequena: 3 bb (33% do pote). 19% + 28% dá 47% de folds, e preciso de 25%",
+   1,
+   "Não se soma: os dois têm que largar juntos. Multiplique: 19% de 28% dá 5%.",
+   "19% + 28% dá 47% de folds, e preciso de 25%"
+  ],
+  [
+   "Aposta pequena: 3 bb (33% do pote). Arrisco pouco, então o EV é positivo",
+   1,
+   "Barata ou não, ela precisa de 25% de folds e tem 5%."
+  ],
+  [
+   "Aposta grande: 13,5 bb (150% do pote). Eles largam 73% em média, e preciso de 60%",
+   3,
+   "Não vale a média: os dois têm que largar juntos. 71% de 74% dá 53%.",
+   "eles largam 73% em média, e preciso de 60%"
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-28",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos.",
+ "c5": 1
+}

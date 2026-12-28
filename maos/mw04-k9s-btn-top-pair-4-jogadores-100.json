@@ -1,0 +1,105 @@
+{
+ "id": "mw04-k9s-btn-top-pair-4-jogadores-100",
+ "titulo": "Flop: K♣9♣ no BTN com 4 jogadores. Par de rei contra aposta e call (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-28",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 4 jogadores no flop · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "K♣",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "8♥",
+    "4♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero folda e guarda 97,5 bb.",
+ "pergunta": "Você acertou o rei, mas a aposta veio forte e alguém pagou. Ainda vale continuar?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O LJ abriu 2,5 bb. O CO, você (BTN) e o SB pagaram. O BB largou.\nFlop K♦8♥4♣. Pote de 11 bb.\nO SB deu check. O LJ apostou 7 bb (64% do pote) e o CO pagou. O SB ainda fala depois de você.\nVocê tem K♣9♣: par de rei com chute fraco.\nApostar grande contra três jogadores é sinal de mão forte. Quem abre no LJ joga mãos boas.\nO LJ chega aqui com 35 combinações de mãos:\n• 18 reis com chute melhor (51%): AK, KQ, KJs\n• 7 trincas (20%): KK, 88, 44\n• 6 pares de ás (17%): AA\n• 4 blefes (11%): AQs\nO CO pagou com 35 combinações: 26 piores que você (QQ a 99, 98s, T8s) e 9 melhores (KQs, KJs, KTs, 88).\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. O preço pede 22% (7 ÷ 32). Contra os dois juntos, você ganha só 18%. E o LJ ganha de você em 31 das 35 mãos dele."
+    ],
+    [
+     "Pagar 7 bb (22% do pote)",
+     3,
+     "Você paga 22% e ganha 18%. Pior: quando você acerta pouco, ele aposta de novo no turn e você paga mais."
+    ],
+    [
+     "Aumentar para 24 bb (96% do pote)",
+     0,
+     "Ele só larga os 4 blefes (11%). Todas as mãos que ganham de você pagam."
+    ]
+   ],
+   "comentario": "Com muita gente no pote, par de cima com chute fraco vira mão de check e fold. Conte quantas mãos dele você vence: aqui, 4 de 35."
+  }
+ ]
+}
