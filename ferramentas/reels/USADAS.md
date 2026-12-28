@@ -6,3 +6,5 @@
 - pf01-88-trinca-flush-river-100 (vídeos sem voz prontos, na reserva): BTN contra BB, cash 100 bb, K♣8♥4♣2♦10♣, river all-in, fold. Solver: ganha 21,4%, precisa 34,9%, EV do call -27 bb.
 - rl01-aa-co-river-qj (27/dez/2026, no ar com a voz dele): CO contra BB, cash 100 bb, A♥A♣ em J♠7♥4♦2♥Q♣, river all-in, fold. Solver: 26,8% contra 32,7%, call -12 bb.
 - rl02-kk-co-river-bloqueio (27/dez/2026, no ar junto com os ases): CO contra BB, cash 100 bb, K♥K♣ em Q♥9♦5♠4♣10♦, river all-in, call. Solver: 39,4% contra 32,7%, call +13 bb.
+- t009-tt-co-33 (28/dez/2026, scripts entregues, aguardando áudio): CO contra LJ, torneio 33 bb, pote de 3-bet, 10♥10♣ em 5♠7♦4♦K♦, all-in no turn, call. Range do site: na frente de 46 combos, atrás de 69, 29,9% contra 27,4%, EV +1,7 bb. Solver com ranges aproximados: call 100% (+10 bb ou mais); aposta do flop 76% num range e 100% no outro (mixed).
+- (REPROVADA no solver, não usar) r018-ak-utg-aposta-e-folda-100: o site diz fold, mas no solver o call do river fica perto de zero ou positivo.
