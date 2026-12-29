@@ -63,7 +63,7 @@ dialog{border:1px solid var(--linha);border-radius:var(--canto-g);background:var
 <div id="m3" hidden><canvas id="cm" role="img" aria-label="Ilha da Elite Pirata em 3D"></canvas><div class="hud"><span id="mo" aria-live="polite">Moedas: 0 de 15</span><span id="nm"></span></div><p id="aj"></p><button class="ep-bt p" id="ir" hidden></button><div id="jo" aria-hidden="true"><i></i></div><button id="pu">Pular</button></div>
 <dialog id="dg" aria-label="Painel"><div class="x"><button class="ep-bt" id="fx">Voltar para a ilha</button></div><main id="dt"></main></dialog>
 <script type="module">
-import * as B from "/pirata2027/b3d-massinha.js?v=3";
+import * as B from "/pirata2027/b3d-massinha.js?v=4";
 const $=i=>document.getElementById(i),e=x=>String(x??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const D={p:1,co:1,cb:1,c1:0,ol:0,bo:0,ba:0,ro:0,ch:0,c2:9,rp:1,c3:9,c4:0,ca:0,c5:9,bt:7,cs:0,c6:0,ma:0,pt:0,c7:0,ps:0};
 const MOD=[["Pirata clássico",{cb:12,ol:8,bo:8,ba:8,ro:11,ch:1,c2:0,rp:20,ma:16,pt:10,ps:6}],["Capitão",{p:2,cb:4,ba:2,ch:4,c2:7,rp:4,c3:7,c4:12,ma:1,ps:5}],["Explorador",{p:4,ba:7,ch:8,c2:11,rp:2,c3:11,c4:12,ma:3,cs:4}],["Estrategista",{p:3,cb:2,ro:3,rp:10,c3:6,c4:12,ma:10,bo:3}],["Assassino",{cb:11,ro:7,ch:11,rp:15,c4:0,ma:8,ps:4}],["Especialista",{p:6,cb:8,ro:4,ba:1,rp:3,c3:4,c4:12,ma:4,cs:13}],["Aventureiro",{p:2,cb:3,c1:3,ol:1,rp:1,c3:12,c4:3,ma:14,pt:1,ps:3}]].map(([n,a])=>[n,{...D,...a}]);
