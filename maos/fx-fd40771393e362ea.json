@@ -1,0 +1,73 @@
+{
+ "id": "fx-fd40771393e362ea",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "Short stack · Mesa de 6 · 8 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 8
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "5♦",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos largam até você, no CO.\nTodos têm 8 bb. Pote de 2,1 bb.\nQuem fala depois larga demais contra all-in.\nAll-in ou fold?\n• BTN paga com 15% das mãos: 55+, A7s+, KTs+, A9o+, KJo+\n• SB paga com 17% das mãos: 55+, A7s+, K9s+, QTs+, A8o+, KJo+\n• BB paga com 20% das mãos: 55+, A4s+, K8s+, QTs+, A7o+, KTo+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: quando pagam, perco 0,2 bb em média",
+   0,
+   "Você esqueceu os 57% das vezes em que todos largam.",
+   "quando pagam, perco 0,2 bb em média"
+  ],
+  [
+   "Foldar: largam 57% e eu precisava de 79%",
+   0,
+   "Precisar de 79% só vale para quem nunca ganha quando pagam. Você ainda ganha 44%.",
+   "largam 57% e eu precisava de 79%"
+  ],
+  [
+   "Foldar: pago, ganho só 44%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 44%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 8 bb: largam 57% e, pago, ganho 44%. EV de +1,1 bb",
+   10,
+   "Certo. Todos largam 57% das vezes, e você leva 2,1 bb sem mostrar. Quando alguém paga, você ganha 44% das vezes. Resultado médio: +1,1 bb. Largam 57%, você leva 2,1 bb. Pagam 43%, e aí o resultado médio é -0,2 bb. Juntando os dois: +1,1 bb.",
+   "largam 57% e, pago, ganho 44%. EV de +1,1 bb"
+  ],
+  [
+   "All-in de 8 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 44%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "short",
+ "titulo": "Short stack, 8 bb: 55 no CO contra os 3 depois, all-in ou fold?",
+ "data": "2026-12-29",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

@@ -1,0 +1,120 @@
+{
+ "id": "fx-89daa1636ef28808",
+ "titulo": "HU cash, 150 bb: KK no SB contra BB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♣",
+  "K♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♠",
+    "10♦",
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 16.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de reis.\nPote de 11 bb. Ele aposta 16,5 bb (150% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 41 dois pares ou melhor: A3s, Q3s, T5s → você perde\n• 14 blefes: todos os projetos que não vieram (Q8s, J9s, J7s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 25% de equidade e o preço pede 38%",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 16,5 ÷ 44 (o pote já com a aposta dele e o seu call) = 38%.",
+   "tenho 25% de equidade e o preço pede 38%"
+  ],
+  [
+   "Foldar: tenho 25% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 16,5 ÷ 44 (o pote já com a aposta dele e o seu call) = 38%. Você tem 25%, e é por isso que larga.",
+   "tenho 25% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 16,5 bb (150% do pote): 1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 38%",
+   0,
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 25%.",
+   "1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 38%"
+  ],
+  [
+   "Pagar 16,5 bb (150% do pote): tenho 25% de equidade e o preço pede 24%",
+   0,
+   "O preço está errado. Preço: 16,5 ÷ 44 (o pote já com a aposta dele e o seu call) = 38%.",
+   "tenho 25% de equidade e o preço pede 24%"
+  ],
+  [
+   "Aumentar para 49,5 bb (75% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -29,9 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-29",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

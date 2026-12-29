@@ -1,0 +1,106 @@
+{
+ "id": "cr04-66-lj-checkraise-trinca-co-100",
+ "titulo": "Flop: trinca de 6 no LJ, você deu check e o CO apostou. Pagar ou aumentar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-29",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "6♣",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "6♥",
+    "4♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 15
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero dá check-raise para 15 bb e o CO paga. Pote de 36,5 bb no turn, e cada um tem 82,5 bb.",
+ "pergunta": "Trinca num flop com projeto de flush. Você deu check e o CO apostou. E agora?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu 2,5 bb no LJ com 6♣6♦ e o CO pagou.\nFlop J♠6♥4♠. Pote de 6,5 bb. Você deu check.\nO CO apostou 4,5 bb (69% do pote).\nVocê tem trinca de 6.\nQuem paga no CO quase nunca tem AA ou KK: ele aumentaria antes do flop.\nO CO aposta aqui com 69 combinações de mãos:\n• 33 com valete (48%): AJ, KJ, QJ, JT, J9.\n• 16 projetos (23%): flush de espadas e sequência, como AQ♠, KQ♠, 87s, 65s.\n• 14 blefes (20%): ás alto e rei alto.\n• 6 trincas (9%): JJ ganha de você; 44 perde.\nContra um aumento, ele larga os blefes, JT e J9 (20 mãos, 29%). Paga com o resto (49 mãos).\nO que você faz?",
+   "opcoes": [
+    [
+     "Pagar 4,5 bb (41% do pote)",
+     5,
+     "Você tem 87% contra as mãos dele. Resultado médio: +9,0 bb. Mas o pote fica pequeno, e os 16 projetos veem o turn barato."
+    ],
+    [
+     "Aumentar para 15 bb (check-raise)",
+     10,
+     "Certo. Ele larga 29% e você leva 11 bb. Nas outras 71%, ele paga e você ainda tem 85% num pote de 36,5 bb. Resultado médio: +14,4 bb, o melhor."
+    ],
+    [
+     "Ir all-in com 97,5 bb",
+     6,
+     "Ele larga quase tudo e você leva 11 bb. Só paga com trinca, e aí você tem 50%. Resultado médio: +10,4 bb. Bom, mas menos que aumentar."
+    ]
+   ],
+   "comentario": "Mão muito forte contra quem aposta com muita coisa: aumente para um tamanho que as mãos piores ainda pagam."
+  }
+ ]
+}

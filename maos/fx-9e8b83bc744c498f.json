@@ -1,0 +1,128 @@
+{
+ "id": "fx-9e8b83bc744c498f",
+ "titulo": "Spin & Go, 25 bb: 77 no BTN contra SB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "7♣",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♠",
+    "6♦",
+    "7♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o SB pagou.\nVocê tem trinca de 7.\nPote de 17,3 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 28 combinações de mãos:\n• 25 pares fracos (89%): A7o, A7s, 55 → você ganha\n• 3 dois pares ou melhor (11%): K6s, K7s → você ganha\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: só mão melhor paga a aposta",
+   0,
+   "Pagam 28 piores e nenhuma melhor.",
+   "só mão melhor paga a aposta"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 5,5 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 5,5 bb (32% do pote). Pagam 28 piores e 0 melhores. EV de +5,5 bb",
+   10,
+   "Certo. Pagam 28 mãos piores e 0 melhores que a sua. Resultado médio: +5,5 bb. Conta: ganha 5,5 bb de cada pior que paga e perde 5,5 bb para cada melhor.",
+   "pagam 28 piores e 0 melhores. EV de +5,5 bb"
+  ],
+  [
+   "Aposta pequena: 5,5 bb (32% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 28 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 13 bb (75% do pote). As mesmas 28 piores pagam mais fichas. EV de +13 bb",
+   2,
+   "Só 3 piores pagam a grande. O EV dela é +1,4 bb.",
+   "as mesmas 28 piores pagam mais fichas. EV de +13 bb"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-29",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

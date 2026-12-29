@@ -1,0 +1,74 @@
+{
+ "id": "fx-0117389c5922efb8",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Spin & Go · Mesa de 3 · 10 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 10
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♠",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN aumenta para 2 bb, e você fala no BB.\nTodos têm 10 bb. Pote de 3,8 bb.\nO BTN larga demais contra all-in.\nAll-in ou fold?\nO BTN aumenta com 50% das mãos. Contra all-in, ele paga com: 55+, A3s+, K7s+, QTs+, JTs, A7o+, K9o+, QJo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: quando pagam, perco 2,2 bb em média",
+   0,
+   "Você esqueceu os 58% das vezes em que todos largam.",
+   "quando pagam, perco 2,2 bb em média"
+  ],
+  [
+   "Foldar: largam 58% e eu precisava de 72%",
+   0,
+   "Precisar de 72% só vale para quem nunca ganha quando pagam. Você ainda ganha 33%.",
+   "largam 58% e eu precisava de 72%"
+  ],
+  [
+   "Foldar: pago, ganho só 33%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 33%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 10 bb: largam 58% e, pago, ganho 33%. EV de +1,3 bb",
+   10,
+   "Certo. Todos largam 58% das vezes, e você leva 3,8 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: +1,3 bb. Largam 58%, você leva 3,8 bb. Pagam 42%, e aí o resultado médio é -2,2 bb. Juntando os dois: +1,3 bb.",
+   "largam 58% e, pago, ganho 33%. EV de +1,3 bb"
+  ],
+  [
+   "All-in de 10 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 33%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "spin",
+ "titulo": "Spin & Go, 10 bb: K5o no BB contra BTN, all-in por cima do aumento?",
+ "data": "2026-12-29",
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

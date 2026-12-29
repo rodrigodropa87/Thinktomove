@@ -1,0 +1,113 @@
+{
+ "id": "fx-a59660078b29fa02",
+ "titulo": "Spin & Go, 25 bb: QTs no SB contra BB, o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♣",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♣",
+    "7♥",
+    "K♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nSeu projeto de flush não veio.\nPote de 8,3 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 246 combinações de mãos:\n• 6 projetos que não vieram (2%): J8s, J9s, J3s\n• 129 pares fracos (52%): K3o, J6s, J7s\n• 54 pares altos (22%): A3o, A4o, A5o\n• 57 dois pares ou melhor (23%): A6o, A6s, K7o\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, ele larga 55%, e preciso de 60%",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,2 bb. Apostando 12,5 bb, ele larga 55%, e o preço do blefe é 60%: EV de -1,1 bb.",
+   "na melhor aposta, ele larga 55%, e preciso de 60%"
+  ],
+  [
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,2 bb."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote). Ele larga mais do que os 23% de que preciso",
+   1,
+   "Ele larga só 2%. O EV é -2,2 bb.",
+   "ele larga mais do que os 23% de que preciso"
+  ],
+  [
+   "Aposta pequena: 2,5 bb (30% do pote). Só ganho se ele largar, então preciso blefar",
+   1,
+   "Blefe só vale se ele larga o bastante. Ele larga 2%, e a aposta precisa de 23%."
+  ],
+  [
+   "Aposta grande: 12,5 bb (151% do pote). Ele larga 55%. EV de +4,6 bb",
+   4,
+   "Isso é só 55% do pote. Falta tirar o que você perde quando ele paga: o EV é -1,1 bb.",
+   "ele larga 55%. EV de +4,6 bb"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-29",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}
