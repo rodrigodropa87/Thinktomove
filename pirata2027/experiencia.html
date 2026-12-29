@@ -209,5 +209,5 @@ $("b2").onclick=()=>troca(2);$("b3").onclick=()=>troca(3);$("ir").onclick=()=>al
 addEventListener("keydown",ev=>{if(modo===3&&!$("dg").open&&ev.code==="KeyE"&&ali)abre(ali.id)});
 {const j=$("jo"),i=j.firstChild;let id=null;const mv=ev=>{if(ev.pointerId!==id)return;const r=j.getBoundingClientRect();let x=(ev.clientX-r.left-r.width/2)/46,y=(ev.clientY-r.top-r.height/2)/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}i.style.transform=`translate(${x*38}px,${y*38}px)`;MU?.joy(x,-y)},fim=()=>{id=null;i.style.transform="";MU?.joy(0,0)};j.onpointerdown=ev=>{id=ev.pointerId;j.setPointerCapture(id);mv(ev)};j.onpointermove=mv;j.onpointerup=j.onpointercancel=fim}
 $("pu").onpointerdown=()=>MU?.pula();$("pu").onclick=ev=>{if(!ev.detail)MU?.pula()};
-abre("inicio");document.body.dataset.ok=1;
+{const h=location.hash.slice(1);abre(NAV.some(n=>n[0]===h)?h:"inicio")}document.body.dataset.ok=1;
 </script></body></html>
