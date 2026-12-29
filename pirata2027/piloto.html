@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boneco piloto · Elite Pirata</title>
+<meta name="robots" content="noindex">
+<script src="/naipes.js" defer></script>
+<style>
+:root{--preto:#090B10;--carvao:#171923;--ouro:#D6A13A;--ouro2:#F2C14E;--rubi:#6E1E2B;--perg:#D8C49A;--prata:#A7A9B0}
+*{box-sizing:border-box}html,body{margin:0;background:var(--preto);color:var(--perg);font:16px/1.45 Inter,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font:700 26px/1.2 Cinzel,Georgia,serif;color:var(--ouro2);margin:4px 0}
+.lead{margin:0 0 12px;color:var(--prata)}
+#palco{width:100%;height:min(62vh,560px);border-radius:16px;overflow:hidden;border:1px solid #2a2f3d;touch-action:pan-y;cursor:grab;background:#0d1118}
+#palco canvas{display:block;width:100%;height:100%}
+.dica{font-size:13px;color:var(--prata);text-align:center;margin:6px 0 14px}
+fieldset{border:1px solid #2a2f3d;border-radius:12px;margin:0 0 10px;padding:8px 10px 10px}
+legend{font:700 14px/1 Montserrat,system-ui,sans-serif;color:var(--ouro);padding:0 6px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op button{min-height:40px;padding:8px 12px;border-radius:10px;border:1px solid #3a4152;background:var(--carvao);color:var(--perg);font:600 14px Inter,system-ui,sans-serif}
+.op button[aria-pressed=true]{border-color:var(--ouro2);color:#fff;box-shadow:0 0 0 2px #F2C14E55}
+.cor{width:40px;padding:0!important}
+.cor i{display:block;width:22px;height:22px;border-radius:50%;margin:auto;border:1px solid #0006}
+.nota{font-size:13px;color:var(--prata);margin-top:14px}
+a{color:var(--ouro2)}
+</style>
+</head>
+<body>
+<main>
+<h1>Boneco piloto</h1>
+<p class="lead">Proporção de gente, com jeito de boneco. Tecido, couro e metal com textura. Arraste para girar.</p>
+<div id="palco" role="img" aria-label="Pirata em 3D"></div>
+<p class="dica">Arraste para o lado para girar o pirata.</p>
+
+<fieldset><legend>Ver</legend><div class="op" data-k="ver">
+<button data-v="0" aria-pressed="true">Corpo inteiro</button><button data-v="1">Rosto</button></div></fieldset>
+<fieldset><legend>Pele</legend><div class="op" data-k="pele"></div></fieldset>
+<fieldset><legend>Casaco</legend><div class="op" data-k="casaco"></div></fieldset>
+<fieldset><legend>Chapéu</legend><div class="op" data-k="chapeu">
+<button data-v="tricornio" aria-pressed="true">Tricórnio</button><button data-v="bandana">Bandana</button><button data-v="nada">Sem chapéu</button></div></fieldset>
+<fieldset><legend>Barba</legend><div class="op" data-k="barba">
+<button data-v="1" aria-pressed="true">Com barba</button><button data-v="0">Sem barba</button></div></fieldset>
+<fieldset><legend>Peça da Guerra Tempestade</legend><div class="op" data-k="pingente">
+<button data-v="1" aria-pressed="true">Pingente da tempestade</button><button data-v="0">Sem a peça</button></div></fieldset>
+
+<p class="nota">Piloto para a equipe avaliar. Ainda não está ligado à ficha nem ao ranking. <a href="/pirata2027/experiencia.html">Voltar para a página de teste</a></p>
+</main>
+<script type="module">
+import {criaPirata,palco,MATERIAIS as M} from "./piloto.js";
+const P=criaPirata(),pt=P.userData.parte,S=palco(document.getElementById("palco"),P);
+const PELES=["#f1c9a5","#c98f6b","#9a6444","#5e3a26"],CASACOS=["#1d2a44","#6E1E2B","#236B55","#2b2b2b","#5a3e1f"];
+const box=(k,lista)=>{const el=document.querySelector(`[data-k=${k}]`);el.innerHTML=lista.map((c,i)=>`<button class="cor" data-v="${c}" aria-pressed="${i===1&&k==="pele"||i===0&&k==="casaco"}" aria-label="Cor ${i+1}"><i style="background:${c}"></i></button>`).join("")};
+box("pele",PELES);box("casaco",CASACOS);
+const aplica={
+ ver:v=>S.foco(+v),
+ pele:v=>M.pele.color.set(v),
+ casaco:v=>{M.casaco.color.set(v);M.casaco.sheenColor.set(v).lerp({r:1,g:1,b:1,isColor:true},.35)},
+ chapeu:v=>{pt.tricornio.visible=v==="tricornio";pt.bandana.visible=v==="bandana";pt.cabelo.scale.y=v==="nada"?1.12:1.08},
+ barba:v=>pt.barba.visible=v==="1",
+ pingente:v=>pt.pingente.visible=v==="1"};
+aplica.chapeu("tricornio");
+document.addEventListener("click",e=>{const b=e.target.closest(".op button");if(!b)return;const g=b.parentElement,k=g.dataset.k;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));aplica[k](b.dataset.v);S.desenha()});
+</script>
+</body>
