@@ -1,0 +1,118 @@
+{
+ "id": "fx-e9ee859c612328f7",
+ "nivel": "Médio",
+ "mesa": "Omaha 5 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♠",
+  "10♣",
+  "9♠",
+  "8♦",
+  "6♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♦",
+    "K♦",
+    "9♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem flush.\nPote de 7,5 bb. Ele aposta 5,5 bb (75% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 36%\n• trinca: 12%\n• sequência: 20%\n• flush: 31%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 5,5 bb (75% do pote)",
+   0,
+   "Você ganha 79% das vezes. Para pagar, precisa de 30%. Resultado médio: +9,1 bb."
+  ],
+  [
+   "Aumentar o pote: 24 bb",
+   10,
+   "Certo. Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 79%. Resultado médio: +19,7 bb."
+  ]
+ ],
+ "fmt": "omaha5",
+ "titulo": "Omaha 5 cartas: Q♠ 10♣ 9♠ 8♦ 6♦ no CO contra BB, sua mão é boa o bastante?",
+ "data": "2026-12-29",
+ "comentario": "No Omaha, todo mundo tem mais combinações. Mão que é ótima no Hold'em vira só uma mão média."
+}

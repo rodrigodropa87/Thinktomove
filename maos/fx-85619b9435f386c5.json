@@ -1,0 +1,128 @@
+{
+ "id": "fx-85619b9435f386c5",
+ "titulo": "6-max, 100 bb: KQs no HJ contra BTN, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "K♠",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "2♣",
+    "K♥",
+    "8♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 8.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o BTN pagou.\nVocê tem par de reis.\nPote de 31,5 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 62 combinações de mãos:\n• 42 pares fracos (68%): 87s, 55, 44 → você ganha\n• 6 pares altos (10%): KQo, KQs → você ganha\n• 14 dois pares ou melhor (23%): JJ, 66, 22 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 14 piores e 42 melhores. EV de -4,7 bb",
+   4,
+   "Está invertido: pagam 42 piores e 14 melhores.",
+   "apostando, pagam 14 piores e 42 melhores. EV de -4,7 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   4,
+   "Não é igual: apostando você ganha mais 4,7 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 10,5 bb (33% do pote). Pagam 42 piores e 14 melhores. EV de +4,7 bb",
+   10,
+   "Certo. Pagam 42 mãos piores e 14 melhores que a sua. Resultado médio: +4,7 bb. Conta: ganha 10,5 bb de cada pior que paga e perde 10,5 bb para cada melhor.",
+   "pagam 42 piores e 14 melhores. EV de +4,7 bb"
+  ],
+  [
+   "Aposta pequena: 10,5 bb (33% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 42 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 23,5 bb (75% do pote). As mesmas 42 piores pagam mais fichas. EV de +10,5 bb",
+   0,
+   "Só 0 piores pagam a grande. O EV dela é -5,3 bb.",
+   "as mesmas 42 piores pagam mais fichas. EV de +10,5 bb"
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-29",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

@@ -1,0 +1,110 @@
+{
+ "id": "sq05-kk-btn-squeeze-pago-as-no-flop-100",
+ "titulo": "Flop: você deu squeeze com KK no BTN, o CO pagou e veio um ás. Apostar? (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-29",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de 3-bet · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "K♣",
+  "K♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 12
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♥",
+    "9♦",
+    "4♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  }
+ ],
+ "fim": "Hero dá check. Pote de 28 bb no turn, e cada um tem 88 bb.",
+ "pergunta": "Seu squeeze com KK foi pago e o flop trouxe um ás. O CO deu check. Apostar ou não?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O LJ abriu 2,5 bb e o CO pagou. Você aumentou para 12 bb no BTN com K♣K♦ (squeeze).\nO LJ largou e o CO pagou.\nFlop A♥9♦4♣. Pote de 28 bb. O CO deu check.\nQuem paga duas vezes quase nunca tem AA ou KK: com elas, ele aumentaria.\nO CO chega aqui com 64 combinações de mãos:\n• 18 com ás (28%): AQ, AJs, ATs. Ganham de você.\n• 3 trincas de 9 (5%). Ganham de você.\n• 30 pares menores (47%): QQ, JJ, TT, 88, 77.\n• 13 sem nada ou par de 9 (20%): KQs, QJs, JTs, T9s.\nContra aposta pequena, ele paga com ás, trinca, QQ e JJ. Contra aposta grande, só com ás e trinca.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Você tem 64% contra as mãos dele. Apostar não ajuda: quem paga quase sempre ganha de você."
+    ],
+    [
+     "Apostar 7 bb (25% do pote)",
+     4,
+     "Ele paga com 33 mãos, e você ganha só de 12 (36%): QQ e JJ. Resultado médio desta aposta: -1,0 bb."
+    ],
+    [
+     "Apostar 19 bb (68% do pote)",
+     1,
+     "Só paga quem ganha de você: 18 ases e 3 trincas. Resultado médio: -6,2 bb."
+    ],
+    [
+     "Ir all-in com 88 bb",
+     0,
+     "Larga tudo que você ganha. Paga tudo que perde."
+    ]
+   ],
+   "comentario": "Aposta por valor precisa de mão pior que paga. Quando quem paga quase sempre ganha de você, dê check."
+  }
+ ]
+}

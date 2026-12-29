@@ -1,0 +1,135 @@
+{
+ "id": "vf05-kjs-co-valor-fino-contra-lj-river-100",
+ "titulo": "River: K♠J♠ no CO contra o LJ, e ninguém apostou no turn. Check ou aposta? (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-29",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "K♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "8♣",
+    "5♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero aposta 3,5 bb e o LJ paga com TT. Hero ganha o pote de 17,5 bb.",
+ "pergunta": "Par de rei com valete, em posição. O LJ abre forte, mas parou de apostar. Vale apostar no river?",
+ "rua": "River",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O LJ abriu 2,5 bb e você pagou no CO com K♠J♠.\nFlop K♦8♣5♥: ele apostou 2 bb e você pagou.\nTurn 2♣ e river 3♦: ele deu check nas duas.\nPote de 10,5 bb. Você tem par de rei com valete.\nO LJ abre só mãos fortes. Mas com AK ele quase sempre aposta no turn, e com KQ, metade das vezes.\nO LJ chega aqui com 77 combinações de mãos:\n• 8 com rei (10%): 2 AK e 4 KQ ganham de você; 2 KT perdem.\n• 21 pares de 9 a dama (27%): QQ, JJ, TT, 99.\n• 15 pares fracos (19%): 77, 66, 98s.\n• 33 sem par (43%): AQ, AJ, AT, QJs, JTs, T9s.\nContra aposta de até 1/3 do pote, ele paga com rei e com os pares de 9 a dama. Contra aposta maior, só com rei.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     3,
+     "Você ganha o pote de 10,5 bb igual, mas deixa dinheiro na mesa: 23 das 29 mãos que pagariam uma aposta pequena perdem para você."
+    ],
+    [
+     "Apostar 3,5 bb (33% do pote)",
+     10,
+     "Certo. Ele paga com 29 mãos e você ganha de 23 (79%). Resultado médio desta aposta: +0,8 bb."
+    ],
+    [
+     "Apostar 7 bb (67% do pote)",
+     3,
+     "Grande demais: só o rei paga. Você ganha de 2 e perde para 6. Resultado médio: -0,4 bb."
+    ],
+    [
+     "Ir all-in com 95,5 bb",
+     0,
+     "Só paga quem ganha de você (AK e KQ). As 23 mãos piores largam."
+    ]
+   ],
+   "comentario": "Para apostar por valor, conte só as mãos que pagam. Se você ganha de mais da metade delas, aposte. O tamanho decide quem paga."
+  }
+ ]
+}

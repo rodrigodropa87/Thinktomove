@@ -1,0 +1,121 @@
+{
+ "id": "fx-26e17ca836cc9ca6",
+ "titulo": "Blind war, 25 bb: K2s no SB contra BB, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Blind war · Mesa de 6 · 25 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♦",
+  "2♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♦",
+    "A♦",
+    "6♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de flush.\nPote de 6,6 bb. Ele aposta 2 bb (30% do pote).\nSe você melhorar e passar na frente, ele paga mais 10 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 23% das vezes.\nEle aposta com 204 combinações de mãos:\n• 120 pares fracos (59%): K6o, Q3o, Q3s\n• 54 pares altos (26%): A2o, A4s, A7s\n• 30 dois pares ou melhor (15%): A6s, A6o, A3o\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 23% de equidade e o preço pede 30%",
+   3,
+   "Os 30% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 2 ÷ 10,6 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 23% de equidade e o preço pede 30%"
+  ],
+  [
+   "Foldar: tenho 23% de equidade, menos da metade",
+   3,
+   "Pagar não pede metade. Preço: 2 ÷ 10,6 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 23% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 2 bb (30% do pote): tenho 23% de equidade e o preço pede 19%, e acertando ganho mais 10 bb",
+   10,
+   "Certo. Você ganha 23% das vezes. Em 8% das vezes, ganha ainda mais 10 bb. Resultado médio: +1,2 bb. Preço: 2 ÷ 10,6 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 23% de equidade e o preço pede 19%, e acertando ganho mais 10 bb"
+  ],
+  [
+   "Pagar 2 bb (30% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 23%. Não precisa de metade: basta passar do preço. Preço: 2 ÷ 10,6 (o pote já com a aposta dele e o seu call) = 19%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 7 bb (47% do pote): ele larga e levo o pote agora",
+   0,
+   "Ele larga 0% das vezes. Pago, você ganha 23%.",
+   "ele larga e levo o pote agora"
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2026-12-29",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

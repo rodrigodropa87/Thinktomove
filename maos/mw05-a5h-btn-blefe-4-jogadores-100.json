@@ -1,0 +1,104 @@
+{
+ "id": "mw05-a5h-btn-blefe-4-jogadores-100",
+ "titulo": "Flop: todos deram check para você no BTN, com 4 jogadores. Blefar com ás alto? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-29",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 4 jogadores no flop · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "8♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  }
+ ],
+ "fim": "Hero dá check. Pote de 11 bb no turn, e cada um tem 97,5 bb.",
+ "pergunta": "Três adversários deram check para você. Ás alto, sem projeto. Vale blefar?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O HJ abriu 2,5 bb. O CO, você no BTN com A♥5♥ e o SB pagaram.\nFlop Q♠8♦3♣. Pote de 11 bb. Todos deram check para você.\nVocê tem só ás alto, e nenhum projeto.\nCom 4 jogadores, eles pagam uma aposta com qualquer par ou projeto, de qualquer tamanho. Só largam quando não têm nada.\nO que cada um tem aqui:\n• HJ: 195 combinações. 78 sem par nem projeto (40%), como AK, AJ e KJ.\n• CO: 110 combinações. Só 27 sem nada (25%): ele pagou com muitos pares, de 22 a JJ.\n• SB: 82 combinações. Só 20 sem nada (24%): também muitos pares.\nO blefe só ganha se os três largarem.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     10,
+     "Certo. Para um blefe de 3,5 bb dar lucro, os três precisam largar juntos 24% das vezes. Eles largam juntos só 2% (40% × 25% × 24%). Resultado do check nesta aposta: 0."
+    ],
+    [
+     "Apostar 3,5 bb (32% do pote)",
+     2,
+     "Os três largam juntos só 2% das vezes. Nas outras 98%, alguém paga e você tem só 18% contra a mão dele. Resultado médio: -3,2 bb."
+    ],
+    [
+     "Apostar 8 bb (73% do pote)",
+     0,
+     "Mais caro e o mesmo problema: quem tem par paga. Precisa que todos larguem 42% das vezes. Resultado médio: -7,5 bb."
+    ]
+   ],
+   "comentario": "Contra um, blefe precisa que ele largue. Contra três, precisa que os três larguem. Multiplique as chances: quase sempre dá pouco."
+  }
+ ]
+}
