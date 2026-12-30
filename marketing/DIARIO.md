@@ -31,3 +31,33 @@ Texto: "KK no botão, squeeze pago e cai um ás no flop. Você aposta ou desiste
 **Redes não conectadas (avisado hoje, repetir só em 05/jan):** Metricool sem nenhuma rede; TikTok e Facebook fora do Windsor.
 
 **Comentários no Threads:** a busca não achou conversas de poker no Threads (o buscador não indexa). Sem sugestões hoje.
+
+## 30/dez/2026
+
+**Números dos últimos 7 dias (Windsor + Supabase)**
+- Instagram: 7.304 visualizações, 68 curtidas, 14 comentários, 65 seguidores (seguiu/deixou), 0 toques no link do perfil
+- Threads: 252 visitas ao perfil, 5 curtidas, 2 respostas, 1.433 seguidores no total
+- YouTube: 1 visualização, 0 curtidas, 0 inscritos
+- TikTok e Facebook: não conectados
+- Site: 24 visitas em 24 h (ontem: 5), 87 em 7 dias
+
+**Funcionou / não funcionou:** o site subiu de 5 para 24 visitas no dia, mas o link do Instagram segue em 0 toques e a melhoria de ontem (endereço escrito) não chegou a sair, porque nenhum rascunho foi criado. Não dá para dizer que foi ela.
+
+**Melhoria de hoje (uma só): legenda.** A legenda abre com a decisão em forma de pergunta (o que aparece antes do "mais"), e o endereço vem no fim. Medir: comentários por post.
+
+**Rascunhos:** NENHUM de novo. Metricool (marca 8636358) continua sem nenhuma rede conectada. Windsor só publica direto, não usei. Conteúdo pronto abaixo.
+
+**Vídeo curto do dia:** ig/shorts/2026-12-30-cr05.mp4 (9♥8♥ no LJ, projeto no flop, aposta pequena do BTN) → TikTok, Reel do Facebook, Threads com vídeo. URL: https://thinktomove.com.br/ig/shorts/2026-12-30-cr05.mp4
+Texto: "Você continua com 9♥8♥ depois da aposta pequena do botão? Projeto no flop, LJ contra BTN. Comenta sua jogada. Treine mãos assim grátis em thinktomove.com.br"
+
+**Threads (2 posts de texto):**
+1. "Você larga projeto de flush contra aposta de 1/3 do pote? Não deveria: pagando 1/3, você precisa de só 20% de equidade, e o projeto tem uns 35% até o river. Qual projeto você mais larga sem precisar? Treine grátis: thinktomove.com.br"
+2. "Por que o big blind defende tanta mão? Contra open de 2,5 bb do botão, ele paga 1,5 para ganhar 4: precisa de uns 27% de equidade. Qual a mão mais fraca que você defende ali? Exercícios grátis com o erro explicado: thinktomove.com.br"
+
+**Stories (IG e FB):** os 3 de ig/stories/ (main), sem troca de frase.
+
+**Dupla de reels com voz:** nenhuma nova desde rl02-kk (27/dez). Sem rascunho extra.
+
+**Comentários no Threads:** a busca não achou conversas de poker no Threads. Sem sugestões.
+
+**Redes não conectadas:** próximo aviso completo em 05/jan (Metricool sem redes é o que trava os rascunhos).
