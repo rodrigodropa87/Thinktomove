@@ -2906,13 +2906,22 @@ function render(){
   else if(h.startsWith("aprenda-")){const k=APR.findIndex(x=>x.k===h.slice(8));if(k>=0)aprA().i=k;history.replaceState(null,"","#aprenda");return render();}
   else html=(V[h]||V.inicio)();
   // keep form values typed so far across live re-renders
-  const app=$("#app");const keep={};app.querySelectorAll("input[id],textarea[id],select[id]").forEach(el=>{if(el.id.startsWith("hb-")||el.name==="tipoPost"||el.name==="quem")return;if(el.type!=="file"&&el.type!=="radio"){if(el.tagName==="SELECT"||el.value!==el.defaultValue)keep[el.id]=el.value;}else if(el.type==="radio"&&el.checked)keep["r:"+el.name+":"+el.value]=1;});
+  const app=$("#app");
+  /* cadastro: atualização de fundo não pode mexer no formulário que a pessoa está preenchendo (perdia a foto e rolava a página) */
+  const fm=app.dataset.view===h&&h==="conta"&&S.fmDe===S.membro&&S.fmUid===S.uid?app.querySelector("form[data-form=membro]"):null;
+  if(fm&&fm.contains(document.activeElement)&&document.activeElement.matches("input,textarea,select"))return;
+  S.fmDe=S.membro;S.fmUid=S.uid;
+  const sy=scrollY,arqs=[...app.querySelectorAll("input[type=file][id]")].filter(x=>x.files.length&&!x.form?.querySelector("button[type=submit]:disabled"));
+  const keep={};app.querySelectorAll("input[id],textarea[id],select[id]").forEach(el=>{if(el.id.startsWith("hb-")||el.name==="tipoPost"||el.name==="quem")return;if(el.type!=="file"&&el.type!=="radio"){if(el.tagName==="SELECT"||el.value!==el.defaultValue)keep[el.id]=el.value;}else if(el.type==="radio"&&el.checked)keep["r:"+el.name+":"+el.value]=1;});
   const focusId=document.activeElement?.id;const sameView=app.dataset.view===h;
   const openD=[...app.querySelectorAll("details")].map(d=>d.open);
   const stats=[...app.querySelectorAll("form[data-form] .status")].map(x=>x.innerHTML);
   MP.poe(app,html,h);app.dataset.view=h;
+  if(fm)app.querySelector("form[data-form=membro]")?.replaceWith(fm);
+  if(sameView)arqs.forEach(x=>{const n=document.getElementById(x.id);if(n&&n!==x&&n.type==="file")n.replaceWith(x);});
   if(sameView){app.querySelectorAll("details").forEach((d,i)=>{if(openD[i])d.open=true;});app.querySelectorAll("form[data-form] .status").forEach((x,i)=>{if(stats[i])x.innerHTML=stats[i];});for(const[k,v]of Object.entries(keep)){if(k.startsWith("r:")){const[,n,val]=k.split(":");const r=app.querySelector(`input[type=radio][name="${n}"][value="${val}"]`);if(r)r.checked=true;}else{const el=document.getElementById(k);if(el&&el.type!=="file")el.value=v;}}
-    if(focusId){const f=document.getElementById(focusId);if(f)f.focus({preventScroll:true});}}
+    if(focusId){const f=document.getElementById(focusId);if(f)f.focus({preventScroll:true});}
+    if(Math.abs(scrollY-sy)>1)scrollTo({top:sy,behavior:"instant"});}
   document.querySelectorAll("#mainnav a").forEach(a=>{if(a.getAttribute("href")==="#"+h||(h==="enviar"&&a.getAttribute("href")==="#videos")||(h.startsWith("coach-")&&a.getAttribute("href")==="#coaches")||(h.startsWith("mao-")&&a.getAttribute("href")==="#mao"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   bibFilter();fqFilter();
   try{glosMarcar();}catch{}
@@ -2923,6 +2932,8 @@ function render(){
 addEventListener("hashchange",()=>{S.leilaoScroll=0;render();scrollTo(0,0);{const k=(location.hash||"#inicio").slice(1).split("-")[0];const v=S.abasVistas||(S.abasVistas=new Set());if(V[k]&&!v.has(k)){v.add(k);tmEv("aba",k);}}if(location.hash==="#painel"||location.hash==="#aprovar")loadInbox();if(location.hash==="#painel"&&S.painelTab==="saldos")loadSaldos();});
 
 /* ---------- actions ---------- */
+/* foto de perfil: reduz para até 800 px em JPG, para a foto da câmera (grande) também passar */
+async function fotoLeve(f){let u;try{u=URL.createObjectURL(f);const i=new Image();i.src=u;await i.decode();const k=Math.min(1,800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);const b=await new Promise(r=>c.toBlob(r,"image/jpeg",.85));return b?new File([b],"foto.jpg",{type:"image/jpeg"}):f;}catch{return f;}finally{if(u)URL.revokeObjectURL(u);}}
 function formData(f){const o={};new FormData(f).forEach((v,k)=>{if(!(v instanceof File))o[k]=typeof v==="string"?v.trim():v;});return o;}
 function syncDraft(){document.querySelectorAll("#qb .qb").forEach(el=>{const i=+el.dataset.i,q=S.qdraft[i];if(!q)return;el.querySelectorAll("[data-k]").forEach(inp=>{const k=inp.dataset.k;const m=/^([tp])(\d)$/.exec(k);if(m){if(q.o[+m[2]])q.o[+m[2]][m[1]]=inp.value;}else q[k]=inp.value;});});}
 
@@ -3007,7 +3018,7 @@ function bibFilter(){const g=document.getElementById("bib-grid");if(!g)return;co
   const none=document.getElementById("bib-none");if(none)none.hidden=n>0;}
 document.addEventListener("input",e=>{if(e.target.id==="fq-busca"){S.flt.forumQ=e.target.value;fqFilter();return;}if(e.target.id==="bib-q"){S.flt.bibQ=e.target.value;bibFilter();}});
 
-const lgErro=err=>{const m=String(err?.message||"");return /invalid login|invalid credentials/i.test(m)?"E-mail ou senha errados. Confira e tente de novo, ou clique em Esqueci a senha.":/already registered|already exists/i.test(m)?"Esse e-mail já tem conta. Clique em Já tenho conta e entre com a sua senha.":/not confirmed/i.test(m)?"Falta confirmar o e-mail: abra a mensagem que mandamos e clique no link.":/rate|limit|seconds/i.test(m)?"Muitos pedidos seguidos. Espere um pouco e tente de novo.":/password/i.test(m)?"A senha precisa ter pelo menos 6 letras ou números.":"Não deu certo agora. Confira os dados e tente de novo.";};
+const lgErro=err=>{const m=String(err?.message||"");return /invalid login|invalid credentials/i.test(m)?"E-mail ou senha errados. Confira e tente de novo, ou clique em Esqueci a senha.":/already registered|already exists/i.test(m)?"Esse e-mail já tem conta. Se você entrou pelo Google, clique em Continuar com Google. Se criou uma senha, clique em Já tenho conta.":/not confirmed/i.test(m)?"Falta confirmar o e-mail: abra a mensagem que mandamos e clique no link.":/rate|limit|seconds/i.test(m)?"Muitos pedidos seguidos. Espere um pouco e tente de novo.":/password/i.test(m)?"A senha precisa ter pelo menos 6 letras ou números.":"Não deu certo agora. Confira os dados e tente de novo.";};
 document.addEventListener("submit",async e=>{const f=e.target.closest?.("#login-form");if(!f)return;e.preventDefault();
   const st=f.querySelector(".status"),btn=f.querySelector("button[type=submit]"),em=f.email.value.trim(),pw=f.senha.value;btn.disabled=true;st.textContent="Um momento…";
   try{if(S.lgModo==="criar"){if(pw!==f.senha2.value){btn.disabled=false;st.textContent="As duas senhas estão diferentes.";return;}
@@ -3093,7 +3104,7 @@ document.addEventListener("submit",async e=>{
         const pid=await sendInbox("pergunta",{...d,nome:S.membro?.nick||S.membro?.nome||"Jogador"});if(vidInfo)try{await sendInbox("video",vidInfo);}catch{toast("A mão foi para o Fórum, mas o vídeo não entrou em Vídeos.");}live().reset();if(d.mao){S.hand=null;S.fmao=false;S.maoEnviada=pid;render();break;}say("Pergunta enviada. Ela aparece aqui depois que a equipe aprovar.");break;
       case "grade": await sendInbox("grade",{...d,valor:+d.valor||0,markup:+d.markup||1,percentual:+d.percentual||0});say("Anúncio enviado. Ele entra na grade depois que a equipe aprovar.");break;
       case "membro": { const fe=f.querySelector("#m-foto"),fi=fe?.files?.[0];delete d.foto;d.foto=S.membro?.foto||"";
-        if(fi){if(!/^image\//.test(fi.type)||fi.size>8*1048576){say("A foto precisa ser uma imagem de até 8 MB.");break;}try{say("Enviando a sua foto…");d.foto=(await S.assets.upload(fi)).url;}catch{say("Não deu para enviar a foto. Tente de novo.");break;}}
+        if(fi){say("Preparando a sua foto…");const ft=await fotoLeve(fi);if(!/^image\//.test(ft.type)||ft.size>8*1048576){say("Não deu para ler essa foto. Escolha outra, em JPG ou PNG.");break;}try{say("Enviando a sua foto…");d.foto=(await S.assets.upload(ft)).url;}catch{say("Não deu para enviar a foto. Tente de novo.");break;}}
         if(!d.foto){say("Mande uma foto sua para criar o perfil.");break;}d.bio=String(d.bio||"").trim().slice(0,300);if(d.bio.length<10){say("Escreva uma biografia curta, com pelo menos uma frase.");break;} }
         d.querModerar=d.querModerar==="sim"; if(d.instagram)d.instagram="@"+String(d.instagram).replace(/^@+/,"");{const base={...(S.membro||{}),...d,desde:S.membro?.desde||new Date().toISOString(),plano:S.membro?.plano||"gratuito"};await S.db.doc("membros/"+S.uid).set(base);S.membro=base;}updateAcc();
         { const p=me(); if(p&&p.nome!==d.nick) try{await S.db.doc("pontos/"+S.uid).update({nome:d.nick});}catch{} }
