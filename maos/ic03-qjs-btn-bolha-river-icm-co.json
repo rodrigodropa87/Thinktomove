@@ -1,0 +1,121 @@
+{
+ "id": "ic03-qjs-btn-bolha-river-icm-co",
+ "titulo": "Bolha: Q♠J♠ no BTN, o rei veio no river e o líder apostou. Pagar? (torneio)",
+ "nivel": "Avançado",
+ "data": "2026-12-30",
+ "mesa": "Torneio · Mesa de 4 · Bolha: 4 jogadores e 3 prêmios · Nível avançado",
+ "jogadores": 4,
+ "stacks": {
+  "CO": 40,
+  "BTN": 22,
+  "SB": 6,
+  "BB": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "Q♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "8♣",
+    "3♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero larga e guarda 18 bb. O SB, com 5,5 bb, continua sendo o mais curto.",
+ "pergunta": "Na bolha, pagar uma aposta que em fichas dá lucro pode dar prejuízo no prêmio. Pagar ou largar?",
+ "rua": "River",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "Bolha: faltam 4 jogadores e 3 ganham prêmio (50%, 30% e 20%).\nO CO (40 bb, líder) abriu 2 bb e você pagou no BTN com Q♠J♠ (22 bb). O SB tem 6 bb e o BB 12 bb.\nFlop Q♦8♣3♥: ele apostou 2 bb e você pagou. Turn 5♠: check, check.\nRiver K♣. Pote de 9,5 bb. Ele aposta 5 bb (53% do pote). Você tem 18 bb.\nEle aposta com 50 combinações de mãos:\n• 35 ganham de você (70%): KQ, KJ, K10, K8, AK, AQ, Q8, 88, 55, 33\n• 15 blefes (30%): J10, 10-9, A4 e 7-6 do mesmo naipe, que não acertaram\nEm fichas, pagar precisa de 5 ÷ 19,5 = 26%.\nNo prêmio: largando, você fica com 27,7% do prêmio. Pagando, ganha e vai a 34,7%, ou perde e cai a 24,2%. Por isso, no prêmio, pagar precisa de 33%.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. Você guarda 27,7% do prêmio. Pagar dá 0,30 × 34,7% + 0,70 × 24,2% = 27,3%. Perder fichas na bolha dói mais do que ganhar ajuda."
+    ],
+    [
+     "Pagar 5 bb",
+     4,
+     "Em fichas dá lucro: 30% × 19,5 − 5 = +0,9 bb. Mas no prêmio você perde 0,3 ponto: precisa de 33% e ganha 30%."
+    ],
+    [
+     "Aumentar para all-in: 18 bb",
+     0,
+     "Ele larga só os 15 blefes e paga com as 35 que ganham de você. Resultado médio: 0,30 × 14,5 − 0,70 × 18 = −8,3 bb."
+    ]
+   ],
+   "comentario": "Na bolha, com um jogador bem curto na mesa, o stack médio precisa de mais equidade para pagar. Deixe o curto cair primeiro."
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "id": "bt03-99-hj-bounty-turn-tamanho-co",
+ "titulo": "Turn: 9♠9♥ no HJ e o curto do CO vale recompensa. Aposta pequena ou all-in? (torneio)",
+ "nivel": "Difícil",
+ "data": "2026-12-30",
+ "mesa": "Torneio com bounty · Mesa de 6 · ante 0,1 · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 30,
+  "HJ": 40,
+  "CO": 14
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "9♠",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "7♣",
+    "3♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 9.7
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "mostra",
+   "cartas": [
+    "6♣",
+    "6♦"
+   ]
+  }
+ ],
+ "fim": "Hero vai all-in e o CO paga com 6♣6♦. Hero ganha 86% das vezes no river e, se ganhar, leva a recompensa.",
+ "pergunta": "Você tem par de 9 e o curto, que vale recompensa, pagou o flop. Quanto apostar no turn?",
+ "rua": "Turn",
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu 2,2 bb no HJ com 9♠9♥ (40 bb). O CO, com 14 bb, pagou. Ele vale recompensa: se você tirar ele do torneio, ganha o mesmo que 5 bb em fichas.\nFlop K♦7♣3♠: você apostou 2 bb e ele pagou.\nTurn 4♥. Pote de 10,5 bb. Ele tem 9,7 bb.\nCom AK, AA, KK e pares de 8 a Q ele iria all-in antes do flop.\nEle chega aqui com 82 combinações de mãos:\n• 28 ganham de você (34%): K10, K9, K8, K5, KQ do mesmo naipe, 44 e 33\n• 42 pares e projetos que perdem (51%): A7, 9-7, 8-7, 7-6, 66, 55, 22, A5, A4, A3, A2\n• 12 sem nada (15%): QJ, Q10, J10\nContra aposta ou all-in, ele larga só as 12 sem nada. Contra as 70 que pagam, você ganha 54%.\nA conta considera só esta rua.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     3,
+     "Resultado médio: cerca de +6,2 bb (59% de 10,5 bb). Você não cobra das 42 mãos piores e deixa ele ver o river de graça."
+    ],
+    [
+     "Apostar 3,5 bb (33% do pote)",
+     5,
+     "Resultado médio: +6,6 bb. É melhor que o check, mas ele fica com 6,2 bb e a recompensa ainda não está em jogo."
+    ],
+    [
+     "All-in: 9,7 bb (92% do pote)",
+     10,
+     "Certo. Ele paga com as mesmas 70 mãos, e o pote fica maior. Em fichas: +7,0 bb. Com a recompensa: 85% × 54% × 5 bb = +2,3 bb a mais. Total: +9,3 bb."
+    ]
+   ],
+   "comentario": "Contra o curto que vale recompensa, coloque ele all-in quando ele paga com as mesmas mãos. Cada vez que você ganha, leva a recompensa junto."
+  }
+ ]
+}

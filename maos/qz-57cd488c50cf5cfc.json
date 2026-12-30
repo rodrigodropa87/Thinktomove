@@ -1,0 +1,116 @@
+{
+ "id": "qz-57cd488c50cf5cfc",
+ "titulo": "K9s no BB contra SB: projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 6 · 80 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♥",
+    "Q♥",
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 7,6 bb. Ele aposta 2,5 bb (33% do pote).\nSe você melhorar e passar na frente, ele paga mais 4 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 33% das vezes.\nEle aposta com 183 combinações de mãos:\n• 114 pares fracos (62%): A7s, 66, 54s\n• 48 pares altos (26%): AA, KQo, KQs\n• 21 dois pares ou melhor (11%): QTs, QTo, 44\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: se eu aumentar, pago ganho só 29%",
+   0,
+   "Você esqueceu os 62% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 29%"
+  ],
+  [
+   "Foldar: o EV do aumento é negativo",
+   0,
+   "O EV do aumento é +5,7 bb.",
+   "o EV do aumento é negativo"
+  ],
+  [
+   "Pagar 2,5 bb (33% do pote): tenho 33% de equidade e o preço pede 20%",
+   0,
+   "Os números estão certos e pagar não é ruim, mas o aumento rende mais.",
+   "tenho 33% de equidade e o preço pede 20%"
+  ],
+  [
+   "Aumentar para 9 bb (52% do pote): ele larga 62% e, pago, ganho 29%. EV de +5,7 bb",
+   10,
+   "Certo. Ele larga 62% das vezes. Quando paga, você só ganha 29%. Resultado médio: +5,7 bb. Pagar daria +2,1 bb.",
+   "ele larga 62% e, pago, ganho 29%. EV de +5,7 bb"
+  ],
+  [
+   "Aumentar para 9 bb (52% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 29%. O lucro vem de somar isso com os 62% em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "data": "2026-12-30",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

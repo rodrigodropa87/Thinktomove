@@ -1,0 +1,232 @@
+{
+ "id": "qz-eeab26e17d163b24",
+ "titulo": "KJs no UTG contra MP: três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "Torneio · Mesa de 9 · 150 bb · Nível avançado",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "UTG",
+ "cartas": [
+  "K♣",
+  "J♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♣",
+    "Q♥",
+    "6♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 8.5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 19
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no UTG, e o MP pagou.\nVocê tem projeto de sequência.\nPote de 8,4 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n8 cartas em 47 completam o seu projeto (17%).\nEle chega aqui com 58 combinações de mãos:\n• 2 sem par (3%): AJs\n• 4 projetos (7%): AJs, KJs\n• 30 pares fracos (52%): JJ, 99, 88\n• 16 pares altos (28%): AQo, KQs, QJs\n• 6 dois pares ou melhor (10%): TT, 66\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: tenho 26% de equidade, e apostar pede 50%",
+     3,
+     "Apostar não pede 50%: ele também larga 55% das vezes.",
+     "tenho 26% de equidade, e apostar pede 50%"
+    ],
+    [
+     "Dar check: a carta de graça rende mais que a aposta",
+     3,
+     "O check rende +2,2 bb, e a aposta, +3,5 bb.",
+     "a carta de graça rende mais que a aposta"
+    ],
+    [
+     "Aposta pequena: 3 bb (36% do pote). Ele larga 3% e, pago, ganho 26%. EV de +3,9 bb",
+     0,
+     "Esse EV esqueceu de tirar os 3 bb que você põe quando ele paga. O certo é +1 bb.",
+     "ele larga 3% e, pago, ganho 26%. EV de +3,9 bb"
+    ],
+    [
+     "Aposta grande: 8,5 bb (101% do pote). Ele larga 55% e, pago, ganho 24%. EV de +3,5 bb",
+     10,
+     "Certo. Ele larga 32 de 58 mãos (55%). Quando paga, você ainda fica na frente 24% das vezes. Resultado médio: +3,5 bb. O check renderia +2,2 bb.",
+     "ele larga 55% e, pago, ganho 24%. EV de +3,5 bb"
+    ],
+    [
+     "Aposta grande: 8,5 bb (101% do pote). Quando ele paga, sou favorito",
+     5,
+     "A jogada é essa, mas a conta não. Pago, você ganha 24%. O lucro vem de somar isso com as vezes em que ele larga.",
+     "quando ele paga, sou favorito"
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no UTG, e o MP pagou.\nSeu projeto continua vivo.\nPote de 25,4 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 56 combinações de mãos:\n• 4 projetos (7%): AJs, KJs\n• 27 pares fracos (48%): ATs, JJ, JTs\n• 16 pares altos (29%): AQs, KQs, QJs\n• 9 dois pares ou melhor (16%): TT, 88, 66\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: tenho 25% de equidade, e apostar pede 50%",
+     4,
+     "Apostar não pede 50%: ele também larga 48% das vezes.",
+     "tenho 25% de equidade, e apostar pede 50%"
+    ],
+    [
+     "Dar check: a carta de graça rende mais que a aposta",
+     4,
+     "O check rende +6,4 bb, e a aposta, +10,1 bb.",
+     "a carta de graça rende mais que a aposta"
+    ],
+    [
+     "Aposta pequena: 8,5 bb (33% do pote). Ele larga 0% e, pago, ganho 25%. EV de +10,6 bb",
+     0,
+     "Esse EV esqueceu de tirar os 8,5 bb que você põe quando ele paga. O certo é +2,1 bb.",
+     "ele larga 0% e, pago, ganho 25%. EV de +10,6 bb"
+    ],
+    [
+     "Aposta grande: 19 bb (75% do pote). Ele larga 48% e, pago, ganho 23%. EV de +10,1 bb",
+     10,
+     "Certo. Ele larga 27 de 56 mãos (48%). Quando paga, você ainda fica na frente 23% das vezes. Resultado médio: +10,1 bb. O check renderia +6,4 bb.",
+     "ele larga 48% e, pago, ganho 23%. EV de +10,1 bb"
+    ],
+    [
+     "Aposta grande: 19 bb (75% do pote). Quando ele paga, sou favorito",
+     5,
+     "A jogada é essa, mas a conta não. Pago, você ganha 23%. O lucro vem de somar isso com as vezes em que ele larga.",
+     "quando ele paga, sou favorito"
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no UTG, e o MP pagou.\nSeu projeto de sequência não veio.\nPote de 63,4 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 56 combinações de mãos:\n• 4 projetos que não vieram (7%): AJs, KJs\n• 27 pares fracos (48%): JJ, 99, 55\n• 16 pares altos (29%): AQs, KQs, QJs\n• 9 dois pares ou melhor (16%): TT, 88, 66\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: ele ainda paga 16% das vezes, então o blefe perde",
+     0,
+     "Blefe não precisa funcionar sempre. Basta passar de 43%, e ele larga 84%.",
+     "ele ainda paga 16% das vezes, então o blefe perde"
+    ],
+    [
+     "Dar check: sem par, blefe no river tem EV negativo",
+     0,
+     "Quem decide é quanto ele larga. Aqui o EV do blefe é +45,6 bb, contra +1,7 bb do check.",
+     "sem par, blefe no river tem EV negativo"
+    ],
+    [
+     "Aposta pequena: 21 bb (33% do pote). Ele larga 55%. EV de +34,9 bb",
+     0,
+     "Isso é só 55% do pote. Falta tirar o que você perde quando ele paga: o EV é +25,7 bb.",
+     "ele larga 55%. EV de +34,9 bb"
+    ],
+    [
+     "Aposta grande: 47,5 bb (75% do pote). Ele larga 84%, e preciso de 43%. EV de +45,6 bb",
+     10,
+     "Certo. Ele larga 47 de 56 mãos (84%). Para dar lucro, essa aposta precisa de 43%. Resultado médio: +45,6 bb. Preço do blefe: 47,5 ÷ (63,4 + 47,5) = 43%.",
+     "ele larga 84%, e preciso de 43%. EV de +45,6 bb"
+    ],
+    [
+     "Aposta grande: 47,5 bb (75% do pote). Ele larga 84%, e todo blefe precisa de 50%",
+     5,
+     "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 47,5 ÷ (63,4 + 47,5) = 43%.",
+     "ele larga 84%, e todo blefe precisa de 50%"
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
+  }
+ ],
+ "data": "2026-12-30"
+}

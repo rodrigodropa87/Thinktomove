@@ -1,0 +1,124 @@
+{
+ "id": "fx-19d02ebddba31d0f",
+ "titulo": "Spin & Go, 22 bb: JTs no BTN contra BB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 22 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 22
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "J♥",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "10♠",
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 11
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN, e o BB pagou.\nVocê tem par de 10.\nPote de 10,8 bb. Ele aposta 11 bb (102% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 53 dois pares ou melhor: KTo, J9s, 44 → você perde\n• 9 blefes: todos os projetos que não vieram (A5s, A3s, J7s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 15% de equidade e o preço pede 34%",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 11 ÷ 32,8 (o pote já com a aposta dele e o seu call) = 34%.",
+   "tenho 15% de equidade e o preço pede 34%"
+  ],
+  [
+   "Foldar: tenho 15% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 11 ÷ 32,8 (o pote já com a aposta dele e o seu call) = 34%. Você tem 15%, e é por isso que larga.",
+   "tenho 15% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 11 bb (102% do pote): 1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 34%",
+   0,
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 15%.",
+   "1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 34%"
+  ],
+  [
+   "Pagar 11 bb (102% do pote): o fold tem EV 0 e o call é positivo",
+   0,
+   "Você tem 15% e precisa de 34%. O call dá prejuízo: -6,2 bb.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Aumentar para 16,9 bb (18% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -11,3 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-30",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

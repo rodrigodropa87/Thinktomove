@@ -1,0 +1,139 @@
+{
+ "id": "qz-f1aaeab9d0dbbdb2",
+ "titulo": "KQs no SB contra BB: quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♠",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "10♥",
+    "K♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem dois pares: reis e damas.\nPote de 23,9 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 162 combinações de mãos:\n• 81 pares fracos (50%): 98s, 88, 44 → você ganha\n• 6 pares altos (4%): K8s, K7s, K5s → você ganha\n• 75 dois pares ou melhor (46%): K6s, QJs, JTo → ganha de 31 e perde de 42\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 42 piores e 118 melhores. EV de -5,6 bb",
+   2,
+   "Está invertido: pagam 118 piores e 42 melhores.",
+   "apostando, pagam 42 piores e 118 melhores. EV de -5,6 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   2,
+   "Não é igual: apostando você ganha mais 5,6 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 12 bb (50% do pote). Pagam 118 piores e 42 melhores. EV de +5,6 bb",
+   10,
+   "Certo. Pagam 118 mãos piores e 42 melhores que a sua. Resultado médio: +5,6 bb. Conta: ganha 12 bb de cada pior que paga e perde 12 bb para cada melhor.",
+   "pagam 118 piores e 42 melhores. EV de +5,6 bb"
+  ],
+  [
+   "Aposta pequena: 12 bb (50% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 118 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 18 bb (75% do pote). As mesmas 118 piores pagam mais fichas. EV de +8,4 bb",
+   1,
+   "Só 37 piores pagam a grande. O EV dela é -0,6 bb.",
+   "as mesmas 118 piores pagam mais fichas. EV de +8,4 bb"
+  ]
+ ],
+ "data": "2026-12-30",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

@@ -1,0 +1,65 @@
+{
+ "id": "fx-f3e900963507f603",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "HU torneio · 1 contra 1 · 10 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 10
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "J♠",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você está no small blind (botão) e fala primeiro.\nTodos têm 10 bb. Pote de 1,7 bb.\nO BB larga demais contra all-in.\nAll-in ou fold?\n• BB paga com 25% das mãos: 55+, A2s+, K6s+, Q9s+, JTs, A5o+, K9o+, QTo+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: quando pagam, perco 3,1 bb em média",
+   3,
+   "Você esqueceu os 75% das vezes em que todos largam.",
+   "quando pagam, perco 3,1 bb em média"
+  ],
+  [
+   "Foldar: largam 75% e eu precisava de 85%",
+   3,
+   "Precisar de 85% só vale para quem nunca ganha quando pagam. Você ainda ganha 31%.",
+   "largam 75% e eu precisava de 85%"
+  ],
+  [
+   "Foldar: pago, ganho só 31%, e all-in pede 50%",
+   3,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 31%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 10 bb: largam 75% e, pago, ganho 31%. EV de +0,5 bb",
+   10,
+   "Certo. Todos largam 75% das vezes, e você leva 1,7 bb sem mostrar. Quando alguém paga, você ganha 31% das vezes. Resultado médio: +0,5 bb. Largam 75%, você leva 1,7 bb. Pagam 25%, e aí o resultado médio é -3,1 bb. Juntando os dois: +0,5 bb.",
+   "largam 75% e, pago, ganho 31%. EV de +0,5 bb"
+  ],
+  [
+   "All-in de 10 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 31%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "titulo": "HU torneio, 10 bb: J6o no SB contra BB, all-in ou fold?",
+ "data": "2026-12-30",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

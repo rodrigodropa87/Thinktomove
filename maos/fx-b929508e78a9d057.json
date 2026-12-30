@@ -1,0 +1,115 @@
+{
+ "id": "fx-b929508e78a9d057",
+ "titulo": "HU cash, 100 bb: 97s no SB contra BB, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 100 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "9♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♦",
+    "10♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 9.\nPote de 5 bb. Ele aposta 5 bb (100% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 77 dois pares ou melhor: KQo, T6o, 87s → você perde\n• 208 blefes: todos os sem par (A2s, A5s, Q5o) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 73% de equidade e o preço pede 100%",
+   0,
+   "Os 100% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 5 ÷ 15 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 73% de equidade e o preço pede 100%"
+  ],
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro: +5,9 bb.",
+   "o fold tem EV 0 e o do call é negativo"
+  ],
+  [
+   "Pagar 5 bb (100% do pote): tenho 73% de equidade e o preço pede 33%",
+   10,
+   "Certo. Você ganha de 208 em 285 mãos (73%). Para pagar, precisa de 33%. Resultado médio: +5,9 bb. Preço: 5 ÷ 15 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 73% de equidade e o preço pede 33%"
+  ],
+  [
+   "Pagar 5 bb (100% do pote): tenho 73% de equidade e o preço pede 100%",
+   5,
+   "A jogada é essa, mas a conta não. Os 100% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 5 ÷ 15 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 73% de equidade e o preço pede 100%"
+  ],
+  [
+   "Aumentar para 15 bb (67% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +3,2 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-30",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

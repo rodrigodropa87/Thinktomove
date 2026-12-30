@@ -1,0 +1,111 @@
+{
+ "id": "cr05-98h-lj-checkraise-projeto-flop-100",
+ "titulo": "Flop: 9♥8♥ no LJ com projeto de flush e de sequência. O BTN apostou. Pagar ou aumentar? (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-30",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "9♥",
+  "8♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "7♥",
+    "2♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.2
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 9
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero dá check-raise para 9 bb e o BTN paga. Pote de 24,5 bb no turn, e cada um tem 88,5 bb.",
+ "pergunta": "Você tem projeto de flush e de sequência, fora de posição. Pagar a aposta pequena ou aumentar?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu 2,5 bb no LJ com 9♥8♥. Só o BTN pagou.\nFlop 10♥7♥2♣. Você deu check, e ele apostou 2,2 bb (34% do pote).\nPote de 8,7 bb. Você tem projeto de flush e de sequência: 15 cartas te dão a melhor mão.\nO BTN só paga com mãos médias. AA, KK, QQ e AK ele aumentaria antes do flop.\nEle aposta pequeno com tudo. Ele chega aqui com 160 combinações de mãos.\nSe você aumentar para 9 bb, só 47 continuam (29%):\n• 9 trincas: 10-10, 7-7, 2-2\n• 15 com 10: A10, K10, Q10, J10, 10-9 do mesmo naipe\n• 9 pares maiores: JJ e 99\n• 11 projetos de flush: duas cartas de copas\n• 3 com 8-7 do mesmo naipe\nAs outras 113 largam (71%): pares de 3 a 8, ás alto, KQ, AJ e AQ sem copas.\nContra todas as 160, você ganha 63% das vezes. Contra as 47 que continuam, 50%.\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     0,
+     "Você larga 63% de equidade. O fold vale 0, e as outras jogadas dão lucro."
+    ],
+    [
+     "Pagar 2,2 bb",
+     5,
+     "Dá lucro: cerca de +4,6 bb (63% × 10,9 bb − 2,2 bb). Mas você deixa ele ver o turn com as 113 mãos que largariam."
+    ],
+    [
+     "Aumentar para 9 bb (103% do pote)",
+     10,
+     "Certo. Ele larga 71% e você ganha os 8,7 bb na hora. Quando ele paga, você tem 50% num pote de 24,5 bb. Resultado médio: 0,71 × 8,7 + 0,29 × (0,50 × 24,5 − 9) = +7,1 bb."
+    ],
+    [
+     "Aumentar para all-in: 97,5 bb",
+     4,
+     "Só pagam as trincas, 10-10, A10 e os flushes com ás (19 mãos). Contra elas você ganha 44%. Resultado médio: +6,7 bb, e você arrisca 97,5 bb para isso."
+    ]
+   ],
+   "comentario": "Projeto forte fora de posição gosta de check-raise: você ganha quando ele larga e, se ele pagar, ainda ganha metade das vezes."
+  }
+ ]
+}

@@ -1,0 +1,126 @@
+{
+ "id": "qz-f2f54bc8c4bf6118",
+ "titulo": "75s no BB contra CO: o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 150 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "7♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "6♣",
+    "A♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O CO abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 13,5 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 169 combinações de mãos:\n• 1 projetos que não vieram (1%): K8s\n• 64 pares fracos (38%): K9s, Q8s, 88\n• 51 pares altos (30%): A3s, AJo, AKo\n• 53 dois pares ou melhor (31%): A9s, AQo, KJs\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: ele ainda paga 31% das vezes, então o blefe perde",
+   0,
+   "Blefe não precisa funcionar sempre. Basta passar de 50%, e ele larga 69%.",
+   "ele ainda paga 31% das vezes, então o blefe perde"
+  ],
+  [
+   "Dar check: sem par, blefe no river tem EV negativo",
+   0,
+   "Quem decide é quanto ele larga. Aqui o EV do blefe é +5 bb, contra 0 bb do check.",
+   "sem par, blefe no river tem EV negativo"
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote). Ele larga 38%. EV de +5,1 bb",
+   3,
+   "Isso é só 38% do pote. Falta tirar o que você perde quando ele paga: o EV é +2,4 bb.",
+   "ele larga 38%. EV de +5,1 bb"
+  ],
+  [
+   "Aposta grande: 13,5 bb (100% do pote). Ele larga 69%, e preciso de 50%. EV de +5 bb",
+   10,
+   "Certo. Ele larga 116 de 169 mãos (69%). Para dar lucro, essa aposta precisa de 50%. Resultado médio: +5 bb. Preço do blefe: 13,5 ÷ (13,5 + 13,5) = 50%.",
+   "ele larga 69%, e preciso de 50%. EV de +5 bb"
+  ],
+  [
+   "Aposta grande: 13,5 bb (100% do pote). Ele larga 69%, e todo blefe precisa de 33%",
+   5,
+   "A jogada é essa, mas a conta não. O preço do blefe muda com o tamanho: 13,5 ÷ (13,5 + 13,5) = 50%.",
+   "ele larga 69%, e todo blefe precisa de 33%"
+  ]
+ ],
+ "data": "2026-12-30",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

@@ -1,0 +1,128 @@
+{
+ "id": "qz-d116c779a1a138d1",
+ "titulo": "ATs no LJ contra UTG: projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "A♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♠",
+    "K♠",
+    "8♦"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG abriu, e você pagou no LJ.\nVocê tem projeto de flush.\nPote de 6,8 bb. Ele aposta 2 bb (29% do pote).\nSe você melhorar e passar na frente, ele paga mais 7 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 29% das vezes.\nEle aposta com 72 combinações de mãos:\n• 33 pares fracos (46%): AQo, AQs, QJs\n• 18 pares altos (25%): AKs, AKo, AA\n• 21 dois pares ou melhor (29%): KQo, QQ, 88\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: se eu aumentar, pago ganho só 26%",
+   0,
+   "Você esqueceu os 46% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 26%"
+  ],
+  [
+   "Foldar: o EV do aumento é negativo",
+   0,
+   "O EV do aumento é +3,2 bb.",
+   "o EV do aumento é negativo"
+  ],
+  [
+   "Pagar 2 bb (29% do pote): tenho 29% de equidade e o preço pede 19%",
+   4,
+   "Os números estão certos e pagar não é ruim, mas o aumento rende mais.",
+   "tenho 29% de equidade e o preço pede 19%"
+  ],
+  [
+   "Aumentar para 7 bb (46% do pote): ele larga 46% e, pago, ganho 26%. EV de +3,2 bb",
+   10,
+   "Certo. Ele larga 46% das vezes. Quando paga, você só ganha 26%. Resultado médio: +3,2 bb. Pagar daria +2,2 bb.",
+   "ele larga 46% e, pago, ganho 26%. EV de +3,2 bb"
+  ],
+  [
+   "Aumentar para 7 bb (46% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 26%. O lucro vem de somar isso com os 46% em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "data": "2026-12-30",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

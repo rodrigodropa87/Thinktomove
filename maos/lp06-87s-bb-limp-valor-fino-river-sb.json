@@ -1,0 +1,141 @@
+{
+ "id": "lp06-87s-bb-limp-valor-fino-river-sb",
+ "titulo": "River: pote de limp, 8♠7♠ no BB e o SB deu check três vezes. Apostar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-30",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de limp · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "8♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "8♦",
+    "4♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "5♥",
+    "5♦"
+   ]
+  }
+ ],
+ "fim": "Hero aposta 1,5 bb e o SB paga com 5♥5♦. Hero ganha o pote de 7 bb.",
+ "pergunta": "Par do meio num pote pequeno. O SB só deu check. Vale uma aposta pequena no river?",
+ "rua": "River",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "Todos largaram, o SB completou e você deu check no BB com 8♠7♠.\nFlop K♣8♦4♥: você apostou 1 bb e ele pagou.\nTurn 2♠ e river J♦: ele deu check, você também no turn.\nPote de 4 bb. Ele deu check no river. Você tem par de 8.\nO SB que só completa joga passivo: com rei bom ele teria apostado no turn.\nEle chega aqui com 100 combinações de mãos:\n• 35 ganham de você (35%): K7, K6, K5, K3, A8, 9-8, 10-8, 99, J10 e J9\n• 53 pares que perdem (53%): 8-6, 8-5, 8-3, A4, 5-4, 6-4, 7-4, A2, 3-2, 77, 66, 55, 33\n• 12 projetos que não vieram (12%): 6-5, 6-3, 10-9\nContra aposta pequena (até 40% do pote), ele paga com qualquer par. Contra aposta grande, só com par de 8 ou melhor.\nO que você faz?",
+   "opcoes": [
+    [
+     "Dar check",
+     4,
+     "Você ganha 65 das 100 vezes no showdown, mas não cobra nada das 53 mãos piores que pagariam."
+    ],
+    [
+     "Apostar 1,5 bb (38% do pote)",
+     10,
+     "Certo. Ele paga com 88 mãos e você ganha de 53 delas (60%). Resultado médio desta aposta: 1,5 × (53 − 35) ÷ 100 = +0,27 bb."
+    ],
+    [
+     "Apostar 3 bb (75% do pote)",
+     1,
+     "Grande demais: só pagam 41 mãos, e você ganha de 6. Resultado médio: 3 × (6 − 35) ÷ 100 = −0,87 bb."
+    ]
+   ],
+   "comentario": "Em pote de limp, o adversário passivo paga com qualquer par. Aposta pequena tira valor de mãos que uma aposta grande espanta."
+  }
+ ]
+}

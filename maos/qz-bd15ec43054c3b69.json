@@ -1,0 +1,132 @@
+{
+ "id": "qz-bd15ec43054c3b69",
+ "titulo": "K7s no CO contra BTN: projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "K♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "4♠",
+    "3♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BTN pagou.\nVocê tem projeto de flush.\nPote de 6,8 bb. Ele aposta 2 bb (29% do pote).\nSe você melhorar e passar na frente, ele paga mais 3,5 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 25% das vezes.\nEle aposta com 50 combinações de mãos:\n• 21 pares fracos (42%): 87s, 77, 55\n• 15 pares altos (30%): JJ, TT, T9s\n• 14 dois pares ou melhor (28%): 98s, 88, 44\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 25% de equidade e o preço pede 29%",
+   3,
+   "Os 29% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 2 ÷ 10,8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 25% de equidade e o preço pede 29%"
+  ],
+  [
+   "Foldar: tenho 25% de equidade, menos da metade",
+   3,
+   "Pagar não pede metade. Preço: 2 ÷ 10,8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 25% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 2 bb (29% do pote): tenho 25% de equidade e o preço pede 19%, e acertando ganho mais 3,5 bb",
+   10,
+   "Certo. Você ganha 25% das vezes. Em 12% das vezes, ganha ainda mais 3,5 bb. Resultado médio: +1,2 bb. Preço: 2 ÷ 10,8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 25% de equidade e o preço pede 19%, e acertando ganho mais 3,5 bb"
+  ],
+  [
+   "Pagar 2 bb (29% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 25%. Não precisa de metade: basta passar do preço. Preço: 2 ÷ 10,8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 7 bb (46% do pote): ele larga e levo o pote agora",
+   0,
+   "Ele larga 0% das vezes. Pago, você ganha 25%.",
+   "ele larga e levo o pote agora"
+  ]
+ ],
+ "data": "2026-12-30",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

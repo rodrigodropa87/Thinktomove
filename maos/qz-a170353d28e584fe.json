@@ -1,0 +1,124 @@
+{
+ "id": "qz-a170353d28e584fe",
+ "titulo": "AQs no LJ contra BTN: quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 6 · 80 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "A♥",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♠",
+    "9♠",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 9.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o BTN pagou.\nVocê tem par de damas.\nPote de 35,1 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 81 combinações de mãos:\n• 35 pares fracos (43%): 87s, 44, 33 → você ganha\n• 14 pares altos (17%): AQo, KQs, KQo → você ganha\n• 32 dois pares ou melhor (40%): AJs, JTs, 98s → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, pagam 8 piores e 32 melhores",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 17,5 bb, pagam 8 piores e 32 melhores: EV de -5,2 bb.",
+   "na melhor aposta, pagam 8 piores e 32 melhores"
+  ],
+  [
+   "Dar check: não ganho de nenhuma mão dele",
+   5,
+   "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
+  ],
+  [
+   "Aposta pequena: 17,5 bb (50% do pote). Pagam 32 piores e 8 melhores",
+   4,
+   "Está invertido: pagam 8 piores e 32 melhores. O EV é -5,2 bb.",
+   "pagam 32 piores e 8 melhores"
+  ],
+  [
+   "Aposta pequena: 17,5 bb (50% do pote). Ganho de mais mãos do que perco, então aposto",
+   4,
+   "O que conta não é quem você vence, é quem paga: 8 piores e 32 melhores."
+  ],
+  [
+   "Aposta grande: 26,5 bb (75% do pote). Faz as mãos melhores largarem",
+   0,
+   "32 melhores ainda pagam a grande, e só 0 piores. O EV é -10,5 bb."
+  ]
+ ],
+ "data": "2026-12-30",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}
