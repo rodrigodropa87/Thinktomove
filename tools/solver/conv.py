@@ -81,7 +81,7 @@ def carrega(fn):
     L=[json.loads(x) for x in open(fn)]; return L[0],L[1]["root"],L[2:]
 def mao(M,H,root):
     c=SC[M["cen"]]; hero,vil=M["hero"],M["vil"]; hp=0 if hero==M["oop"] else 1; sp=M["sp"]; T=icmt(c) if c["pay"] else None; un="bb de ICM" if T else "bb"
-    b=list(M["flop"]); put=[0,0]; ini=[0,0]; hist=[]; Q=[]; ok=True; rua="Flop"; nota=0
+    b=list(M["flop"]); put=[0,0]; ini=[0,0]; hist=[]; Q=[]; ok=True; rua="Flop"; nota=0; expl=0; eqs=[]
     U=lambda p:"Você" if p==hp else "Ele"; ult=None; txt=[]
     def faz(p,a,x):
         nonlocal ult
@@ -146,8 +146,20 @@ def mao(M,H,root):
         elif ag: w=f"Você tem {fl} e só {pc(eq)} de equidade. A aposta vive do fold: ele larga {pc(ff)}."+(" Se pagar, ainda há cartas que melhoram a sua mão." if len(b)<5 and eq>=.22 else "")
         elif best[0]=="F": w=f"Com {fl}, a mão para aqui. Ter dado 3-bet não obriga a continuar." if M["cen"][0] in "ci" else f"Com {fl}, a mão para aqui: largar custa zero a partir de agora."
         elif best[0]=="C": w=f"Com {fl}, pagar rende mais que largar e mais que transformar a mão em blefe."
+        elif eq>=.58: w=f"Com {fl}, você está na frente ({pc(eq)}), mas o check rende mais: deixa ele apostar com mão pior e não infla o pote contra a parte forte do range dele."
         else: w=f"Com {fl}, a aposta não faz mão melhor largar o bastante nem mão pior pagar o bastante. Guarde a sua equidade."
-        custo=sorted(o[1] for o in ops if not o[2]); 
+        if M["leak"]:
+            lk=M["leak"].split(":")[0]; x_=""
+            if rua!="River":
+                if lk=="overfold" and ag and eq<.6: x_=" É aqui que você explora: ele larga demais, então aposte mais vezes sem mão feita."
+                if lk=="station" and ag and eq>=.6: x_=" Contra quem paga demais, o lucro está em apostar por valor."
+                if lk=="station" and not ag and eq<.5: x_=" Contra quem paga demais, o blefe perde força."
+                if lk=="overbet" and rua=="Flop" and fal and best[0]!="F": x_=" Ele faz c-bet com mão demais, então defender rende."
+                if lk=="overbet" and rua=="Turn" and ag and not fal: x_=" O check dele no turn mostra a desistência: ataque."
+                if lk=="passive" and fal and best[0]=="F": x_=" Ele só aposta com mão forte. Respeite."
+                if lk=="passive" and ag and not fal: x_=" Ele freou com muita mão média e fraca: ataque o check."
+            w+=x_; expl+=bool(x_)
+        eqs.append(eq); custo=sorted(o[1] for o in ops if not o[2]); 
         if custo: nota+=1 if .02*P/10<=custo[0]<=.25*P/10 else .3
         if ruim: Q.append(dict(r=rua,b=len(b),a=[x for x in txt],p=f1(P),st=f1(M["eff"]-put[hp]),f=f1(fal) if fal else "",m=fl,o=ops,w=w,pl=[round(x) for x in tot],g=[[GN[i],round(x[0]),round(x[1]),round(x[2])] for i,x in enumerate(g) if sum(x)>=.5],k=k))
         faz(hp,A[k][0],A[k][1])
@@ -157,7 +169,7 @@ def mao(M,H,root):
     else:
         while len(b)<5: return None
         a_,v_=forca(H["h"]+b),forca(H["v"]+b); fim=f"Showdown: ele mostra {fc(H['v'][0])} {fc(H['v'][1])} ({fala(H['v'],b)}). "+("Você ganha." if a_>v_ else "Você perde, mas o que vale é o EV da decisão, não esta carta." if a_<v_ else "Pote dividido.")
-    return dict(c=M["cen"],leak=M["leak"],h=[fc(x) for x in sorted(H["h"],reverse=True)],cl=cls(H["h"]),b=[fc(x) for x in b],hi=hist,q=Q,fim=fim,nota=nota/len(Q)+.12*len(Q)+.3*sum(1 for e in H['l'] if 'd' in e and e['d'][e['k']][0] in 'BRA'),hero=hero,vil=vil,_f=tuple(M["flop"]),_ln="|".join(x[1] and re.sub(r"[\d,]+","",x[1]) for x in hist),_bw=M)
+    return dict(c=M["cen"],leak=M["leak"],h=[fc(x) for x in sorted(H["h"],reverse=True)],cl=cls(H["h"]),b=[fc(x) for x in b],hi=hist,q=Q,fim=fim,nota=.5*expl-(.8 if sum(eqs)/len(eqs)>.8 else 0)+nota/len(Q)+.12*len(Q)+.3*sum(1 for e in H['l'] if 'd' in e and e['d'][e['k']][0] in 'BRA'),hero=hero,vil=vil,_f=tuple(M["flop"]),_ln="|".join(x[1] and re.sub(r"[\d,]+","",x[1]) for x in hist),_bw=M)
 if __name__=="__main__":
     for fn in sys.argv[1:]:
         M,R,H=carrega(fn); z=[mao(M,h,R) for h in H]; z=[x for x in z if x]; print(fn,len(H),len(z)); z.sort(key=lambda x:-x["nota"])
