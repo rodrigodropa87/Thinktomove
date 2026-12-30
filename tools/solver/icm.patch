@@ -1,0 +1,72 @@
+diff --git a/src/game/base.rs b/src/game/base.rs
+index f1cc0f0..49495fc 100644
+--- a/src/game/base.rs
++++ b/src/game/base.rs
+@@ -78,7 +78,8 @@ impl Game for PostFlopGame {
+ 
+     #[inline]
+     fn is_raked(&self) -> bool {
+-        self.tree_config.rake_rate > 0.0 && self.tree_config.rake_cap > 0.0
++        crate::ICM.get().is_some()
++            || (self.tree_config.rake_rate > 0.0 && self.tree_config.rake_cap > 0.0)
+     }
+ 
+     #[inline]
+diff --git a/src/game/evaluation.rs b/src/game/evaluation.rs
+index b9cf0da..0b14539 100644
+--- a/src/game/evaluation.rs
++++ b/src/game/evaluation.rs
+@@ -22,8 +22,16 @@ impl PostFlopGame {
+         let pot = (self.tree_config.starting_pot + 2 * node.amount) as f64;
+         let half_pot = 0.5 * pot;
+         let rake = min(pot * self.tree_config.rake_rate, self.tree_config.rake_cap);
+-        let amount_win = (half_pot - rake) / self.num_combinations;
+-        let amount_lose = -half_pot / self.num_combinations;
++        let (amount_win, amount_lose) = match crate::ICM.get() {
++            Some(t) => (
++                t[player].0[node.amount as usize] / self.num_combinations,
++                t[player].1[node.amount as usize] / self.num_combinations,
++            ),
++            None => (
++                (half_pot - rake) / self.num_combinations,
++                -half_pot / self.num_combinations,
++            ),
++        };
+ 
+         let player_cards = &self.private_cards[player];
+         let opponent_cards = &self.private_cards[player ^ 1];
+diff --git a/src/game/interpreter.rs b/src/game/interpreter.rs
+index d44d63a..3f70b0f 100644
+--- a/src/game/interpreter.rs
++++ b/src/game/interpreter.rs
+@@ -11,6 +11,10 @@ fn decode_signed_slice(slice: &[i16], scale: f32) -> Vec<f32> {
+ }
+ 
+ impl PostFlopGame {
++    pub fn initial_weights_pub(&self, player: usize) -> Vec<f32> {
++        self.initial_weights[player].clone()
++    }
++
+     /// Moves the current node back to the root node.
+     #[inline]
+     pub fn back_to_root(&mut self) {
+diff --git a/src/lib.rs b/src/lib.rs
+index 1366953..6b843df 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -51,6 +51,8 @@
+ //! [rayon]: https://github.com/rayon-rs/rayon
+ //! [zstd]: https://github.com/gyscos/zstd-rs
+ 
++#![allow(dangerous_implicit_autorefs)]
++#![allow(unexpected_cfgs, mismatched_lifetime_syntaxes)]
+ #![cfg_attr(feature = "custom-alloc", feature(allocator_api))]
+ 
+ #[cfg(feature = "custom-alloc")]
+@@ -87,3 +89,6 @@ pub use mutex_like::*;
+ pub use range::*;
+ pub use solver::*;
+ pub use utility::*;
++
++/// ICM payoffs: icm[player] = (win[amount], lose[amount]); amount = matched chips postflop.
++pub static ICM: std::sync::OnceLock<[(Vec<f64>, Vec<f64>); 2]> = std::sync::OnceLock::new();
