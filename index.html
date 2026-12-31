@@ -3136,7 +3136,7 @@ document.addEventListener("submit",async e=>{
 render();boot().then(()=>{if(S.editor)loadInbox();});
 }
 </script>
-<script src="/erros.js?v=5" defer></script><script src="/fb.js?v=2" defer></script>
+<script src="/erros.js?v=6" defer></script><script src="/fb.js?v=2" defer></script>
 <script>document.addEventListener("click",e=>{const b=e.target.closest("[data-vspd]");if(!b)return;e.preventDefault();e.stopPropagation();const w=b.parentElement,pv=w.previousElementSibling,v=pv&&pv.tmEl||pv;if(v&&v.tagName==="VIDEO"){v.playbackRate=+b.dataset.vspd;w.querySelectorAll("[data-vspd]").forEach(x=>{x.classList.toggle("az",x===b);x.classList.toggle("ghost",x!==b)});}},true);</script>
 
 <dialog id="recado" aria-label="Vídeo: um recado da ThinktoMove" style="border:2px solid #b026ff;border-radius:16px;padding:0;background:#000;overflow:hidden;width:min(92vw,calc(84vh*9/16));max-width:none"><video id="recado-v" controls playsinline preload="none" poster="/media/recado-thinktomove.jpg" style="display:block;width:100%;aspect-ratio:9/16"></video><button type="button" id="recado-x" aria-label="Fechar vídeo" style="position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font:700 22px/44px sans-serif;padding:0;cursor:pointer">×</button></dialog>

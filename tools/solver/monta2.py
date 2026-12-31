@@ -40,7 +40,7 @@ def salva(arq,L,seed):
     for i,x in enumerate(L):
         d=doc(x["_M"],x["_H"],x,f"sv-{arq}-{i+1:03d}","solver"); json.dump(d,open(f"{OUT}/{d['id']}.json","w"),ensure_ascii=False,separators=(",",":")); ix.append(d["id"])
     json.dump(ix,open(f"{OUT}/solver/{arq}.json","w")); print(arq,len(L),"perguntas",sum(len(json.load(open(f'{OUT}/{a}.json'))["perguntas"]) for a in ix),"flops",len({x["_f"] for x in L}),"classes",len({x["cl"] for x in L}),flush=True)
-if __name__=="__main__":
+def principal():
     for f in glob.glob(OUT+"/sv-*.json")+glob.glob(OUT+"/solver/*.json"): os.remove(f)
     b=lambda ids:[y for i in ids for y in carr(f"out/b3_{i}_*.jsonl",.5)]
     ch_=b(["c1","c2","c6","c3","c4","c5"]); ic=b(["i1","i4","i6","i2","i3","i5"])
@@ -48,3 +48,5 @@ if __name__=="__main__":
     for n,ids in enumerate((["c1","c2","c6"],["c3","c4","c5"],["i1","i4","i6"],["i2","i3","i5"])): salva(f"3bet-{n+1}",pega(b(ids),100),10+n)
     for e in range(1,6): salva(f"bw-{e}",pega(carr(f"out/bw{e}_*.jsonl"),20),20+e)
     salva("def-1",pega(carr("out/df_*.jsonl"),100),30)
+
+if __name__=="__main__": principal()

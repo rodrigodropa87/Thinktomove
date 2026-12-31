@@ -1,6 +1,6 @@
 import json,glob,sys,collections,random,itertools,re
 import cen; from cen import *
-SC={c["id"]:c for c in C3+I3+[BW,BWC,BW3]+DF+SX+HU}
+SC={c["id"]:c for c in C3+I3+[BW,BWC,BW3]+DF+SX+HU+CUR}
 RK="23456789TJQKA"; NP="♣♦♥♠"
 fc=lambda c:RK[c//4].replace("T","10")+NP[c%4]
 def cls(h):

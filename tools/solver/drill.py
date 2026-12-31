@@ -1,7 +1,7 @@
 import json,glob,os,random,collections,sys,hashlib
 from conv import *
 from conta_f import faixa
-OUT="/home/claude/repo/site/maos"; SIM={0:3,1:2,2:1,3:0}  # naipe do solver -> naipe do site
+OUT=os.environ.get("TTM_OUT","/home/claude/repo/site/maos"); SIM={0:3,1:2,2:1,3:0}  # naipe do solver -> naipe do site
 cs=lambda c:(c>>2)*4+SIM[c&3]
 ch=lambda c:chr(48+cs(c))
 POS={2:["SB","BB"],3:["BTN","SB","BB"],4:["CO","BTN","SB","BB"],5:["HJ","CO","BTN","SB","BB"],6:["LJ","HJ","CO","BTN","SB","BB"],7:["MP","LJ","HJ","CO","BTN","SB","BB"],8:["UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"],9:["UTG","UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"]}
@@ -75,7 +75,7 @@ def motivo(a,eq,rio):
 FALSO={"X":[("já desistiu da mão","Check aqui não é desistência: você ainda decide nas próximas ações."),("assim ninguém aumenta contra você","Medo de aumento não é motivo. O que decide é o EV."),("para pagar qualquer aposta depois","Check não promete call. Depende do tamanho que ele apostar.")],
  "C":[("para não ser blefado","Ninguém paga por orgulho. O que decide é o preço contra a equidade."),("já tem muita ficha no pote","O que já foi para o pote não conta. O que decide é o preço contra a equidade."),("ele aposta sempre aqui","Sempre é palpite. Conte os combos que apostam desse jeito.")],
  "F":[("só paga com top pair ou melhor","Não existe mão mínima fixa. O que decide é o preço contra a equidade."),("já perdeu ficha demais nesta mão","O que já saiu não conta. O que decide é o EV daqui para a frente."),("ele nunca blefa aqui","Nunca é palpite. Conte os combos do range dele.")]}
-GER=[("para saber onde está na mão","Aposta não é pergunta. Ela existe para ser paga por mão pior ou para tirar equidade dele."),("para acabar logo com a mão","Levar o pote já é bom, mas pressa não é motivo. O que decide é o EV contra o range dele."),("mostrou força antes, precisa seguir","Uma ação anterior não obriga a próxima. Cada rua tem a sua conta.")]
+GER=[("para saber onde está na mão","Aposta não é pergunta. Ela existe para ser paga por mão pior ou para tirar equidade dele."),("para acabar logo com a mão","Levar o pote já é bom, mas pressa não é motivo. O que decide é o EV contra o range dele."),("já investiu na mão, precisa seguir","Uma ação anterior não obriga a próxima. Cada rua tem a sua conta.")]
 def falso(a,eq,rio,sem=0):
     if a in "BRA":
         g=GER[sem%3:]+GER[:sem%3]
@@ -116,7 +116,7 @@ def doc(M,H,x,ident,fmt):
         ops=[]; un="bb de ICM" if c["pay"] else "bb"; bi=z["k"]
         for i,(o,a) in enumerate(zip(z["o"],D)):
             per=o[1]*10/P; pts=10 if o[2] else max(0,min(8,round(8-per*40)))
-            tx=o[3]; ops.append([o[0].replace("Fold","Foldar").replace("Call de","Pagar").replace("Check","Dar check")+": "+motivo(a[0],eq,rio),pts,("Certo. " if o[2] and not tx.startswith("Certo") else "")+tx,i])
+            tx=o[3]; ops.append([o[0].replace("Fold","Foldar").replace("Call de","Pagar").replace("Check","Dar check")+": "+("a mão está no limite do preço" if a[0]=="F" and o[2] and any(t[2] and D[k2][0]!="F" for k2,t in enumerate(z["o"])) else motivo(a[0],eq,rio)),pts,("Certo. " if o[2] and not tx.startswith("Certo") else "")+tx,i])
         a0=D[bi][0]; sem=int(h01(H['h'],bd)*997); fk=falso(a0,eq,rio,sem); j=0
         while len(ops)<5 and j<2:
             ops.append([ops[bi][0].split(": ")[0]+": "+fk[j][0],5,"A ação é essa, o motivo não. "+fk[j][1],90+j]); j+=1

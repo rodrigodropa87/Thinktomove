@@ -1,5 +1,6 @@
 import json,glob,re,collections,sys
-OUT="/home/claude/repo/site/maos/"; bad=0; n=0; cf=collections.Counter(); N=0
+import os
+OUT=os.environ.get("TTM_OUT","/home/claude/repo/site/maos")+"/"; bad=0; n=0; cf=collections.Counter(); N=0
 P9=["UTG","UTG+1","MP","LJ","HJ","CO","BTN","SB","BB"]
 for f in sorted(glob.glob(OUT+(sys.argv[1] if len(sys.argv)>1 else "sv-*.json"))):
     d=json.load(open(f)); N+=1; POS=P9[9-d["jogadores"]:]; st={p:d["stacks"].get(p,d["stacks"].get("*")) for p in POS}; inv={p:0 for p in POS}; pot=[0]
