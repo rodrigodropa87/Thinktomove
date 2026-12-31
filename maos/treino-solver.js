@@ -1,38 +1,32 @@
-/* Treinos calculados no solver: mão inteira, uma pergunta por decisão. Errou, vê quanto custou e segue pela ação certa. */
+/* Cursos e treinos no modo drill: a mesa roda a mão inteira (pré-flop, flop, turn e river), para em cada decisão e corrige na hora. */
 (()=>{
-const C=window.TREINO,T=document.getElementById("t"),$=i=>document.getElementById(i),K="tm_solver_"+C.id,TEMPO=120;
+const C=window.TREINO,T=document.getElementById("t"),$=i=>document.getElementById(i),K="tm_drill_"+C.id,RUAS=["Pré-flop","Flop","Turn","River"];
 const le=()=>{try{return JSON.parse(localStorage.getItem(K)||"{}")||{}}catch{return{}}},gr=v=>{try{localStorage.setItem(K,JSON.stringify(v))}catch{}};
-const br=x=>(Math.round(x*10)/10).toString().replace(".",","),NC={"♠":"s","♥":"h","♦":"d","♣":"c"};
-const carta=(c,p="")=>`<span class="k ${NC[c.slice(-1)]} ${p}">${c.slice(0,-1)}<i>${c.slice(-1)}</i></span>`,vazia=`<span class="k v"></span>`;
-let D={},maos=[],ep,parte,i,j,custo,certas,total,log,tm,fila;
-const pega=async e=>D[e.arq]??=await fetch(`/maos/solver/${e.arq}.json?v=${C.v}`).then(r=>{if(!r.ok)throw 0;return r.json()});
-function aula(){clearInterval(tm);const s=le();
- T.innerHTML=C.aula+`<h2 id="eps">${C.tit}</h2>`+C.eps.map((e,n)=>`<section class="ep"><h3>${n+1}. ${e.t}</h3><p>${e.d}</p><div class="pts">${Array.from({length:Math.ceil(e.n/20)},(_,p)=>{const r=s[e.arq+"."+p];return`<button class="btn ${r?"v":""}" data-e="${n}" data-p="${p}">${e.n>20?`Mãos ${p*20+1} a ${Math.min(e.n,p*20+20)}`:"Começar as "+e.n+" mãos"}${r?`<small>${r.c} de ${r.t} decisões certas</small>`:""}</button>`}).join("")}</div></section>`).join("")+(C.pe||"");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let D={},ids=[],docs={},ans={},ep,nep,parte,i,fr,treino;
+const busca=async u=>{const r=await fetch(u);if(!r.ok)throw 0;return r.json()};
+function aula(){fr=null;const s=le();
+ T.innerHTML=C.aula+`<h2 id="eps">${C.tit}</h2>`+C.eps.map((e,n)=>`<section class="ep"><h3>${n+1}. ${e.t}</h3><p>${e.d}</p><div class="pts">${Array.from({length:Math.ceil(e.n/20)},(_,p)=>{const r=s[e.arq+"."+p],nm=e.n>20?`Mãos ${p*20+1} a ${Math.min(e.n,p*20+20)}`:`Começar as ${e.n} mãos`;return`<button class="btn ${r&&r.f?"v":""}" data-e="${n}" data-p="${p}">${nm}${r?`<small>${r.f?`${r.c} de ${r.t} decisões certas`:`Continuar na mão ${r.i+1}`}</small>`:""}</button>`}).join("")}</div></section>`).join("");
  T.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>abre(+b.dataset.e,+b.dataset.p));}
-async function abre(e,p,so){ep=C.eps[e];parte=p;T.innerHTML=`<p role="status">Carregando as mãos…</p>`;
- try{const L=await pega(ep);maos=so||L.slice(p*20,p*20+20).map((m,n)=>({m,n:p*20+n+1}))}catch{T.innerHTML=`<p role="alert">Não deu para carregar as mãos. Veja a sua internet.</p><button class="btn" id="rt">Tentar de novo</button>`;$("rt").onclick=()=>abre(e,p,so);return}
- abre.e=e;abre.so=!!so;i=j=0;custo=certas=total=0;log=[];mostra();}
-function mesa(m,q){const n=q?q.b:m.b.length;return`<div class="fe"><div class="as"><b>${m.vil}</b><span class="vs"></span><span class="vs"></span>${q&&q.f?`<span class="fi">aposta ${q.a.length?q.a[q.a.length-1].match(/[\d,]+$/)?.[0]||q.f:q.f}</span>`:""}</div>
-<div class="bo">${m.b.slice(0,n).map(c=>carta(c)).join("")}${vazia.repeat(5-n)}</div><div class="po">Pote ${q?q.p:"final"}${q?" bb":""}</div>
-<div class="as eu">${m.h.map(c=>carta(c,"g")).join("")}<span><b>${m.hero}, você</b>${q?`<small>${q.st} bb atrás</small>`:""}</span></div></div>`}
-function mostra(){const{m,n}=maos[i],q=m.q[j];total++;
- const h=m.hi.filter(x=>["Flop","Turn","River"].indexOf(x[0])<["Flop","Turn","River"].indexOf(q.r)&&x[1]).map(x=>`<li><b>${x[0]}</b> ${x[1]}</li>`).join("")+(q.a.length?`<li><b>${q.r}</b> ${q.a.join(", ")}</li>`:"");
- T.innerHTML=`<div class="pg"><span>Mão ${i+1} de ${maos.length}</span><span id="re" role="timer"></span></div><div class="ln"><i style="width:${100*i/maos.length}%"></i></div>
-<h2 tabindex="-1" id="ti" style="margin-top:0">${q.r}: ${m.h.join(" ")} no ${m.hero}</h2><p class="hi">${m.me}. ${m.pf}</p>${m.leak?`<p class="lk"><b>O que você sabe dele:</b> ${m.leak}</p>`:""}${m.icm?`<details class="ic"><summary>Stacks e prêmios</summary><p>${m.icm.map(x=>`${x[0]==="fora"?"outra mesa":x[0]} ${br(x[1])}`).join(" · ")} (bb)</p><p>Prêmios, em % do total: ${m.pay.join(" · ")}</p></details>`:""}
-${mesa(m,q)}${h?`<ul class="hs">${h}</ul>`:""}<p class="pe">${q.f?`Ele apostou. Faltam ${q.f} bb para pagar. O que você faz?`:"É a sua vez. O que você faz?"}</p>
-<div id="op">${q.o.map((o,x)=>`<button class="op" data-n="${x}">${o[0]}</button>`).join("")}</div><div id="fb" aria-live="polite"></div>`;
- let ja=0;const r=x=>{if(!ja){ja=1;responde(m,q,x)}};$("op").onclick=e=>{const b=e.target.closest(".op");if(b)r(+b.dataset.n)};
- const fim=Date.now()+TEMPO*1e3,tk=()=>{const s=Math.max(0,Math.ceil((fim-Date.now())/1e3)),el=$("re");if(!el)return clearInterval(tm);el.textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;if(!s)r(-1)};clearInterval(tm);tm=setInterval(tk,500);tk();scrollTo(0,0);$("ti").focus({preventScroll:true});}
-function porque(q){return`<div class="cx"><p style="margin-top:0"><b>${q.w}</b></p><p class="pl"><span class="gn">Você ganha de ${q.pl[0]}</span> <span class="pd">perde de ${q.pl[1]}</span>${q.pl[2]?` <span>empata com ${q.pl[2]}</span>`:""}</p><table><caption>Combos do range dele ${q.b<5?`agora, no ${q.r.toLowerCase()}`:"no river"}</caption><tr><th>Mãos dele</th><th>Ganha</th><th>Perde</th></tr>${q.g.map(g=>`<tr><td>${g[0]}</td><td>${g[1]||"–"}</td><td>${g[2]||"–"}</td></tr>`).join("")}</table></div>`}
-function responde(m,q,n){clearInterval(tm);const o=q.o[n],ok=!!(o&&o[2]),mx=Math.max(...q.o.map(x=>x[1])),c=ok?0:o?o[1]:mx;if(ok)certas++;custo+=c;log.push({i,j,n,ok,c});const un=m.icm?"bb de ICM":"bb";
- document.querySelectorAll(".op").forEach(b=>{const x=+b.dataset.n,z=q.o[x];b.disabled=true;if(z[2])b.classList.add("ok");else if(x===n)b.classList.add("no");b.innerHTML=`${z[2]||x===n?`<em>${z[2]?x===n?"Sua resposta, certa":"Certa":"Sua resposta, errada"}</em>`:""}${z[0]}<span>${z[3]}</span>`});
- const ult=j+1>=m.q.length,h=n<0?"O tempo acabou":ok?"Certo":c<.5?"Erro pequeno":c<2?"Erro médio":"Erro caro";
- $("fb").innerHTML=`<h2>${h}</h2>${ok?"":`<p>${n<0?"":`Custou ${br(c)} ${un}. `}${ult?"":"A mão segue pela ação certa: veja como continuar."}</p>`}${porque(q)}${ult?`<div class="fm"><b>Fim da mão.</b> ${m.fim}</div>`:""}<button class="btn" id="nx">${ult?i+1<maos.length?"Próxima mão":"Ver o resultado":"Continuar a mão"}</button>`;
- $("nx").onclick=()=>{if(ult){j=0;i++;i<maos.length?mostra():fim()}else{j++;mostra()}};$("fb").scrollIntoView({block:"nearest"});}
-function fim(){const s=le(),k=ep.arq+"."+parte;if(!abre.so){s[k]={c:certas,t:total};gr(s)}
- const er=[...new Set(log.filter(x=>!x.ok).map(x=>x.i))],caro=log.filter(x=>!x.ok).sort((a,b)=>b.c-a.c).slice(0,8),por={};log.forEach(x=>{const r=maos[x.i].m.q[x.j].r;(por[r]??=[0,0])[1]++;if(x.ok)por[r][0]++});const M=maos;
- T.innerHTML=`<h1 tabindex="-1" id="ti">Resultado <span>${ep.t}</span></h1><div class="nota">${certas} de ${total}</div><p>decisões certas em ${maos.length} mãos. Seus erros custaram ${br(custo)} bb no total, ${br(custo/maos.length)} por mão.</p><table><tr><th>Rua</th><th>Certas</th></tr>${["Flop","Turn","River"].filter(r=>por[r]).map(r=>[r,por[r]]).map(([r,v])=>`<tr><td>${r}</td><td>${v[0]} de ${v[1]}</td></tr>`).join("")}</table>
-${er.length?`<button class="btn" id="er">Refazer as ${er.length} mãos que errei</button>`:""}<button class="btn v" id="au">Voltar para os episódios</button>${caro.length?`<h2>Seus erros mais caros</h2>`:""}${caro.map(x=>{const{m,n}=M[x.i],q=m.q[x.j],b=q.o.reduce((a,o)=>o[1]<a[1]?o:a);return`<details class="rv"><summary>−${br(x.c)} bb · ${q.r}, ${m.h.join(" ")} no ${m.hero}</summary><p class="hi">${m.pf}</p><p>Mesa: <b>${m.b.slice(0,q.b).join(" ")}</b>. Pote ${q.p} bb.${q.a.length?` ${q.a.join(", ")}.`:""}</p><p>Você: ${x.n<0?"sem resposta":q.o[x.n][0]}</p><p><b>Melhor: ${b[0]}.</b> ${b[3]}</p>${porque(q)}</details>`}).join("")}`;
- if(er.length)$("er").onclick=()=>{const e=abre.e;abre(e,parte,er.map(x=>M[x]))};$("au").onclick=()=>{aula();$("eps").scrollIntoView()};scrollTo(0,0);$("ti").focus({preventScroll:true});}
+async function abre(e,p,so){ep=C.eps[e];nep=e;parte=p;treino=!!so;T.innerHTML=`<p role="status">Carregando as mãos…</p>`;
+ try{const L=D[ep.arq]??=await busca(`/maos/solver/${ep.arq}.json?v=${C.v}`);ids=so||L.slice(p*20,p*20+20);const X=await Promise.all(ids.map(x=>docs[x]||busca(`/maos/${x}.json?v=${C.v}`)));ids.forEach((x,k)=>docs[x]=X[k])}
+ catch{T.innerHTML=`<p role="alert">Não deu para carregar as mãos. Veja a sua internet.</p><button class="btn" id="rt">Tentar de novo</button>`;$("rt").onclick=()=>abre(e,p,so);return}
+ const s=le()[ep.arq+"."+p];ans={};i=0;if(!so&&s&&!s.f&&s.i<ids.length){i=s.i;ans=s.a||{}}mostra();}
+function mostra(){const id=ids[i],m=docs[id],R=[...new Set(m.perguntas.map(q=>q.rua))];ans[id]=[];
+ T.innerHTML=`<div class="pg"><span>Mão ${i+1} de ${ids.length}</span><button class="lk2" id="sair">Sair</button></div><div class="ln"><i style="width:${100*i/ids.length}%"></i></div><h2 tabindex="-1" id="ti" style="margin:0 0 6px">${esc(m.titulo)}</h2><ol class="ru">${R.map(r=>`<li data-r="${r}">${r}</li>`).join("")}</ol>
+<iframe id="fr" src="/maos/mao.html?m=${encodeURIComponent(id)}&curso=1" title="A mão na mesa" scrolling="no"></iframe><p id="av" role="status">A mesa para em cada decisão sua. Responda, leia a correção e siga até o fim da mão.</p><button class="btn" id="nx" disabled>${i+1<ids.length?"Próxima mão":"Ver o resultado"}</button>`;
+ fr=$("fr");$("sair").onclick=aula;$("nx").onclick=()=>{i++;if(!treino){const s=le();s[ep.arq+"."+parte]={i,a:ans};gr(s)}i<ids.length?mostra():fim()};scrollTo(0,0);$("ti").focus({preventScroll:true});}
+addEventListener("message",e=>{if(!fr||e.source!==fr.contentWindow)return;const d=e.data||{},id=ids[i],m=docs[id];
+ if(d.tm==="h")fr.style.height=Math.max(480,d.h+10)+"px";
+ if(d.tm==="seg")T.querySelector(".ru").scrollIntoView({behavior:"smooth",block:"start"});
+ if(d.tm==="resp"){if(ans[id][d.q]===undefined)ans[id][d.q]=d.i;const q=m.perguntas[d.q],ok=q.opcoes[d.i]?.[1]===10,li=T.querySelector(`[data-r="${q.rua}"]`);if(li)li.className=ok&&li.className!=="no"?"ok":"no"}
+ if(d.tm==="fim"){$("nx").disabled=false;$("av").textContent=m.fim||"Fim da mão."}});
+function fim(){fr=null;const L=[];ids.forEach(id=>docs[id].perguntas.forEach((q,k)=>{const a=(ans[id]||[])[k],o=q.opcoes[a];L.push({id,k,q,a,ok:!!o&&o[1]===10,pt:o?o[1]:0})}));
+ const c=L.filter(x=>x.ok).length,pt=L.reduce((s,x)=>s+x.pt,0),er=[...new Set(L.filter(x=>!x.ok).map(x=>x.id))];
+ if(!treino){const s=le();s[ep.arq+"."+parte]={f:1,c,t:L.length};gr(s)}
+ window.tmErros?.salva(ids.map(id=>({id,titulo:docs[id].titulo,r:docs[id].perguntas.map((_,k)=>(ans[id]||[])[k]??-1),errou:er.includes(id)})),ep.t);
+ T.innerHTML=`<h1 tabindex="-1" id="ti">Resultado <span>${ep.t}</span></h1><div class="nota">${c} de ${L.length}</div><p>decisões certas em ${ids.length} mãos. ${pt} de ${L.length*10} pontos.</p><table><tr><th>Rua</th><th>Certas</th></tr>${RUAS.map(r=>[r,L.filter(x=>x.q.rua===r)]).filter(x=>x[1].length).map(([r,v])=>`<tr><td>${r}</td><td>${v.filter(x=>x.ok).length} de ${v.length}</td></tr>`).join("")}</table>
+${er.length?`<button class="btn" id="er">Refazer as ${er.length} mãos com erro</button>`:""}<button class="btn v" id="au">Voltar para os episódios</button>${er.length?"<h2>Onde você errou</h2>":""}${er.map(id=>{const m=docs[id];return`<details class="rv"><summary>${esc(m.titulo)}: ${L.filter(x=>x.id===id&&!x.ok).map(x=>x.q.rua).join(", ")}</summary>${L.filter(x=>x.id===id&&!x.ok).map(x=>{const b=x.q.opcoes.find(o=>o[1]===10);return`<h3 style="margin-top:14px">${x.q.rua}</h3><p>${esc(x.q.pergunta).split("\n").slice(0,-1).join("<br>")}</p><p>Você: ${x.q.opcoes[x.a]?esc(x.q.opcoes[x.a][0]):"sem resposta"}</p><p><b>${esc(b[0])}</b><br>${esc(b[2])}</p><p>${esc(x.q.comentario).replace(/\n/g,"<br>")}</p>`}).join("")}</details>`}).join("")}`;
+ if(er.length)$("er").onclick=()=>abre(nep,parte,er);$("au").onclick=()=>{aula();$("eps").scrollIntoView()};scrollTo(0,0);$("ti").focus({preventScroll:true});}
 aula();
 })();
