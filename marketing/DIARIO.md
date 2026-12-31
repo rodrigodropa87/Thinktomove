@@ -61,3 +61,33 @@ Texto: "Você continua com 9♥8♥ depois da aposta pequena do botão? Projeto 
 **Comentários no Threads:** a busca não achou conversas de poker no Threads. Sem sugestões.
 
 **Redes não conectadas:** próximo aviso completo em 05/jan (Metricool sem redes é o que trava os rascunhos).
+
+## 31/dez/2026
+
+**Números dos últimos 7 dias (Windsor + Supabase)**
+- Instagram: 6.209 visualizações (ontem 7.304), 56 curtidas, 14 comentários, 60 seguidores (seguiu/deixou), 0 toques no link do perfil
+- Threads: 259 visitas ao perfil, 5 curtidas, 2 respostas
+- YouTube: 1 visualização, 0 curtidas, 0 inscritos
+- TikTok e Facebook: não conectados
+- Site: 25 visitas em 24 h (ontem 24), 100 em 7 dias (ontem 87)
+
+**Funcionou / não funcionou:** o site segue firme (~25 visitas/dia) e subiu na semana; o Instagram caiu 15% em visualizações e o link do perfil continua em 0. A melhoria de ontem (legenda) de novo não foi testada: nenhum rascunho saiu.
+
+**Melhoria de hoje (uma só): capa.** Capa do vídeo = o quadro da decisão (aposta do vilão no river, com a pergunta na tela), via videoCoverMilliseconds, em vez do primeiro quadro da mesa vazia. Medir: visualizações por vídeo.
+
+**Rascunhos:** NENHUM (3º dia). Metricool marca 8636358 sem nenhuma rede conectada. Windsor só publica direto.
+
+**Vídeo curto do dia:** ig/shorts/2026-12-31-cr06.mp4 (9♦9♣ no HJ, trinca no flop 10-9-4, check no river K, CO aposta 9 bb num pote de 12,5) → TikTok, Reel do Facebook, Threads com vídeo. URL: https://thinktomove.com.br/ig/shorts/2026-12-31-cr06.mp4
+Texto: "Trinca de 9, você deu check no river e o CO apostou 9 bb num pote de 12,5. Pagar ou aumentar? Comenta sua jogada. Treine mãos assim grátis em thinktomove.com.br"
+
+**Threads (2 posts de texto):**
+1. "O vilão aposta 2/3 do pote no river. Você paga 2 para ganhar 7: precisa vencer 28,6% das vezes. Abaixo disso, fold. Qual mão você paga ali que não deveria? Treine grátis: thinktomove.com.br"
+2. "Blefe de 1/3 do pote no river só precisa funcionar 25% das vezes: você arrisca 1 para ganhar 3. Você blefa pequeno ou só aposta pequeno com valor? Exercícios grátis com o erro explicado: thinktomove.com.br"
+
+**Stories (IG e FB):** os 3 de ig/stories/ (main), sem troca de frase.
+
+**Dupla de reels com voz:** nenhuma nova desde rl02-kk (27/dez). Sem rascunho extra.
+
+**Comentários no Threads:** a busca não acha conversas do Threads (não indexa). Sem sugestões.
+
+**Redes não conectadas:** Metricool sem redes (link repetido hoje porque trava tudo há 3 dias); TikTok e Facebook fora do Windsor. Próximo aviso completo em 05/jan.
