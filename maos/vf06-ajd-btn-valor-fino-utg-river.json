@@ -1,0 +1,142 @@
+{
+ "id": "vf06-ajd-btn-valor-fino-utg-river",
+ "titulo": "River: A♦J♦ no BTN contra a abertura do UTG, e ele deu check duas vezes. Quanto apostar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-31",
+ "mesa": "Cash · Mesa de 9 · 100 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "7♦",
+    "3♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "UTG",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero aposta 4 bb e o UTG paga com 10♠10♥. Hero ganha o pote de 20,5 bb.",
+ "pergunta": "Par de valete com ás, contra quem abriu no UTG. Ele parou de apostar. Apostar pequeno, grande ou dar check?",
+ "rua": "River",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O UTG abriu e você pagou no BTN com A♦J♦.\nFlop J♣7♦3♠: ele apostou 3 bb e você pagou. Turn 5♥: check, check.\nRiver 2♣. Ele deu check de novo. Pote de 12,5 bb.\nQuem abre no UTG tem mão forte. Depois de dois checks, ele chega aqui com 60 combinações:\n• 12 ganham de você (20%): QQ e KK, que ele jogou com cuidado\n• 24 pares piores (40%): 10-10, 99, 88, e KJ, QJ e J10 do mesmo naipe\n• 24 sem par (40%): AK e AQ, que erraram\nContra 4 bb, ele paga com qualquer par. Contra 8 bb, só paga com valete ou melhor. Sem par, larga sempre.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 4 bb (32% do pote)",
+     10,
+     "Certo. Os 24 pares piores pagam. Você perde 4 bb só para QQ e KK. Resultado médio: +10,8 bb."
+    ],
+    [
+     "Dar check",
+     6,
+     "Você ganha de 48 das 60 mãos e leva o pote: +10,0 bb. Mas os pares piores pagariam uma aposta pequena."
+    ],
+    [
+     "Apostar 8 bb (64% do pote)",
+     4,
+     "10-10, 99 e 88 largam. Só pagam 6 valetes piores e QQ e KK. Resultado médio: +9,2 bb, pior até que o check."
+    ]
+   ],
+   "comentario": "Valor fino é apostar pouco para quem tem par pior pagar. Aposta grande faz essas mãos largarem."
+  }
+ ]
+}

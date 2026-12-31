@@ -1,0 +1,109 @@
+{
+ "id": "fx-a9b819056bf42b93",
+ "titulo": "HU torneio, 25 bb: T8s no BB contra SB, o projeto não veio, e agora?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 25 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "10♣",
+  "8♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "J♠",
+    "A♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de sequência não veio.\nPote de 8,2 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 468 combinações de mãos:\n• 39 projetos que não vieram (8%): T8s, T6s, 95s\n• 231 pares fracos (49%): Q9o, J9o, TT\n• 90 pares altos (19%): A8s, A6s, A9o\n• 108 dois pares ou melhor (23%): Q4o, Q7s, QQ\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, ele larga 58%, e preciso de 60%",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 4% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,3 bb. Apostando 12,5 bb, ele larga 58%, e o preço do blefe é 60%: EV de -0,6 bb.",
+   "na melhor aposta, ele larga 58%, e preciso de 60%"
+  ],
+  [
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Ninguém aposta mais, e você ganha 4% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,3 bb."
+  ],
+  [
+   "Aposta pequena: 4 bb (49% do pote). Ele larga mais do que os 33% de que preciso",
+   0,
+   "Ele larga só 8%. O EV é -3 bb.",
+   "ele larga mais do que os 33% de que preciso"
+  ],
+  [
+   "Aposta pequena: 4 bb (49% do pote). Só ganho se ele largar, então preciso blefar",
+   0,
+   "Blefe só vale se ele larga o bastante. Ele larga 8%, e a aposta precisa de 33%."
+  ],
+  [
+   "Aposta grande: 12,5 bb (152% do pote). Ele larga 58%. EV de +4,8 bb",
+   5,
+   "Isso é só 58% do pote. Falta tirar o que você perde quando ele paga: o EV é -0,6 bb.",
+   "ele larga 58%. EV de +4,8 bb"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2026-12-31",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

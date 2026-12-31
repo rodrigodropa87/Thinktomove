@@ -1,0 +1,69 @@
+{
+ "id": "fx-79ba583d05bcd9a8",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "Spin & Go · Mesa de 3 · 12 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "K♥",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos largam até você, no SB.\nTodos têm 12 bb. Pote de 1,8 bb.\nO BB paga na medida certa.\nAll-in ou fold?\n• BB paga com 36% das mãos: 33+, A2s+, K2s+, Q6s+, J8s+, T9s, A2o+, K5o+, Q8o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: quando pagam, perco 0,4 bb em média",
+   0,
+   "Você esqueceu os 64% das vezes em que todos largam.",
+   "quando pagam, perco 0,4 bb em média"
+  ],
+  [
+   "Foldar: largam 64% e eu precisava de 87%",
+   0,
+   "Precisar de 87% só vale para quem nunca ganha quando pagam. Você ainda ganha 46%.",
+   "largam 64% e eu precisava de 87%"
+  ],
+  [
+   "Foldar: pago, ganho só 46%, e all-in pede 50%",
+   0,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 46%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 12 bb: largam 64% e, pago, ganho 46%. EV de +1 bb",
+   10,
+   "Certo. Todos largam 64% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 46% das vezes. Resultado médio: +1 bb. Largam 64%, você leva 1,8 bb. Pagam 36%, e aí o resultado médio é -0,4 bb. Juntando os dois: +1 bb.",
+   "largam 64% e, pago, ganho 46%. EV de +1 bb"
+  ],
+  [
+   "All-in de 12 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 46%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "spin",
+ "titulo": "Spin & Go, 12 bb: K9o no SB contra BB, all-in ou fold?",
+ "data": "2026-12-31",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

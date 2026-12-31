@@ -1,0 +1,117 @@
+{
+ "id": "fx-64c2d399589c7b77",
+ "nivel": "Médio",
+ "mesa": "Omaha 4 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "K♦",
+  "K♠",
+  "8♦",
+  "7♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♥",
+    "6♣",
+    "9♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "River",
+ "pergunta": "O LJ abriu, e você pagou no CO.\nVocê tem dois pares.\nPote de 8,5 bb. Ele aposta 4,5 bb (50% do pote).\nEle só aposta com dois pares ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• dois pares: 71%\n• trinca: 10%\n• full house: 18%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   0,
+   "Você não perde mais nada. Resultado médio: 0."
+  ],
+  [
+   "Pagar 4,5 bb (50% do pote)",
+   0,
+   "Você ganha 67% das vezes. Para pagar, precisa de 26%. Resultado médio: +7,3 bb."
+  ],
+  [
+   "Aumentar o pote: 22 bb",
+   10,
+   "Certo. Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 67%. Resultado médio: +13,3 bb."
+  ]
+ ],
+ "fmt": "omaha4",
+ "titulo": "Omaha 4 cartas: K♦ K♠ 8♦ 7♥ no CO contra LJ, sua mão é boa o bastante?",
+ "data": "2026-12-31",
+ "comentario": "No Omaha, todo mundo tem mais combinações. Mão que é ótima no Hold'em vira só uma mão média."
+}

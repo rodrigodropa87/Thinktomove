@@ -1,0 +1,119 @@
+{
+ "id": "fx-84bcf275bf856383",
+ "titulo": "HU cash, 150 bb: KTo no SB contra BB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "K♥",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♠",
+    "10♥",
+    "4♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de 10.\nPote de 10 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 194 combinações de mãos:\n• 12 projetos que não vieram (6%): K8s, Q8s, J9s → você ganha\n• 114 pares fracos (59%): A6o, K7s, K6s → você ganha\n• 36 pares altos (19%): QTs, QTo, T8s → você ganha\n• 32 dois pares ou melhor (16%): K5s, T5s, 33 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 32 piores e 146 melhores. EV de -4,4 bb",
+   0,
+   "Está invertido: pagam 146 piores e 32 melhores.",
+   "apostando, pagam 32 piores e 146 melhores. EV de -4,4 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 4,4 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 5 bb (50% do pote). A grande faz as mãos piores largarem",
+   4,
+   "As mesmas 146 piores pagam a grande. A pequena rende +2,9 bb, e a grande, +4,4 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 7,5 bb (75% do pote). Pagam 146 piores e 32 melhores. EV de +4,4 bb",
+   10,
+   "Certo. Pagam 146 mãos piores e 32 melhores que a sua. Resultado médio: +4,4 bb. Conta: ganha 7,5 bb de cada pior que paga e perde 7,5 bb para cada melhor.",
+   "pagam 146 piores e 32 melhores. EV de +4,4 bb"
+  ],
+  [
+   "Aposta grande: 7,5 bb (75% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 146 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2026-12-31",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

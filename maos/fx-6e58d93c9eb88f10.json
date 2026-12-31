@@ -1,0 +1,136 @@
+{
+ "id": "fx-6e58d93c9eb88f10",
+ "titulo": "6-max, 150 bb: 99 no CO contra HJ, pagar ou largar no river?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 150 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "9♥",
+  "9♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "A♣",
+    "Q♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 12.5
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O HJ abriu, e você pagou no CO.\nVocê tem par de 9.\nPote de 12,5 bb. Ele aposta 12,5 bb (100% do pote).\nEle blefa de vez em quando, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 51 dois pares ou melhor: AJo, JJ, T9s → você perde\n• 2 blefes: metade dos projetos que não vieram (K9s, 65s, 54s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 4% de equidade e o preço pede 33%",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 12,5 ÷ 37,5 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 4% de equidade e o preço pede 33%"
+  ],
+  [
+   "Foldar: tenho 4% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 12,5 ÷ 37,5 (o pote já com a aposta dele e o seu call) = 33%. Você tem 4%, e é por isso que larga.",
+   "tenho 4% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 12,5 bb (100% do pote): 1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 33%",
+   0,
+   "Os grupos não têm o mesmo tamanho. Conte os combos: a sua equidade é 4%.",
+   "1 dos 2 grupos dele eu venço, dá 50%, e o preço pede 33%"
+  ],
+  [
+   "Pagar 12,5 bb (100% do pote): o fold tem EV 0 e o call é positivo",
+   0,
+   "Você tem 4% e precisa de 33%. O call dá prejuízo: -11,1 bb.",
+   "o fold tem EV 0 e o call é positivo"
+  ],
+  [
+   "Aumentar para 37,5 bb (67% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -35,1 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2026-12-31",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

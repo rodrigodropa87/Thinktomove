@@ -1,0 +1,138 @@
+{
+ "id": "qz-95e930e34b3c43c4",
+ "titulo": "JJ no HJ contra CO: quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "J♣",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♦",
+    "7♦",
+    "5♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o CO pagou.\nVocê tem par de valetes.\nPote de 13,8 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 59 combinações de mãos:\n• 4 projetos que não vieram (7%): ATs, AQs, KQs → você ganha\n• 27 pares fracos (46%): 88, 66, 44 → você ganha\n• 13 pares altos (22%): JJ, TT, 98s → você ganha\n• 15 dois pares ou melhor (25%): 99, 55, 22 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 15 piores e 39 melhores. EV de -1,8 bb",
+   4,
+   "Está invertido: pagam 39 piores e 15 melhores.",
+   "apostando, pagam 15 piores e 39 melhores. EV de -1,8 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   4,
+   "Não é igual: apostando você ganha mais 1,8 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote). Pagam 39 piores e 15 melhores. EV de +1,8 bb",
+   10,
+   "Certo. Pagam 39 mãos piores e 15 melhores que a sua. Resultado médio: +1,8 bb. Conta: ganha 4,5 bb de cada pior que paga e perde 4,5 bb para cada melhor.",
+   "pagam 39 piores e 15 melhores. EV de +1,8 bb"
+  ],
+  [
+   "Aposta pequena: 4,5 bb (33% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 39 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 14 bb (101% do pote). As mesmas 39 piores pagam mais fichas. EV de +5,6 bb",
+   3,
+   "Só 12 piores pagam a grande. O EV dela é -0,7 bb.",
+   "as mesmas 39 piores pagam mais fichas. EV de +5,6 bb"
+  ]
+ ],
+ "data": "2026-12-31",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

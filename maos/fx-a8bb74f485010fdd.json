@@ -1,0 +1,82 @@
+{
+ "id": "fx-a8bb74f485010fdd",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Short stack · Mesa de 6 · 20 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "8♦",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O BTN aumenta para 2 bb, e você fala no SB.\nTodos têm 20 bb. Pote de 4,1 bb.\nO BTN larga demais contra all-in.\nAll-in ou fold?\nO BTN aumenta com 40% das mãos. Contra all-in, ele paga com: 55+, A7s+, K9s+, A9o+, KJo+. Quem fala depois de você só paga com: 77+, ATs+, AKo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 60% e, pago, ganho 29%. EV do all-in de -0,5 bb",
+   10,
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 60% das vezes, e você leva 4,1 bb sem mostrar. Quando alguém paga, você ganha 29% das vezes. Resultado médio: -0,5 bb. Largam 60%, você leva 4,1 bb. Pagam 40%, e aí o resultado médio é -7,4 bb. Juntando os dois: -0,5 bb.",
+   "largam 60% e, pago, ganho 29%. EV do all-in de -0,5 bb"
+  ],
+  [
+   "Foldar: pago, ganho 29%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 29%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 20 bb: EV de +2,5 bb, 60% de 4,1 bb",
+   3,
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +2,5 bb, 60% de 4,1 bb"
+  ],
+  [
+   "All-in de 20 bb: pago, ganho 29%, e as fichas do pote cobrem o resto",
+   3,
+   "Elas não cobrem: quando pagam, o resultado médio é -7,4 bb.",
+   "pago, ganho 29%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 20 bb: EV de +0,5 bb",
+   3,
+   "O sinal está trocado.",
+   "EV de +0,5 bb"
+  ]
+ ],
+ "fmt": "short",
+ "titulo": "Short stack, 20 bb: 85o no SB contra BTN, all-in por cima do aumento?",
+ "data": "2026-12-31",
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

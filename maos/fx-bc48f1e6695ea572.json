@@ -1,0 +1,123 @@
+{
+ "id": "fx-bc48f1e6695ea572",
+ "titulo": "Spin & Go, 25 bb: QQ no SB contra BB, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♦",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "4♣",
+    "8♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de damas.\nPote de 4,3 bb. Ele aposta 1,5 bb (35% do pote).\nEle blefa de vez em quando, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 60 pares altos: A3s, A5o, A3o → você perde\n• 62 dois pares ou melhor: A4s, A4o, 98o → você perde\n• 51 blefes: metade dos sem par (Q7o, QJs, J3s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 29% de equidade e o preço pede 35%",
+   4,
+   "Os 35% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 1,5 ÷ 7,3 (o pote já com a aposta dele e o seu call) = 21%.",
+   "tenho 29% de equidade e o preço pede 35%"
+  ],
+  [
+   "Foldar: tenho 29% de equidade, menos da metade",
+   4,
+   "Pagar não pede metade. Preço: 1,5 ÷ 7,3 (o pote já com a aposta dele e o seu call) = 21%.",
+   "tenho 29% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 1,5 bb (35% do pote): tenho 29% de equidade e o preço pede 21%",
+   10,
+   "Certo. Você ganha de 51 em 173 mãos (29%). Para pagar, precisa de 21%. Resultado médio: +0,7 bb. Preço: 1,5 ÷ 7,3 (o pote já com a aposta dele e o seu call) = 21%.",
+   "tenho 29% de equidade e o preço pede 21%"
+  ],
+  [
+   "Pagar 1,5 bb (35% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 29%. Não precisa de metade: basta passar do preço. Preço: 1,5 ÷ 7,3 (o pote já com a aposta dele e o seu call) = 21%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 4,5 bb (41% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -1,5 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-31",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

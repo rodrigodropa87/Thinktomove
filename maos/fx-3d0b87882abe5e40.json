@@ -1,0 +1,65 @@
+{
+ "id": "fx-3d0b87882abe5e40",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Spin & Go · Mesa de 3 · 12 bb · Nível difícil",
+ "jogadores": 3,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "Q♣",
+  "6♣"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos largam até você, no BTN.\nTodos têm 12 bb. Pote de 1,8 bb.\nQuem fala depois larga demais contra all-in.\nAll-in ou fold?\n• SB paga com 12% das mãos: 55+, A7s+, KTs+, ATo+, KQo\n• BB paga com 14% das mãos: 55+, A7s+, K9s+, A9o+, KJo+\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: quando pagam, perco 3,4 bb em média",
+   3,
+   "Você esqueceu os 75% das vezes em que todos largam.",
+   "quando pagam, perco 3,4 bb em média"
+  ],
+  [
+   "Foldar: largam 75% e eu precisava de 87%",
+   3,
+   "Precisar de 87% só vale para quem nunca ganha quando pagam. Você ainda ganha 34%.",
+   "largam 75% e eu precisava de 87%"
+  ],
+  [
+   "Foldar: pago, ganho só 34%, e all-in pede 50%",
+   3,
+   "All-in não pede 50% quando os outros também podem largar.",
+   "pago, ganho só 34%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 12 bb: largam 75% e, pago, ganho 34%. EV de +0,5 bb",
+   10,
+   "Certo. Todos largam 75% das vezes, e você leva 1,8 bb sem mostrar. Quando alguém paga, você ganha 34% das vezes. Resultado médio: +0,5 bb. Largam 75%, você leva 1,8 bb. Pagam 25%, e aí o resultado médio é -3,4 bb. Juntando os dois: +0,5 bb.",
+   "largam 75% e, pago, ganho 34%. EV de +0,5 bb"
+  ],
+  [
+   "All-in de 12 bb: quando pagam, ganho mais de 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 34%. O lucro vem de somar isso com as vezes em que largam.",
+   "quando pagam, ganho mais de 50%"
+  ]
+ ],
+ "fmt": "spin",
+ "titulo": "Spin & Go, 12 bb: Q6s no BTN contra os 2 depois, all-in ou fold?",
+ "data": "2026-12-31",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

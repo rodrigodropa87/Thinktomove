@@ -1,0 +1,140 @@
+{
+ "id": "cr06-99-hj-checkraise-river-co",
+ "titulo": "River: trinca de 9 no HJ, você deu check e o CO apostou. Pagar ou aumentar? (cash)",
+ "nivel": "Difícil",
+ "data": "2026-12-31",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "9♦",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♥",
+    "9♠",
+    "4♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 9
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 27
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero aumenta para 27 bb e o CO paga com K♦10♦. Hero ganha o pote de 66,5 bb.",
+ "pergunta": "Você deu check com trinca para o CO apostar. Ele apostou. Pagar ou aumentar?",
+ "rua": "River",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no HJ com 9♦9♣ e o CO pagou.\nFlop 10♥9♠4♣: você apostou 3 bb e ele pagou. Turn 2♦: check, check.\nRiver K♠. Você deu check. Pote de 12,5 bb. Ele aposta 9 bb (72% do pote). Você tem 94,5 bb.\nEle aposta com 29 combinações de mãos:\n• 7 ganham de você (24%): QJ do mesmo naipe (sequência, 4) e 10-10 (trinca maior, 3)\n• 14 reis piores (48%): KQ (12) e K10 do mesmo naipe (2). O rei do river deu par para eles.\n• 8 blefes (28%): J8 e 87 do mesmo naipe. O projeto de sequência não veio.\nSe você aumentar para 27 bb, ele paga com todo rei e com as mãos que ganham de você. Os blefes largam.\nContra all-in, ele só paga com K10, QJ e 10-10.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 27 bb (126% do pote)",
+     10,
+     "Certo. Os 14 reis pagam mais 18 bb. Você perde 27 bb para as 7 mãos melhores. Resultado médio: +18,5 bb, contra +14,1 bb do call."
+    ],
+    [
+     "Pagar 9 bb",
+     6,
+     "Você ganha de 22 das 29 mãos, então pagar dá lucro: +14,1 bb. Mas os reis pagariam mais. Você deixa 4,4 bb na mesa."
+    ],
+    [
+     "Ir all-in com 94,5 bb (440% do pote)",
+     1,
+     "Grande demais. Os 12 KQ largam e só paga quem ganha de você, mais 2 K10. Resultado médio: -0,6 bb."
+    ],
+    [
+     "Foldar",
+     0,
+     "Você larga uma trinca que ganha de 76% das mãos dele. Resultado: 0 bb, contra +18,5 bb do aumento."
+    ]
+   ],
+   "comentario": "Quando o rival tem muitas mãos médias que pagam, o check-raise de tamanho médio ganha mais que o call. All-in só deixa pagar quem ganha de você."
+  }
+ ]
+}

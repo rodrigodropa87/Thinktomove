@@ -1,0 +1,106 @@
+{
+ "id": "sq06-akc-sb-squeeze-pago-flop-baixo",
+ "titulo": "Flop: seu squeeze com A♠K♣ no SB foi pago pelo BTN e o flop veio baixo. Quanto apostar? (cash)",
+ "nivel": "Avançado",
+ "data": "2026-12-31",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "A♠",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 12
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "5♥",
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 20
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero aposta 20 bb e o BTN larga 7♥7♣. Hero ganha o pote de 27,5 bb.",
+ "pergunta": "Seu squeeze foi pago e você errou o flop com A♠K♣. Apostar pequeno, grande ou dar check?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O LJ abriu, o BTN pagou e você deu squeeze no SB para 12 bb com A♠K♣. O LJ largou e o BTN pagou.\nFlop 8♠5♥2♦. Pote de 27,5 bb. Você fala primeiro e tem 88 bb.\nQuem paga squeeze em posição quase nunca tem AA ou KK (ele aumentaria). Ele tem 54 combinações:\n• 21 pares altos (39%): JJ, 10-10, 99 e 88 (trinca)\n• 12 pares baixos (22%): 77 e 66\n• 21 sem par (39%): AQ, AJ, KQ, QJ, J10 e 109 do mesmo naipe\nContra 9 bb, ele paga com qualquer par. Contra 20 bb, só paga com JJ, 10-10, 99 e 88. Sem par, larga sempre.\nSua equidade: 23% contra os pares, 44% contra tudo.\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 20 bb (73% do pote)",
+     10,
+     "Certo. 77, 66 e as mãos sem par largam: 33 de 54. Você leva o pote sem luta. Resultado médio: +14,8 bb."
+    ],
+    [
+     "Dar check",
+     5,
+     "Você ganha 44% das vezes no fim: +12,1 bb. Mas deixa 77 e 66 verem cartas de graça."
+    ],
+    [
+     "Apostar 9 bb (33% do pote)",
+     4,
+     "Só as mãos sem par largam. 77 e 66 pagam e ganham de você 77% das vezes. Resultado médio: +11,6 bb."
+    ]
+   ],
+   "comentario": "Com ás e rei sem par, a aposta precisa ser grande o bastante para tirar os pares baixos do pote."
+  }
+ ]
+}

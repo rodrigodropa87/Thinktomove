@@ -1,0 +1,108 @@
+{
+ "id": "lp07-k9-bb-limp-4-jogadores-flop",
+ "titulo": "Flop: pote de limp com 4 jogadores, K♥9♣ no BB e você acertou o 9. Apostar? (cash)",
+ "nivel": "Médio",
+ "data": "2026-12-31",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 4 jogadores no flop · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♦",
+    "6♠",
+    "2♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero aposta 2 bb e só o BTN paga, com 7♠6♣. O pote fica em 8 bb.",
+ "pergunta": "Ninguém aumentou e vocês são 4 no flop. Você tem par de 9 com rei. Apostar quanto, ou dar check?",
+ "rua": "Flop",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O HJ e o BTN só pagaram 1 bb (limp), o SB completou e você deu check no BB com K♥9♣.\nFlop 9♦6♠2♥. Pote de 4 bb. O SB deu check. Você tem par de 9 com rei.\nQuem dá limp quase nunca tem par alto: com AA, KK ou QQ ele aumentaria.\nOs três juntos têm 810 combinações. Delas, cerca de 1 em 3 tem par, trinca ou projeto de sequência. O resto não tem nada.\nContra 2 bb, todos pagam com qualquer par ou projeto. Contra 4 bb, só pagam com 9, 6, trinca ou projeto aberto de sequência.\nA conta considera só o dinheiro desta aposta, com 40 mil mesas sorteadas.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 2 bb (50% do pote)",
+     10,
+     "Certo. Quem não tem nada larga, e pares menores pagam. Resultado médio: +3,4 bb."
+    ],
+    [
+     "Apostar 4 bb (100% do pote)",
+     8,
+     "Quase tão bom: +3,2 bb. Mais gente larga, mas paga quem está mais forte. Pequeno rende um pouco mais."
+    ],
+    [
+     "Dar check",
+     3,
+     "Contra 3 jogadores, você só fica com o pote 48% das vezes no fim: +1,9 bb. E dá carta grátis para todos."
+    ]
+   ],
+   "comentario": "Com 4 jogadores, par bom quer apostar: cada carta grátis ajuda alguém. Aposta média já tira quem não tem nada."
+  }
+ ]
+}

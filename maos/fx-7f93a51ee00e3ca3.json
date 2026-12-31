@@ -1,0 +1,92 @@
+{
+ "id": "fx-7f93a51ee00e3ca3",
+ "titulo": "Spin & Go, 20 bb: A7s no BTN contra SB e BB, apostar contra dois?",
+ "nivel": "Médio",
+ "rua": "Flop",
+ "mesa": "Spin & Go · Mesa de 3 · 20 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♦",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "Q♠",
+    "9♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no BTN. O SB e o BB pagaram.\nVocê não acertou a mesa.\nPote de 6,3 bb, com três jogadores. O SB e o BB deram check.\nSem par, eles largam. Com qualquer par, pagam as duas apostas.\nO que cada um costuma ter nesta mesa:\n• SB: 9% sem nada, 68% com par fraco\n• BB: 28% sem nada, 38% com par fraco\nA conta considera que você perde a aposta quando alguém paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, os dois largam 3%, e preciso de 32%",
+   10,
+   "Certo. Os dois precisam largar juntos: 9% de 28% dá 3%. A aposta de 3 bb só dá lucro com 32%.",
+   "na melhor aposta, os dois largam 3%, e preciso de 32%"
+  ],
+  [
+   "Dar check: contra dois, todo blefe tem EV negativo",
+   5,
+   "Dar check é certo aqui, mas não por regra. Blefe contra dois dá lucro quando os dois largam juntos mais do que o preço. Aqui: 3% contra 32%."
+  ],
+  [
+   "Aposta pequena: 3 bb (48% do pote). 9% + 28% dá 37% de folds, e preciso de 32%",
+   0,
+   "Não se soma: os dois têm que largar juntos. Multiplique: 9% de 28% dá 3%.",
+   "9% + 28% dá 37% de folds, e preciso de 32%"
+  ],
+  [
+   "Aposta pequena: 3 bb (48% do pote). Arrisco pouco, então o EV é positivo",
+   0,
+   "Barata ou não, ela precisa de 32% de folds e tem 3%."
+  ],
+  [
+   "Aposta grande: 6,5 bb (103% do pote). Basta um deles largar",
+   0,
+   "Os dois precisam largar juntos: 3%. A aposta precisa de 51%.",
+   "basta um deles largar"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2026-12-31",
+ "comentario": "Contra dois, os dois precisam largar. Por isso, blefe contra mais gente funciona menos.",
+ "c5": 1
+}
