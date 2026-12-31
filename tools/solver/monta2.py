@@ -1,4 +1,4 @@
-import sys,glob,random,collections,json,os
+import pickle,sys,glob,random,collections,json,os
 from drill import *
 G2={"TT","AQs","AJs","KQs","AKo"}
 usados=set()
@@ -7,7 +7,9 @@ def carr(pat,lim=.7):
     r=[]
     for fn in sorted(glob.glob(pat)):
         if fn not in C:
-            C[fn]=limpas(fn,lim)[1]
+            pk=f"cache/{os.path.basename(fn)}.{lim}.pk"
+            if os.path.exists(pk): C[fn]=pickle.load(open(pk,"rb"))
+            else: C[fn]=limpas(fn,lim)[1]; pickle.dump(C[fn],open(pk,"wb"))
             for x in C[fn]:
                 e=x["q"][-1]
                 if e["_eq"]<.03: x["nota"]-=.5

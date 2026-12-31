@@ -12,59 +12,94 @@ def conjunto(opp):
     return [o for o in opp if h01(o[0],o[1])<o[2]*k] or [max(opp,key=lambda o:o[2])]
 br=lambda x:("%.1f"%x).replace(".",",").replace(",0","")
 def pcr(F): return round(100*sum((6 if len(k)==2 else 4 if k[2]=="s" else 12)*w for k,w in F.items())/1326)
-def pre(c,h,v,cl,F,FO):
-    """perguntas de pré-flop: faixa de referência"""
-    Q=[]; op,ab,tb=c["op"],c["ab"],c["tb"]; an=1 if c["ante"] else 0; S=c["S"]; nota="Pré-flop: faixa de referência da ThinktoMove, não é conta de solver. Do flop em diante, tudo é solver."
-    lim=sorted((k for k,w in F.items() if w>=.4),key=lambda k:-w_(k))
-    n=pcr(F); pote=1.5+an; p1=pote+ab-(.5 if op=="SB" else 0)
-    if c["n"]==2 and op==h:
-        q=n; go=ab-.5
-        Q.append(dict(rua="Pré-flop",pergunta=f"Heads-up. Você é o small e o botão: joga em posição depois do flop.\nVocê tem {cl}, com {S} bb.\nPote de {br(pote)} bb.\nO que você faz?",opcoes=[
-          ["Foldar: só joga com mão acima da média",0,f"No heads-up, o botão abre cerca de {q}% das mãos, e {cl} está dentro."],
-          ["Só completar: mantém o pote pequeno",5,"Completar existe no heads-up, principalmente com stack curto. Aqui o plano é aumentar e cobrar do big."],
-          [f"Aumentar para {br(ab)} bb: tem posição e ganha com o fold",10,f"Certo. Você põe mais {br(go)} para ganhar {br(pote)}: já dá lucro com {pc(go/(go+pote))} de fold, sem contar o pote que você ganha depois, em posição."],
-          [f"Aumentar para {br(ab)} bb: o big quase sempre larga",5,"A ação é essa, o motivo não. No heads-up o big defende muita mão. Você abre porque tem posição e o preço é bom."],
-          [f"All-in de {S} bb: não deixa ele jogar",0,f"Arrisca {S} bb para ganhar {br(pote)}. Quem paga está na sua frente."]],comentario=nota,eu=dict(t="O que o botão abre no heads-up",abre=[k for k,w in F.items() if w>=.5])))
-    elif op==h and h!="SB":
-        at={"BTN":2,"CO":3,"HJ":4,"LJ":5}[h]; FA=F; q=n
-        Q.append(dict(rua="Pré-flop",pergunta=f"Todos largam até você, no {h}.\nVocê tem {cl}, com {S} bb.\nPote de {br(pote)} bb. Faltam {at} jogadores para falar.\nO que você faz?",opcoes=[
-          [f"Foldar: ainda faltam {at} jogadores para falar",0,f"O {h} abre cerca de {q}% das mãos, e {cl} está dentro."],
-          ["Só pagar 1 bb: vê o flop barato",1,"Entrar pagando deixa os blinds jogarem barato e entrega a iniciativa. Se a mão serve para jogar, aumente."],
-          [f"Aumentar para {br(ab)} bb: está nas {q}% que abrem no {h}",10,f"Certo. Você arrisca {br(ab)} para ganhar {br(pote)}. Precisaria de {pc(ab/(ab+pote))} de fold se nunca ganhasse depois, e {cl} ganha bastante pote depois do flop."],
-          [f"Aumentar para {br(ab)} bb: todos largam quase sempre",5,"A ação é essa, o motivo não. O big defende muita mão contra este tamanho. Você abre porque a mão também joga bem quando alguém paga."],
-          [f"Aumentar para {br(round(ab*2.2))} bb: afasta os blinds de vez",3,"Fica caro: só continuam as mãos que estão na sua frente, e você perde mais quando leva 3-bet."]],comentario=nota,eu=dict(t=f"O que o {h} abre",abre=[k for k,w in FA.items() if w>=.5])))
-    elif op==h:
-        FA=faixa(SBO); q=pcr(FA)
-        Q.append(dict(rua="Pré-flop",pergunta=f"Todos largam até você, no {h}.\nVocê tem {cl}, com {S} bb.\nPote de {br(pote)} bb.\nO que você faz?",opcoes=[
-          ["Foldar: sem posição, o small larga quase tudo",0,f"O small abre cerca de {q}% das mãos aqui, e {cl} está dentro. Só falta um jogador."],
-          ["Só completar: entra barato e esconde a mão",5,"Completar existe no small, mas aqui o plano é aumentar: você pode levar os blinds na hora e chega ao flop com a iniciativa."],
-          [f"Aumentar para 2 bb: barato e já rouba o pote",5,f"O big paga 1 bb para disputar {br(3+an)}: precisa de {round(100/(4+an))}% de equidade. Fica barato demais para ele."],
-          [f"Aumentar para {br(ab)} bb: tira equidade dele e fica com a iniciativa",10,f"Certo. {cl} entra nas {q}% que abrem no small. Se ninguém pagar, você leva {br(pote)} bb. Se ele pagar, você já sabe que joga fora de posição e o tamanho maior compensa."],
-          [f"Aumentar para 6 bb: quanto maior, mais ele larga",4,"Ele larga mais, mas só segue com as melhores mãos. Você arrisca o dobro para ganhar o mesmo pote."]],comentario=nota,eu=dict(t="O que o small abre",abre=[k for k,w in FA.items() if w>=.5])))
+_EQ={}
+EQF='eqpre.json'
+if os.path.exists(EQF): _EQ={tuple(k.split('|')):v for k,v in json.load(open(EQF)).items()}
+import atexit; atexit.register(lambda:json.dump({'|'.join(k):v for k,v in _EQ.items()},open(EQF,'w')))
+def eqpre(cl,G,tag):
+    """equidade da mão contra a faixa dele, com as cinco cartas sorteadas"""
+    if (cl,tag) in _EQ: return _EQ[cl,tag]
+    r=random.Random(cl+tag); a,b_=RK.index(cl[0]),RK.index(cl[1]); h=(a*4+0,b_*4+(0 if cl.endswith("s") else 1)); V=[]
+    for k,w in G.items():
+        x,y=RK.index(k[0]),RK.index(k[1])
+        for i in range(4):
+            for j in range(4):
+                if (x==y and i<j) or (x!=y and (k[2]=="s")==(i==j)):
+                    u=(x*4+i,y*4+j)
+                    if not set(u)&set(h): V.append((u,w))
+    vs=r.choices([u for u,_ in V],[w for _,w in V],k=4000); t=0
+    for u in vs:
+        f=set(h)|set(u); m=[]
+        while len(m)<5:
+            c_=int(r.random()*52)
+            if c_ not in f: f.add(c_); m.append(c_)
+        p,q=forca(list(h)+m),forca(list(u)+m); t+=1 if p>q else .5 if p==q else 0
+    _EQ[cl,tag]=100*t/4000; return _EQ[cl,tag]
+def grade(certo,passo,sem,fmt,expl,lo=0,hi=100,pesos=(10,7,4,2,1)):
+    """cinco números próximos; o certo cai em qualquer posição"""
+    lo=min(lo,certo-.001); hi=max(hi,certo+.001); passo=min(passo,(hi-lo)/4.3); sl=sem%5; v=[certo+(i-sl)*passo for i in range(5)]
+    while min(v)<lo and sl>0: v=[x+passo for x in v]; sl-=1
+    while max(v)>hi and sl<4: v=[x-passo for x in v]; sl+=1
+    out=[(x,pesos[abs(i-sl)],expl(x,i==sl)) for i,x in enumerate(v)]
+    longe=[x for k in (3.2,4.7,6.1) for x in (v[0]-k*passo,v[-1]+k*passo) if lo<x<hi]
+    for x in longe[:2]: out.append((x,0,expl(x,False)))
+    k=len(out)
+    while len(out)<7: x=(max(o[0] for o in out)+hi)/2 if hi-max(o[0] for o in out)>min(o[0] for o in out)-lo else (min(o[0] for o in out)+lo)/2; out.append((x,0,expl(x,False)))
+    return [[fmt(x),p,e] for x,p,e in sorted(out,key=lambda t:t[0])]
+def meio(x): return round(x*2)/2
+PAD=[(-4,-3,-1,0,2),(-2,-1,0,1,3),(-3,-1,0,1,2),(-1,0,1,2,4),(-3,-2,-1,0,1),(0,1,2,3,4),(-1,0,1,3,4)]
+def tamanhos(tb,sem,passo,mi=2):
+    """cinco tamanhos vizinhos do de referência, em passos fixos"""
+    P=[p for p in PAD if tb+p[0]*passo>=mi-1e-9]; return [round(tb+k*passo,2) for k in P[sem%len(P)]]
+def pre(c,h,v,cl,F,FO,sem=0):
+    """pré-flop: tamanhos vizinhos, frequência ou a conta exata do spot"""
+    Q=[]; op,ab,tb=c["op"],c["ab"],c["tb"]; an=1 if c["ante"] else 0; S=c["S"]; n=pcr(F); pote=1.5+an; p1=pote+ab-(.5 if op=="SB" else 0)
+    nota="Pré-flop: faixa e tamanhos de referência da ThinktoMove, não é conta de solver. Do flop em diante, tudo é solver."
+    P_=lambda x:f"{round(x)}%"; B_=lambda x:f"{br(x)} bb"; tipo=sem%2 or ab==2; t3=sem%3
+    def ptam(vs,ref):
+        o=sorted(vs,key=lambda x:abs(x-ref)/ref); w={o[0]:10}
+        for x in o[1:]: w[x]=max(1,min(8,round(9.4-22*abs(x-ref)/ref)))
+        u=set(); 
+        for x in o:
+            while w[x] in u and w[x]>0: w[x]-=1
+            u.add(w[x])
+        return w
+    def abre():
+        po=.5 if h=="SB" else 0; FA=F if tb==ab else faixa(SBO); q=pcr(FA); eu=dict(t=f"O que o {h} abre",abre=[k for k,w in FA.items() if w>=.5])
+        ini=f"Todos largam até você, no {h}" if c["n"]>2 else "Heads-up. Você é o small e o botão"
+        base=f"{ini}.\nVocê tem {cl}, com {S} bb.\nPote de {br(pote)} bb."
+        if tipo:
+            ris=ab-po; fo=100*ris/(ris+pote)
+            Q.append(dict(rua="Pré-flop",pergunta=base+f"\nVocê aumenta para {br(ab)} bb. Sem contar o flop, com quanto de fold esse aumento já se paga sozinho?",opcoes=grade(fo,5,sem//2,P_,lambda x,ok:(f"Certo. {br(ris)} ÷ ({br(ris)} + {br(pote)}) = {P_(fo)}." if ok else f"A conta é {br(ris)} ÷ ({br(ris)} + {br(pote)}) = {P_(fo)}. "+("Você estaria exigindo fold que não precisa." if x>fo else "Com só isso de fold, o aumento sozinho perde."))),comentario=f"Você nunca precisa de tanto fold, porque {cl} também ganha pote depois do flop. O {h} abre cerca de {q}% das mãos.\n"+nota,eu=eu))
+        else:
+            vs=tamanhos(ab,sem//2,.2 if ab==2.2 else .25); w=ptam(vs,ab)
+            Q.append(dict(rua="Pré-flop",pergunta=base+"\nVocê abre. Qual tamanho fica mais perto da referência?",opcoes=[[f"Aumentar para {('%.2f'%x).rstrip('0').rstrip('.').replace('.',',')} bb",w[x],("Certo. " if x==ab else "")+f"Precisa de {P_(100*(x-po)/(x-po+pote))} de fold para se pagar sozinho, e o big continua com {P_(100*(x-1)/(x-1+pote+x-po))} de equidade."+("" if x==ab else " Fica barato para o big." if x<ab else " Você arrisca mais e só isola as mãos boas.")] for x in vs]+[[f"Aumentar para {br(round(ab*3))} bb",0,f"Arrisca {br(round(ab*3)-po)} para ganhar {br(pote)}: só continua quem está na sua frente."],[f"All-in de {S} bb",0,f"Arrisca {br(S-po)} para ganhar {br(pote)}."]],comentario=f"Compare os dois números de cada tamanho: o fold que você precisa e o preço que você dá ao big. Referência com {S} bb no {h}: {br(ab)} bb.\n"+nota,eu=eu))
+    def contra(quem,G,tag,eu,com,qual):
+        e_=eqpre(cl,G,c['id']+tag)
+        Q.append(dict(rua="Pré-flop",pergunta=quem+f"\nQual é a equidade de {cl} contra o range {qual}?",opcoes=grade(e_,4,sem//3,P_,lambda x,ok:(f"Certo. {P_(e_)} contra esse range." if ok else f"São {P_(e_)}. "+("Você está vendo o range dele mais fraco do que é." if x>e_ else "Você está vendo o range dele mais forte do que é."))),comentario=com(e_)+"\n"+nota,eu=eu))
+    def preco(cu,pt,quem,eu,com):
+        need=100*cu/(cu+pt)
+        Q.append(dict(rua="Pré-flop",pergunta=quem+"\nQuanto de equidade o call precisa?",opcoes=grade(need,4,sem//3,P_,lambda x,ok:(f"Certo. {br(cu)} ÷ ({br(pt)} + {br(cu)}) = {P_(need)}." if ok else f"A conta é {br(cu)} ÷ ({br(pt)} + {br(cu)}) = {P_(need)}. "+("O seu call também entra no pote final." if x>need else "Você está vendo um preço melhor do que o real."))),comentario=com+"\n"+nota,eu=eu))
+    if op==h:
+        abre()
         if tb>ab:
-            need=(tb-ab)/(tb-ab+tb+ab+an)
-            Q.append(dict(rua="Pré-flop",pergunta=f"O {v} dá 3-bet para {br(tb)} bb.\nPote de {br(tb+ab+an)} bb. Faltam {br(tb-ab)} para pagar.\nO que você faz com {cl}?",opcoes=[
-              ["Foldar: contra 3-bet, só segue com par alto ou AK",1,f"Você larga demais assim. {cl} está nas mãos que pagam aqui, e o preço pede {pc(need)} de equidade."],
-              [f"Pagar: {pc(need)} de equidade, e a mão joga bem depois do flop",10,f"Certo. {br(tb-ab)} ÷ ({br(tb+ab+an)} + {br(tb-ab)}) = {pc(need)}. {cl} chega nisso e ainda faz mão forte ou draw em muitos flops."],
-              ["Pagar: já tem 3 bb no pote, não dá para largar",5,"A ação é essa, o motivo não. O que já foi para o pote não conta: o que decide é o preço contra a equidade."],
-              [f"4-bet para {br(round(tb*2.3))} bb: toma a iniciativa de volta",4,"A 4-bet expulsa as mãos piores e deixa só as que estão na sua frente. Com esta mão, pagar guarda mais valor."],
-              ["All-in: ele tem muito blefe na 3-bet",1,f"Arrisca {S} bb para ganhar {br(tb+ab+an)}. Só paga quem está na frente."]],comentario=nota,eu=dict(t=f"O que você faz contra a 3-bet",tri=["QQ","KK","AA","AKs","AKo"],paga=[k for k,w in F.items() if w>=.4])))
+            pt=tb+ab+an; nd=100*(tb-ab)/(tb-ab+pt); contra(f"O {v} dá 3-bet para {br(tb)} bb.\nVocê tem {cl}.\nPote de {br(pt)} bb. Faltam {br(tb-ab)} para pagar.",FO,"v",dict(t="O que você faz contra a 3-bet",tri=["QQ","KK","AA","AKs","AKo"],paga=[k for k,w in F.items() if w>=.4]),lambda e_:f"O preço pede {P_(nd)} e você tem {P_(e_)}. A sobra precisa pagar o que você não realiza"+(" fora de posição." if h=="SB" else "."),"de 3-bet dele")
     elif tb>ab:
-        p0=p1; post=.5 if h=="SB" else 1 if h=="BB" else 0; ris=tb-post; fo=ris/(ris+p0); mi=round(ab*2.2*2)/2
-        Q.append(dict(rua="Pré-flop",pergunta=f"O {op} abre para {br(ab)} bb. Todos largam até você, no {h}.\nVocê tem {cl}, com {S} bb.\nPote de {br(p0)} bb.\nO que você faz?",opcoes=[
-          ["Foldar: contra abertura, só entra com par alto",0,f"{cl} está nas {n}% de mãos que dão 3-bet aqui. Largar joga a mão fora."],
-          ["Só pagar: esconde a força da mão",5 if h!="SB" else 4,"Pagar existe com parte das mãos, mas você entrega a iniciativa"+(" e ainda joga fora de posição, com o big podendo entrar atrás." if h=="SB" else ".")],
-          [f"3-bet para {br(mi)} bb: arrisca pouco para o mesmo resultado",4,f"Fica barato: ele paga {br(mi-ab)} num pote de {br(p0+mi-post)}. Quase nada do range dele larga."],
-          [f"3-bet para {br(tb)} bb: ganha com o fold e com a iniciativa",10,f"Certo. Você arrisca {br(ris)} para ganhar {br(p0)}. Sem flop, precisaria de {pc(fo)} de fold. Como {cl} também ganha pote depois do flop, precisa de menos."],
-          [f"All-in de {S} bb: ele não consegue pagar com quase nada",1,f"Você arrisca {br(S-post)} para ganhar {br(p0)}. Quem paga está na sua frente, e as mãos piores somem."]],comentario=nota,eu=dict(t=f"3-bet do {h} contra o {op}",tri=[k for k,w in F.items() if w>=.4],paga=[])))
+        post=.5 if h=="SB" else 1 if h=="BB" else 0; ris=tb-post; eu=dict(t=f"3-bet do {h} contra o {op}",tri=[k for k,w in F.items() if w>=.4],paga=[])
+        base=f"O {op} abre para {br(ab)} bb. Todos largam até você, no {h}.\nVocê tem {cl}, com {S} bb.\nPote de {br(p1)} bb."
+        if t3==2:
+            nn=pcr(FO); contra(base+f"\\nVocê dá 3-bet para {br(tb)} e ele paga.",FO,"v",eu,lambda e_:f"Contra quem paga, {cl} tem {P_(e_)}. "+("É 3-bet por valor: ganha também quando é paga." if e_>=52 else "Aqui a 3-bet vive do fold e do que a mão vira depois do flop: bloqueador e flush draw pesam mais que essa equidade."),"que paga a 3-bet")
+        elif t3==1:
+            fo=100*ris/(ris+p1)
+            Q.append(dict(rua="Pré-flop",pergunta=base+f"\nVocê dá 3-bet para {br(tb)}. Sem contar o flop, com quanto de fold ela já se paga sozinha?",opcoes=grade(fo,5,sem//2,P_,lambda x,ok:(f"Certo. {br(ris)} ÷ ({br(ris)} + {br(p1)}) = {P_(fo)}." if ok else f"A conta é {br(ris)} ÷ ({br(ris)} + {br(p1)}) = {P_(fo)}. "+("Você estaria exigindo fold que não precisa." if x>fo else "Com só isso de fold, a 3-bet sozinha perde."))),comentario=f"Com {cl} você precisa de menos que isso, porque a mão ainda recupera parte do pote quando ele paga. O {h} dá 3-bet com cerca de {n}% das mãos aqui.\n"+nota,eu=eu))
+        else:
+            vs=tamanhos(tb,sem//3,.5 if tb<8 else 1,2*ab); w=ptam(vs,tb)
+            Q.append(dict(rua="Pré-flop",pergunta=base+"\nVocê vai de 3-bet. Qual tamanho fica mais perto da referência?",opcoes=[[f"3-bet para {br(x)} bb",w[x],("Certo. " if x==tb else "")+f"Precisa de {P_(100*(x-post)/(x-post+p1))} de fold para se pagar sozinha, e ele continua com {P_(100*(x-ab)/(x-ab+p1+x-post))} de equidade."+("" if x==tb else " Ele paga com range largo demais." if x<tb else " O pote cresce e sobra pouco stack para jogar depois.")] for x in vs]+[[f"3-bet para {br(round(tb*1.8))} bb",0,f"Precisa de {P_(100*(tb*1.8-post)/(tb*1.8-post+p1))} de fold e prende você ao pote com quase tudo."],[f"All-in de {S} bb",0,f"Precisa de {P_(100*(S-post)/(S-post+p1))} de fold. Só paga quem está na frente."]],comentario=f"Referência com {S} bb, {h} contra {op}: {br(tb)} bb. "+("Fora de posição o tamanho é maior, para cobrar a posição dele." if h in("SB","BB") else "Em posição o tamanho é menor: a posição já trabalha para você.")+"\n"+nota,eu=eu))
     else:
-        po=1 if h=="BB" else 0; cu=ab-po; need=cu/(cu+p1); tr=round(ab*4.4) if po else round(ab*3)
-        Q.append(dict(rua="Pré-flop",pergunta=f"O {op} abre para {br(ab)} bb. Todos largam até você, no {h}.\nVocê tem {cl}, com {S} bb.\nPote de {br(p1)} bb. {'Falta' if cu<2 else 'Faltam'} {br(cu)} para pagar.\nO que você faz?",opcoes=[
-          [("Foldar: a mão é fraca para jogar um pote" if (op=="SB" and c["n"]>2) or not po else "Foldar: fora de posição, não vale entrar"),0,f"O preço pede só {pc(need)} de equidade, e {cl} passa disso"+("." if po else f" jogando em posição.")],
-          [f"Pagar: o preço pede {pc(need)} de equidade",10,f"Certo. {br(cu)} ÷ ({br(p1)} + {br(cu)}) = {pc(need)}. {cl} está nas mãos que "+("defendem o big." if po else f"pagam no {h}, e você joga a mão toda em posição.")],
-          (["Pagar: já tem 1 bb no pote",5,"A ação é essa, o motivo não. A ficha que já está no pote não é mais sua. O que decide é o preço contra a equidade."] if po else ["Pagar: se acertar o flop, ganha um pote grande",5,"A ação é essa, o motivo não. Você erra o flop na maioria das vezes. O call se paga pelo preço, pela posição e pelos potes que você toma sem acertar."]),
-          [f"3-bet para {tr} bb: toma a iniciativa",4,"A 3-bet existe com as melhores mãos e alguns blefes. Com esta, ela tira as mãos piores do pote e deixa as melhores."],
-          [f"All-in de {S} bb: ele abre muita mão e larga",0,f"Arrisca {br(S-po)} para ganhar {br(p1)}. Quando ele paga, você está muito atrás."]],comentario=nota,eu=dict(t=f"O que o {h} paga contra o {op}",paga=[k for k,w in F.items() if w>=.4],tri=[k for k in ("QQ","KK","AA","AKs","AKo")])))
+        po=1 if h=="BB" else 0; cu=ab-po; eu=dict(t=f"O que o {h} paga contra o {op}",paga=[k for k,w in F.items() if w>=.4],tri=[k for k in ("QQ","KK","AA","AKs","AKo")])
+        q=f"O {op} abre para {br(ab)} bb. Todos largam até você, no {h}.\nVocê tem {cl}, com {S} bb.\nPote de {br(p1)} bb. {'Falta' if cu<2 else 'Faltam'} {br(cu)} para pagar."
+        nd=100*cu/(cu+p1); fora=po and op!="SB" or c["n"]==2
+        contra(q,FO,"v",eu,lambda e_:f"O call pede {P_(nd)} ({br(cu)} ÷ {br(cu+p1)}) e {cl} tem {P_(e_)}. "+("Fora de posição você realiza só uma parte disso, por isso a sobra importa." if fora else "Em posição você realiza boa parte disso."),f"de abertura do {op}")
     return Q
 def w_(k): return RK.index(k[0])*13+RK.index(k[1])
 def motivo(a,eq,rio):
@@ -83,9 +118,72 @@ def falso(a,eq,rio,sem=0):
         if eq<.42: return [("por valor, mão pior paga","Quem paga está quase sempre na frente: o lucro vem do fold"+("." if rio else " e do que a sua mão ainda pode virar."))]+g
         return g
     f=FALSO[a]; return f[sem%3:]+f[:sem%3]
+def rotulo(t):
+    t=t.replace("Fold","foldar").replace("Call de","pagar").replace("Check","check").replace("Apostar","apostar").replace("Aumentar","aumentar").replace("All-in de","all-in de")
+    return re.sub(r" \((\d+)% do pote\)",r" (\1%)",t).replace("(",  "(").strip()
+def texto(v,LB):
+    I=sorted((i for i in range(len(v)) if v[i]>0),key=lambda i:-v[i])
+    if len(I)==1: return "Sempre "+LB[I[0]]
+    return "Mixed: "+", ".join(f"{v[i]*10}% {LB[i]}" for i in I)
+def mixed(O,LB,P,un,sem,leak):
+    """cinco estratégias próximas; o peso cai com a distância da frequência do solver e com o EV perdido"""
+    r=random.Random(sem); n=len(O); fr=[o[4] for o in O]; per=[o[1]*10/P for o in O]
+    # tira da mistura o ruído (menos de 6%) e a ação que perde EV de verdade
+    f2=[f if f>=.06 and O[i][2] else 0 for i,f in enumerate(fr)]
+    if sum(f2)<.3: i=max(range(n),key=lambda i:(-per[i],fr[i])); f2=[1.0 if j==i else 0 for j in range(n)]
+    if sum(1 for f in f2 if f)>3: k=sorted(f2)[-3]; f2=[f if f>=k else 0 for f in f2]
+    t=sum(f2); w=[f/t*10 for f in f2]; v=[int(x) for x in w]
+    for i in sorted(range(n),key=lambda i:v[i]-w[i])[:10-sum(v)]: v[i]+=1
+    v=tuple(v); tv=lambda a,b:sum(abs(x-y) for x,y in zip(a,b))/20; ca=lambda a:sum(x/10*p for x,p in zip(a,per))
+    pool=set()
+    ok=sorted(range(n),key=lambda i:per[i])[:4]
+    for i in ok:
+        for j in ok:
+            if i==j: continue
+            for k in range(0,11):
+                a=[0]*n; a[i]=k; a[j]=10-k; pool.add(tuple(a))
+    I=[i for i in range(n) if v[i]]
+    if len(I)==3 or (n>=3 and r.random()<.35):
+        T=I if len(I)==3 else ok[:3]
+        for a in range(1,9):
+            for b in range(1,10-a):
+                q=[0]*n; q[T[0]],q[T[1]],q[T[2]]=a,b,10-a-b; pool.add(tuple(q))
+    pool.discard(v); base=ca(v); m=lambda a:tv(a,v)+5*max(0,ca(a)-base)
+    prox=sorted(per)[1]>.03 if n>1 else 0  # segunda ação perde EV de verdade: passos menores
+    puras=sorted((a for a in pool if max(a)==10),key=lambda a:-m(a)); b2=puras[:1]  # duas longe do alvo
+    b2+=sorted((a for a in pool if a not in b2 and all(tv(a,e)>=.09 for e in b2)),key=lambda a:-m(a)-(.3 if n>2 and all(tv(a,e)>=.29 for e in b2) else 0))[:1]
+    lim=min(m(a) for a in b2); esc=[v]; perto=[a for a in pool if a not in b2 and m(a)<lim]
+    for alvo in ((.1,.2,.3,.4) if prox else (.2,.3,.4,.5)):
+        c=[]
+        for dist in ((.09,) if prox else (.19,.09)):
+            c=c or [a for a in perto if a not in esc and min(tv(a,e) for e in esc)>=dist]
+        if not c: break
+        esc.append(min(c,key=lambda a:abs(tv(a,v)-alvo)+9*max(0,ca(a)-base)+r.random()*.1))
+    sol=texto(tuple(v),LB); ex=", ".join(f"{LB[i]} {round(100*fr[i])}%" for i in sorted(range(n),key=lambda i:-fr[i]) if fr[i]>=.01)
+    dom=max(range(n),key=lambda i:v[i]); out=[]; us={10}
+    for a in sorted(esc,key=m)+b2:
+        d=tv(a,v); pe=max(0,ca(a)-base)*P/10
+        if a==v: out.append((a,10,f"Certo. No solver, este combo faz: {ex}. "+O[dom][3].replace("Certo: q","Q").replace("Certo. ","")))
+        else:
+            p=max(1,min(8,round(10-9*d-45*pe*10/P))) if a not in b2 else 0
+            while p in us and p>1: p-=1
+            us.add(p); i=max(range(n),key=lambda i:a[i]-v[i]); dif=(a[i]-v[i])*10
+            out.append((a,p,f"{LB[i][0].upper()+LB[i][1:]} entra {dif} pontos a mais que no solver ({round(100*fr[i])}%). "+(f"Custa {br(pe) if pe>=.05 else '0,1'} {un} em média." if pe>=.05 else "O EV quase empata, mas a frequência errada deixa o seu range fácil de ler." if not leak else "O EV quase empata contra este erro dele.")))
+    out.sort(key=lambda t:[-t[0][i] for i in range(n)])
+    return [[texto(a,LB),p,e] for a,p,e in out],(f"Spot mixed. No solver: {ex}." if sum(1 for x in v if x)>1 else f"Spot puro. No solver: {ex}."+(" As outras quase empatam em EV, mas o solver prefere guardar esta ação para outros combos." if not prox else ""))
+def charada(c,z,e,P,fal,eq,hp,S,H,bd,sem,cur):
+    D=e["d"]; ff=e["ff"]; A_=[i for i in range(len(D)) if .12<=ff[i]<=.88]; N=lambda x:f"{round(x)}%"
+    if c["pay"] and fal and any(d[0]=="C" for d in D):
+        T=icmt(c); w,lo=T[2*hp],T[2*hp+1]; my=e["tb"][hp]; z2=e["tb"][1-hp]; n2=100*(lo[my]-lo[z2])/(w[z2]-lo[z2]); n1=100*fal/(P+fal)
+        if n2-n1>=4: return (f"Antes de agir: no ICM, quanto de equidade esse call pede?",grade(n2,max(4,round((n2-n1)/2)),sem//5,N,lambda x,ok:f"Certo. Em fichas seriam {N(n1)}. O risco de cair leva para {N(n2)}." if ok else f"O certo é {N(n2)}. Em fichas seriam {N(n1)}: a diferença é o risco de cair."),f"Em fichas: {f1(fal)} ÷ ({f1(P)} + {f1(fal)}) = {N(n1)}. No ICM, perder as fichas custa mais que ganhar as mesmas fichas, e o preço sobe para {N(n2)}. Você tem {pc(eq)}. A conta supõe que ninguém aposta mais depois.")
+    if A_ and sem%3:
+        i=A_[sem//3%len(A_)]; ri=D[i][1]-cur[hp]; be=100*ri/(P+ri); lb=rotulo(z["o"][i][0]); t=100*ff[i]
+        return (f"Antes de agir: se você {('apostar' if lb.startswith('apostar') else 'aumentar' if lb.startswith('aumentar') else 'for de')} {re.sub('^(apostar|aumentar) ','',lb)}, com que frequência o range dele larga?",grade(t,7,sem//5,N,lambda x,ok:f"Certo. Ele larga {N(t)} do range." if ok else f"Ele larga {N(t)}. "+("Você deu fold demais para ele: olhe quantos pares e draws ainda pagam." if x>t else "Você deu fold de menos para ele: olhe quanta mão sem nada tem no range."),2,98),f"Ele larga {N(t)}. Como blefe puro, essa ação precisa de {N(be)}. "+("Sobra fold: qualquer mão ganharia algo aqui." if t>be+1 else "Falta fold: ela só se paga com a equidade que a sua mão ainda tem." if t<be-1 else "Está no ponto de equilíbrio."))
+    if .08<=eq<=.92: return ("Antes de agir: qual é a sua equidade contra o range dele agora?",grade(100*eq,6,sem//5,N,lambda x,ok:f"Certo. {N(100*eq)} contra o range inteiro." if ok else f"São {N(100*eq)}. "+("Você contou mão dele que já largou antes." if x>100*eq else "Você está dando a ele mais mão forte do que o range tem."),1,99),f"Equidade de {N(100*eq)} contra os {len(S)} combos que sobraram. Use a tabela: o que já ganha de você, o que perde e o que ainda pode virar.")
+    return None
 def doc(M,H,x,ident,fmt):
     c=SC[M["cen"]]; h,v=M["hero"],M["vil"]; oo=M["oop"]==h; F=faixa(c["oop"] if oo else c["ip"]); FO=faixa(c["ip"] if oo else c["oop"]); cl=x["cl"]
-    n=c["n"]; L=POS[n]; op,ab,tb=c["op"],c["ab"],c["tb"]; A=[]; Q=pre(c,h,v,cl,F,FO); ou=v if op==h else h
+    n=c["n"]; L=POS[n]; op,ab,tb=c["op"],c["ab"],c["tb"]; A=[]; sm=int(h01(H['h'],M['flop'],'pf')*99991); Q=pre(c,h,v,cl,F,FO,sm); ou=v if op==h else h
     q=0
     for p in L[:L.index(op)]: A.append(dict(p=p,a="fold"))
     if op==h: A.append(dict(p=h,a="pensa",q=0)); q=1
@@ -100,6 +198,7 @@ def doc(M,H,x,ident,fmt):
         A.append(dict(p=op,a="call"))
     A.append(dict(rua="Flop",cartas=[fc(z) for z in M["flop"]])); nb=3; hp=0 if oo else 1; cur=[0,0]; qi=0; last=None
     pl=lambda p:h if p==hp else v
+    reais=[i+1 for i,z in enumerate(x['q']) if len(z['_e']['d'])>1]; alvo=reais[sm//7%len(reais)]
     def ac(p,a,to):
         if a=="F": A.append(dict(p=pl(p),a="fold"))
         elif a=="X": A.append(dict(p=pl(p),a="check"))
@@ -113,22 +212,34 @@ def doc(M,H,x,ident,fmt):
         eq,P,fal,bd=z["_eq"],z["_P"],z["_fal"],z["_bd"]; rio=len(bd)==5; D=e["d"]; S=conjunto(e["o"]); fz=forca(H["h"]+bd); g=pd_=em=0
         for o in S:
             t=forca([o[0],o[1]]+bd); g+=t<fz; pd_+=t>fz; em+=t==fz
-        ops=[]; un="bb de ICM" if c["pay"] else "bb"; bi=z["k"]
-        for i,(o,a) in enumerate(zip(z["o"],D)):
-            per=o[1]*10/P; pts=10 if o[2] else max(0,min(8,round(8-per*40)))
-            tx=o[3]; ops.append([o[0].replace("Fold","Foldar").replace("Call de","Pagar").replace("Check","Dar check")+": "+("a mão está no limite do preço" if a[0]=="F" and o[2] and any(t[2] and D[k2][0]!="F" for k2,t in enumerate(z["o"])) else motivo(a[0],eq,rio)),pts,("Certo. " if o[2] and not tx.startswith("Certo") else "")+tx,i])
-        a0=D[bi][0]; sem=int(h01(H['h'],bd)*997); fk=falso(a0,eq,rio,sem); j=0
-        while len(ops)<5 and j<2:
-            ops.append([ops[bi][0].split(": ")[0]+": "+fk[j][0],5,"A ação é essa, o motivo não. "+fk[j][1],90+j]); j+=1
-        outro=[i for i in range(len(D)) if i!=bi]; j=0
-        while len(ops)<5 and j<4:
-            i=outro[j%len(outro)]; f2=falso(D[i][0],eq,rio,sem+1)[j//len(outro)%3]; ops.append([ops[i][0].split(": ")[0]+": "+f2[0],max(0,min(ops[i][1],5)-1),("Aqui o motivo não vale. " if z["o"][i][2] else "Nem a ação nem o motivo. ")+f2[1],95+j]); j+=1
+        un="bb de ICM" if c["pay"] else "bb"; bi=z["k"]; sem=int(h01(H["h"],bd,"m")*99991)
+        LB=[rotulo(o[0]) for o in z["o"]]; pq=sorted(o[1]*10/P for o in z["o"])
+        if pq[1]>=.25 and not .08<eq<.92 and sum(t["r"]==z["r"] for t in x["q"])>1: ac(hp,D[bi][0],D[bi][1]); last=(hp,D[bi][0],D[bi][1]); continue  # decisão que ninguém erra
+        ops,frase=mixed(z["o"],LB,P,un,sem,bool(x["leak"]))
         ordem={"F":0,"X":1,"C":2,"B":3,"R":4,"A":5}
         cab=f"{z['r']} {' '.join(fc(t) for t in bd[:3])}." if len(bd)==3 else f"{z['r']}: {fc(bd[-1])}. Mesa {' '.join(fc(t) for t in bd)}."
         ult=(f"O {v} {'vai all-in' if last and last[1]=='A' else 'aposta' if max(cur)==cur[1-hp] and cur[hp]==0 else 'aumenta'}. Faltam {f1(fal)} bb para pagar." if fal else f"O {v} deu check. É a sua vez." if last and last[1]=="X" and A[-1].get("a")=="check" else "Você fala primeiro.")
-        pt=f"{cab}\nVocê tem {z['m']}.\nPote de {f1(P)} bb, com {z['st']} bb atrás.\n{ult}\nQual é a jogada certa, pelo motivo certo?"
-        com=z["w"]+f"\nPlacar{'' if rio else ' agora'}: você ganha de {g} combo{'s' if g!=1 else ''} e perde de {pd_}"+(f", com {em} empate{'s' if em!=1 else ''}" if em else "")+f". Equidade: {pc(eq)}.\nEV de cada ação, comparado com a melhor:\n"+"\n".join("• "+o[0]+": "+("a melhor" if o[1]<.05 else "−"+br(o[1])+" "+un) for o in z["o"])
-        A.append(dict(p=h,a="pensa",q=q)); q+=1; Q.append(dict(rua=z["r"],pergunta=pt,opcoes=[o[:3] for o in ops],comentario=com,vb="".join(ch(o[0])+ch(o[1]) for o in S)))
+        sit=f"{cab}\nVocê tem {z['m']}.\nPote de {f1(P)} bb, com {z['st']} bb atrás.\n{ult}"
+        vb="".join(ch(o[0])+ch(o[1]) for o in S)
+        if qi==alvo:
+            ca=charada(c,z,e,P,fal,eq,hp,S,H,bd,sem,cur)
+            if ca: A.append(dict(p=h,a="pensa",q=q)); q+=1; Q.append(dict(rua=z["r"],pergunta=sit+"\n"+ca[0],opcoes=ca[1],comentario=ca[2],vb=vb))
+        pt=sit+"\nQual estratégia fica mais perto do solver com este combo"+(", contra este erro dele?" if x["leak"] else "?")
+        pr_=sorted((o[1]*10/P,i) for i,o in enumerate(z["o"]))
+        ruido=any(o[4]>=.06 and not o[2] for o in z["o"])
+        if len(pr_)>1 and (ruido or pr_[1][0]>=.07 or (pr_[1][0]>=.03 and sem%2)):
+            i2=next((i for v_,i in pr_[1:] if v_>=.012),pr_[1][1]); cu_=z["o"][i2][1]; pas_=max(.1,round(cu_*.2,1)); mm=LB[pr_[0][1]]; l2=LB[i2]
+            pt=sit+f"\nO solver escolhe {mm}. Quanto de EV custa trocar por {l2}?"
+            ops=grade(cu_,pas_,sem//11,lambda x:(f"{br(x)} {un}" if pas_>=.2 else ("%.2f"%x).replace(".",",")+" "+un),lambda x,ok:f"Certo. {l2[0].upper()+l2[1:]} fica {br(cu_)} {un} abaixo, {pc(cu_*10/P)} do pote." if ok else f"São {br(cu_)} {un}, {pc(cu_*10/P)} do pote. "+("O erro é menor do que parece: parte da sua equidade continua viva." if x>cu_ else "O erro é mais caro do que parece."),.1,999)
+        lin=[]
+        for k2,o in enumerate(z["o"]):
+            t="• "+o[0]+": "+("a melhor" if o[1]<.05 else "−"+br(o[1])+" "+un)+f", {round(100*o[4])}% das vezes"
+            if e["ff"][k2]>=0:
+                ri=D[k2][1]-cur[hp]; t+=f" (precisa de {pc(ri/(P+ri))} de fold, ele larga {pc(e['ff'][k2])})"
+            lin.append(t)
+        com=frase+("" if z["w"].startswith("Spot mixed") else "\n"+z["w"])+f"\nPlacar{'' if rio else ' agora'}: você ganha de {g} combo{'s' if g!=1 else ''} e perde de {pd_}"+(f", com {em} empate{'s' if em!=1 else ''}" if em else "")+f". Equidade: {pc(eq)}.\nEV e frequência de cada ação:\n"+"\n".join(lin)
+        if ruido: com+="\nA frequência deste combo ainda tem ruído no solver: aqui, guie-se pelo EV."
+        A.append(dict(p=h,a="pensa",q=q)); q+=1; Q.append(dict(rua=z["r"],pergunta=pt,opcoes=ops,comentario=com,vb=vb))
         ac(hp,D[bi][0],D[bi][1]); last=(hp,D[bi][0],D[bi][1])
     if last[1]!="F":
         if nb<5: return None
