@@ -2,17 +2,17 @@ R="/home/claude/repo/site/"
 def pag(arq,tit,desc,og,cores,id,aula,eps,titeps,pe=""):
     import json
     css=";".join(f"--{k}:{v}" for k,v in cores.items())
-    cfg=json.dumps(dict(id=id,v=2,tit=titeps,aula=aula,eps=eps,pe=pe),ensure_ascii=False).replace("</","<\\/")
+    cfg=json.dumps(dict(id=id,v=3,tit=titeps,aula=aula,eps=eps,pe=pe),ensure_ascii=False).replace("</","<\\/")
     open(R+arq,"w").write(f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{tit} · ThinktoMove</title><script src="/fb.js" defer></script>
 <meta name="description" content="{desc}"><meta property="og:title" content="{tit}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://thinktomove.com.br/og.jpg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<style>:root{{{css}}}</style><link rel="stylesheet" href="/maos/treino-solver.css?v=1"></head><body><main><a class="top" href="/">Thinkto<span>Move</span></a><div id="t"></div></main>
-<script>window.TREINO={cfg}</script><script src="/maos/treino-solver.js?v=1"></script></body></html>
+<style>:root{{{css}}}</style><link rel="stylesheet" href="/maos/treino-solver.css?v=3"></head><body><main><a class="top" href="/">Thinkto<span>Move</span></a><div id="t"></div></main>
+<script>window.TREINO={cfg}</script><script src="/erros.js?v=5"></script><script src="/maos/treino-solver.js?v=3"></script></body></html>
 ''')
 V=dict(bg="#052419",ac="#5ee7b0",cr="#effcf4",tx="#06281b",f1="#0f6b4a",f2="#0a4632")
 M=dict(bg="#33091a",ac="#ffb0c6",cr="#fff4ec",tx="#3a0b1d",f1="#8f2747",f2="#5f1630")
 L=dict(bg="#2b1204",ac="#ffb173",cr="#fff5e6",tx="#331400",f1="#0f5f45",f2="#0a4031")
-COMO='''<h2>Como funciona</h2><p>Você joga a mão inteira. Em cada decisão, escolhe a ação e vê o EV de todas elas, o fold que ele dá e quantos combos você ganha e perde.</p><p>Errou? A tela mostra quanto custou e a mão segue pela ação certa. São 2 minutos por decisão. Quando duas ações dão quase o mesmo EV, as duas valem: é spot mixed.</p>'''
+COMO='''<h2>Como funciona</h2><p>A mesa roda a mão do começo ao fim: pré-flop, flop, turn e river. Ela para em cada decisão sua e mostra cinco respostas, com a ação e o motivo.</p><p>Você responde e vê na hora o EV de cada ação, o placar de combos e o range dele naquela rua. Errou? A mão segue pela ação certa. Quando duas ações dão quase o mesmo EV, as duas valem 10: é spot mixed.</p>'''
 FONTE='''<h2>De onde vêm as respostas</h2><p>Cada flop foi resolvido no postflop-solver, com os tamanhos de aposta que aparecem nas opções. O pré-flop usa faixas de referência, montadas por nós: não é solução de solver.%s</p>'''
 if __name__=="__main__":
     import json,os,glob

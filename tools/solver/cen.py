@@ -73,3 +73,15 @@ DF=[cen("d1","Defesa do BB, MTT",8,40,"BTN",2.2,2.2,"BB","BTN",DBT,BTNO,5.9),
     cen("d2","Defesa do BB, MTT",8,60,"CO",2.2,2.2,"BB","CO",DCO,COO,5.9),
     cen("d3","Defesa do BB, MTT",8,50,"LJ",2.2,2.2,"BB","LJ",DCO,LJO,5.9),
     cen("d4","Defesa do BB, cash",6,100,"BTN",2.5,2.5,"BB","BTN",DBT,BTNO,5.5,ante=0)]
+# potes simples para as séries do Quiz Drills
+BTC="JJ:0.5,TT,99,88,77,66,55,44:0.7,33:0.5,22:0.5,AQs:0.6,AJs,ATs,A9s:0.5,A5s:0.3,KQs,KJs,KTs:0.8,QJs,QTs,JTs,J9s:0.4,T9s,98s,87s:0.8,76s:0.7,65s:0.5,AQo:0.7,AJo:0.6,KQo:0.7"
+HJO="22:0.7,33:0.8,44+,A2s+,K8s+,K7s:0.4,Q9s+,J9s+,T9s,T8s:0.6,98s,87s,76s:0.7,65s:0.5,ATo+,A9o:0.4,KTo+,QTo:0.5,QJo,JTo:0.4"
+SX=[cen("s1","MTT",8,40,"BTN",2.2,2.2,"BTN","BB",DBT,BTNO,5.9),cen("s2","MTT",8,60,"CO",2.2,2.2,"CO","BB",DCO,COO,5.9),
+ cen("s3","MTT",8,50,"LJ",2.2,2.2,"LJ","BB",DCO,LJO,5.9),cen("s4","Cash",6,100,"BTN",2.5,2.5,"BTN","BB",DBT,BTNO,5.5,ante=0),
+ cen("s5","Cash",6,100,"CO",2.5,2.5,"CO","BTN",COO,BTC,6.5,ante=0),cen("s6","MTT",8,40,"HJ",2.2,2.2,"HJ","BTN",HJO,BTC,6.9),
+ cen("s7","MTT",8,40,"HJ",2.2,2.2,"BTN","HJ",HJO,BTC,6.9)]
+# heads-up: o small é o botão e joga em posição depois do flop
+HUO="22+,A2s+,K2s+,Q2s+,J3s+,T4s+,95s+,84s+,74s+,63s+,53s+,43s,A2o+,K2o+,Q5o+,J7o+,T7o+,97o+,87o,76o:0.6"
+HUD="99:0.3,88:0.6,77,66,55,44,33,22,AJs:0.2,ATs:0.5,A9s:0.7,A8s,A7s,A6s,A5s:0.5,A4s:0.6,A3s,A2s,KQs:0.4,KJs:0.6,KTs:0.8,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,QJs:0.7,QTs:0.8,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s:0.7,JTs:0.7,J9s,J8s,J7s,J6s,J5s:0.7,T9s:0.8,T8s,T7s,T6s,98s,97s,96s,95s:0.6,87s,86s,85s,76s,75s,74s:0.7,65s,64s,54s,53s,43s:0.8,AJo:0.3,ATo:0.7,A9o,A8o,A7o,A6o,A5o,A4o,A3o,A2o,KQo:0.4,KJo:0.8,KTo,K9o,K8o,K7o,K6o,K5o:0.7,QJo,QTo,Q9o,Q8o,Q7o:0.6,JTo,J9o,J8o,J7o:0.5,T9o,T8o,98o,97o:0.7,87o,76o:0.7"
+HU=[cen("h1","Heads-up, torneio",2,30,"SB",2,2,"SB","BB",HUD,HUO,5),cen("h2","Heads-up, torneio",2,30,"SB",2,2,"BB","SB",HUD,HUO,5),
+    cen("h3","Heads-up, cash",2,100,"SB",2.5,2.5,"SB","BB",HUD,HUO,5,ante=0),cen("h4","Heads-up, cash",2,100,"SB",2.5,2.5,"BB","SB",HUD,HUO,5,ante=0)]

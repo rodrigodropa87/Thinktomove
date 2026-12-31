@@ -19,6 +19,7 @@ def resolve(c,flop,n,tag,seed,only=None,leak=None,sizes=None,iters=260,target=.0
     if os.path.exists(out) and os.path.getsize(out)>500: return
     os.makedirs("out",exist_ok=True); hero=heroP or c["hero"]; vil=c["vil"] if hero==c["hero"] else c["hero"]
     ordem=["SB","BB","UTG","UTG+1","MP","LJ","HJ","CO","BTN"]; oopP,ipP=sorted((hero,vil),key=ordem.index)
+    if c["n"]==2: oopP,ipP="BB","SB"
     d=lambda p:1 if p=="BB" and c["ante"] else 0
     st=c["st"] or {hero:c["S"],vil:c["S"]}; rest={p:round(10*(st[p]-c["tb"]-d(p))) for p in (oopP,ipP)}; eff=min(rest.values()); sp=round(c["pot"]*10)
     S=dict(oop=c["oop"],ip=c["ip"],flop="".join(nm(x) for x in flop),pot=sp,stack=eff,iters=iters,target=target,hero=0 if hero==oopP else 1,seed=seed,n=n)

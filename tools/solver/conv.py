@@ -1,6 +1,6 @@
 import json,glob,sys,collections,random,itertools,re
 import cen; from cen import *
-SC={c["id"]:c for c in C3+I3+[BW,BWC,BW3]+DF}
+SC={c["id"]:c for c in C3+I3+[BW,BWC,BW3]+DF+SX+HU}
 RK="23456789TJQKA"; NP="♣♦♥♠"
 fc=lambda c:RK[c//4].replace("T","10")+NP[c%4]
 def cls(h):
@@ -79,7 +79,7 @@ def icmt(c):
     v=[list(map(float,l.split())) for l in open(f"icm_{c['id']}.txt")]; return v
 def carrega(fn):
     L=[json.loads(x) for x in open(fn)]; return L[0],L[1]["root"],L[2:]
-def mao(M,H,root):
+def mao(M,H,root,drill=False):
     c=SC[M["cen"]]; hero,vil=M["hero"],M["vil"]; hp=0 if hero==M["oop"] else 1; sp=M["sp"]; T=icmt(c) if c["pay"] else None; un="bb de ICM" if T else "bb"
     b=list(M["flop"]); put=[0,0]; ini=[0,0]; hist=[]; Q=[]; ok=True; rua="Flop"; nota=0; expl=0; eqs=[]
     U=lambda p:"Você" if p==hp else "Ele"; ult=None; txt=[]
@@ -133,7 +133,7 @@ def mao(M,H,root):
             ops.append([l,max(0,round(-d/10,2))+0,1 if bom else 0,(r+resto).strip(),round(fr,2)])
         if rua=='Flop' and best[0] in 'BRA' and e['ff'][k]>.85: return None
         pas=best[0] in "XC"
-        if eq>.75 and pas: return None
+        if eq>(.82 if drill else .75) and pas: return None
         bons=[o for o in ops if o[2]]; ruim=[o[1] for o in ops if not o[2]]
         tip=set("P" if A[i][0] in "XC" else "F" if A[i][0]=="F" else "G" for i,o in enumerate(ops) if o[2])
         fl=fala(H["h"],b); ag=best[0] in "BRA"; ff=e["ff"][k]; est="agora" if len(b)<5 else "no showdown"
@@ -161,10 +161,10 @@ def mao(M,H,root):
             w+=x_; expl+=bool(x_)
         eqs.append(eq); custo=sorted(o[1] for o in ops if not o[2]); 
         if custo: nota+=1 if .02*P/10<=custo[0]<=.25*P/10 else .3
-        if ruim: Q.append(dict(r=rua,b=len(b),a=[x for x in txt],p=f1(P),st=f1(M["eff"]-put[hp]),f=f1(fal) if fal else "",m=fl,o=ops,w=w,pl=[round(x) for x in tot],g=[[GN[i],round(x[0]),round(x[1]),round(x[2])] for i,x in enumerate(g) if sum(x)>=.5],k=k))
+        if ruim or drill: Q.append(dict(_e=e,_P=P,_fal=fal,_eq=eq,_bd=list(b),_lk=x_ if M['leak'] else '',r=rua,b=len(b),a=[x for x in txt],p=f1(P),st=f1(M["eff"]-put[hp]),f=f1(fal) if fal else "",m=fl,o=ops,w=w,pl=[round(x) for x in tot],g=[[GN[i],round(x[0]),round(x[1]),round(x[2])] for i,x in enumerate(g) if sum(x)>=.5],k=k))
         faz(hp,A[k][0],A[k][1])
     hist.append([rua,", ".join(txt)])
-    if len(Q)<2: return None
+    if len(Q)<(3 if drill else 2): return None
     if ult=="F": last=txt[-1]; fim="Ele larga. O pote é seu." if last.startswith("ele") else "Você larga e guarda o resto do stack."
     else:
         while len(b)<5: return None
