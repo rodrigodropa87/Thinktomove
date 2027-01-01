@@ -1,0 +1,124 @@
+{
+ "id": "qz-a2e037fa97b4148f",
+ "titulo": "J9s no LJ contra HJ: vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "J♦",
+  "9♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♦",
+    "Q♣",
+    "10♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o HJ pagou.\nVocê tem projeto de sequência.\nPote de 16,4 bb. Você fala primeiro.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 70 combinações de mãos:\n• 48 pares fracos (69%): QJs, JTs, 55\n• 22 dois pares ou melhor (31%): ATs, QTs, 33\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: tenho 24% de equidade, e apostar pede 50%",
+   0,
+   "Apostar não pede 50%: ele também larga 69% das vezes.",
+   "tenho 24% de equidade, e apostar pede 50%"
+  ],
+  [
+   "Dar check: a carta de graça rende mais que a aposta",
+   0,
+   "O check rende +3,9 bb, e a aposta, +10,9 bb.",
+   "a carta de graça rende mais que a aposta"
+  ],
+  [
+   "Aposta pequena: 5,5 bb (34% do pote). Ele larga 69% e, pago, ganho 16%. EV de +10,9 bb",
+   10,
+   "Certo. Ele larga 48 de 70 mãos (69%). Quando paga, você ainda fica na frente 16% das vezes. Resultado médio: +10,9 bb. O check renderia +3,9 bb.",
+   "ele larga 69% e, pago, ganho 16%. EV de +10,9 bb"
+  ],
+  [
+   "Aposta pequena: 5,5 bb (34% do pote). Quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 16%. O lucro vem de somar isso com as vezes em que ele larga.",
+   "quando ele paga, sou favorito"
+  ],
+  [
+   "Aposta grande: 16,5 bb (101% do pote). Ele larga 69% e, pago, ganho 16%. EV de +13,8 bb",
+   4,
+   "Esse EV esqueceu de tirar os 16,5 bb que você põe quando ele paga. O certo é +8,6 bb.",
+   "ele larga 69% e, pago, ganho 16%. EV de +13,8 bb"
+  ]
+ ],
+ "data": "2027-01-01",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+ "c5": 1
+}

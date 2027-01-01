@@ -1,0 +1,114 @@
+{
+ "id": "mw06-qjh-btn-projeto-4-jogadores-aumento",
+ "titulo": "Flop: Q♥J♥ no BTN com 4 jogadores, projeto de flush contra aposta e call. Pagar ou aumentar? (cash)",
+ "nivel": "Difícil",
+ "data": "2027-01-01",
+ "mesa": "Cash · Mesa de 6 · 100 bb · 4 jogadores no flop · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "Q♥",
+  "J♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "5♥",
+    "2♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 16
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero aumenta para 16 bb, o LJ paga e o HJ larga. O pote fica em 47,5 bb.",
+ "pergunta": "Vocês são 4 no flop. O LJ apostou, o HJ pagou e você tem projeto de flush de dama. Pagar ou aumentar?",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "O LJ abriu, o HJ e o CO pagaram e você pagou no BTN com Q♥J♥. Os blinds largaram.\nFlop 9♥5♥2♣: o LJ aposta 4 bb (35% do pote), o HJ paga e o CO larga. Pote de 19,5 bb. Você tem 97,5 bb.\nO LJ abre forte (posição cedo) e aposta com 52 combinações:\n• 24 pares altos (46%): AA, KK, QQ, JJ e 1010\n• 6 trincas (12%): 99 e 55\n• 22 ases (42%): AK (16), A9 e AQ do mesmo naipe (6)\nO HJ só pagou antes do flop, então quase nunca tem AA ou KK. Ele paga com 54 combinações:\n• 18 pares do meio (33%): 88, 77 e 66\n• 9 trincas (17%): 99, 55 e 22\n• 12 noves (22%): 109, 98, K9 e Q9 do mesmo naipe\n• 11 projetos (20%): J9, 76 e 43 do mesmo naipe\n• 4 projetos de flush maiores (7%): K♥10♥, A♥4♥, A♥3♥ e 8♥7♥ (quase todos maiores que o seu)\nSe você aumentar para 16 bb: o LJ continua com pares altos, trincas, A9 e A♥K♥ (65%). O HJ continua com trincas, 109, 98 e os projetos de copas (39%). Os dois largam 22% das vezes.\nA conta supõe que ninguém aposta mais depois.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 16 bb (82% do pote)",
+     10,
+     "Certo. Os dois largam juntos 22% das vezes e você leva 19,5 bb. Quando pagam, você tem um pote maior para ganhar. Resultado médio: +5,9 bb."
+    ],
+    [
+     "Pagar 4 bb",
+     7,
+     "Boa jogada também: você precisa de 17% e tem 38% contra os dois. Resultado médio: +4,8 bb. O aumento ganha 1,1 bb a mais."
+    ],
+    [
+     "Foldar",
+     0,
+     "Com 38% de equidade e preço de 17%, largar joga dinheiro fora. Resultado: 0 bb."
+    ]
+   ],
+   "comentario": "Com 4 no flop, projeto forte com preço bom sempre continua. O aumento ainda faz muitos pares largarem. Cuidado: flush de dama perde para flush de ás ou de rei."
+  }
+ ],
+ "rua": "Flop"
+}

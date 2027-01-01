@@ -1,0 +1,121 @@
+{
+ "id": "fx-b82568c3b33e1a62",
+ "titulo": "Short stack, 20 bb: 87s no LJ contra HJ, projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Short stack · Mesa de 6 · 20 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "8♦",
+  "7♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♥",
+    "6♦",
+    "4♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 4.5
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o HJ pagou.\nVocê tem projeto de sequência.\nPote de 6,1 bb. Ele aposta 4,5 bb (74% do pote).\nSe você melhorar e passar na frente, ele paga mais 6 bb com par alto ou melhor.\nSe você for all-in, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 22% das vezes.\nEle aposta com 53 combinações de mãos:\n• 24 pares fracos (45%): 88, 65s, 55\n• 17 pares altos (32%): JJ, T9s, TT\n• 12 dois pares ou melhor (23%): 99, 66, 22\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 22% de equidade e o preço pede 30%, e os ganhos depois não cobrem",
+   10,
+   "Certo. Você não perde mais nada. Resultado médio: 0. Preço: 4,5 ÷ 15,1 (o pote já com a aposta dele e o seu call) = 30%. Mesmo com mais 6 bb em 9% das vezes, o EV do call é -0,7 bb.",
+   "tenho 22% de equidade e o preço pede 30%, e os ganhos depois não cobrem"
+  ],
+  [
+   "Foldar: tenho 22% de equidade e pagar pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. Pagar não pede metade. Preço: 4,5 ÷ 15,1 (o pote já com a aposta dele e o seu call) = 30%. Você tem 22%, e é por isso que larga.",
+   "tenho 22% de equidade e pagar pede 50%"
+  ],
+  [
+   "Pagar 4,5 bb (74% do pote): 8 cartas ajudam, vezes 4 dá 32%, e o preço pede 30%",
+   5,
+   "Vezes 4 é para o flop, com duas cartas por vir. No turn só falta uma: use vezes 2. A sua equidade é 22%.",
+   "8 cartas ajudam, vezes 4 dá 32%, e o preço pede 30%"
+  ],
+  [
+   "Pagar 4,5 bb (74% do pote): tenho 22% de equidade e o preço pede 21%",
+   5,
+   "O preço está errado. Preço: 4,5 ÷ 15,1 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 22% de equidade e o preço pede 21%"
+  ],
+  [
+   "All-in de 17,9 bb (89% do pote): ele larga 45%, e isso já dá lucro",
+   3,
+   "Falta o outro lado: pago, você ganha só 17%, e o EV do aumento é -1,1 bb.",
+   "ele larga 45%, e isso já dá lucro"
+  ]
+ ],
+ "fmt": "short",
+ "data": "2027-01-01",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

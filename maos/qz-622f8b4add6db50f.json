@@ -1,0 +1,139 @@
+{
+ "id": "qz-622f8b4add6db50f",
+ "titulo": "TT no SB contra BB: pagar ou largar a aposta no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "SB",
+ "cartas": [
+  "10♣",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "raise",
+   "to": 9
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♠",
+    "9♣",
+    "A♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 18
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB. O BB aumentou de novo (3-bet), e você pagou.\nVocê tem par de 10.\nPote de 18 bb. Ele aposta 18 bb (100% do pote).\nEle blefa de vez em quando, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 11 dois pares ou melhor: A5s, A4s, 76s → você perde\n• 7 blefes: metade dos sem par (KQs, QJs, JTs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 39% de equidade e o preço pede 100%",
+   3,
+   "Os 100% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 18 ÷ 54 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 39% de equidade e o preço pede 100%"
+  ],
+  [
+   "Foldar: tenho 39% de equidade, menos da metade",
+   3,
+   "Pagar não pede metade. Preço: 18 ÷ 54 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 39% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 18 bb (100% do pote): tenho 39% de equidade e o preço pede 33%",
+   10,
+   "Certo. Você ganha de 7 em 18 mãos (39%). Para pagar, precisa de 33%. Resultado médio: +3 bb. Preço: 18 ÷ 54 (o pote já com a aposta dele e o seu call) = 33%.",
+   "tenho 39% de equidade e o preço pede 33%"
+  ],
+  [
+   "Pagar 18 bb (100% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 39%. Não precisa de metade: basta passar do preço. Preço: 18 ÷ 54 (o pote já com a aposta dele e o seu call) = 33%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 54 bb (67% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -19 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "data": "2027-01-01",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

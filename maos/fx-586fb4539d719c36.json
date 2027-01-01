@@ -1,0 +1,98 @@
+{
+ "id": "fx-586fb4539d719c36",
+ "nivel": "Difícil",
+ "rua": "Pré-flop",
+ "mesa": "Short stack · Mesa de 9 · 14 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 14
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "Q♠",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB aumenta para 2 bb, e você fala no BB.\nTodos têm 14 bb. Pote de 3,9 bb.\nO SB paga all-in demais.\nAll-in ou fold?\nO SB aumenta com 40% das mãos. Contra all-in, ele paga com: 44+, A2s+, K4s+, Q7s+, J9s+, A2o+, K7o+, Q8o+, JTo.\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 15% e, pago, ganho 33%. EV do all-in de -2,2 bb",
+   10,
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 15% das vezes, e você leva 3,9 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: -2,2 bb. Largam 15%, você leva 3,9 bb. Pagam 85%, e aí o resultado médio é -3,3 bb. Juntando os dois: -2,2 bb.",
+   "largam 15% e, pago, ganho 33%. EV do all-in de -2,2 bb"
+  ],
+  [
+   "Foldar: pago, ganho 33%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 33%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 14 bb: EV de +0,6 bb, 15% de 3,9 bb",
+   0,
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +0,6 bb, 15% de 3,9 bb"
+  ],
+  [
+   "All-in de 14 bb: pago, ganho 33%, e as fichas do pote cobrem o resto",
+   0,
+   "Elas não cobrem: quando pagam, o resultado médio é -3,3 bb.",
+   "pago, ganho 33%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 14 bb: EV de +2,2 bb",
+   0,
+   "O sinal está trocado.",
+   "EV de +2,2 bb"
+  ]
+ ],
+ "fmt": "short",
+ "titulo": "Short stack, 14 bb: Q5o no BB contra SB, all-in por cima do aumento?",
+ "data": "2027-01-01",
+ "comentario": "All-in por cima só funciona se quem aumentou larga bastante. Quanto mais ele paga, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

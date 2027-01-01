@@ -1,0 +1,148 @@
+{
+ "id": "qz-319fd1cec4ad5e18",
+ "titulo": "75s no BB contra SB: o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "7♦",
+  "5♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "Q♦",
+    "6♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nSeu projeto de flush não veio.\nPote de 19,9 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 181 combinações de mãos:\n• 7 projetos que não vieram (4%): A4s, A3s, 87s\n• 76 pares fracos (42%): A6s, Q8s, 65s\n• 8 pares altos (4%): AKs, AA, K8s\n• 90 dois pares ou melhor (50%): KK, Q9s, J9s\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, ele larga 4%, e preciso de 25%",
+   10,
+   "Certo. Sem par, você não ganha no fim da mão. Resultado médio: 0. Apostando 6,5 bb, ele larga 4%, e o preço do blefe é 25%: EV de -5,5 bb.",
+   "na melhor aposta, ele larga 4%, e preciso de 25%"
+  ],
+  [
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Sem par, você não ganha no fim da mão. Resultado médio: 0."
+  ],
+  [
+   "Aposta pequena: 6,5 bb (33% do pote). Ele larga mais do que os 25% de que preciso",
+   1,
+   "Ele larga só 4%. O EV é -5,5 bb.",
+   "ele larga mais do que os 25% de que preciso"
+  ],
+  [
+   "Aposta pequena: 6,5 bb (33% do pote). Só ganho se ele largar, então preciso blefar",
+   1,
+   "Blefe só vale se ele larga o bastante. Ele larga 4%, e a aposta precisa de 25%."
+  ],
+  [
+   "Aposta grande: 15 bb (75% do pote). Aposta maior faz ele largar mais",
+   0,
+   "Aqui não: ele larga 4% nas duas. O EV é -13,7 bb."
+  ]
+ ],
+ "data": "2027-01-01",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

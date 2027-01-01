@@ -1,0 +1,105 @@
+{
+ "id": "fx-a7a685ede869121d",
+ "titulo": "Spin & Go, 25 bb: K4s no BB contra SB, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Spin & Go · Mesa de 3 · 25 bb · Nível médio",
+ "jogadores": 3,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "K♥",
+  "4♥"
+ ],
+ "acoes": [
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♥",
+    "9♦",
+    "7♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 4,3 bb. Ele aposta 3 bb (70% do pote).\nSe você melhorar e passar na frente, ele paga mais 4,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 24% das vezes.\nEle aposta com 216 combinações de mãos:\n• 116 pares fracos (54%): K7s, K9s, T9o\n• 72 pares altos (33%): KJs, QQ, J8s\n• 28 dois pares ou melhor (13%): JJ, J7s, 33\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: se eu aumentar, pago ganho só 23%",
+   0,
+   "Você esqueceu os 54% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 23%"
+  ],
+  [
+   "Foldar: tenho 24% de equidade e o preço pede 70%",
+   0,
+   "Os 70% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 3 ÷ 10,3 (o pote já com a aposta dele e o seu call) = 29%.",
+   "tenho 24% de equidade e o preço pede 70%"
+  ],
+  [
+   "Pagar 3 bb (70% do pote): tenho 24% de equidade e o preço pede 21%",
+   0,
+   "O preço está errado. Preço: 3 ÷ 10,3 (o pote já com a aposta dele e o seu call) = 29%.",
+   "tenho 24% de equidade e o preço pede 21%"
+  ],
+  [
+   "Aumentar para 10,5 bb (73% do pote): ele larga 54% e, pago, ganho 23%. EV de +1,7 bb",
+   10,
+   "Certo. Ele larga 54% das vezes. Quando paga, você só ganha 23%. Resultado médio: +1,7 bb. Pagar daria 0 bb.",
+   "ele larga 54% e, pago, ganho 23%. EV de +1,7 bb"
+  ],
+  [
+   "Aumentar para 10,5 bb (73% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 23%. O lucro vem de somar isso com os 54% em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "fmt": "spin",
+ "data": "2027-01-01",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

@@ -1,0 +1,140 @@
+{
+ "id": "fx-7fd45fee414bfee4",
+ "titulo": "Cash game, 100 bb: QTo no BB contra SB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Cash game · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "Q♦",
+  "10♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "Q♣",
+    "6♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♠"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem dois pares: damas e 10.\nPote de 20 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 158 combinações de mãos:\n• 80 pares fracos (51%): ATs, KTo, JJ → você ganha\n• 38 pares altos (24%): AA, QJo, Q8s → você ganha\n• 40 dois pares ou melhor (25%): QQ, QTo, 99 → ganha de 9 e perde de 27\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 27 piores e 127 melhores. EV de -9,5 bb",
+   0,
+   "Está invertido: pagam 127 piores e 27 melhores.",
+   "apostando, pagam 27 piores e 127 melhores. EV de -9,5 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 9,5 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 6,5 bb (33% do pote). A grande faz as mãos piores largarem",
+   1,
+   "As mesmas 127 piores pagam a grande. A pequena rende +4,1 bb, e a grande, +9,5 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 15 bb (75% do pote). Pagam 127 piores e 27 melhores. EV de +9,5 bb",
+   10,
+   "Certo. Pagam 127 mãos piores e 27 melhores que a sua. Resultado médio: +9,5 bb. Conta: ganha 15 bb de cada pior que paga e perde 15 bb para cada melhor.",
+   "pagam 127 piores e 27 melhores. EV de +9,5 bb"
+  ],
+  [
+   "Aposta grande: 15 bb (75% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 127 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "cash",
+ "data": "2027-01-01",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

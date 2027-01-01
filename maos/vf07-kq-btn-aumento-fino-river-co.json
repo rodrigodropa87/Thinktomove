@@ -1,0 +1,136 @@
+{
+ "id": "vf07-kq-btn-aumento-fino-river-co",
+ "titulo": "River: K♥Q♦ no BTN e o CO apostou pouco. Pagar ou aumentar por valor? (cash)",
+ "nivel": "Difícil",
+ "data": "2027-01-01",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "K♥",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♠",
+    "8♣",
+    "4♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 11
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero aumenta para 11 bb e o CO paga com Q♣10♣. Hero ganha o pote de 32,5 bb.",
+ "pergunta": "O CO apostou pouco no river. Você tem par de damas com rei. Pagar ou aumentar?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O CO abriu e você pagou no BTN com K♥Q♦.\nFlop Q♠8♣4♥: ele apostou 2 bb e você pagou. Turn 2♦: check, check.\nRiver 3♣. Pote de 10,5 bb. Ele aposta 3,5 bb (33% do pote). Vocês têm 95,5 bb.\nAposta pequena assim vem de 49 combinações de mãos:\n• 9 ganham de você (18%): AQ do mesmo naipe (2), trinca de 3 (3) e A5 do mesmo naipe (sequência, 4)\n• 6 damas piores (12%): QJ, Q10 e Q9 do mesmo naipe\n• 18 pares menores (37%): JJ, 1010 e 99\n• 9 oitos (18%): A8, 98 e 87 do mesmo naipe\n• 7 blefes (14%): KJ e 76 do mesmo naipe\nSe você aumentar para 11 bb, ele paga com as damas, JJ, 1010 e as 9 que ganham de você: 27 combinações.\nContra all-in, ele só paga com as 9 que ganham de você e QJ: 11 combinações.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 11 bb (79% do pote)",
+     10,
+     "Certo. 18 mãos piores pagam mais 7,5 bb. Você perde 11 bb para as 9 melhores. Resultado médio: +12,2 bb, contra +10,8 bb do call."
+    ],
+    [
+     "Pagar 3,5 bb",
+     6,
+     "Você ganha de 40 das 49 mãos, então pagar dá lucro: +10,8 bb. Mas damas, JJ e 1010 pagariam mais."
+    ],
+    [
+     "Ir all-in com 95,5 bb (682% do pote)",
+     1,
+     "Só paga quem ganha de você, mais 2 QJ. Resultado médio: -2,4 bb."
+    ],
+    [
+     "Foldar",
+     0,
+     "Você larga uma mão que ganha 82% das vezes. Resultado: 0 bb."
+    ]
+   ],
+   "comentario": "Aposta pequena no river traz muita mão média. Um aumento médio cobra delas. Aumento gigante só deixa pagar quem ganha de você."
+  }
+ ],
+ "rua": "River"
+}

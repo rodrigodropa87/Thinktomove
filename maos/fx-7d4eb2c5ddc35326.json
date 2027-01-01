@@ -1,0 +1,140 @@
+{
+ "id": "fx-7d4eb2c5ddc35326",
+ "titulo": "Torneio, 40 bb: ATo no CO contra SB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 8 · 40 bb · Nível difícil",
+ "jogadores": 8,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "A♣",
+  "10♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♠",
+    "Q♦",
+    "A♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o SB pagou.\nVocê tem par de ases.\nPote de 12,2 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 38 combinações de mãos:\n• 27 pares fracos (71%): JJ, 88, 77 → você ganha\n• 3 pares altos (8%): AJs, ATs → você perde\n• 8 dois pares ou melhor (21%): AQs, AQo, KQs → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, pagam 0 piores e 10 melhores",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 6 bb, pagam 0 piores e 10 melhores: EV de -1,6 bb.",
+   "na melhor aposta, pagam 0 piores e 10 melhores"
+  ],
+  [
+   "Dar check: não ganho de nenhuma mão dele",
+   5,
+   "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
+  ],
+  [
+   "Aposta pequena: 6 bb (49% do pote). Pagam 10 piores e 0 melhores",
+   4,
+   "Está invertido: pagam 0 piores e 10 melhores. O EV é -1,6 bb.",
+   "pagam 10 piores e 0 melhores"
+  ],
+  [
+   "Aposta pequena: 6 bb (49% do pote). Ganho de mais mãos do que perco, então aposto",
+   4,
+   "O que conta não é quem você vence, é quem paga: 0 piores e 10 melhores."
+  ],
+  [
+   "Aposta grande: 12 bb (98% do pote). Faz as mãos melhores largarem",
+   2,
+   "8 melhores ainda pagam a grande, e só 0 piores. O EV é -2,5 bb."
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2027-01-01",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

@@ -1,0 +1,140 @@
+{
+ "id": "fx-0be62f61de7be247",
+ "titulo": "6-max, 100 bb: 22 no CO contra SB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "2♣",
+  "2♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♥",
+    "2♥",
+    "K♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o SB pagou.\nVocê tem trinca de 2.\nPote de 20 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 32 combinações de mãos:\n• 2 projetos que não vieram (6%): AQs, ATs → você ganha\n• 19 pares fracos (59%): AJs, TT, 88 → você ganha\n• 3 pares altos (9%): KQs → você ganha\n• 8 dois pares ou melhor (25%): KJs, JJ, 99 → ganha de 2 e perde de 6\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 6 piores e 24 melhores. EV de -8,4 bb",
+   0,
+   "Está invertido: pagam 24 piores e 6 melhores.",
+   "apostando, pagam 6 piores e 24 melhores. EV de -8,4 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 8,4 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 6,5 bb (33% do pote). A grande faz as mãos piores largarem",
+   2,
+   "As mesmas 24 piores pagam a grande. A pequena rende +3,7 bb, e a grande, +8,4 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 15 bb (75% do pote). Pagam 24 piores e 6 melhores. EV de +8,4 bb",
+   10,
+   "Certo. Pagam 24 mãos piores e 6 melhores que a sua. Resultado médio: +8,4 bb. Conta: ganha 15 bb de cada pior que paga e perde 15 bb para cada melhor.",
+   "pagam 24 piores e 6 melhores. EV de +8,4 bb"
+  ],
+  [
+   "Aposta grande: 15 bb (75% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 24 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "sixmax",
+ "data": "2027-01-01",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

@@ -1,0 +1,142 @@
+{
+ "id": "qz-6b734efe9ab1e949",
+ "titulo": "AQs no MP contra UTG+1: pagar ou largar a aposta no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 60 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "A♠",
+  "Q♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♦",
+    "7♠",
+    "5♦"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG+1 abriu, e você pagou no MP.\nVocê tem par de damas.\nPote de 6,8 bb. Ele aposta 10 bb (147% do pote).\nEle blefa muito, e aposta por valor com par alto ou melhor.\nEle só aposta assim com estas mãos:\n• 18 pares altos: AA, KJs, KTs → você perde\n• 13 dois pares ou melhor: KK, QQ, 77 → você perde\n• 22 blefes: todos os sem par (AJs, A4s, JTs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 42% de equidade e o preço pede 147%",
+   3,
+   "Os 147% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 10 ÷ 26,8 (o pote já com a aposta dele e o seu call) = 37%.",
+   "tenho 42% de equidade e o preço pede 147%"
+  ],
+  [
+   "Foldar: tenho 42% de equidade, menos da metade",
+   3,
+   "Pagar não pede metade. Preço: 10 ÷ 26,8 (o pote já com a aposta dele e o seu call) = 37%.",
+   "tenho 42% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 10 bb (147% do pote): tenho 42% de equidade e o preço pede 37%",
+   10,
+   "Certo. Você ganha de 22 em 53 mãos (42%). Para pagar, precisa de 37%. Resultado médio: +1,1 bb. Preço: 10 ÷ 26,8 (o pote já com a aposta dele e o seu call) = 37%.",
+   "tenho 42% de equidade e o preço pede 37%"
+  ],
+  [
+   "Pagar 10 bb (147% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 42%. Não precisa de metade: basta passar do preço. Preço: 10 ÷ 26,8 (o pote já com a aposta dele e o seu call) = 37%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 30 bb (75% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -10,6 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "data": "2027-01-01",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

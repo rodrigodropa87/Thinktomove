@@ -1,0 +1,104 @@
+{
+ "id": "fx-51958a1c395dfb29",
+ "nivel": "Médio",
+ "mesa": "Omaha 5 cartas · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BTN",
+ "cartas": [
+  "K♣",
+  "J♣",
+  "10♥",
+  "9♠",
+  "4♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 3.5
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♥",
+    "4♣",
+    "2♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "BTN",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "rua": "Turn",
+ "pergunta": "Você abriu no BTN, e o SB pagou.\nVocê tem um par, com projeto: 9 cartas deixam sua mão bem mais forte (sequência, flush ou full house).\nPote de 8 bb. Ele aposta 6 bb (75% do pote).\nEle só aposta com trinca ou melhor, e paga qualquer aumento.\nO que ele tem quando aposta:\n• trinca: 29%\n• sequência: 71%\nA conta considera só o dinheiro desta aposta.\nO que você faz?",
+ "opcoes": [
+  [
+   "Foldar",
+   10,
+   "Certo. Você não perde mais nada. Pagar daria -2,5 bb: você ganha só 17% das vezes e precisa de 30%."
+  ],
+  [
+   "Pagar 6 bb (75% do pote)",
+   4,
+   "Você ganha 17% das vezes, já sem contar as cartas que te ajudam mas ajudam mais a ele. Para pagar, precisa de 30%. Resultado médio: -2,5 bb."
+  ],
+  [
+   "Aumentar o pote: 26 bb",
+   0,
+   "Ele paga sempre. Só vale se você ganhar mais da metade das vezes, e você ganha 17%. Resultado médio: -15,5 bb."
+  ]
+ ],
+ "fmt": "omaha5",
+ "titulo": "Omaha 5 cartas: K♣ J♣ 10♥ 9♠ 4♥ no BTN contra SB, o projeto paga a conta?",
+ "data": "2027-01-01",
+ "comentario": "No Omaha, muita carta parece boa. Tire da conta as que dobram a mesa ou dão uma mão maior para ele."
+}

@@ -1,0 +1,135 @@
+{
+ "id": "fx-c9e7c8d44b5db142",
+ "titulo": "Short stack, 20 bb: AKs no HJ contra SB, quanto apostar por valor?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Short stack · Mesa de 6 · 20 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 20
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "HJ",
+ "cartas": [
+  "A♥",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♦",
+    "K♦",
+    "J♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no HJ, e o SB pagou.\nVocê tem par de reis.\nPote de 9,6 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 36 combinações de mãos:\n• 2 projetos que não vieram (6%): AQs, ATs → você ganha\n• 27 pares fracos (75%): TT, 99, 77 → você ganha\n• 2 pares altos (6%): KQs → você ganha\n• 5 dois pares ou melhor (14%): KJs, JJ → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 5 piores e 29 melhores. EV de -2 bb",
+   2,
+   "Está invertido: pagam 29 piores e 5 melhores.",
+   "apostando, pagam 5 piores e 29 melhores. EV de -2 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   2,
+   "Não é igual: apostando você ganha mais 2 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 3 bb (31% do pote). Pagam 29 piores e 5 melhores. EV de +2 bb",
+   10,
+   "Certo. Pagam 29 mãos piores e 5 melhores que a sua. Resultado médio: +2 bb. Conta: ganha 3 bb de cada pior que paga e perde 3 bb para cada melhor.",
+   "pagam 29 piores e 5 melhores. EV de +2 bb"
+  ],
+  [
+   "Aposta pequena: 3 bb (31% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 29 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 9,5 bb (99% do pote). As mesmas 29 piores pagam mais fichas. EV de +6,3 bb",
+   1,
+   "Só 2 piores pagam a grande. O EV dela é -0,8 bb.",
+   "as mesmas 29 piores pagam mais fichas. EV de +6,3 bb"
+  ]
+ ],
+ "fmt": "short",
+ "data": "2027-01-01",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

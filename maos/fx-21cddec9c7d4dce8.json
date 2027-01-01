@@ -1,0 +1,123 @@
+{
+ "id": "fx-21cddec9c7d4dce8",
+ "titulo": "Blind war, 80 bb: JTs no SB contra BB, vale apostar com projeto?",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Blind war · Mesa de 9 · 80 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "J♣",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "9♠",
+    "6♦"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 13,9 bb. Você fala primeiro.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 260 combinações de mãos:\n• 73 projetos (28%): A7s, QTo, J4s\n• 130 pares fracos (50%): A8s, J8o, T9s\n• 18 pares altos (7%): K3s, K5s, K7s\n• 39 dois pares ou melhor (15%): K6o, K8s, T7s\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: EV de +3,9 bb. Na melhor aposta, ele larga 0%",
+   10,
+   "Certo. Você vê a próxima carta de graça e fica na frente 28% das vezes. Resultado médio: +3,9 bb. Apostando 4,5 bb, ele larga 0% e, pago, você ganha 28%: EV de +1,9 bb.",
+   "EV de +3,9 bb. Na melhor aposta, ele larga 0%"
+  ],
+  [
+   "Dar check: tenho 28% de equidade, e apostar pede 50%",
+   5,
+   "Dar check é certo, mas apostar não pede 50%. O que pesa é que ele larga só 0%."
+  ],
+  [
+   "Aposta pequena: 4,5 bb (32% do pote). Ele larga 0% e, pago, ganho 28%. EV de +6,4 bb",
+   4,
+   "Esse EV esqueceu de tirar os 4,5 bb que você põe quando ele paga. O certo é +1,9 bb.",
+   "ele larga 0% e, pago, ganho 28%. EV de +6,4 bb"
+  ],
+  [
+   "Aposta pequena: 4,5 bb (32% do pote). Ponho pouco para ver a próxima carta mais barato",
+   4,
+   "Mais barato que isso é o check, que mostra a carta de graça."
+  ],
+  [
+   "Aposta grande: 10,5 bb (76% do pote). Ele larga 0% e, pago, ganho 28%. EV de +9,8 bb",
+   0,
+   "Esse EV esqueceu de tirar os 10,5 bb que você põe quando ele paga. O certo é -0,7 bb.",
+   "ele larga 0% e, pago, ganho 28%. EV de +9,8 bb"
+  ]
+ ],
+ "fmt": "blindwar",
+ "data": "2027-01-01",
+ "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+ "c5": 1
+}

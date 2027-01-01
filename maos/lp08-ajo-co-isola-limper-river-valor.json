@@ -1,0 +1,153 @@
+{
+ "id": "lp08-ajo-co-isola-limper-river-valor",
+ "titulo": "River: você isolou o limper do HJ com A♠J♦ e ele pagou tudo. Quanto apostar? (cash)",
+ "nivel": "Médio",
+ "data": "2027-01-01",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♣",
+    "7♦",
+    "3♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 10
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 40
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero aposta 40 bb e o HJ paga com K♥J♠. Hero ganha o pote de 119,5 bb.",
+ "pergunta": "O jogador que entrou de limp pagou no flop e no turn. No river ele deu check. Quanto apostar?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O HJ entrou só pagando 1 bb (limp). Você aumentou para 5 bb no CO e ele pagou.\nFlop J♣7♦3♠: você apostou 4 bb e ele pagou. Turn 2♥: você apostou 10 bb e ele pagou.\nRiver 7♣. Ele deu check. Pote de 39,5 bb. Você tem 81 bb.\nEle é um jogador que não larga par.\nEle chega aqui com 72 combinações de mãos:\n• 28 valetes piores (39%): KJ (8), QJ (8), J10 (8), J9 e J8 do mesmo naipe (4)\n• 5 AJ (7%): empata com você\n• 18 pares menores (25%): 1010, 99 e 88\n• 13 ganham de você (18%): 87, 97, A7 e 76 do mesmo naipe (7) e full house com 33 e 22 (6)\n• 8 projetos que não vieram (11%): 65 e 54 do mesmo naipe\nAté o tamanho do pote, ele paga com qualquer par. Contra all-in, só paga com KJ, QJ, AJ e as 13 que ganham de você.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 40 bb (100% do pote)",
+     10,
+     "Certo. 46 mãos piores pagam tudo. Você perde 40 bb para 13. Resultado médio: +18,3 bb a mais que o check."
+    ],
+    [
+     "Apostar 26 bb (66% do pote)",
+     7,
+     "Bom, mas as mesmas mãos pagariam mais. Resultado médio: +11,9 bb a mais que o check."
+    ],
+    [
+     "Apostar 13 bb (33% do pote)",
+     4,
+     "Pequeno demais contra quem não larga par. Resultado médio: +6 bb a mais que o check."
+    ],
+    [
+     "Ir all-in com 81 bb (205% do pote)",
+     2,
+     "Os 26 pares menores, J10, J9 e J8 largam. Quem paga ganha de você muitas vezes. Resultado médio: +3,4 bb a mais que o check."
+    ],
+    [
+     "Dar check",
+     0,
+     "Você não ganha nada a mais dos 46 pares piores que pagariam."
+    ]
+   ],
+   "comentario": "Contra quem não larga par, aposte grande por valor. O tamanho certo é o maior que ele ainda paga com mão pior."
+  }
+ ],
+ "rua": "River"
+}

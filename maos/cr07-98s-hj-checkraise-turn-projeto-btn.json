@@ -1,0 +1,126 @@
+{
+ "id": "cr07-98s-hj-checkraise-turn-projeto-btn",
+ "titulo": "Turn: 9♠8♠ no HJ com projeto duplo, você deu check e o BTN apostou. Pagar ou aumentar? (cash)",
+ "nivel": "Avançado",
+ "data": "2027-01-01",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "9♠",
+  "8♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "7♠",
+    "2♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 7.5
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 24
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero dá check-raise para 24 bb e o BTN larga. Hero ganha o pote de 19 bb.",
+ "pergunta": "Projeto de flush e de sequência no turn. O BTN apostou. Pagar, aumentar ou largar?",
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no HJ com 9♠8♠ e o BTN pagou.\nFlop K♠7♠2♦: você apostou 2,5 bb e ele pagou.\nTurn 6♥. Você deu check. Pote de 11,5 bb. Ele aposta 7,5 bb (65% do pote). Você tem 95 bb.\nVocê tem 15 cartas boas: 9 espadas (flush), e os 10 e 5 que não são de espadas (sequência).\nO BTN aposta com 74 combinações de mãos:\n• 39 reis (53%): KQ (12), KJ (12) e K10, K9, K5, K4, K3 do mesmo naipe (15)\n• 11 mãos muito fortes (15%): trincas de 7, 6 e 2 (9) e 76 do mesmo naipe (2)\n• 9 projetos de espadas (12%): A♠ com outra espada (6) e Q♠J♠, Q♠10♠, J♠10♠ (3)\n• 15 blefes (20%): QJ, Q10, J10, A5 e A4 do mesmo naipe, sem espada\nSe você aumentar para 24 bb, ele só continua com KQ, as mãos muito fortes e os projetos com A♠: 29 combinações. As outras 45 (61%) largam.\nA conta supõe que ninguém aposta mais no river.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 24 bb (126% do pote)",
+     10,
+     "Certo. Ele larga 61% das vezes e você leva 19 bb. Quando ele paga, você ainda ganha 31% das vezes. Resultado médio: +9,4 bb."
+    ],
+    [
+     "Pagar 7,5 bb",
+     5,
+     "Dá lucro: você precisa de 28% e tem 35%. Resultado médio: +1,7 bb. Mas você perde a chance de fazer ele largar 45 mãos."
+    ],
+    [
+     "Ir all-in com 95 bb (500% do pote)",
+     1,
+     "Grande demais. Ele paga com as mesmas 29 mãos, e você só ganha 31% delas num pote enorme. Resultado médio: -1,3 bb."
+    ],
+    [
+     "Foldar",
+     0,
+     "Você larga 15 cartas boas e 35% de equidade. Resultado: 0 bb, contra +9,4 bb do aumento."
+    ]
+   ],
+   "comentario": "Check-raise com projeto forte funciona quando o rival aposta com muitas mãos que largam. Você ganha de duas formas: ele larga agora, ou você acerta depois."
+  }
+ ],
+ "rua": "Turn"
+}
