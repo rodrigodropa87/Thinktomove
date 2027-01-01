@@ -91,3 +91,33 @@ Texto: "Trinca de 9, você deu check no river e o CO apostou 9 bb num pote de 12
 **Comentários no Threads:** a busca não acha conversas do Threads (não indexa). Sem sugestões.
 
 **Redes não conectadas:** Metricool sem redes (link repetido hoje porque trava tudo há 3 dias); TikTok e Facebook fora do Windsor. Próximo aviso completo em 05/jan.
+
+## 01/jan/2027
+
+**Números dos últimos 7 dias (Windsor + Supabase)**
+- Instagram: 6.064 visualizações (ontem 6.209), 56 curtidas, 14 comentários, 62 seguidores (seguiu/deixou), 0 toques no link do perfil
+- Threads: 269 visitas ao perfil (ontem 259)
+- YouTube: 1 visualização, 0 curtidas, 0 inscritos
+- TikTok e Facebook: não conectados
+- Site: 1 visita em 24 h (ontem 25; última às 01h58 de Brasília, manhã de Ano Novo), 96 em 7 dias (ontem 100)
+
+**Funcionou / não funcionou:** nada novo foi testado (4º dia sem rascunho). Instagram estável caindo devagar; link do perfil segue em 0; site despencou no dia por causa do feriado (conferir amanhã se volta a ~25).
+
+**Melhoria de hoje (uma só): chamada para o site.** Em vez de "treine grátis", a legenda diz que a resposta com os números está no site: "A resposta com os números está em thinktomove.com.br". Medir: toques no link e visitas do site.
+
+**Rascunhos:** NENHUM. Metricool (marca 8636358) ainda sem nenhuma rede conectada.
+
+**Vídeo curto do dia:** ig/shorts/2027-01-01-cr07.mp4 (9♠8♠ no HJ, flop K♠7♠2♦, turn 6♥, check e o BTN aposta 7,5 bb) → TikTok, Reel do Facebook, Threads com vídeo. URL: https://thinktomove.com.br/ig/shorts/2027-01-01-cr07.mp4
+Texto: "9♠8♠ no HJ, projeto duplo no turn. Você deu check e o BTN apostou 7,5 bb. Pagar ou aumentar? Comenta sua jogada. A resposta com os números está em thinktomove.com.br (treino grátis)"
+
+**Threads (2 posts de texto):**
+1. "Projeto de flush + sequência aberta no turn são 15 outs. Com uma carta para vir, dá uns 32% de acertar. Você paga ou aumenta com 15 outs? Comenta. A conta completa está em thinktomove.com.br"
+2. "Aposta de 1/3 do pote num flop K-7-2 seco: o blefe só precisa que o vilão largue 25% das vezes (arrisca 1 para ganhar 3). Você aposta pequeno ou grande nesse board? Exercícios grátis com o erro explicado: thinktomove.com.br"
+
+**Stories (IG e FB):** os 3 de ig/stories/ (main), sem troca de frase.
+
+**Dupla de reels com voz:** nenhuma nova desde rl02-kk (27/dez). Sem rascunho extra.
+
+**Comentários no Threads:** busca não indexa conversas do Threads (3º dia). Sem sugestões.
+
+**Redes não conectadas:** Metricool sem redes (trava tudo); TikTok e Facebook fora do Windsor. Próximo aviso completo em 05/jan.
