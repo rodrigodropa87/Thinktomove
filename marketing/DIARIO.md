@@ -121,3 +121,11 @@ Texto: "9♠8♠ no HJ, projeto duplo no turn. Você deu check e o BTN apostou 7
 **Comentários no Threads:** busca não indexa conversas do Threads (3º dia). Sem sugestões.
 
 **Redes não conectadas:** Metricool sem redes (trava tudo); TikTok e Facebook fora do Windsor. Próximo aviso completo em 05/jan.
+
+### 01/jan, tarde: redes conectadas no Metricool (IG, FB, TikTok @rodrigo.dropa, Threads, YouTube)
+Pedido dele, ao vivo: sem mãos por enquanto; posts sobre os drills e as novidades do site, o dia todo, com autonomia, destacando que as mãos são analisadas no solver. Tudo AGENDADO para publicar (não rascunho), com o ok dele:
+- Reels (IG, FB Reel, TikTok, YT Short, Threads) de ig/info/ no main: 14h47 "Comece 2027" (texto dele: 20 exercícios/dia com revisão), 16h37 solver (1.030 mãos), 18h07 cursos drill (700 mãos; Blind War, Defesa BB, 3-bet), 20h37 pré-grind, 22h07 Fórum RPG + Vídeos Drills
+- Stories IG+FB: 15h10 quiz, 17h40 Fórum RPG, 19h50 cursos-1, 21h10 moderador 80%
+- Threads texto: 15h30 meta 20 exercícios, 19h30 quiz com 7 respostas, 21h30 pré-grind
+- Vídeo cr07 (mão) NÃO foi agendado.
+- TikTok: ele quer a conta renomeada para thinktomove e os vídeos antigos arquivados; não há ferramenta para isso, ele faz no app.
