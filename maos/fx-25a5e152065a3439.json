@@ -1,0 +1,152 @@
+{
+ "id": "fx-25a5e152065a3439",
+ "titulo": "Torneio, 80 bb: AA no LJ contra MP, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 9 · 80 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "A♣",
+  "A♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♦",
+    "6♠",
+    "2♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 10.5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu. Você aumentou de novo (3-bet) no LJ, e ele pagou.\nVocê tem par de ases.\nPote de 38,4 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 44 combinações de mãos:\n• 6 projetos que não vieram (14%): AJs, AKs, KQs → você ganha\n• 13 pares fracos (30%): 98s, 88, 77 → você ganha\n• 17 pares altos (39%): ATs, QQ, JJ → você ganha\n• 8 dois pares ou melhor (18%): TT, T9s, 99 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 8 piores e 30 melhores. EV de -14,5 bb",
+   0,
+   "Está invertido: pagam 30 piores e 8 melhores.",
+   "apostando, pagam 8 piores e 30 melhores. EV de -14,5 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 14,5 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 19 bb (49% do pote). A grande faz as mãos piores largarem",
+   4,
+   "As mesmas 30 piores pagam a grande. A pequena rende +9,5 bb, e a grande, +14,5 bb.",
+   "a grande faz as mãos piores largarem"
+  ],
+  [
+   "Aposta grande: 29 bb (76% do pote). Pagam 30 piores e 8 melhores. EV de +14,5 bb",
+   10,
+   "Certo. Pagam 30 mãos piores e 8 melhores que a sua. Resultado médio: +14,5 bb. Conta: ganha 29 bb de cada pior que paga e perde 29 bb para cada melhor.",
+   "pagam 30 piores e 8 melhores. EV de +14,5 bb"
+  ],
+  [
+   "Aposta grande: 29 bb (76% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 30 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "fmt": "torneio",
+ "data": "2027-01-02",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

@@ -1,0 +1,146 @@
+{
+ "id": "qz-2c0adf5dc8d0b72c",
+ "titulo": "77 no HJ contra MP: quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 150 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "HJ",
+ "cartas": [
+  "7♣",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♦",
+    "7♥",
+    "10♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no HJ.\nVocê tem trinca de 7.\nPote de 12,5 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 60 combinações de mãos:\n• 30 pares fracos (50%): QTs, 99, 88 → você ganha\n• 18 pares altos (30%): AA, KK, QQ → você ganha\n• 12 dois pares ou melhor (20%): JTs, TT, 66 → ganha de 6 e perde de 6\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 6 piores e 24 melhores. EV de -5,7 bb",
+   0,
+   "Está invertido: pagam 24 piores e 6 melhores.",
+   "apostando, pagam 6 piores e 24 melhores. EV de -5,7 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   0,
+   "Não é igual: apostando você ganha mais 5,7 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 4 bb (32% do pote). Mais mãos piores pagam: 54, contra 24 da grande",
+   3,
+   "É verdade, mas cada uma paga menos. O EV da pequena é +3,2 bb, e o da grande, +5,7 bb.",
+   "mais mãos piores pagam: 54, contra 24 da grande"
+  ],
+  [
+   "Aposta grande: 19 bb (152% do pote). Pagam 24 piores e 6 melhores. EV de +5,7 bb",
+   10,
+   "Certo. Pagam 24 mãos piores e 6 melhores que a sua. Resultado médio: +5,7 bb. Conta: ganha 19 bb de cada pior que paga e perde 19 bb para cada melhor.",
+   "pagam 24 piores e 6 melhores. EV de +5,7 bb"
+  ],
+  [
+   "Aposta grande: 19 bb (152% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 24 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ]
+ ],
+ "data": "2027-01-02",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

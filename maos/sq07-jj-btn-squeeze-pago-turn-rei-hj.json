@@ -1,0 +1,148 @@
+{
+ "id": "sq07-jj-btn-squeeze-pago-turn-rei-hj",
+ "titulo": "Turn: seu squeeze com J♥J♦ no BTN foi pago pelo HJ e veio um rei. Quanto apostar? (cash)",
+ "nivel": "Difícil",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "data": "2027-01-02",
+ "rua": "Turn",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de 3-bet · Nível difícil",
+ "hero": "BTN",
+ "cartas": [
+  "J♥",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 11
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♠",
+    "5♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 8
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 14
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  }
+ ],
+ "fim": "O HJ mostra 10♥10♦ e o hero ganha o pote de 70 bb.",
+ "pergunta": "Squeeze pago, e o rei caiu no turn. Qual tamanho as mãos piores conseguem pagar?",
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "O HJ abriu, o CO pagou e você deu squeeze para 11 bb no BTN com J♥J♦. O HJ pagou e o CO largou.\nFlop 8♠5♦3♣: ele deu check, você apostou 8 bb e ele pagou.\nTurn K♠. Ele deu check. Pote de 42 bb. Você tem 81 bb.\nCom AK e KK, ele teria dado 4-bet antes do flop. Por isso o rei ajudou pouca coisa.\nO HJ chega aqui com 44 combinações de mãos:\n• 9 que ganham de você (20%): QQ (6) e KQ do mesmo naipe (3)\n• 24 pares menores (55%): 10 10 e 99 (12), 77 e 66 (12)\n• 11 mãos com chance (25%): AQ do mesmo naipe (4), A5 do mesmo naipe (3) e 76 do mesmo naipe (4, projeto de sequência)\nEle joga assim:\n• Aposta de 14 bb: paga com QQ, KQ, 10 10, 99 e 76. Larga o resto.\n• Aposta de 28 bb ou all-in: só paga com QQ e KQ.\nA conta supõe que ninguém aposta mais no river.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 14 bb (33% do pote)",
+     10,
+     "Certo. 10 10, 99 e 76 pagam, e você ganha deles quase sempre. Resultado médio: você leva 34,0 bb."
+    ],
+    [
+     "Dar check",
+     5,
+     "Você tem 73% de equidade e leva 30,7 bb em média. Mas não cobra nada de 10 10, 99 e 76, que pagariam."
+    ],
+    [
+     "Apostar 28 bb (67% do pote)",
+     2,
+     "Só QQ e KQ pagam, e elas ganham de você 95% das vezes. Resultado médio: 28,6 bb."
+    ],
+    [
+     "Ir all-in com 81 bb (193% do pote)",
+     0,
+     "O mesmo problema, mais caro. Resultado médio: 18,7 bb."
+    ]
+   ],
+   "comentario": "Aposta grande só é paga por quem ganha de você. Escolha o tamanho que as mãos piores ainda conseguem pagar."
+  }
+ ]
+}

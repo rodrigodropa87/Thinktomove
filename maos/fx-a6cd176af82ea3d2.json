@@ -1,0 +1,223 @@
+{
+ "id": "fx-a6cd176af82ea3d2",
+ "titulo": "6-max, 100 bb: QJo no CO contra BB, três decisões com projeto",
+ "nivel": "Avançado",
+ "rua": "Mão inteira",
+ "mesa": "6-max · Mesa de 6 · 100 bb · Nível avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♣",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "5♦",
+    "10♣",
+    "K♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "Três decisões na mesma mão.",
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 5,5 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\n8 cartas em 47 completam o seu projeto (17%).\nEle chega aqui com 263 combinações de mãos:\n• 110 sem par (42%): A4s, J8s, 76s\n• 9 projetos (3%): QJs, QJo\n• 94 pares fracos (36%): JTs, 88, 54s\n• 36 pares altos (14%): KQo, K8s, K6s\n• 14 dois pares ou melhor (5%): KTo, K5s, 55\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: tenho 37% de equidade, e apostar pede 50%",
+     0,
+     "Apostar não pede 50%: ele também larga 91% das vezes.",
+     "tenho 37% de equidade, e apostar pede 50%"
+    ],
+    [
+     "Dar check: a carta de graça rende mais que a aposta",
+     0,
+     "O check rende +2 bb, e a aposta, +5 bb.",
+     "a carta de graça rende mais que a aposta"
+    ],
+    [
+     "Aposta pequena: 3 bb (55% do pote). Ele larga 78% e, pago, ganho 22%. EV de +4,8 bb",
+     4,
+     "Esse EV esqueceu de tirar os 3 bb que você põe quando ele paga. O certo é +4,2 bb.",
+     "ele larga 78% e, pago, ganho 22%. EV de +4,8 bb"
+    ],
+    [
+     "Aposta grande: 4 bb (73% do pote). Ele larga 91% e, pago, ganho 30%. EV de +5 bb",
+     10,
+     "Certo. Ele larga 240 de 263 mãos (91%). Quando paga, você ainda fica na frente 30% das vezes. Resultado médio: +5 bb. O check renderia +2 bb.",
+     "ele larga 91% e, pago, ganho 30%. EV de +5 bb"
+    ],
+    [
+     "Aposta grande: 4 bb (73% do pote). Quando ele paga, sou favorito",
+     5,
+     "A jogada é essa, mas a conta não. Pago, você ganha 30%. O lucro vem de somar isso com as vezes em que ele larga.",
+     "quando ele paga, sou favorito"
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Você abriu no CO, e o BB pagou.\nSeu projeto continua vivo.\nPote de 13,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\n8 cartas em 46 completam o seu projeto (17%).\nEle chega aqui com 153 combinações de mãos:\n• 9 projetos (6%): QJs, QJo\n• 86 pares fracos (56%): QTo, T8s, 22\n• 34 pares altos (22%): K8s, KJo, K9s\n• 24 dois pares ou melhor (16%): KTs, 75s, 55\nSem nada, ele larga. Com projeto, ele paga.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: EV de +3,5 bb. Na melhor aposta, ele larga 0%",
+     10,
+     "Certo. Você vê a próxima carta de graça e fica na frente 26% das vezes. Resultado médio: +3,5 bb. Apostando 4,5 bb, ele larga 0% e, pago, você ganha 26%: EV de +1,3 bb.",
+     "EV de +3,5 bb. Na melhor aposta, ele larga 0%"
+    ],
+    [
+     "Dar check: tenho 26% de equidade, e apostar pede 50%",
+     5,
+     "Dar check é certo, mas apostar não pede 50%. O que pesa é que ele larga só 0%."
+    ],
+    [
+     "Aposta pequena: 4,5 bb (33% do pote). Ele larga 0% e, pago, ganho 26%. EV de +5,9 bb",
+     3,
+     "Esse EV esqueceu de tirar os 4,5 bb que você põe quando ele paga. O certo é +1,3 bb.",
+     "ele larga 0% e, pago, ganho 26%. EV de +5,9 bb"
+    ],
+    [
+     "Aposta pequena: 4,5 bb (33% do pote). Ponho pouco para ver a próxima carta mais barato",
+     3,
+     "Mais barato que isso é o check, que mostra a carta de graça."
+    ],
+    [
+     "Aposta grande: 20,5 bb (152% do pote). Ele larga 0% e, pago, ganho 26%. EV de +14,2 bb",
+     0,
+     "Esse EV esqueceu de tirar os 20,5 bb que você põe quando ele paga. O certo é -6,5 bb.",
+     "ele larga 0% e, pago, ganho 26%. EV de +14,2 bb"
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
+  },
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no CO, e o BB pagou.\nSeu projeto de sequência não veio.\nPote de 13,5 bb. Ele deu check.\nEle é um jogador que paga demais: com qualquer par, paga qualquer aposta.\nEle chega aqui com 153 combinações de mãos:\n• 9 projetos que não vieram (6%): QJs, QJo\n• 81 pares fracos (53%): ATs, 88, 33\n• 31 pares altos (20%): K9o, KJs, KJo\n• 32 dois pares ou melhor (21%): KTo, T7s, 66\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+   "opcoes": [
+    [
+     "Dar check: na melhor aposta, ele larga 6%, e preciso de 25%",
+     10,
+     "Certo. Ninguém aposta mais, e você ganha 3% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,4 bb. Apostando 4,5 bb, ele larga 6%, e o preço do blefe é 25%: EV de -3,4 bb.",
+     "na melhor aposta, ele larga 6%, e preciso de 25%"
+    ],
+    [
+     "Dar check: ganho a maior parte das vezes sem apostar",
+     5,
+     "Dar check é certo, mas não por isso. Ninguém aposta mais, e você ganha 3% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,4 bb."
+    ],
+    [
+     "Aposta pequena: 4,5 bb (33% do pote). Ele larga mais do que os 25% de que preciso",
+     1,
+     "Ele larga só 6%. O EV é -3,4 bb.",
+     "ele larga mais do que os 25% de que preciso"
+    ],
+    [
+     "Aposta pequena: 4,5 bb (33% do pote). Só ganho se ele largar, então preciso blefar",
+     1,
+     "Blefe só vale se ele larga o bastante. Ele larga 6%, e a aposta precisa de 25%."
+    ],
+    [
+     "Aposta grande: 10 bb (74% do pote). Aposta maior faz ele largar mais",
+     0,
+     "Aqui não: ele larga 6% nas duas. O EV é -8,6 bb."
+    ]
+   ],
+   "comentario": "Apostar com projeto ganha de dois jeitos: quando ele larga agora e quando a sua carta vem.",
+   "c5": 1
+  }
+ ],
+ "fmt": "sixmax",
+ "data": "2027-01-02"
+}

@@ -1,0 +1,119 @@
+{
+ "id": "fx-e94c957c5d50f50c",
+ "titulo": "HU cash, 150 bb: 96s no BB contra SB, pagar ou largar no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU cash · 1 contra 1 · 150 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 150
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "BB",
+ "cartas": [
+  "9♠",
+  "6♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♦",
+    "9♥",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "K♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem par de 9.\nPote de 5 bb. Ele aposta 1,5 bb (30% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 72 dois pares ou melhor: K3o, K9o, 33 → você perde\n• 315 blefes: todos os sem par (QTs, Q7s, 65s) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: o fold tem EV 0 e o do call é negativo",
+   0,
+   "O fold vale 0 mesmo, mas o call aqui dá lucro: +5 bb.",
+   "o fold tem EV 0 e o do call é negativo"
+  ],
+  [
+   "Pagar 1,5 bb (30% do pote): tenho 81% de equidade e o preço pede 19%",
+   10,
+   "Certo. Você ganha de 315 em 387 mãos (81%). Para pagar, precisa de 19%. Resultado médio: +5 bb. Preço: 1,5 ÷ 8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 81% de equidade e o preço pede 19%"
+  ],
+  [
+   "Pagar 1,5 bb (30% do pote): tenho 81% de equidade e o preço pede 30%",
+   5,
+   "A jogada é essa, mas a conta não. Os 30% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 1,5 ÷ 8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "tenho 81% de equidade e o preço pede 30%"
+  ],
+  [
+   "Pagar 1,5 bb (30% do pote): já pus fichas no pote e não posso largar",
+   5,
+   "A jogada é essa, mas a conta não. Ficha que já está no pote não é mais sua. O que decide é equidade contra preço. Preço: 1,5 ÷ 8 (o pote já com a aposta dele e o seu call) = 19%.",
+   "já pus fichas no pote e não posso largar"
+  ],
+  [
+   "Aumentar para 4,5 bb (38% do pote): EV maior que o do call, porque mão pior paga",
+   5,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: +4,5 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "fmt": "hucash",
+ "data": "2027-01-02",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

@@ -1,0 +1,142 @@
+{
+ "id": "qz-4300dd36454a1088",
+ "titulo": "88 no LJ contra MP: pagar ou largar a aposta no river?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 120 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "8♦",
+  "8♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "LJ",
+   "a": "call"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "2♦",
+    "7♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "A♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "9♣"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O MP abriu, e você pagou no LJ.\nVocê tem par de 8.\nPote de 6,5 bb. Ele aposta 5 bb (77% do pote).\nEle blefa muito, e aposta por valor só com dois pares ou melhor.\nEle só aposta assim com estas mãos:\n• 21 dois pares ou melhor: AKo, KK, 77 → você perde\n• 12 blefes: todos os sem par (QJs, QTs, JTs) → você ganha\nSe você aumentar, só paga quem ganha de você.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 36% de equidade e o preço pede 77%",
+   4,
+   "Os 77% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 5 ÷ 16,5 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 36% de equidade e o preço pede 77%"
+  ],
+  [
+   "Foldar: tenho 36% de equidade, menos da metade",
+   4,
+   "Pagar não pede metade. Preço: 5 ÷ 16,5 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 36% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 5 bb (77% do pote): tenho 36% de equidade e o preço pede 30%",
+   10,
+   "Certo. Você ganha de 12 em 33 mãos (36%). Para pagar, precisa de 30%. Resultado médio: +1 bb. Preço: 5 ÷ 16,5 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 36% de equidade e o preço pede 30%"
+  ],
+  [
+   "Pagar 5 bb (77% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 36%. Não precisa de metade: basta passar do preço. Preço: 5 ÷ 16,5 (o pote já com a aposta dele e o seu call) = 30%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 15 bb (61% do pote): EV maior que o do call, porque mão pior paga",
+   0,
+   "As piores largam e as melhores pagam: você arrisca mais e não ganha nada a mais. Resultado médio: -5,4 bb.",
+   "EV maior que o do call, porque mão pior paga"
+  ]
+ ],
+ "data": "2027-01-02",
+ "comentario": "Para pagar, compare duas coisas: quantas vezes você ganha e o preço da aposta.",
+ "c5": 1
+}

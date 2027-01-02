@@ -1,0 +1,105 @@
+{
+ "id": "fx-cda462be4bd49cec",
+ "titulo": "HU torneio, 25 bb: A2s no BB contra SB, projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "HU torneio · 1 contra 1 · 25 bb · Nível médio",
+ "jogadores": 2,
+ "stacks": {
+  "*": 25
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♥",
+  "2♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "3♥",
+    "10♥",
+    "9♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O SB abriu, e você pagou no BB.\nVocê tem projeto de flush.\nPote de 4,2 bb. Ele aposta 1,5 bb (36% do pote).\nSe você melhorar e passar na frente, ele paga mais 6,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n9 cartas em 46 completam o seu projeto (20%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 24% das vezes.\nEle aposta com 398 combinações de mãos:\n• 221 pares fracos (56%): A9o, Q3s, 55\n• 111 pares altos (28%): ATo, QTo, T4s\n• 66 dois pares ou melhor (17%): T6s, T9o, 33\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: se eu aumentar, pago ganho só 23%",
+   0,
+   "Você esqueceu os 56% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 23%"
+  ],
+  [
+   "Foldar: tenho 24% de equidade e o preço pede 36%",
+   0,
+   "Os 36% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 1,5 ÷ 7,2 (o pote já com a aposta dele e o seu call) = 21%.",
+   "tenho 24% de equidade e o preço pede 36%"
+  ],
+  [
+   "Pagar 1,5 bb (36% do pote): tenho 24% de equidade e o preço pede 21%",
+   0,
+   "Os números estão certos e pagar não é ruim, mas o aumento rende mais.",
+   "tenho 24% de equidade e o preço pede 21%"
+  ],
+  [
+   "Aumentar para 5,5 bb (56% do pote): ele larga 56% e, pago, ganho 23%. EV de +2,3 bb",
+   10,
+   "Certo. Ele larga 56% das vezes. Quando paga, você só ganha 23%. Resultado médio: +2,3 bb. Pagar daria +0,9 bb.",
+   "ele larga 56% e, pago, ganho 23%. EV de +2,3 bb"
+  ],
+  [
+   "Aumentar para 5,5 bb (56% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 23%. O lucro vem de somar isso com os 56% em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2027-01-02",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

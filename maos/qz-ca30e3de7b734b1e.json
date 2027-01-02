@@ -1,0 +1,151 @@
+{
+ "id": "qz-ca30e3de7b734b1e",
+ "titulo": "AKo no LJ contra UTG+1: quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 9 · 100 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "LJ",
+ "cartas": [
+  "A♦",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 7.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "2♣",
+    "K♠"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 8.5
+  },
+  {
+   "p": "UTG+1",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "UTG+1",
+   "a": "check"
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "O UTG+1 abriu. Você aumentou de novo (3-bet) no LJ, e ele pagou.\nVocê tem par de reis.\nPote de 33,5 bb. Ele deu check.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 58 combinações de mãos:\n• 2 projetos que não vieram (3%): AQs, ATs → você ganha\n• 34 pares fracos (59%): AJs, QQ, QJs → você ganha\n• 14 pares altos (24%): AKo, KQo, KQs → você ganha\n• 8 dois pares ou melhor (14%): KJs, JJ, 99 → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: apostando, pagam 8 piores e 42 melhores. EV de -6,4 bb",
+   3,
+   "Está invertido: pagam 42 piores e 8 melhores.",
+   "apostando, pagam 8 piores e 42 melhores. EV de -6,4 bb"
+  ],
+  [
+   "Dar check: ganho o mesmo sem arriscar, o EV é igual",
+   3,
+   "Não é igual: apostando você ganha mais 6,4 bb em média.",
+   "ganho o mesmo sem arriscar, o EV é igual"
+  ],
+  [
+   "Aposta pequena: 11 bb (33% do pote). Pagam 42 piores e 8 melhores. EV de +6,4 bb",
+   10,
+   "Certo. Pagam 42 mãos piores e 8 melhores que a sua. Resultado médio: +6,4 bb. Conta: ganha 11 bb de cada pior que paga e perde 11 bb para cada melhor.",
+   "pagam 42 piores e 8 melhores. EV de +6,4 bb"
+  ],
+  [
+   "Aposta pequena: 11 bb (33% do pote). É blefe, preciso que mão melhor largue",
+   5,
+   "A jogada é essa, mas a conta não. É aposta por valor: você quer que as 42 piores paguem.",
+   "é blefe, preciso que mão melhor largue"
+  ],
+  [
+   "Aposta grande: 33,5 bb (100% do pote). As mesmas 42 piores pagam mais fichas. EV de +19,5 bb",
+   3,
+   "Só 8 piores pagam a grande. O EV dela é 0 bb.",
+   "as mesmas 42 piores pagam mais fichas. EV de +19,5 bb"
+  ]
+ ],
+ "data": "2027-01-02",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

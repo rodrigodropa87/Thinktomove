@@ -1,0 +1,132 @@
+{
+ "id": "qz-c8ef26acea62f3eb",
+ "titulo": "KQs no MP contra HJ: projeto contra aposta no turn",
+ "nivel": "Difícil",
+ "rua": "Turn",
+ "mesa": "Torneio · Mesa de 9 · 45 bb · Nível difícil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 45
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "MP",
+ "cartas": [
+  "K♦",
+  "Q♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "10♣",
+    "J♦",
+    "6♠"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♥"
+   ]
+  },
+  {
+   "p": "MP",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "MP",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no MP, e o HJ pagou.\nVocê tem projeto de sequência.\nPote de 6,8 bb. Ele aposta 3,5 bb (51% do pote).\nSe você melhorar e passar na frente, ele paga mais 10 bb com par alto ou melhor.\nSe você aumentar, ele paga com tudo.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 27% das vezes.\nEle aposta com 44 combinações de mãos:\n• 24 pares fracos (55%): ATs, 99, 77\n• 9 pares altos (20%): AJs, KJs, QJs\n• 11 dois pares ou melhor (25%): JTs, JJ, TT\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: tenho 27% de equidade e o preço pede 51%",
+   3,
+   "Os 51% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 3,5 ÷ 13,8 (o pote já com a aposta dele e o seu call) = 25%.",
+   "tenho 27% de equidade e o preço pede 51%"
+  ],
+  [
+   "Foldar: tenho 27% de equidade, menos da metade",
+   3,
+   "Pagar não pede metade. Preço: 3,5 ÷ 13,8 (o pote já com a aposta dele e o seu call) = 25%.",
+   "tenho 27% de equidade, menos da metade"
+  ],
+  [
+   "Pagar 3,5 bb (51% do pote): tenho 27% de equidade e o preço pede 25%, e acertando ganho mais 10 bb",
+   10,
+   "Certo. Você ganha 27% das vezes. Em 10% das vezes, ganha ainda mais 10 bb. Resultado médio: +1,2 bb. Preço: 3,5 ÷ 13,8 (o pote já com a aposta dele e o seu call) = 25%.",
+   "tenho 27% de equidade e o preço pede 25%, e acertando ganho mais 10 bb"
+  ],
+  [
+   "Pagar 3,5 bb (51% do pote): ganho mais da metade das vezes",
+   5,
+   "A jogada é essa, mas a conta não. Você ganha 27%. Não precisa de metade: basta passar do preço. Preço: 3,5 ÷ 13,8 (o pote já com a aposta dele e o seu call) = 25%.",
+   "ganho mais da metade das vezes"
+  ],
+  [
+   "Aumentar para 12,5 bb (65% do pote): ele larga e levo o pote agora",
+   0,
+   "Ele larga 0% das vezes. Pago, você ganha 27%.",
+   "ele larga e levo o pote agora"
+  ]
+ ],
+ "data": "2027-01-02",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

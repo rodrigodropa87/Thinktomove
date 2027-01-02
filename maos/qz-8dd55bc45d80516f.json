@@ -1,0 +1,128 @@
+{
+ "id": "qz-8dd55bc45d80516f",
+ "titulo": "QJs no CO contra BB: projeto contra aposta no turn",
+ "nivel": "Médio",
+ "rua": "Turn",
+ "mesa": "Cash · Mesa de 9 · 120 bb · Nível médio",
+ "jogadores": 9,
+ "stacks": {
+  "*": 120
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "Q♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♥",
+    "10♥",
+    "9♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "6♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no CO, e o BB pagou.\nVocê tem projeto de sequência.\nPote de 5,5 bb. Ele aposta 4 bb (73% do pote).\nSe você melhorar e passar na frente, ele paga mais 5,5 bb com par alto ou melhor.\nSe você aumentar, ele larga os pares fracos.\n8 cartas em 46 completam o seu projeto (17%). Contando também os pares que passam na frente, e tirando as cartas que ajudam mais a ele, você ganha 24% das vezes.\nEle aposta com 195 combinações de mãos:\n• 114 pares fracos (58%): K9s, JTs, 97s\n• 42 pares altos (22%): AJo, A8o, A5s\n• 39 dois pares ou melhor (20%): T9s, 87s, 66\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: se eu aumentar, pago ganho só 18%",
+   0,
+   "Você esqueceu os 58% das vezes em que ele larga na hora.",
+   "se eu aumentar, pago ganho só 18%"
+  ],
+  [
+   "Foldar: tenho 24% de equidade e o preço pede 73%",
+   0,
+   "Os 73% saem de uma conta sem somar a aposta dele e o seu call no pote. Preço: 4 ÷ 13,5 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 24% de equidade e o preço pede 73%"
+  ],
+  [
+   "Pagar 4 bb (73% do pote): tenho 24% de equidade e o preço pede 21%",
+   0,
+   "O preço está errado. Preço: 4 ÷ 13,5 (o pote já com a aposta dele e o seu call) = 30%.",
+   "tenho 24% de equidade e o preço pede 21%"
+  ],
+  [
+   "Aumentar para 14 bb (74% do pote): ele larga 58% e, pago, ganho 18%. EV de +2,2 bb",
+   10,
+   "Certo. Ele larga 58% das vezes. Quando paga, você só ganha 18%. Resultado médio: +2,2 bb. Pagar daria -0,3 bb.",
+   "ele larga 58% e, pago, ganho 18%. EV de +2,2 bb"
+  ],
+  [
+   "Aumentar para 14 bb (74% do pote): quando ele paga, sou favorito",
+   5,
+   "A jogada é essa, mas a conta não. Pago, você ganha 18%. O lucro vem de somar isso com os 58% em que ele larga.",
+   "quando ele paga, sou favorito"
+  ]
+ ],
+ "data": "2027-01-02",
+ "comentario": "Com projeto, some três coisas: a chance de melhorar, o que você ainda ganha depois e as mãos que ele larga.",
+ "c5": 1
+}

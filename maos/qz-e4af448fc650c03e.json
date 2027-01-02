@@ -1,0 +1,125 @@
+{
+ "id": "qz-e4af448fc650c03e",
+ "titulo": "A3s no LJ contra HJ: o projeto não veio, e agora?",
+ "nivel": "Médio",
+ "rua": "River",
+ "mesa": "Torneio · Mesa de 6 · 80 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 80
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "LJ",
+ "cartas": [
+  "A♦",
+  "3♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♦",
+    "8♦",
+    "9♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♠"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no LJ, e o HJ pagou.\nSeu projeto de flush não veio.\nPote de 20,1 bb. Você fala primeiro.\nEle é um jogador comum: com par fraco, paga aposta pequena e larga aposta grande.\nEle chega aqui com 60 combinações de mãos:\n• 1 projetos que não vieram (2%): KQs\n• 15 pares fracos (25%): 55, 33, 22\n• 1 pares altos (2%): QTs\n• 43 dois pares ou melhor (72%): JTs, 99, 76s\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, ele larga 27%, e preciso de 43%",
+   10,
+   "Certo. Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,3 bb. Apostando 15 bb, ele larga 27%, e o preço do blefe é 43%: EV de -5,6 bb.",
+   "na melhor aposta, ele larga 27%, e preciso de 43%"
+  ],
+  [
+   "Dar check: ganho a maior parte das vezes sem apostar",
+   5,
+   "Dar check é certo, mas não por isso. Ninguém aposta mais, e você ganha 2% das vezes: só das mãos sem par menores que a sua. Resultado médio: +0,3 bb."
+  ],
+  [
+   "Aposta pequena: 6,5 bb (32% do pote). Ele larga mais do que os 24% de que preciso",
+   0,
+   "Ele larga só 2%. O EV é -6,1 bb.",
+   "ele larga mais do que os 24% de que preciso"
+  ],
+  [
+   "Aposta pequena: 6,5 bb (32% do pote). Só ganho se ele largar, então preciso blefar",
+   0,
+   "Blefe só vale se ele larga o bastante. Ele larga 2%, e a aposta precisa de 24%."
+  ],
+  [
+   "Aposta grande: 15 bb (75% do pote). Ele larga 27%. EV de +5,4 bb",
+   0,
+   "Isso é só 27% do pote. Falta tirar o que você perde quando ele paga: o EV é -5,6 bb.",
+   "ele larga 27%. EV de +5,4 bb"
+  ]
+ ],
+ "data": "2027-01-02",
+ "comentario": "No blefe, pergunte primeiro: que mãos ele larga? Se são poucas, dar check é a melhor jogada.",
+ "c5": 1
+}

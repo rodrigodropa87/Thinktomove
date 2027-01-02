@@ -1,0 +1,116 @@
+{
+ "id": "fx-89a4837299efc227",
+ "titulo": "HU torneio, 50 bb: QQ no SB contra BB, quanto apostar por valor?",
+ "nivel": "Difícil",
+ "rua": "River",
+ "mesa": "HU torneio · 1 contra 1 · 50 bb · Nível difícil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "SB",
+ "cartas": [
+  "Q♣",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 2
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "4♠",
+    "6♠",
+    "7♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "8♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você abriu no SB, e o BB pagou.\nVocê tem par de damas.\nPote de 7,2 bb. Ele deu check.\nEle é um jogador cuidadoso: com par fraco, larga qualquer aposta. Com par alto, larga aposta grande.\nEle chega aqui com 276 combinações de mãos:\n• 10 projetos que não vieram (4%): A2s, K2s, J3s → você ganha\n• 141 pares fracos (51%): A7s, A6s, J7s → você ganha\n• 2 pares altos (1%): QTs, JTs → você ganha\n• 123 dois pares ou melhor (45%): Q5s, T5s, T7o → você perde\nSem par, ele larga qualquer aposta.\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Dar check: na melhor aposta, pagam 2 piores e 123 melhores",
+   10,
+   "Certo. Nenhuma ficha a mais entra no pote. Se você apostar 2,5 bb, pagam 2 piores e 123 melhores: EV de -1,1 bb.",
+   "na melhor aposta, pagam 2 piores e 123 melhores"
+  ],
+  [
+   "Dar check: não ganho de nenhuma mão dele",
+   5,
+   "Dar check é certo, mas você ganha de parte das mãos. O problema é que quase só as melhores pagam uma aposta."
+  ],
+  [
+   "Aposta pequena: 2,5 bb (35% do pote). Pagam 123 piores e 2 melhores",
+   4,
+   "Está invertido: pagam 2 piores e 123 melhores. O EV é -1,1 bb.",
+   "pagam 123 piores e 2 melhores"
+  ],
+  [
+   "Aposta pequena: 2,5 bb (35% do pote). Ganho de mais mãos do que perco, então aposto",
+   4,
+   "O que conta não é quem você vence, é quem paga: 2 piores e 123 melhores."
+  ],
+  [
+   "Aposta grande: 11 bb (153% do pote). Faz as mãos melhores largarem",
+   0,
+   "123 melhores ainda pagam a grande, e só 0 piores. O EV é -4,9 bb."
+  ]
+ ],
+ "fmt": "hutorneio",
+ "data": "2027-01-02",
+ "comentario": "Aposta de valor só é boa quando mais mãos piores do que melhores pagam.",
+ "c5": 1
+}

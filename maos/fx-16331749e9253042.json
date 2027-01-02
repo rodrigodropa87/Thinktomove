@@ -1,0 +1,73 @@
+{
+ "id": "fx-16331749e9253042",
+ "nivel": "Médio",
+ "rua": "Pré-flop",
+ "mesa": "Short stack · Mesa de 6 · 12 bb · Nível médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "CO",
+ "cartas": [
+  "9♠",
+  "3♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "pensa"
+  }
+ ],
+ "board": [],
+ "pergunta": "Todos largam até você, no CO.\nTodos têm 12 bb. Pote de 2,1 bb.\nQuem fala depois paga all-in demais.\nAll-in ou fold?\n• BTN paga com 25% das mãos: 55+, A2s+, K6s+, QTs+, JTs, A5o+, K9o+, QJo\n• SB paga com 28% das mãos: 44+, A2s+, K6s+, Q9s+, JTs, A4o+, K9o+, QTo+\n• BB paga com 32% das mãos: 44+, A2s+, K6s+, Q8s+, J9s+, A3o+, K8o+, Q9o+, JTo\nA conta é em fichas, sem o peso do prêmio (ICM).\nQual é a jogada certa, pelo motivo certo?",
+ "opcoes": [
+  [
+   "Foldar: largam 37% e, pago, ganho 33%. EV do all-in de -1,4 bb",
+   10,
+   "Certo. Você guarda as fichas para uma situação melhor. All-in daria prejuízo: Todos largam 37% das vezes, e você leva 2,1 bb sem mostrar. Quando alguém paga, você ganha 33% das vezes. Resultado médio: -1,4 bb. Largam 37%, você leva 2,1 bb. Pagam 63%, e aí o resultado médio é -3,5 bb. Juntando os dois: -1,4 bb.",
+   "largam 37% e, pago, ganho 33%. EV do all-in de -1,4 bb"
+  ],
+  [
+   "Foldar: pago, ganho 33%, e all-in pede 50%",
+   5,
+   "A jogada é essa, mas a conta não. All-in não pede 50%: conta também o quanto eles largam. Aqui a soma dos dois ainda dá prejuízo.",
+   "pago, ganho 33%, e all-in pede 50%"
+  ],
+  [
+   "All-in de 12 bb: EV de +0,8 bb, 37% de 2,1 bb",
+   0,
+   "Isso conta só as vezes em que largam. Falta tirar o que você perde quando pagam.",
+   "EV de +0,8 bb, 37% de 2,1 bb"
+  ],
+  [
+   "All-in de 12 bb: pago, ganho 33%, e as fichas do pote cobrem o resto",
+   0,
+   "Elas não cobrem: quando pagam, o resultado médio é -3,5 bb.",
+   "pago, ganho 33%, e as fichas do pote cobrem o resto"
+  ],
+  [
+   "All-in de 12 bb: EV de +1,4 bb",
+   0,
+   "O sinal está trocado.",
+   "EV de +1,4 bb"
+  ]
+ ],
+ "fmt": "short",
+ "titulo": "Short stack, 12 bb: 93s no CO contra os 3 depois, all-in ou fold?",
+ "data": "2027-01-02",
+ "comentario": "Com poucas fichas, o all-in ganha de dois jeitos: quando todos largam e quando você ganha a mão. Quanto mais gente falta falar, mais forte a sua mão precisa ser.",
+ "c5": 1
+}

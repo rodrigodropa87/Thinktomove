@@ -1,0 +1,137 @@
+{
+ "id": "lp09-76h-co-limp-river-aposta-grande-hj",
+ "titulo": "River: pote de limp, par de 7 no CO e o HJ passivo apostou grande. Pagar? (cash)",
+ "nivel": "Médio",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "data": "2027-01-02",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Pote de limp · Nível médio",
+ "hero": "CO",
+ "cartas": [
+  "7♥",
+  "6♥"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "7♣",
+    "5♠",
+    "2♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 1.5
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero larga e guarda 97,5 bb.",
+ "pergunta": "O jogador que só pagou acordou com aposta grande no river. Seu par de cima aguenta?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O HJ entrou pagando só o big blind (limp). Você também pagou no CO com 7♥6♥, e o BB deu check.\nFlop 7♣5♠2♦: os dois deram check, você apostou 1,5 bb, o BB largou e o HJ pagou.\nTurn Q♣: os dois deram check.\nRiver 3♥. O HJ apostou 5 bb (77% do pote). Pote de 11,5 bb. Você tem 97,5 bb.\nEle é um jogador passivo: quase nunca aumenta e quase nunca blefa grande.\nO HJ chega aqui com 41 combinações de mãos:\n• 12 pares maiores (29%): 88 e 99\n• 4 setes melhores (10%): A7 e 87 do mesmo naipe\n• 9 trincas (22%): 33, 55 e 22\n• 7 sequências (17%): 64 e A4 do mesmo naipe\n• 9 blefes (22%): 86, 54 e A6 do mesmo naipe\nO que você faz?",
+   "opcoes": [
+    [
+     "Foldar",
+     10,
+     "Certo. Pagar pede 30% (5 ÷ 16,5). Você só ganha dos 9 blefes: 22%. Para pagar, ele precisaria ter 14 blefes. Resultado: 0 bb."
+    ],
+    [
+     "Pagar 5 bb",
+     3,
+     "Você perde para 32 das 41 mãos. Resultado médio: -1,4 bb."
+    ],
+    [
+     "Aumentar para 17 bb (148% do pote)",
+     0,
+     "Os blefes largam, e as mãos fortes pagam. Resultado médio: -10,7 bb."
+    ]
+   ],
+   "comentario": "Jogador passivo que acorda com aposta grande no river quase sempre tem a mão. Par de cima com kicker fraco vira fold."
+  }
+ ]
+}

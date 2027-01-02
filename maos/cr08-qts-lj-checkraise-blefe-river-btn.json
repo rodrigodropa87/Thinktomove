@@ -1,0 +1,145 @@
+{
+ "id": "cr08-qts-lj-checkraise-blefe-river-btn",
+ "titulo": "River: Q♠10♠ no LJ, o projeto não veio e o BTN apostou pouco. Largar, pagar ou aumentar? (cash)",
+ "nivel": "Avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "data": "2027-01-02",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível avançado",
+ "hero": "LJ",
+ "cartas": [
+  "Q♠",
+  "10♠"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "9♠",
+    "4♦"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "p": "LJ",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3.5
+  },
+  {
+   "p": "LJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "LJ",
+   "a": "raise",
+   "to": 10
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  }
+ ],
+ "fim": "Hero aumenta para 10 bb, o BTN larga e o hero leva o pote de 24 bb.",
+ "pergunta": "Check-raise de blefe no river: quando a aposta pequena dele mostra mão média.",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no LJ com Q♠10♠ e o BTN pagou.\nFlop J♠9♠4♦: você apostou 2 bb e ele pagou.\nTurn 2♣: os dois deram check.\nRiver 3♥. Seus projetos não vieram: você tem só dama alta.\nVocê deu check, e ele apostou 3,5 bb (33% do pote). Pote de 14 bb. Você tem 95,5 bb.\nEle passou no turn e agora aposta pouco: quase sempre é mão média.\nO BTN chega aqui com 74 combinações de mãos:\n• 33 valetes bons (45%): AJ (12), KJ (12) e QJ (9)\n• 30 mãos médias (41%): J10 (9), J8 do mesmo naipe (3), A9, 10 9 e 98 do mesmo naipe (9), 10 10 e 88 (9)\n• 11 blefes (15%): 87 e 86 do mesmo naipe (8) e A♠5♠, A♠6♠, A♠7♠ (3)\nSe você aumentar, ele só continua com os 33 valetes bons, de qualquer tamanho. As outras 41 (55%) largam.\nO que você faz?",
+   "opcoes": [
+    [
+     "Aumentar para 10 bb (71% do pote)",
+     10,
+     "Certo. Você arrisca 10 bb para ganhar 14: precisa que ele largue 42%. Ele larga 55%. Resultado médio: +3,3 bb."
+    ],
+    [
+     "Foldar",
+     5,
+     "Não perde mais nada: 0 bb. Mas deixa de ganhar os +3,3 bb do aumento."
+    ],
+    [
+     "Aumentar para 20 bb (143% do pote)",
+     3,
+     "Ele larga as mesmas 41 mãos, mas agora você precisa de 59%. Resultado médio: -1,2 bb."
+    ],
+    [
+     "Pagar 3,5 bb",
+     1,
+     "Pagar pede 20% (3,5 ÷ 17,5). Dama alta só ganha dos 8 blefes com 87 e 86: 11%. Resultado médio: -1,6 bb."
+    ],
+    [
+     "Ir all-in com 95,5 bb",
+     0,
+     "Ele larga e paga com as mesmas mãos. Você arrisca 95,5 bb para ganhar 14. Resultado médio: -34,8 bb."
+    ]
+   ],
+   "comentario": "Aposta pequena no river mostra mão média. Mão média não aguenta aumento: aí mora o blefe. E o aumento pequeno basta."
+  }
+ ]
+}

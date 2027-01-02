@@ -1,0 +1,132 @@
+{
+ "id": "vf08-kjd-hj-aposta-bloqueio-river-co",
+ "titulo": "River: K♦J♦ no HJ, fora de posição contra o CO. Aposta pequena, check ou aposta grande? (cash)",
+ "nivel": "Avançado",
+ "jogadores": 6,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "data": "2027-01-02",
+ "rua": "River",
+ "mesa": "Cash · Mesa de 6 · 100 bb · Nível avançado",
+ "hero": "HJ",
+ "cartas": [
+  "K♦",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♥",
+    "8♣",
+    "4♠"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "7♦"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "HJ",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "HJ",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  }
+ ],
+ "fim": "Hero aposta 6 bb, o CO paga com 10♠10♣ e o hero ganha o pote de 32,5 bb.",
+ "pergunta": "Par de rei fora de posição no river. Qual é o preço certo para ver a mão dele?",
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "Você abriu no HJ com K♦J♦ e o CO pagou.\nFlop K♥8♣4♠: você apostou 2 bb e ele pagou.\nTurn 7♦: você apostou 5 bb e ele pagou.\nRiver 2♣. Pote de 20,5 bb. Você fala primeiro e tem 90,5 bb.\nO CO chega aqui com 57 combinações de mãos:\n• 22 que ganham de você (39%): AK (8), KQ (8), 65 do mesmo naipe (4, sequência) e 87 do mesmo naipe (2, dois pares)\n• 6 KJ (10%): empate\n• 25 que perdem (44%): K10 e K9 do mesmo naipe (10), QQ, JJ e 10 10 (15)\n• 4 blefes (7%): 10 9 do mesmo naipe, o projeto que não veio\nEle joga assim:\n• Se você der check, ele aposta 15 bb (73% do pote) com as 22 fortes e os 4 blefes. O resto dá check.\n• Se você apostar 6 bb, ele aumenta com as 22 fortes, paga com KJ, K10, K9 e os pares, e larga os blefes.\n• Se você apostar 15 bb, ele aumenta com as 22 fortes, paga só com KJ, K10 e K9, e larga o resto.\nO que você faz?",
+   "opcoes": [
+    [
+     "Apostar 6 bb (29% do pote) e largar se ele aumentar",
+     10,
+     "Certo. As 25 mãos piores pagam, e as fortes só tiram 6 bb de você. Resultado médio: você leva 11,8 bb."
+    ],
+    [
+     "Dar check e largar se ele apostar",
+     6,
+     "Você não perde nada para as fortes, mas não ganha nada a mais das piores. E larga contra os 4 blefes. Resultado médio: 10,1 bb."
+    ],
+    [
+     "Dar check e pagar a aposta de 15 bb",
+     2,
+     "Pagar pede 30% (15 ÷ 50,5). Das 26 mãos que apostam, só 4 são blefe: 15%. Resultado médio: 6,8 bb."
+    ],
+    [
+     "Apostar 15 bb (73% do pote)",
+     4,
+     "Os pares menores largam, e você paga caro para as 22 fortes. Resultado médio: 8,4 bb."
+    ]
+   ],
+   "comentario": "Fora de posição, com mão boa mas não ótima, a aposta pequena escolhe o preço: as piores pagam e as melhores custam pouco."
+  }
+ ]
+}
