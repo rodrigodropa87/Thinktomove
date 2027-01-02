@@ -1,0 +1,117 @@
+{
+ "titulo": "O que a calculadora mostra",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "Q♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "Q♦",
+    "9♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♥",
+    "8♦",
+    "4♣"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Você tem Q♠ J♠ contra Q♦ 9♦, tudo no meio. De cada 10 vezes, quantas você ganha?",
+   "opcoes": [
+    [
+     "Umas 7",
+     10,
+     "Isso! Na calculadora, cerca de 70%. Em 100 vezes, você ganha umas 70."
+    ],
+    [
+     "Todas",
+     0,
+     "Porcentagem não é certeza. Cerca de 70% quer dizer que às vezes você perde."
+    ],
+    [
+     "Umas 5",
+     0,
+     "Seu valete é maior que o 9 dele: cerca de 70%."
+    ]
+   ],
+   "comentario": "A calculadora mostra a chance de cada mão. O Equilab é grátis."
+  },
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Quando usar a calculadora?",
+   "opcoes": [
+    [
+     "Depois de jogar, para revisar",
+     10,
+     "Isso! Ela é ferramenta de estudo."
+    ],
+    [
+     "No meio da mão",
+     0,
+     "Muitas salas proíbem ajuda durante a mão, e dá punição. Use depois."
+    ],
+    [
+     "Nunca: é trapaça",
+     0,
+     "Estudar fora da mesa é permitido e faz diferença."
+    ]
+   ],
+   "comentario": "Anote a mão que te deixou em dúvida e confira depois."
+  }
+ ],
+ "fim": "Você ganha com par de valetes",
+ "id": "gl-e14-1",
+ "mesa": "Aprenda a jogar poker · Episódio 14 · 2 jogadores · 12 bb",
+ "pergunta": "Você tem Q♠ J♠ contra Q♦ 9♦, tudo no meio. De cada 10 vezes, quantas você ganha?"
+}

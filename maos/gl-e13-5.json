@@ -1,0 +1,90 @@
+{
+ "titulo": "90 a 10: ases contra Ás e sete",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "A♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "A♦",
+    "7♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "9♦",
+    "4♣"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♥"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Você tem A♠ A♥ contra A♦ 7♣, tudo no meio. De cada 10 vezes, quantas você ganha?",
+   "opcoes": [
+    [
+     "Umas 9",
+     10,
+     "Isso! Cerca de 93%. Ele só tem um Ás sobrando no baralho para ajudar."
+    ],
+    [
+     "Umas 7",
+     0,
+     "É mais: cerca de 93%. O Ás dele quase não serve."
+    ],
+    [
+     "Umas 5",
+     0,
+     "Você está muito na frente: cerca de 93%."
+    ]
+   ],
+   "comentario": "Par maior contra a mesma carta e uma menor: uns 90 a 10."
+  }
+ ],
+ "fim": "Você ganha com par de ases",
+ "id": "gl-e13-5",
+ "mesa": "Aprenda a jogar poker · Episódio 13 · 2 jogadores · 12 bb",
+ "pergunta": "Você tem A♠ A♥ contra A♦ 7♣, tudo no meio. De cada 10 vezes, quantas você ganha?"
+}

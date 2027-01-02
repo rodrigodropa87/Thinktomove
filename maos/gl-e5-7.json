@@ -1,0 +1,115 @@
+{
+ "titulo": "Flush",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "8♥",
+  "7♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "6♥",
+    "9♥",
+    "A♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "A♠",
+    "A♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Showdown",
+   "pergunta": "Você tem 8♥ 7♥. Na mesa há três cartas de copas. Qual é o seu melhor jogo?",
+   "opcoes": [
+    [
+     "Flush: cinco cartas de copas",
+     10,
+     "Isso! Você também tem sequência, mas vale o maior jogo, e flush ganha de sequência."
+    ],
+    [
+     "Sequência do 5 ao 9",
+     0,
+     "Ela existe, mas você tem coisa melhor. Conte as cartas de copas."
+    ],
+    [
+     "Um par",
+     0,
+     "Olhe os naipes: são cinco cartas de copas."
+    ]
+   ],
+   "comentario": "Flush são 5 cartas do mesmo naipe."
+  }
+ ],
+ "fim": "Você ganha com flush",
+ "id": "gl-e5-7",
+ "mesa": "Aprenda a jogar poker · Episódio 5 · 2 jogadores · 30 bb",
+ "pergunta": "Você tem 8♥ 7♥. Na mesa há três cartas de copas. Qual é o seu melhor jogo?"
+}

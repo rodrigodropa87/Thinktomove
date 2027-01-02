@@ -1,0 +1,170 @@
+{
+ "titulo": "Qual naipe vale mais?",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "A♥",
+  "5♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "10♣",
+    "8♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "A♠",
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Turn",
+   "pergunta": "A mesa tem K, 10, 8 e 3. Qual é a ordem certa, da maior para a menor?",
+   "opcoes": [
+    [
+     "Rei, 10, 8, 3",
+     10,
+     "Isso! A ordem é Ás, rei, dama, valete, 10, 9, 8 e assim até o 2, que é a menor."
+    ],
+    [
+     "10, 8, 3, Rei",
+     0,
+     "As letras valem mais que os números: valete, dama, rei e Ás ficam acima do 10."
+    ],
+    [
+     "Rei, 8, 10, 3",
+     0,
+     "O 10 é maior que o 8."
+    ]
+   ],
+   "comentario": "O 10 também aparece como T. É a mesma carta."
+  },
+  {
+   "rua": "Showdown",
+   "pergunta": "Você tem Ás e 5 de copas. Ele tem Ás e 5 de espadas. Quem ganha?",
+   "opcoes": [
+    [
+     "Empate: os dois dividem o pote",
+     10,
+     "Isso! O jogo é igual, e naipe não desempata."
+    ],
+    [
+     "Ele: espadas vale mais",
+     0,
+     "Em alguns jogos vale. No Texas Hold'em, nenhum naipe é mais forte."
+    ],
+    [
+     "Você: copas vale mais",
+     0,
+     "Naipe só serve para formar flush. Ele não tem força própria."
+    ]
+   ],
+   "comentario": "São 52 cartas, 4 naipes e 13 cartas de cada um. Nenhum naipe manda no outro."
+  }
+ ],
+ "fim": "Pote dividido",
+ "id": "gl-e3-1",
+ "mesa": "Aprenda a jogar poker · Episódio 3 · 9 jogadores · 30 bb",
+ "pergunta": "A mesa tem K, 10, 8 e 3. Qual é a ordem certa, da maior para a menor?"
+}

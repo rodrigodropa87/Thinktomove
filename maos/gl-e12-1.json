@@ -1,0 +1,145 @@
+{
+ "titulo": "Quem recebe a primeira carta?",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "SB",
+ "cartas": [
+  "A♣",
+  "10♣"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "SB",
+   "a": "raise",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Antes da mão",
+   "pergunta": "O dealer embaralhou e vai dar as cartas. Quem recebe a primeira?",
+   "opcoes": [
+    [
+     "Quem está à esquerda do botão: o small blind",
+     10,
+     "Isso! As cartas seguem para a esquerda, no sentido horário."
+    ],
+    [
+     "Quem está no botão",
+     0,
+     "O botão é o último a receber."
+    ],
+    [
+     "O big blind",
+     0,
+     "Ele recebe a segunda. A primeira é do small blind."
+    ]
+   ],
+   "comentario": "O botão anda uma cadeira a cada mão, e as posições andam junto."
+  },
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Depois de embaralhar, o dealer corta e põe uma carta de plástico embaixo do baralho. Para quê?",
+   "opcoes": [
+    [
+     "Para ninguém ver a última carta",
+     10,
+     "Isso! Essa peça se chama cut card, ou carta de corte."
+    ],
+    [
+     "Para marcar quem é o dealer",
+     0,
+     "Quem marca é o botão."
+    ],
+    [
+     "Para tirar os curingas",
+     0,
+     "Curinga nem entra no baralho de poker."
+    ]
+   ],
+   "comentario": "A ordem é espalhar, embaralhar, cortar e distribuir."
+  },
+  {
+   "rua": "Regras",
+   "pergunta": "No Brasil, quem publica as regras oficiais?",
+   "opcoes": [
+    [
+     "A Confederação Brasileira de Texas Hold'em",
+     10,
+     "Isso! A CBTH. Regra igual para todos deixa as decisões justas."
+    ],
+    [
+     "Cada jogador combina na hora",
+     0,
+     "Assim vira briga."
+    ],
+    [
+     "O jogador com mais fichas",
+     0,
+     "Fichas não mandam na regra."
+    ]
+   ],
+   "comentario": "Na dúvida ao vivo, chame o diretor do torneio."
+  }
+ ],
+ "fim": "Todos largaram e você ganha os blinds",
+ "id": "gl-e12-1",
+ "mesa": "Aprenda a jogar poker · Episódio 12 · 9 jogadores · 30 bb",
+ "pergunta": "O dealer embaralhou e vai dar as cartas. Quem recebe a primeira?"
+}

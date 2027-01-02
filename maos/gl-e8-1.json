@@ -1,0 +1,117 @@
+{
+ "id": "gl-e8-1",
+ "titulo": "Poucas fichas no botão",
+ "nivel": "Fácil",
+ "mesa": "Aprenda a jogar poker · Episódio 8 · 9 jogadores · 10 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 10
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BTN",
+ "cartas": [
+  "A♣",
+  "9♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "allin"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  }
+ ],
+ "board": [],
+ "pergunta": "Você tem 20.000 fichas e o big blind é 2.000. Quantos big blinds você tem?",
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Você tem 20.000 fichas e o big blind é 2.000. Quantos big blinds você tem?",
+   "opcoes": [
+    [
+     "10 bb",
+     10,
+     "Isso! 20.000 dividido por 2.000 dá 10."
+    ],
+    [
+     "20 bb",
+     0,
+     "Divida as fichas pelo big blind: 20.000 ÷ 2.000 = 10."
+    ],
+    [
+     "40 bb",
+     0,
+     "Essa conta multiplicou. É para dividir: 20.000 ÷ 2.000 = 10."
+    ]
+   ],
+   "comentario": "No torneio, esqueça o número de fichas. O que manda é quantos big blinds você tem."
+  },
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Torneio, você tem 10 bb no botão com A♣ 9♦ e todos foldaram. O que fazer?",
+   "opcoes": [
+    [
+     "All-in",
+     10,
+     "Isso! Com 10 bb, o all-in ganha os blinds muitas vezes e A9 é forte para essa posição."
+    ],
+    [
+     "Raise para 2 bb",
+     4,
+     "Com 10 bb, um raise e fold desperdiça um quinto do seu stack."
+    ],
+    [
+     "Fold",
+     0,
+     "A9 no botão com 10 bb é mão para jogar."
+    ]
+   ],
+   "comentario": "Com menos de 10 a 15 bb, pense em all-in ou fold."
+  }
+ ],
+ "fim": "Todos largaram: você ganhou os blinds e os antes"
+}

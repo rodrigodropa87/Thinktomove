@@ -1,0 +1,115 @@
+{
+ "titulo": "Par pequeno contra Ás e rei",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "2♠",
+  "2♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "J♠",
+    "9♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "8♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "6♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "A♦",
+    "K♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Showdown",
+   "pergunta": "Você tem par de dois. Ele tem Ás e rei, sem par. Quem ganha?",
+   "opcoes": [
+    [
+     "Você, com um par",
+     10,
+     "Isso! O menor par ganha da maior carta alta."
+    ],
+    [
+     "Ele, com Ás e rei",
+     0,
+     "Ás e rei sem par é só carta alta."
+    ],
+    [
+     "Empate",
+     0,
+     "Você tem par e ele não."
+    ]
+   ],
+   "comentario": "Qualquer par ganha de carta alta."
+  }
+ ],
+ "fim": "Você ganha com par de dois",
+ "id": "gl-e5-2",
+ "mesa": "Aprenda a jogar poker · Episódio 5 · 2 jogadores · 30 bb",
+ "pergunta": "Você tem par de dois. Ele tem Ás e rei, sem par. Quem ganha?"
+}

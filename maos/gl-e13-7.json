@@ -1,0 +1,90 @@
+{
+ "titulo": "70 a 30: dominação",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "A♣",
+  "K♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "A♥",
+    "Q♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "8♦",
+    "4♣"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Você tem A♣ K♦ contra A♥ Q♠, tudo no meio. De cada 10 vezes, quantas você ganha?",
+   "opcoes": [
+    [
+     "Umas 7",
+     10,
+     "Isso! Cerca de 74%. O Ás é igual, então ele depende quase só da dama."
+    ],
+    [
+     "Umas 5",
+     0,
+     "Parece igual, mas não é: cerca de 74%."
+    ],
+    [
+     "Umas 9",
+     0,
+     "É menos: a dama ainda pode sair. Cerca de 74%."
+    ]
+   ],
+   "comentario": "Mesmo Ás, carta ao lado maior: isso se chama dominação."
+  }
+ ],
+ "fim": "Você ganha com o rei",
+ "id": "gl-e13-7",
+ "mesa": "Aprenda a jogar poker · Episódio 13 · 2 jogadores · 12 bb",
+ "pergunta": "Você tem A♣ K♦ contra A♥ Q♠, tudo no meio. De cada 10 vezes, quantas você ganha?"
+}

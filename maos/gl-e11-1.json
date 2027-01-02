@@ -1,0 +1,140 @@
+{
+ "id": "gl-e11-1",
+ "titulo": "Perto do prêmio",
+ "nivel": "Fácil",
+ "mesa": "Aprenda a jogar poker · Episódio 11 · 9 jogadores · 15 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 15,
+  "BTN": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0.1,
+ "hero": "BB",
+ "cartas": [
+  "A♥",
+  "9♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "allin"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "board": [],
+ "pergunta": "O torneio começou com 200 jogadores e paga 10% deles. Quantos recebem prêmio?",
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "O torneio começou com 200 jogadores e paga 10% deles. Quantos recebem prêmio?",
+   "opcoes": [
+    [
+     "20",
+     10,
+     "Isso! 10% de 200. Agora restam 22: faltam 2 para todo mundo ganhar algo."
+    ],
+    [
+     "10",
+     0,
+     "10% de 200 são 20."
+    ],
+    [
+     "50",
+     0,
+     "Isso seria 1 em cada 4. Aqui é 1 em cada 10."
+    ]
+   ],
+   "comentario": "Os jogadores vão caindo pela técnica e porque os blinds sobem."
+  },
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Faltam 2 eliminados para a premiação. O maior stack (botão, 60 bb) foi all-in. Você tem A♥ 9♣ e 15 bb no big blind. Paga ou folda?",
+   "opcoes": [
+    [
+     "Fold",
+     10,
+     "Isso! Na bolha, pagar all-in pede mão bem mais forte do que a conta das fichas mostra (ICM)."
+    ],
+    [
+     "Call",
+     0,
+     "Fora da bolha poderia ser call. Na bolha, o risco de sair sem prêmio pesa mais."
+    ]
+   ],
+   "comentario": "Na bolha, aperte os seus calls. O maior stack pode pressionar justamente por isso."
+  },
+  {
+   "rua": "Torneio",
+   "pergunta": "Onde estão os maiores prêmios?",
+   "opcoes": [
+    [
+     "Na mesa final, e sobem a cada posição",
+     10,
+     "Isso! Por isso o torneio fica mais matemático no fim: cada eliminado aumenta o seu prêmio."
+    ],
+    [
+     "São iguais para todos os 20",
+     0,
+     "Os primeiros a receber ganham pouco mais que a inscrição."
+    ],
+    [
+     "No primeiro nível",
+     0,
+     "No começo ninguém recebe nada."
+    ]
+   ],
+   "comentario": "O maior prêmio é de quem fica mais tempo no jogo."
+  }
+ ],
+ "fim": "Você continua vivo no torneio"
+}

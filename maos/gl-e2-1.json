@@ -1,0 +1,153 @@
+{
+ "titulo": "Quanto custa e quanto pode trazer?",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "9♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♣",
+    "6♥",
+    "2♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.6
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "Q♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "K♥",
+    "J♥"
+   ]
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O pote tinha cerca de 8 bb e ele apostou 4. Quanto você paga e quanto pode ganhar?",
+   "opcoes": [
+    [
+     "Pago 4 para ganhar cerca de 12",
+     10,
+     "Isso! Os 8 que já estavam mais os 4 dele. Basta ganhar 1 vez em cada 4 para não perder dinheiro."
+    ],
+    [
+     "Pago 4 para ganhar 4",
+     0,
+     "Você ganha tudo o que está no meio, não só a aposta dele."
+    ],
+    [
+     "Pago 12 para ganhar 4",
+     0,
+     "É o contrário: custa 4 e pode trazer 12."
+    ]
+   ],
+   "comentario": "Poker é custo contra benefício. Antes de pagar, compare os dois."
+  }
+ ],
+ "fim": "Ele estava blefando e você ganha",
+ "id": "gl-e2-1",
+ "mesa": "Aprenda a jogar poker · Episódio 2 · 9 jogadores · 30 bb",
+ "pergunta": "O pote tinha cerca de 8 bb e ele apostou 4. Quanto você paga e quanto pode ganhar?"
+}

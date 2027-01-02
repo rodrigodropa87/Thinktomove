@@ -1,0 +1,158 @@
+{
+ "titulo": "Te pegaram blefando",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "CO",
+ "cartas": [
+  "Q♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♠",
+    "3♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 1.6
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 5
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "bet",
+   "to": 12
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "mostra",
+   "cartas": [
+    "K♦",
+    "10♦"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Seu projeto não veio, você blefou e a mesa toda viu. O que muda nas próximas mãos?",
+   "opcoes": [
+    [
+     "Vão me pagar mais: aposto com mão boa",
+     10,
+     "Isso! Sua imagem agora é de quem blefa. Aproveite quando tiver jogo."
+    ],
+    [
+     "Vão me respeitar: blefo de novo",
+     0,
+     "É o contrário. Quem te viu blefar paga mais."
+    ],
+    [
+     "Nada muda",
+     2,
+     "Muda, sim. As pessoas ajustam o jogo ao que viram."
+    ]
+   ],
+   "comentario": "Metagame é a imagem que você passa e como os outros reagem a ela."
+  }
+ ],
+ "fim": "Ele ganha com par de reis",
+ "id": "gl-e9-2",
+ "mesa": "Aprenda a jogar poker · Episódio 9 · 9 jogadores · 50 bb",
+ "pergunta": "Seu projeto não veio, você blefou e a mesa toda viu. O que muda nas próximas mãos?"
+}

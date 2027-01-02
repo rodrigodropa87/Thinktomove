@@ -1,0 +1,115 @@
+{
+ "titulo": "Full house",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "8♠",
+  "7♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "8♦",
+    "7♠",
+    "4♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "4♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "7♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "A♦",
+    "A♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Showdown",
+   "pergunta": "Você tem 8♠ 7♥ na mesa 8 7 4 4 7. Qual é o seu jogo?",
+   "opcoes": [
+    [
+     "Full house: três setes e dois oitos",
+     10,
+     "Isso! Uma trinca e um par juntos. Ele tem só dois pares."
+    ],
+    [
+     "Dois pares: oitos e setes",
+     0,
+     "Conte de novo: são três setes."
+    ],
+    [
+     "Trinca de setes",
+     0,
+     "Tem mais: sobra um par de oitos para completar."
+    ]
+   ],
+   "comentario": "Vale o melhor jogo de 5 cartas, não de 7."
+  }
+ ],
+ "fim": "Você ganha com full house",
+ "id": "gl-e5-8",
+ "mesa": "Aprenda a jogar poker · Episódio 5 · 2 jogadores · 30 bb",
+ "pergunta": "Você tem 8♠ 7♥ na mesa 8 7 4 4 7. Qual é o seu jogo?"
+}

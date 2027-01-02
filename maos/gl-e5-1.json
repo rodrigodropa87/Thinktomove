@@ -1,0 +1,115 @@
+{
+ "titulo": "Ninguém fez par",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "A♠",
+  "9♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♦",
+    "7♠",
+    "3♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "5♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "K♦",
+    "Q♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Showdown",
+   "pergunta": "Ninguém fez par. Você tem A♠ 9♥ e ele K♦ Q♣. Quem ganha?",
+   "opcoes": [
+    [
+     "Você, com o Ás",
+     10,
+     "Isso! Sem par, ganha a carta mais alta."
+    ],
+    [
+     "Ele, porque tem duas figuras",
+     0,
+     "Não soma: compara a maior carta primeiro. Ás ganha de rei."
+    ],
+    [
+     "Empate",
+     0,
+     "Só empata quando as 5 cartas são iguais."
+    ]
+   ],
+   "comentario": "Carta alta é o menor jogo."
+  }
+ ],
+ "fim": "Você ganha com carta alta",
+ "id": "gl-e5-1",
+ "mesa": "Aprenda a jogar poker · Episódio 5 · 2 jogadores · 30 bb",
+ "pergunta": "Ninguém fez par. Você tem A♠ 9♥ e ele K♦ Q♣. Quem ganha?"
+}

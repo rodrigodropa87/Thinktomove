@@ -1,0 +1,115 @@
+{
+ "titulo": "Cuidado com a mesa",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "8♠",
+  "7♥"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "A♣",
+    "8♦",
+    "7♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "SB",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 1
+  },
+  {
+   "p": "SB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "A♦",
+    "K♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Showdown",
+   "pergunta": "Quase a mesma mesa, mas agora saiu outro 2: A 8 7 2 2. Quem ganha?",
+   "opcoes": [
+    [
+     "Ele, com ases e dois",
+     10,
+     "Isso! Agora os dois têm dois pares, e o maior par decide. Ases ganham de oitos."
+    ],
+    [
+     "Você, com oitos e setes",
+     0,
+     "O par de dois da mesa também serve para ele: ases e dois."
+    ],
+    [
+     "Empate",
+     0,
+     "Os dois têm dois pares, mas o maior par dele é ases."
+    ]
+   ],
+   "comentario": "Quando o jogo é do mesmo tipo, ganha o mais alto."
+  }
+ ],
+ "fim": "Ele ganha com dois pares maiores",
+ "id": "gl-e5-4",
+ "mesa": "Aprenda a jogar poker · Episódio 5 · 2 jogadores · 30 bb",
+ "pergunta": "Quase a mesma mesa, mas agora saiu outro 2: A 8 7 2 2. Quem ganha?"
+}

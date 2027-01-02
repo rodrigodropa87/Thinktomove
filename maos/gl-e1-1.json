@@ -1,0 +1,182 @@
+{
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BTN",
+ "cartas": [
+  "A♠",
+  "A♥"
+ ],
+ "id": "gl-e1-1",
+ "titulo": "Jogou certo e perdeu",
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 6.6
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "UTG",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "UTG",
+   "a": "mostra",
+   "cartas": [
+    "K♣",
+    "K♦"
+   ]
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♠",
+    "6♦",
+    "2♣"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "J♥"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "K♠"
+   ]
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Todas as fichas estão no meio: seu A♠ A♥ contra K♣ K♦. De cada 10 vezes, quantas você ganha?",
+   "opcoes": [
+    [
+     "Umas 8",
+     10,
+     "Isso! Cerca de 82%. Você é muito favorito, mas perde quase 1 em cada 5."
+    ],
+    [
+     "As 10",
+     0,
+     "Nenhuma mão ganha sempre antes do flop. Ás e Ás perde quase 1 em cada 5 contra reis."
+    ],
+    [
+     "Umas 5",
+     0,
+     "Seria moeda. Par maior contra par menor é bem melhor que isso: cerca de 82%."
+    ]
+   ],
+   "comentario": "Ser favorito não é ter certeza."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Saiu o K♠ e ele fez trinca. Você perdeu tudo. Jogou mal?",
+   "opcoes": [
+    [
+     "Não: entrei com 82% e a sorte foi dele",
+     10,
+     "Isso! A decisão foi certa. O resultado de uma mão só não diz se você jogou bem."
+    ],
+    [
+     "Sim: devia ter largado os ases",
+     0,
+     "Nunca largue ases antes do flop. A decisão foi a melhor possível."
+    ],
+    [
+     "Sim: devia ter só pago",
+     0,
+     "Colocar as fichas com 82% é exatamente o que você quer."
+    ]
+   ],
+   "comentario": "O nome disso é variância: no curto prazo a sorte pesa, no longo prazo a decisão certa paga."
+  },
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Então para que serve estudar, se dá para perder jogando certo?",
+   "opcoes": [
+    [
+     "Para entender o jogo e decidir melhor em todas as mãos",
+     10,
+     "Isso! Estudo não manda na sorte. Ele faz você acertar mais decisões, e é isso que paga no longo prazo."
+    ],
+    [
+     "Para nunca mais perder",
+     0,
+     "Isso não existe. Até ases perdem quase 1 em cada 5 contra reis."
+    ],
+    [
+     "Para adivinhar as cartas dos outros",
+     0,
+     "Ninguém adivinha. O estudo ensina a pensar nas mãos que ele pode ter."
+    ]
+   ],
+   "comentario": "Quem entende a parte da sorte aceita melhor a derrota e faz o que tem que ser feito."
+  }
+ ],
+ "fim": "O UTG ganha com trinca de reis",
+ "pergunta": "Todas as fichas estão no meio: seu A♠ A♥ contra K♣ K♦. De cada 10 vezes, quantas você ganha?",
+ "mesa": "Aprenda a jogar poker · Episódio 1 · 9 jogadores · 30 bb"
+}

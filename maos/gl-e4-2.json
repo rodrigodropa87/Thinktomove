@@ -1,0 +1,264 @@
+{
+ "id": "gl-e4-2",
+ "titulo": "Uma mão inteira, rodada por rodada",
+ "nivel": "Fácil",
+ "mesa": "Aprenda a jogar poker · Episódio 4 · 9 jogadores · 30 bb",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "hero": "CO",
+ "cartas": [
+  "A♠",
+  "J♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "8♦",
+    "3♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "10♥"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "CO",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 3
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 4
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "mostra",
+   "cartas": [
+    "K♣",
+    "8♣"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 4
+  }
+ ],
+ "board": [],
+ "pergunta": "Cada um recebeu 2 cartas e a mesa ainda está vazia. Essa primeira rodada de apostas se chama:",
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Cada um recebeu 2 cartas e a mesa ainda está vazia. Essa primeira rodada de apostas se chama:",
+   "opcoes": [
+    [
+     "Pré-flop: a rodada antes de sair qualquer carta na mesa",
+     10,
+     "Isso! O pré-flop começa à esquerda do big blind (UTG) e vai até o big blind. Cada um decide: fold, call ou raise."
+    ],
+    [
+     "Flop",
+     0,
+     "O flop vem depois, quando saem as 3 primeiras cartas da mesa."
+    ],
+    [
+     "Showdown",
+     0,
+     "O showdown é o fim da mão, quando as cartas são mostradas."
+    ]
+   ],
+   "comentario": "No pré-flop você só tem as suas 2 cartas. Aqui o CO aumentou para 2,2 bb, o botão e o big blind pagaram: 3 jogadores seguem para o flop."
+  },
+  {
+   "rua": "Flop",
+   "pergunta": "Saíram 3 cartas na mesa: K♠ 8♦ 3♣. De quem são essas cartas?",
+   "opcoes": [
+    [
+     "De todos: são cartas comunitárias, cada um combina com as suas 2",
+     10,
+     "Isso! O flop tem 3 cartas e todos os jogadores podem usá-las."
+    ],
+    [
+     "Só de quem aumentou no pré-flop",
+     0,
+     "As cartas da mesa são de todos os jogadores que ainda estão na mão."
+    ],
+    [
+     "Do dealer",
+     0,
+     "O dealer só distribui. As cartas da mesa são de todos."
+    ]
+   ],
+   "comentario": "Flop = 3 cartas comunitárias de uma vez. Depois delas vem uma nova rodada de apostas, agora começando pelo primeiro jogador à esquerda do botão."
+  },
+  {
+   "rua": "Turn",
+   "pergunta": "Depois do flop saiu mais uma carta, o 10♥. Quantas cartas a mesa tem agora e como se chama essa carta?",
+   "opcoes": [
+    [
+     "4 cartas: a nova se chama turn",
+     10,
+     "Isso! O turn é a 4ª carta da mesa, e vem com mais uma rodada de apostas."
+    ],
+    [
+     "3 cartas: ainda é o flop",
+     0,
+     "O flop tem 3 cartas. Com a nova, a mesa tem 4: é o turn."
+    ],
+    [
+     "5 cartas: é o river",
+     0,
+     "Ainda falta uma. O river é a 5ª e última carta."
+    ]
+   ],
+   "comentario": "Turn = 4ª carta. A mesa mudou: agora cada jogador combina as 2 cartas dele com 4 da mesa."
+  },
+  {
+   "rua": "River",
+   "pergunta": "Saiu a última carta, o 2♠. A mesa é K♠ 8♦ 3♣ 10♥ 2♠ e você tem A♠ J♦. Qual é o seu jogo?",
+   "opcoes": [
+    [
+     "Carta alta: Ás",
+     10,
+     "Isso! Nenhuma carta sua forma par com a mesa. O seu melhor jogo é A-K-J-10-8, carta alta Ás."
+    ],
+    [
+     "Um par de reis",
+     2,
+     "O rei está só na mesa, uma vez. Par precisa de duas cartas iguais."
+    ],
+    [
+     "Sequência",
+     0,
+     "Para sequência faltaria a dama: A-K-Q-J-10."
+    ]
+   ],
+   "comentario": "River = 5ª e última carta. Depois dele vem a última rodada de apostas e, se ainda tiver mais de um jogador, o showdown."
+  },
+  {
+   "rua": "Showdown",
+   "pergunta": "No river o big blind apostou, você pagou e ele mostrou K♣ 8♣. A mesa é K♠ 8♦ 3♣ 10♥ 2♠ e você tem A♠ J♦. Quem ganha?",
+   "opcoes": [
+    [
+     "O big blind: dois pares (reis e oitos)",
+     10,
+     "Isso! Ele usa K♣ e 8♣ com o K♠ e o 8♦ da mesa: dois pares. Você tem só carta alta Ás."
+    ],
+    [
+     "Você: o Ás é a carta mais alta da mesa",
+     0,
+     "Carta alta só vale quando ninguém tem par. Dois pares ganha de carta alta."
+    ],
+    [
+     "Empate: os dois usam a mesa",
+     0,
+     "Ele usa as duas cartas dele para fazer dois pares. Não é empate."
+    ]
+   ],
+   "comentario": "Showdown é o fim da mão: depois da última aposta do river, quem continuou mostra as cartas e o melhor jogo de 5 leva o pote. Quem foi pago mostra primeiro."
+  }
+ ],
+ "fim": "O BB ganha com dois pares"
+}

@@ -1,0 +1,212 @@
+{
+ "titulo": "Anote o que ele mostrou",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BTN",
+ "cartas": [
+  "A♠",
+  "K♦"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♣",
+    "9♦",
+    "7♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 3
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 7
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 15
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "mostra",
+   "cartas": [
+    "5♣",
+    "5♦"
+   ]
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Ele pagou três apostas com par de cincos. O que anotar sobre ele?",
+   "opcoes": [
+    [
+     "\"Paga demais: apostar por valor, não blefar\"",
+     10,
+     "Isso! Uma nota boa diz o que ele faz e o que você vai fazer."
+    ],
+    [
+     "\"Teve azar\"",
+     0,
+     "Isso não ajuda em nada na próxima mão."
+    ],
+    [
+     "\"Joga muito bem\"",
+     0,
+     "Pagar três apostas com um par tão baixo é erro caro."
+    ]
+   ],
+   "comentario": "A nota serve para você lembrar como cada um joga."
+  },
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Ele erra muito e perde muito. Em qual nível de pensamento ele está?",
+   "opcoes": [
+    [
+     "Nível 1",
+     10,
+     "Isso! No curso, o nível 1 é o que erra muito e perde. A cor dele é laranja."
+    ],
+    [
+     "Nível 4",
+     0,
+     "O nível 4 já ganha um pouco e faz só erros leves."
+    ],
+    [
+     "Nível 6",
+     0,
+     "O nível 6 quase não erra e ganha muito."
+    ]
+   ],
+   "comentario": "Pinte os jogadores com cores. Bate o olho e você já sabe quem é quem."
+  },
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Onde conferir se um jogador ganha dinheiro em torneios online?",
+   "opcoes": [
+    [
+     "No Sharkscope",
+     10,
+     "Isso! Ele mostra os resultados da maioria dos jogadores."
+    ],
+    [
+     "No chat da mesa",
+     0,
+     "No chat, todo mundo ganha."
+    ],
+    [
+     "Na quantidade de fichas dele agora",
+     0,
+     "Isso é só o torneio de hoje."
+    ]
+   ],
+   "comentario": "Um resultado não diz nada. Muitos torneios dizem."
+  }
+ ],
+ "fim": "Você ganha um pote grande",
+ "id": "gl-e9-1",
+ "mesa": "Aprenda a jogar poker · Episódio 9 · 9 jogadores · 40 bb",
+ "pergunta": "Ele pagou três apostas com par de cincos. O que anotar sobre ele?"
+}

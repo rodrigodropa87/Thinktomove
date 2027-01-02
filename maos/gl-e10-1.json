@@ -1,0 +1,161 @@
+{
+ "titulo": "Contra quem paga tudo",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 50
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BTN",
+ "cartas": [
+  "K♠",
+  "J♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "8♣",
+    "4♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 2.4
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♣"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 15
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "BB",
+   "a": "mostra",
+   "cartas": [
+    "8♦",
+    "6♦"
+   ]
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "River",
+   "pergunta": "O big blind é um calling station: paga tudo. Você tem par de reis. O que fazer?",
+   "opcoes": [
+    [
+     "Apostar forte: ele paga com mão pior",
+     10,
+     "Isso! Contra quem não larga, mão boa vale ouro."
+    ],
+    [
+     "Check, para não assustar",
+     3,
+     "Ele não se assusta. Você só deixa de ganhar."
+    ],
+    [
+     "Blefar quando não tiver nada e dar check agora",
+     0,
+     "É o contrário: blefe não funciona com quem paga tudo."
+    ]
+   ],
+   "comentario": "Calling station: aposte com mão boa e nunca blefe."
+  }
+ ],
+ "fim": "Você ganha de par de oitos",
+ "nicks": {
+  "BB": "paga tudo"
+ },
+ "id": "gl-e10-1",
+ "mesa": "Aprenda a jogar poker · Episódio 10 · 9 jogadores · 50 bb",
+ "pergunta": "O big blind é um calling station: paga tudo. Você tem par de reis. O que fazer?"
+}

@@ -1,0 +1,185 @@
+{
+ "titulo": "A parte da casa",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 100
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BTN",
+ "cartas": [
+  "A♠",
+  "K♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.5
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♦",
+    "7♣",
+    "2♥"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.8
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "5♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 5.5
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Cash game",
+   "pergunta": "Você ganhou o pote, mas a sala ficou com um pedacinho. Como se chama essa taxa?",
+   "opcoes": [
+    [
+     "Rake",
+     10,
+     "Isso! É como a sala se paga. No torneio, a taxa já vem na inscrição."
+    ],
+    [
+     "Blind",
+     0,
+     "Blind é aposta e fica no pote."
+    ],
+    [
+     "Bounty",
+     0,
+     "Bounty é prêmio por eliminar alguém."
+    ]
+   ],
+   "comentario": "Toda sala cobra rake. Muda o quanto."
+  },
+  {
+   "rua": "Escolher a sala",
+   "pergunta": "Duas salas têm o mesmo jogo. Uma cobra 5% e a outra 3%. Faz diferença?",
+   "opcoes": [
+    [
+     "Faz: em muitas mãos, sobra mais dinheiro comigo",
+     10,
+     "Isso! Numa mão é pouco. Em mil mãos, é muito."
+    ],
+    [
+     "Não: é só um detalhe",
+     0,
+     "É um custo em toda mão que você ganha. No longo prazo pesa."
+    ],
+    [
+     "A de 5% é melhor porque é mais cara",
+     0,
+     "Taxa maior não melhora o jogo."
+    ]
+   ],
+   "comentario": "Compare a taxa antes de depositar."
+  },
+  {
+   "rua": "Escolher a sala",
+   "pergunta": "O que mais procurar quando você está começando?",
+   "opcoes": [
+    [
+     "Jogo barato e a qualquer hora",
+     10,
+     "Isso! Inscrição baixa deixa você aprender gastando pouco."
+    ],
+    [
+     "Só torneio caro",
+     0,
+     "Comece barato. O prêmio maior vem depois."
+    ],
+    [
+     "Sala sem suporte",
+     0,
+     "Se der problema com o seu dinheiro, você vai querer suporte."
+    ]
+   ],
+   "comentario": "Veja também se a sala é conhecida e paga os saques direito."
+  }
+ ],
+ "fim": "Você ganha o pote",
+ "id": "gl-e15-1",
+ "mesa": "Aprenda a jogar poker · Episódio 15 · 9 jogadores · 100 bb",
+ "pergunta": "Você ganhou o pote, mas a sala ficou com um pedacinho. Como se chama essa taxa?"
+}

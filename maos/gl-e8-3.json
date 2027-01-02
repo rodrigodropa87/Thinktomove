@@ -1,0 +1,149 @@
+{
+ "titulo": "Muitas fichas: dá para buscar o flush",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 60
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "8♠",
+  "7♠"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "6♠",
+    "2♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "bet",
+   "to": 1.6
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "9♦"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "check"
+  },
+  {
+   "p": "BTN",
+   "a": "check"
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "3♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "bet",
+   "to": 6
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "K♥",
+    "J♦"
+   ]
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Flop",
+   "pergunta": "Você tem 60 bb e quatro cartas de espadas. Ele apostou 1,6 bb num pote de 4,9. O que fazer?",
+   "opcoes": [
+    [
+     "Call: está barato e, se o flush vier, dá para ganhar muito",
+     10,
+     "Isso! Você precisa ganhar cerca de 20% das vezes e acerta o flush até o river em cerca de 35%. E ainda sobram muitas fichas para ganhar depois."
+    ],
+    [
+     "Fold: ainda não tenho nada",
+     2,
+     "Você tem 9 cartas que fazem flush e o preço é baixo."
+    ],
+    [
+     "All-in com 58 bb",
+     1,
+     "Arriscar tudo por um pote de 6 bb não compensa."
+    ]
+   ],
+   "comentario": "Com 41 bb ou mais dá para correr atrás de projeto. Com poucas fichas, não."
+  }
+ ],
+ "fim": "O flush bateu e você ganhou um pote maior",
+ "id": "gl-e8-3",
+ "mesa": "Aprenda a jogar poker · Episódio 8 · 9 jogadores · 60 bb",
+ "pergunta": "Você tem 60 bb e quatro cartas de espadas. Ele apostou 1,6 bb num pote de 4,9. O que fazer?"
+}

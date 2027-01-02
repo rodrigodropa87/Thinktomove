@@ -1,0 +1,150 @@
+{
+ "titulo": "A cabeça também joga",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 15
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "CO",
+ "cartas": [
+  "A♦",
+  "K♣"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "BTN",
+   "a": "allin"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "call"
+  },
+  {
+   "p": "BTN",
+   "a": "mostra",
+   "cartas": [
+    "7♠",
+    "7♥"
+   ]
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "Q♣",
+    "8♦",
+    "4♠"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "2♥"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "J♠"
+   ]
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "CO",
+   "a": "pensa",
+   "q": 1
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Você está com raiva e quer recuperar. O que fazer?",
+   "opcoes": [
+    [
+     "Parar um pouco antes da próxima mão",
+     10,
+     "Isso! Com raiva, a próxima decisão sai errada."
+    ],
+    [
+     "Entrar num torneio mais caro",
+     0,
+     "É assim que se perde a banca: valor maior com a cabeça pior."
+    ],
+    [
+     "Jogar mais mãos para voltar rápido",
+     0,
+     "Mais mãos ruins, mais prejuízo. Isso se chama tilt."
+    ]
+   ],
+   "comentario": "Jogar com raiva é o jeito mais rápido de perder dinheiro."
+  },
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Amanhã tem torneio, mas você dormiu mal e está cansado. O que um bom jogador faz?",
+   "opcoes": [
+    [
+     "Joga menos mesas ou descansa",
+     10,
+     "Isso! Energia também é ferramenta de trabalho."
+    ],
+    [
+     "Joga mais mesas para compensar",
+     0,
+     "Cansado e com mais decisões por minuto, você erra mais."
+    ],
+    [
+     "Joga normal: cansaço não conta",
+     0,
+     "Conta, sim. Conta, lógica e calma dependem de energia."
+    ]
+   ],
+   "comentario": "Estatística, lógica, empatia, calma, dinheiro e energia: tudo entra na decisão."
+  }
+ ],
+ "fim": "O par de setes segurou",
+ "id": "gl-e2-2",
+ "mesa": "Aprenda a jogar poker · Episódio 2 · 9 jogadores · 15 bb",
+ "pergunta": "Você está com raiva e quer recuperar. O que fazer?"
+}

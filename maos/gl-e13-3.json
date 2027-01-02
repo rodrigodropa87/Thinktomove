@@ -1,0 +1,91 @@
+{
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 30
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BTN",
+ "cartas": [
+  "8♥",
+  "7♥"
+ ],
+ "id": "gl-e13-3",
+ "titulo": "8 e 7 do mesmo naipe no botão",
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Todos foldaram até você no botão com 8♥ 7♥. O que fazer?",
+   "opcoes": [
+    [
+     "Raise para 2,2 bb",
+     10,
+     "Isso! 87 do mesmo naipe está na tabela do botão: faz sequência e flush, e só faltam os blinds."
+    ],
+    [
+     "Fold",
+     3,
+     "No começo da mesa seria fold. No botão, essa mão já entra."
+    ],
+    [
+     "Call de 1 bb (limp)",
+     2,
+     "Só pagar tira a chance de ganhar os blinds na hora."
+    ]
+   ],
+   "comentario": "Cartas vizinhas do mesmo naipe entram no botão, não no começo da mesa."
+  }
+ ],
+ "fim": "Todos largaram e você ganhou os blinds",
+ "pergunta": "Todos foldaram até você no botão com 8♥ 7♥. O que fazer?",
+ "mesa": "Aprenda a jogar poker · Episódio 13 · 9 jogadores · 30 bb"
+}

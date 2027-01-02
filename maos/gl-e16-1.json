@@ -1,0 +1,199 @@
+{
+ "titulo": "A jogada certa que às vezes perde",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BTN",
+ "cartas": [
+  "K♠",
+  "K♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "fold"
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "allin"
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "mostra",
+   "cartas": [
+    "A♦",
+    "Q♣"
+   ]
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "J♠",
+    "8♦",
+    "4♣"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "A♠"
+   ]
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "BTN",
+   "a": "pensa",
+   "q": 3
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "O CO foi all-in com 12 bb e você tem par de reis. O que fazer?",
+   "opcoes": [
+    [
+     "Call: ganho na maioria das vezes",
+     10,
+     "Isso! Só par de ases está na sua frente. Essa jogada dá lucro na média."
+    ],
+    [
+     "Fold: posso perder tudo",
+     0,
+     "Medo custa caro. Reis é a segunda melhor mão do pré-flop."
+    ],
+    [
+     "Esperar par de ases",
+     0,
+     "Ele vem 1 vez em cada 221 mãos. Os blinds te comem antes."
+    ]
+   ],
+   "comentario": "Jogada que dá lucro na média se chama +EV, mesmo quando perde."
+  },
+  {
+   "rua": "Depois da mão",
+   "pergunta": "O Ás veio no river e você caiu. É o terceiro torneio seguido, todos jogando bem. E agora?",
+   "opcoes": [
+    [
+     "Seguir o plano e revisar as mãos com calma",
+     10,
+     "Isso! Disciplina é fazer o certo também quando dói."
+    ],
+    [
+     "Mudar todo o meu jogo",
+     0,
+     "Três torneios não provam nada. Mude só quando a revisão mostrar erro."
+    ],
+    [
+     "Jogar mais caro para recuperar",
+     0,
+     "É o caminho mais curto para quebrar."
+    ]
+   ],
+   "comentario": "Reis contra Ás e dama ganham cerca de 7 em cada 10."
+  },
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Você separou R$ 500 só para jogar torneios. Qual é a inscrição máxima?",
+   "opcoes": [
+    [
+     "R$ 5",
+     10,
+     "Isso! 500 dividido por 100 inscrições = R$ 5."
+    ],
+    [
+     "R$ 50",
+     0,
+     "Dez derrotas seguidas acabam com tudo, e isso acontece até com profissional."
+    ],
+    [
+     "R$ 100",
+     0,
+     "Cinco derrotas e acabou o dinheiro."
+    ]
+   ],
+   "comentario": "Guarde pelo menos 100 inscrições. É isso que te deixa passar pelas fases ruins."
+  },
+  {
+   "rua": "Depois da mão",
+   "pergunta": "Por que revisar as mãos depois de jogar?",
+   "opcoes": [
+    [
+     "Para achar o erro e não repetir",
+     10,
+     "Isso! Comece pelas 3 mãos que mais te deixaram em dúvida."
+    ],
+    [
+     "Para reclamar da sorte",
+     0,
+     "Alivia, mas não ensina."
+    ],
+    [
+     "Não precisa: o resultado já diz tudo",
+     0,
+     "Você viu hoje: dá para jogar certo e perder."
+    ]
+   ],
+   "comentario": "Cuide do dinheiro, da energia e do estudo. O resto vem com o tempo."
+  }
+ ],
+ "fim": "Ele ganha com par de ases",
+ "id": "gl-e16-1",
+ "mesa": "Aprenda a jogar poker · Episódio 16 · 9 jogadores · 12 bb",
+ "pergunta": "O CO foi all-in com 12 bb e você tem par de reis. O que fazer?"
+}

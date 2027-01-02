@@ -1,0 +1,90 @@
+{
+ "titulo": "50 a 50: moeda",
+ "nivel": "Fácil",
+ "jogadores": 2,
+ "stacks": {
+  "*": 12
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "BB",
+ "cartas": [
+  "A♣",
+  "K♦"
+ ],
+ "acoes": [
+  {
+   "p": "SB",
+   "a": "allin"
+  },
+  {
+   "p": "BB",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "mostra",
+   "cartas": [
+    "7♥",
+    "7♠"
+   ]
+  },
+  {
+   "p": "BB",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "K♠",
+    "10♦",
+    "4♣"
+   ]
+  },
+  {
+   "rua": "Turn",
+   "cartas": [
+    "3♥"
+   ]
+  },
+  {
+   "rua": "River",
+   "cartas": [
+    "2♠"
+   ]
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Você tem A♣ K♦ contra 7♥ 7♠, tudo no meio. De cada 10 vezes, quantas você ganha?",
+   "opcoes": [
+    [
+     "Entre 4 e 5",
+     10,
+     "Isso! Cerca de 44%. Quase cara ou coroa, com uma pontinha para o par."
+    ],
+    [
+     "Umas 8",
+     0,
+     "Ás e rei ainda não é nada feito. Você precisa acertar: cerca de 44%."
+    ],
+    [
+     "Umas 2",
+     0,
+     "É bem melhor que isso: cerca de 44%."
+    ]
+   ],
+   "comentario": "Duas cartas maiores contra um par menor: é o famoso coin flip."
+  }
+ ],
+ "fim": "O rei veio e você ganha",
+ "id": "gl-e13-9",
+ "mesa": "Aprenda a jogar poker · Episódio 13 · 2 jogadores · 12 bb",
+ "pergunta": "Você tem A♣ K♦ contra 7♥ 7♠, tudo no meio. De cada 10 vezes, quantas você ganha?"
+}

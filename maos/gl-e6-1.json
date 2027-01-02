@@ -1,0 +1,189 @@
+{
+ "titulo": "Como a mão começa",
+ "nivel": "Fácil",
+ "jogadores": 9,
+ "stacks": {
+  "*": 40
+ },
+ "blinds": [
+  0.5,
+  1
+ ],
+ "ante": 0,
+ "board": [],
+ "hero": "UTG",
+ "cartas": [
+  "Q♠",
+  "Q♥"
+ ],
+ "acoes": [
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 0
+  },
+  {
+   "p": "UTG",
+   "a": "raise",
+   "to": 2.2
+  },
+  {
+   "p": "UTG+1",
+   "a": "fold"
+  },
+  {
+   "p": "MP",
+   "a": "fold"
+  },
+  {
+   "p": "LJ",
+   "a": "fold"
+  },
+  {
+   "p": "HJ",
+   "a": "fold"
+  },
+  {
+   "p": "CO",
+   "a": "fold"
+  },
+  {
+   "p": "BTN",
+   "a": "call"
+  },
+  {
+   "p": "SB",
+   "a": "fold"
+  },
+  {
+   "p": "BB",
+   "a": "fold"
+  },
+  {
+   "rua": "Flop",
+   "cartas": [
+    "9♦",
+    "5♣",
+    "2♠"
+   ]
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 1
+  },
+  {
+   "p": "UTG",
+   "a": "bet",
+   "to": 2
+  },
+  {
+   "p": "BTN",
+   "a": "fold"
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 2
+  },
+  {
+   "p": "UTG",
+   "a": "pensa",
+   "q": 3
+  }
+ ],
+ "perguntas": [
+  {
+   "rua": "Pré-flop",
+   "pergunta": "Os blinds são 100 e 200. Você é o primeiro a falar. Quanto custa, no mínimo, para ver o flop?",
+   "opcoes": [
+    [
+     "200: igualar o big blind",
+     10,
+     "Isso! Quem não iguala está fora da mão. Aqui você tem par de damas, uma das melhores mãos, então vai aumentar."
+    ],
+    [
+     "100: igualar o small blind",
+     0,
+     "O small blind é só metade. O preço é o big blind."
+    ],
+    [
+     "Nada: o flop é de graça",
+     0,
+     "Só o big blind pode ver de graça, e só se ninguém aumentar."
+    ]
+   ],
+   "comentario": "Par de ases, reis, damas, valetes e Ás com rei estão entre as melhores mãos para começar."
+  },
+  {
+   "rua": "Flop",
+   "pergunta": "Ninguém apostou ainda nessa rodada. O que você pode fazer?",
+   "opcoes": [
+    [
+     "Dar check (passar) ou apostar",
+     10,
+     "Isso! Com par de damas maior que a mesa toda, apostar é bom: mãos piores pagam."
+    ],
+    [
+     "Só desistir",
+     0,
+     "Nunca desista quando dá para passar de graça."
+    ],
+    [
+     "Pagar o big blind de novo",
+     0,
+     "O big blind só se paga no pré-flop."
+    ]
+   ],
+   "comentario": "Check é passar a vez sem apostar. Só dá quando ninguém apostou."
+  },
+  {
+   "rua": "Torneio",
+   "pergunta": "Nesse torneio os blinds sobem a cada 3 minutos. Como ele se chama?",
+   "opcoes": [
+    [
+     "Hyper",
+     10,
+     "Isso! É o mais rápido de todos."
+    ],
+    [
+     "Turbo",
+     3,
+     "Turbo também é rápido, mas sobe a cada 5 minutos, mais ou menos."
+    ],
+    [
+     "Deep stack",
+     0,
+     "Deep stack é o lento: 15 minutos ou mais por nível."
+    ]
+   ],
+   "comentario": "Os blinds sobem para o torneio andar e acabar."
+  },
+  {
+   "rua": "Torneio",
+   "pergunta": "E um torneio grande, com muitas mesas ao mesmo tempo?",
+   "opcoes": [
+    [
+     "MTT",
+     10,
+     "Isso! Multi-table tournament: torneio de várias mesas."
+    ],
+    [
+     "Sit and go",
+     0,
+     "Sit and go costuma ter uma mesa só e começa quando enche."
+    ],
+    [
+     "Cash game",
+     0,
+     "No cash, cada ficha vale dinheiro e você sai quando quiser."
+    ]
+   ],
+   "comentario": "Ganha o torneio quem fica com todas as fichas."
+  }
+ ],
+ "fim": "Ele larga e você ganha o pote",
+ "id": "gl-e6-1",
+ "mesa": "Aprenda a jogar poker · Episódio 6 · 9 jogadores · 40 bb",
+ "pergunta": "Os blinds são 100 e 200. Você é o primeiro a falar. Quanto custa, no mínimo, para ver o flop?"
+}
