@@ -129,3 +129,31 @@ Pedido dele, ao vivo: sem mãos por enquanto; posts sobre os drills e as novidad
 - Threads texto: 15h30 meta 20 exercícios, 19h30 quiz com 7 respostas, 21h30 pré-grind
 - Vídeo cr07 (mão) NÃO foi agendado.
 - TikTok: ele quer a conta renomeada para thinktomove e os vídeos antigos arquivados; não há ferramenta para isso, ele faz no app.
+
+## 02/jan/2027
+
+**Números dos últimos 7 dias (Windsor + Supabase)**
+- Instagram: 4.992 visualizações (ontem 6.064, -18%), 36 curtidas, 8 comentários, 55 seguidores (seguiu/deixou), 0 toques no link do perfil
+- Threads: 287 visitas ao perfil (ontem 269), 6 curtidas, 2 respostas
+- YouTube: 1 visualização, 0 curtidas, 0 inscritos
+- TikTok e Facebook: sem leitura hoje
+- Site: 4 visitas em 24 h (ontem 1), 84 em 7 dias (ontem 96)
+
+**Funcionou / não funcionou:** Threads é a única rede subindo (visitas ao perfil). Instagram caiu 18% e o link do perfil segue em 0; site ainda não voltou dos ~25/dia de antes do feriado.
+
+**Melhoria de hoje (uma só): gancho.** A primeira linha do post já traz a conta (pote, aposta e % necessária), em vez de começar por pergunta genérica. Medir: curtidas e respostas dos posts do Threads.
+
+**Fila (passo 2):** 3 posts FORA do rascunho, criados em 01/jan, não autorizados nesta execução. Não mexi. Avisado na notificação:
+- 02/jan 18h00, Instagram Reel (id 498342665): resposta da mão AQ ("Call, e quem decide é o A♠...") com @elitepirata na legenda
+- 02/jan 18h00, YouTube Short + Threads (id 498362264): mesmo texto, título "A resposta: AQ contra o all-in no river | Poker"
+- 02/jan 18h10, Instagram STORY (id 498384161) do mesmo vídeo (regra nova: nada de story)
+
+**Rascunhos criados (draft true conferido):**
+- Threads 02/jan 19h40: pote 10, aposta 10, 33% para pagar. https://app.metricool.com/planner/calendar?blogId=8636358&openWithPostUuid=-354527679991100489
+- Threads 02/jan 21h20: check-raise de river para 15, blefe precisa de 50%. https://app.metricool.com/planner/calendar?blogId=8636358&openWithPostUuid=9173244704479987476
+
+**Dupla de reels com voz:** cr07 e cr08 em ig/reels/ sem áudio dele registrado. Nada feito.
+
+**Comentários no Threads:** busca não acha conversas. 3 respostas-modelo genéricas entregues no chat.
+
+**Redes não conectadas:** próximo aviso completo em 05/jan.
